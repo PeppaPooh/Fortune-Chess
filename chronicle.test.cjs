@@ -1,0 +1,92 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
+const els={},el=()=>({children:[],hidden:false,remove(){},append(...n){this.children.push(...n)},add(){},replaceChildren(){this.children=[]},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
+const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,assert,console,confirm:()=>true});
+vm.runInContext(src+ `
+$('confirm').onclick();$('confirm').onclick();
+function blank(dice=[]){
+ game=new Engine(()=>dice.shift()??.99);game.start(draft);game.board.fill(null);
+ frames=[];cursor=-1;flipped=false;
+ put(56,'w','k');put(7,'b','k');game.turn='b';
+}
+function put(i,color,type,skill='prophet'){return game.board[i]={id:color+type+i,type,color,skill,moved:true,home:i,brutalUntil:-1}}
+function act(a,b){assert(game.command(a,b));render()}
+function log(){return $('log').children.flatMap(el=>el.children.map(p=>p.textContent??p.children.map(x=>x.textContent??x).join(''))).join('\\n')}
+blank([0,0]);put(1,'b','q');put(42,'b','k');game.board[7]=null;render();
+game.events.push('Maia 1800 · b8b2');
+act(1,49);
+const first=log();
+console.log(first);
+assert.equal(first,['黑方行动','黑后准备从 b8 进军 b2，给予白王最后一击。','「怕死」 · 白王 · a1 · 掷出 1 · 生效','白王：你敢再向前一步试试？','白王怒目而视，浑身散发着令人胆寒的杀气。黑后竟被这位命悬一线的君王吓得不敢动弹。','黑后：……今日暂且饶你一命。'].join('\\n'));
+assert.equal(game.turn,'w');assert(game.board[1]);assert(!game.board[49]);
+seek(0);assert.equal(log(),'');seek(1);assert.equal(log(),first);
+game.turn='b';act(1,49);
+assert(!log().slice(first.length).includes('怒目而视'));
+const second=log();
+// Replay the same two refusals with all localized royal exchanges.
+for(const code of Object.keys(EPIC)){
+ lang=code;render();
+ const entry=chronicle(game.events,frames,frames.length-1,game.storySeed).flat();
+ const spoken=entry.filter(r=>r.kind==='speech');
+ assert.equal(spoken.length,4,code);
+ assert.notEqual(spoken[0].text,spoken[2].text,code);
+ assert.equal(spoken[0].speaker,EPIC[code].names.wk);
+ assert.equal(spoken[1].speaker,EPIC[code].names.bq);
+ assert.equal(entry.filter(r=>r.kind==='hit'&&r.text.includes('a1')&&r.text.includes(L('roll')+' 1')).length,2,code);
+ assert(log().includes('b8')&&log().includes('b2')&&!/Turncoat|undefined|NaN|[{}]/.test(log()),code);
+ assert.equal($('log').dir,['fa','ar'].includes(lang)?'rtl':'ltr');
+}
+lang='en';render();assert.match(log(),/White king/);assert(!/[一-龥]/.test(log()));
+lang='zh';render();assert.equal(log(),second);
+const save=JSON.parse(JSON.stringify(record()));openSaved(decode(save));assert.equal(log(),second);$('returnGame').onclick();assert.equal(log(),second);
+blank([0,.9]);put(1,'b','q');put(48,'w','r');render();act(1,49);
+assert.match(log(),/白车/);assert(!log().includes('怒目而视'));assert.match(log(),/a1 · 掷出 6 · 未生效/);
+blank([0]);put(1,'b','r');render();act(1,49);assert(!log().includes('剑指'));
+blank([0,0]);put(1,'b','q');put(49,'w','p','terrifying');render();act(1,49);
+assert(!game.board[1]);assert.match(log(),/惊吓/);assert.match(log(),/逃出了棋盘/);
+blank([.9,0]);put(1,'b','q','eloquent');put(25,'w','r');render();act(1,25);
+assert.match(log(),/善辩/);assert.match(log(),/倒戈/);assert.equal(game.board[25].color,'b');
+blank([0]);put(1,'b','q','brutal');put(25,'w','r','prophet').home=57;render();act(1,25);
+assert.match(log(),/先知/);assert.match(log(),/b1 点卯/);
+blank([0]);put(1,'b','q','brutal');put(25,'w','r','prophet');render();act(1,25);
+assert.match(log(),/老家 b5/);
+blank([0]);put(1,'b','q','brutal');put(25,'w','r','swift');render();act(1,25);
+assert(game.pending);game.skipSwift();render();assert.match(log(),/放弃了「迅捷」/);assert.match(log(),/白车倒在 b5/);
+blank([0,0]);put(1,'b','q','brutal');put(25,'w','r','swift');render();act(1,25);act(25,17);
+assert.match(log(),/攻势继续/);assert.match(log(),/黑后一击得手，白车倒在 b5/);
+blank([0]);put(1,'b','q','brutal');put(25,'w','r','swift');render();act(1,25);act(25,26);
+assert.match(log(),/作罢/);assert(game.board[26]);
+blank();put(33,'b','p','brave');put(34,'w','p','brave');game.ep={pawn:34,target:42,color:'w'};render();act(33,42);
+assert.match(log(),/b4 斜扑 c3/);assert.match(log(),/白兵倒在 c4/);
+blank();put(50,'b','p','brave');render();act(50,58);assert.match(log(),/加封为后/);
+blank();put(0,'b','r','brutal');game.board[56].skill='brave';render();act(0,56);assert.match(log(),/黑方大胜/);
+// An unprotected queen on b2 could simply be taken.
+blank([0]);put(1,'b','q');render();act(1,49);
+assert(!log().includes('最后一击'));assert(!log().includes('命悬一线'));
+blank([0]);game.turn='w';put(1,'b','r','brutal');render();act(56,57);
+assert.match(log(),/残暴·黑车：准备好迎接死亡了吗？/);assert.match(log(),/怕死·白王：没有。以后也不会有。/);
+console.log(log());
+blank([.99,0]);put(1,'b','r','eloquent');put(25,'w','n','prophet');put(24,'w','r','brutal');render();act(1,25);
+assert.equal(game.board[25].color,'b');
+assert.match(log(),/白车：三姓家奴！你还有何颜面面对你的君王？/);
+assert.match(log(),/叛变的黑马：至少我还有机会面对明天的太阳。/);
+assert.match(log(),/「劝降」 · 黑车 · b8 · 掷出 1/);
+const remembered=log();
+openSaved(decode(JSON.parse(JSON.stringify(record()))));$('resume').onclick();
+game.rng=()=>.99;act(24,25);
+assert.match(log(),/白车：你还认得我吗？/);assert.match(log(),/叛变的黑马：认得。/);
+seek(1);assert.equal(log(),remembered);console.log(log());
+blank();put(1,'b','r','brutal');put(25,'w','p','brave');render();act(1,25);
+assert.match(log(),/残暴·黑车：下一个是谁？/);assert.match(log(),/勇猛·白兵：死亡若想带走我，就让它亲自来！/);
+console.log(log());
+blank([0]);put(1,'b','r','eloquent');put(25,'w','p','terrifying');render();act(1,25);
+assert.match(log(),/骇人·白兵：/);assert.match(log(),/惊吓·黑车：/);
+blank();put(1,'b','r','brave');put(25,'w','p','terrifying');render();act(1,25);
+assert.match(log(),/骇人·白兵：看着我的眼睛。/);assert.match(log(),/勇猛·黑车：看着呢。你先眨了。/);
+blank();put(1,'b','r','brutal');put(25,'w','n','swift');put(26,'w','p','brave');render();act(1,25);
+assert(log().indexOf('下一个是谁？')>log().indexOf('倒在 b5'));assert.match(log(),/勇猛·白兵：/);
+blank([0,.99,0]);put(1,'b','r','prophet');put(25,'w','n','swift');put(24,'w','r','prophet');render();
+game.rng=(()=>{const dice=[.99,0,.99,0];return ()=>dice.shift()??.99})();
+act(1,25);act(24,25);assert.equal(game.board[25].color,'w');assert.match(log(),/叛变的白马：昨日我也是真心的。/);
+console.log('Narration, replay stability, monarch threats, conversion, Swift, Prophet, en passant, promotion and victory passed.');
+`,ctx);

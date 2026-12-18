@@ -1,0 +1,51 @@
+name: Test
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  game:
+    name: Game and saves / ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+      - name: Check resources and server imports
+        run: python server.py --smoke-test
+      - name: Run engine, interface and chronicle tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          for suite in engine.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
+            node "$suite"
+          done
+      - name: Test local HTTP saves, replay and resumption
+        run: python archive_test.py
+      - name: Install Lc0 for the model tests
+        if: runner.os == 'macOS'
+        run: brew list --versions lc0 || brew install lc0
+      - name: Check all three Maia models and converted positions
+        if: runner.os == 'macOS'
+        run: |
+          python models_test.py
+          python conversion.py

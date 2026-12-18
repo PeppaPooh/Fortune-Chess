@@ -1,0 +1,23 @@
+const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
+const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
+const els={},el=()=>({hidden:false,remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
+const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
+vm.runInContext(src+`
+$('confirm').onclick();$('confirm').onclick();
+assert.equal(frames.length,1);
+for(const i of [52,36,11,27,36,27])click(i);
+assert.equal(frames.length,4);
+assert($('lower').innerHTML.includes('+1'));
+const original=JSON.stringify(game);
+$('prev').onclick();
+assert.equal(cursor,2);assert.equal(frames[2].board[27].color,'b');
+assert($('lower').innerHTML.includes('持平'));
+$('first').onclick();assert.equal(cursor,0);
+$('next').onclick();assert.equal(cursor,1);
+$('live').onclick();assert.equal(cursor,-1);
+assert.equal(JSON.stringify(game),original);
+$('flip').onclick();assert($('upper').innerHTML.includes('+1'));
+game.board[27].color='b';render();assert($('lower').innerHTML.includes('+1'));
+game.board[27].type='q';render();assert($('lower').innerHTML.includes('+9'));
+`,ctx);
+console.log('Review, live state, material and orientation passed');

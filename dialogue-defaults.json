@@ -1,0 +1,3950 @@
+{
+ "format": "fortune-dialogue",
+ "version": 1,
+ "scenes": {
+  "en": {
+   "defiance": [
+    {
+     "first": "Who comes next?",
+     "second": "If Death would have me, let him come himself.",
+     "narration": "The {second} steps out of the silence.",
+     "weight": 1
+    },
+    {
+     "first": "Give me a name for the stone.",
+     "second": "Leave room beneath it for your own.",
+     "narration": "The {second} measures the ground between them with the point of a sword.",
+     "weight": 1
+    },
+    {
+     "first": "In such haste to meet your end?",
+     "second": "I feared the grave would take you first.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Lift your eyes. Look upon me.",
+     "second": "For pity’s sake, lower the visor.",
+     "narration": "Beneath the visor, something smiles.",
+     "weight": 1
+    },
+    {
+     "first": "What rattles in the dark?",
+     "second": "My teeth, my lord. The rest of me is still.",
+     "narration": "For a moment the whole field listens.",
+     "weight": 1
+    },
+    {
+     "first": "My sword sleeps in its sheath.",
+     "second": "Let it sleep. I have no quarrel with dreams.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "royal": [
+    {
+     "first": "One step more. I would see who dares.",
+     "second": "…Keep your crown. I shall have it in the morning.",
+     "narration": "The {first} bares his throat. His hand is steady. On {from}, the {second} lowers a trembling blade.",
+     "weight": 1
+    },
+    {
+     "first": "Come, then. I yield you my seat.",
+     "second": "Keep it, Your Majesty. The stone is cold.",
+     "narration": "The {first} rises an inch from the throne. On {from}, the {second} takes a very long time to sheathe a sword.",
+     "weight": 1
+    },
+    {
+     "first": "They tell me you have come for my head.",
+     "second": "I came to bow my own.",
+     "narration": "The {first} tips back his crown. A sword once laid his brow open from temple to temple. The {second} bows low on {from}.",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "Are you prepared to die?",
+     "second": "I was not at dawn. I shall be no readier at dusk.",
+     "narration": "The {second} considers the matter with the care it deserves.",
+     "weight": 1
+    },
+    {
+     "first": "Have you a last word?",
+     "second": "Ask me at the end of a long and peaceful life.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Where shall I bury you?",
+     "second": "Far from here, and many winters hence.",
+     "narration": "The {second} casts a wistful glance over the distant hills.",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "Whose voice was that, crying the charge?",
+     "second": "Mine. I had hoped a braver soul would lend the legs.",
+     "narration": "The {second} clears a throat still raw from shouting.",
+     "weight": 1
+    },
+    {
+     "first": "Why halt upon the very brink?",
+     "second": "From here I see the bottom.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Where are the legions at your back?",
+     "second": "They wait for me to lead. I wait for them to follow.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "What do you ask of your new sovereign?",
+     "second": "A little earth to till, before I lie beneath it.",
+     "narration": "The {second} looks down at two hands that once knew a plough.",
+     "weight": 1
+    },
+    {
+     "first": "Take your place beneath our colours.",
+     "second": "I have kept this ground for you all day.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "Yesterday you swore those very words.",
+     "second": "And yesterday I meant them.",
+     "narration": "The {second} puts a hand over the same heart.",
+     "weight": 1
+    },
+    {
+     "first": "Whose colours will you wear at dawn?",
+     "second": "Tell me which way the wind will blow.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "Sire, we are still dying in your name!",
+     "second": "Then let my name be the last thing you surrender.",
+     "narration": "For the first time in living memory, the crown dips below the colours.",
+     "weight": 1
+    },
+    {
+     "first": "If the crown kneels, whom shall we serve?",
+     "second": "I have just put that question to our conqueror.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "Did I not give you all you asked?",
+     "second": "All but the years in which to spend it, Sire.",
+     "narration": "The {second} unpins a medal and sets it gently in the dust.",
+     "weight": 1
+    },
+    {
+     "first": "Do you remember what you swore to me?",
+     "second": "I remember what you swore to my mother. That I would come home.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "Oathbreaker! How will you face your king?",
+     "second": "I shall at least live to face the dawn.",
+     "narration": "The {second} turns east. A thread of gold has caught along the hills.",
+     "weight": 1
+    },
+    {
+     "first": "Last night we broke the same loaf.",
+     "second": "I left you the larger half. I knew.",
+     "narration": "A few crumbs still cling to the lining of an old campaign coat.",
+     "weight": 1
+    },
+    {
+     "first": "We swore to die upon the selfsame day.",
+     "second": "We never named the day.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "Do you remember me, stranger?",
+     "second": "Your left shoulder rises just before you strike. It rises now.",
+     "narration": "For a moment neither draws. The years between them fall away.",
+     "weight": 1
+    },
+    {
+     "first": "I taught you that stroke.",
+     "second": "I prayed you would never see how well.",
+     "narration": "The {second} settles into the old, familiar guard.",
+     "weight": 1
+    },
+    {
+     "first": "Once you took a blade meant for me.",
+     "second": "I would do it again. Do not spare me for it.",
+     "narration": "An old wound aches beneath the mail.",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Look into my eyes.",
+     "second": "I did. Yours were the first to close.",
+     "narration": "The two regard each other across a sliver of daylight.",
+     "weight": 1
+    },
+    {
+     "first": "Have you no fear of death?",
+     "second": "I have. Let it wait its turn.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "Kneel.",
+     "second": "When I fall, you may call it kneeling.",
+     "narration": "The {second} draws up to full height.",
+     "weight": 1
+    },
+    {
+     "first": "I leave no living witness.",
+     "second": "Who, then, has been singing your praises?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "Yield. The road behind you is gone.",
+     "second": "I had no further use for it.",
+     "narration": "Behind the {second}, the last bridge burns.",
+     "weight": 1
+    },
+    {
+     "first": "I offer you one last hour.",
+     "second": "Keep it. The day grows short for us both.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "I have spent my finest words on you.",
+     "second": "Then we are both the poorer.",
+     "narration": "The {second} lets the silence lengthen.",
+     "weight": 1
+    },
+    {
+     "first": "Will you give me no answer?",
+     "second": "I have been waiting for the silence in which to give it.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "Where will you run when the world ends?",
+     "second": "One stride farther.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Beyond that edge lies nothing.",
+     "second": "Then nothing shall have me before you do.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "At last I have you in my grasp.",
+     "second": "Close your hand. Tell me what remains.",
+     "narration": "For an instant the {first} can see two shadows.",
+     "weight": 1
+    },
+    {
+     "first": "Stand still and meet your fate.",
+     "second": "Let fate learn to keep pace.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "What gift would you have of your king?",
+     "second": "Leave to turn and look upon the road that brought me here.",
+     "narration": "The new rank sits strangely on shoulders long accustomed to a pack.",
+     "weight": 1
+    },
+    {
+     "first": "Henceforth you need not kneel before me.",
+     "second": "Then may I stand awhile? It has been a long march.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "I watched you die.",
+     "second": "I saw it too, long before you did.",
+     "narration": "A little grave soil spills from the cuff of the {second}.",
+     "weight": 1
+    },
+    {
+     "first": "Who opened the grave for you?",
+     "second": "The same hand that wrote tomorrow.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "How many lives were you allotted?",
+     "second": "One. The chronicler keeps losing his place.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Go on. I hold the ground behind you.",
+     "second": "Then I carry two hearts into battle.",
+     "narration": "The {second} turns once, to remember the face behind that voice.",
+     "weight": 1
+    },
+    {
+     "first": "Can you hear our drums?",
+     "second": "I mistook them for my heart.",
+     "narration": "The {second} presses a palm against the breastplate.",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "One step more and you are dead.",
+     "second": "Then mark the spot where I stood.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Do you come alone?",
+     "second": "Count me again when the dust has settled.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "zh": {
+   "defiance": [
+    {
+     "first": "下一个是谁？",
+     "second": "死亡若想带走我，就让它亲自来！",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "报上名来。我好叫人刻碑。",
+     "second": "面前这块空地，正好够埋你我二人。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你也急着去送死？",
+     "second": "我来得急，是怕你跑了。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "靠近些。你还没看清我的脸。",
+     "second": "看、看清了。劳驾，把面甲戴回去。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你听见什么了？",
+     "second": "我的牙。它们在打架。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "我还没拔刀呢。",
+     "second": "正好，我也还没出发。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "royal": [
+    {
+     "first": "你敢再向前一步试试？",
+     "second": "……今日暂且饶你一命。",
+     "narration": "{first}怒目而视，浑身散发着令人胆寒的杀气。{second}竟被这位{peril}的君王吓得不敢动弹。",
+     "weight": 1
+    },
+    {
+     "first": "过来。朕亲自给你腾个地方。",
+     "second": "……陛下坐稳，我不急。",
+     "narration": "{first}缓缓起身。王座只空了半寸，{second}的胆气却泄了个干净。",
+     "weight": 1
+    },
+    {
+     "first": "听说你来取我的头？",
+     "second": "听错了。我来请安。",
+     "narration": "{first}把王冠往上一推，露出眉骨上一道旧刀疤。{second}立在 {from}，深深行了一礼。",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "准备好迎接死亡了吗？",
+     "second": "没有。以后也不会有。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "还有什么遗言？",
+     "second": "有。等我寿终正寝再说。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "想好葬在哪里了吗？",
+     "second": "想好了。离你远点的地方。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "方才是谁喊着要冲锋？",
+     "second": "我喊的是“冲啊”，又没说我冲。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "怎么不走了？",
+     "second": "军师说了，穷寇莫追。你看着就挺穷。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你的援军呢？",
+     "second": "都在等我先走。巧了，我也在等他们。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "你还有什么要交代的？",
+     "second": "军饷从今天算，还是从开战那天算？",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "欢迎归队。",
+     "second": "我站这儿这么久，总算等到你们了。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "昨日你也是这么发誓的！",
+     "second": "昨日我也是真心的。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你究竟是哪边的人？",
+     "second": "劳驾，看看我现在穿的什么颜色？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "陛下，臣等还在死战啊！",
+     "second": "朕知道。所以朕先替诸位把仗打完了。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "连您也降了？那我们效忠谁？",
+     "second": "好问题。朕也刚问过。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "朕待你不薄！",
+     "second": "陛下厚恩，来世再报。这辈子我想活久些。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你还记得向谁宣过誓吗？",
+     "second": "记得。您说要我好好活着。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "三姓家奴！你还有何颜面面对你的君王？",
+     "second": "至少我还有机会面对明天的太阳。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "昨夜我们还在同一口锅里吃饭！",
+     "second": "所以我劝你一句，今晚别等我了。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "咱们说好同年同月同日死的！",
+     "second": "可没说是今天！",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "你还认得我吗？",
+     "second": "认得。你出刀前，左肩总要先动一下。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "这招还是我教你的。",
+     "second": "所以我一直盼着，别有今天。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "上次并肩，你替我挡过一刀。",
+     "second": "那一刀我没后悔。今天这一刀，你也别让。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "看着我的眼睛。",
+     "second": "看着呢。你先眨了。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你不怕死？",
+     "second": "怕。所以要赶在死前把事办了。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "跪下。",
+     "second": "我倒下去的时候，你自己看像不像吧。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "我从不留活口。",
+     "second": "那这话是谁替你传出去的？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "降了吧。你身后已经没有退路了。",
+     "second": "我一直朝前看，倒没留意。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "给你最后一次机会。",
+     "second": "留着吧。兴许你比我更需要它。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "道理我都讲尽了。",
+     "second": "听出来了。你已经开始重复了。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你就没一句话想说？",
+     "second": "有。你喘口气，让我说。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "往哪儿跑？",
+     "second": "棋盘外头！",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "站住！再跑就出界了！",
+     "second": "多谢指路！",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "这回你还能往哪儿跑？",
+     "second": "你问的是刚才那个我？",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "且慢！",
+     "second": "这两个字，恕我办不到。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "爱卿，想要什么封赏？",
+     "second": "准我回头走两步。我想看看来时的路。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "从今天起，见朕不必下跪。",
+     "second": "谢陛下。那我以前欠的军饷呢？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "我分明已经杀了你！",
+     "second": "是啊。你下手比我算的晚了半刻。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "又是你？！",
+     "second": "这回换我问了。你怎么还在这儿？",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你究竟有几条命？",
+     "second": "这事我只告诉给我写悼词的人。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "只管往前走，背后有我。",
+     "second": "那你可得跟紧了。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "听见战鼓了吗？",
+     "second": "听见了。我还以为是自己的心跳。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "再往前一步，就是死路！",
+     "second": "劳驾，让一让。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "你就一个人？",
+     "second": "怎么，还嫌多？",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "es": {
+   "royal": [
+    {
+     "first": "Da un paso más. Quiero ver quién se atreve.",
+     "second": "…Conserva la corona hasta el alba.",
+     "narration": "El rey ofrece el cuello sin temblar. En {from}, tiembla el acero.",
+     "weight": 1
+    },
+    {
+     "first": "¿Venías por mi cabeza?",
+     "second": "A inclinar la mía, majestad.",
+     "narration": "La corona se ladea. Nadie se atreve a enderezarla.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "¿Quién sigue?",
+     "second": "Si la muerte me quiere, que venga en persona.",
+     "narration": "Un paso al frente. Se hace sitio entre las lanzas.",
+     "weight": 1
+    },
+    {
+     "first": "Dime tu nombre para la lápida.",
+     "second": "Deja sitio para el tuyo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "¿Te has preparado para morir?",
+     "second": "Ni hoy ni en cien inviernos.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿Últimas palabras?",
+     "second": "Pregúntame cuando muera de viejo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "¿Quién gritó «a la carga»?",
+     "second": "Yo. Confiaba en tus piernas.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿Por qué te detienes?",
+     "second": "Desde aquí se ve el fondo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Mírame bien.",
+     "second": "Baja la visera, por piedad.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿Qué castañetea?",
+     "second": "Mis dientes. El resto se ha helado.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "¿Adónde vas?",
+     "second": "¡Al otro lado del tablero!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¡Ahí se acaba el mundo!",
+     "second": "¡Gracias por el aviso!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Mírame a los ojos.",
+     "second": "Ya lo hice. Parpadeaste.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿No temes a la muerte?",
+     "second": "Que espere su turno.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "¡Un paso más y mueres!",
+     "second": "Pues recuerda dónde estaba.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿Sin escolta?",
+     "second": "¿Acaso sobro?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "Ya no hay retirada.",
+     "second": "No pensaba volver.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Te doy una hora más.",
+     "second": "Guárdala. Te queda poco día.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "De rodillas.",
+     "second": "Cuando caiga, imagínatelo.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "No dejo testigos.",
+     "second": "¿Quién canta entonces tus hazañas?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "He gastado mis mejores palabras.",
+     "second": "Pobre tesoro.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿No vas a contestar?",
+     "second": "Esperaba un silencio.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "¡Traición! ¿Cómo mirarás al rey a la cara?",
+     "second": "Al menos veré el sol de mañana.",
+     "narration": "Una mano arranca del pecho la vieja insignia. La tela se desgarra primero.",
+     "weight": 1
+    },
+    {
+     "first": "Anoche partimos el mismo pan.",
+     "second": "Te dejé la mitad más grande.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "¡Ayer juraste lo mismo!",
+     "second": "Ayer también lo decía de corazón.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿De qué lado estás?",
+     "second": "¿De dónde sopla el viento?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "¿Aún me reconoces?",
+     "second": "Alzas el hombro antes de atacar. Como ahora.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Yo te enseñé ese golpe.",
+     "second": "Recé para que nunca lo vieras.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "¿No te di cuanto pedías?",
+     "second": "Todo salvo tiempo para gozarlo.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿Y tu juramento?",
+     "second": "Prometiste a mi madre que volvería.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "¡Aún morimos por vos!",
+     "second": "Que mi nombre sea lo último que entreguéis.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿A quién servimos ahora?",
+     "second": "Acabo de preguntárselo al vencedor.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "¿Qué pides a tu nuevo rey?",
+     "second": "Tierra que arar antes de yacer bajo ella.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Toma nuestros colores.",
+     "second": "Llevo todo el día guardándoos este sitio.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "¡Te tengo!",
+     "second": "Cierra el puño. ¿Qué queda?",
+     "narration": "Una hoja seca tarda una eternidad en tocar el suelo.",
+     "weight": 1
+    },
+    {
+     "first": "¡Espera a tu destino!",
+     "second": "Que aprenda a correr.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "¡Te vi morir!",
+     "second": "Yo también. Mucho antes que tú.",
+     "narration": "De la manga cae un puñado de tierra.",
+     "weight": 1
+    },
+    {
+     "first": "¿Cuántas vidas tienes?",
+     "second": "Una. El cronista pierde la página.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Ve. Cubro tu espalda.",
+     "second": "Entonces llevo dos corazones.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¿Oyes los tambores?",
+     "second": "Creía que era mi pecho.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "¿Qué recompensa deseas?",
+     "second": "Volver la vista y ver el camino.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ya no tendrás que arrodillarte.",
+     "second": "Dejadme descansar. Larga fue la marcha.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "fr": {
+   "royal": [
+    {
+     "first": "Encore un pas. Qui ose ?",
+     "second": "…Gardez la couronne jusqu’à l’aube.",
+     "narration": "Le roi tend la gorge. Sa main est ferme. En {from}, une lame tremble.",
+     "weight": 1
+    },
+    {
+     "first": "Tu venais prendre ma tête ?",
+     "second": "Incliner la mienne, sire.",
+     "narration": "La couronne penche. Personne n’ose y porter la main.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "À qui le tour ?",
+     "second": "Que la Mort vienne en personne !",
+     "narration": "Un pas en avant. Les lances s’écartent.",
+     "weight": 1
+    },
+    {
+     "first": "Un nom pour la pierre ?",
+     "second": "Garde une place pour le tien.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "As-tu fait la paix avec la mort ?",
+     "second": "Nous ne nous parlons plus.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Un dernier mot ?",
+     "second": "Reviens au soir de mes vieux jours.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "Qui a sonné la charge ?",
+     "second": "Moi. Je comptais sur tes jambes.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Pourquoi t’arrêter ?",
+     "second": "D’ici, on voit le fond.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Regarde-moi de près.",
+     "second": "Par pitié, baisse ta visière.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Qu’est-ce qui claque ?",
+     "second": "Mes dents. Le reste est de glace.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "Où cours-tu ?",
+     "second": "Au-delà de l’échiquier !",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Le monde finit là !",
+     "second": "Merci du chemin !",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Regarde-moi dans les yeux.",
+     "second": "Tu as cillé.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Tu ne crains pas la mort ?",
+     "second": "Elle attendra son tour.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "Un pas de plus et tu meurs !",
+     "second": "Souviens-toi donc de cette place.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Sans escorte ?",
+     "second": "Je suis déjà de trop ?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "La retraite est coupée.",
+     "second": "Je ne regardais pas derrière moi.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Je t’offre une heure.",
+     "second": "Garde-la. Ton jour décline.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "À genoux.",
+     "second": "Quand je tomberai, tu pourras le croire.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Je ne laisse aucun témoin.",
+     "second": "Qui donc chante tes exploits ?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "J’ai épuisé mes plus beaux mots.",
+     "second": "Nous voilà pauvres tous les deux.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Pas de réponse ?",
+     "second": "J’attendais le silence.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "Comment regarderas-tu ton roi en face ?",
+     "second": "Je verrai au moins le soleil se lever.",
+     "narration": "On arrache du plastron le vieil écusson. Le fil résiste un instant.",
+     "weight": 1
+    },
+    {
+     "first": "Hier nous partagions le pain.",
+     "second": "Je t’avais laissé la plus grosse part.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "Hier déjà tu jurais cela !",
+     "second": "Hier aussi, je le pensais.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Sous quelle bannière demain ?",
+     "second": "D’où viendra le vent ?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "Tu me reconnais ?",
+     "second": "Ton épaule se lève avant le coup. La voilà.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ce coup, c’est moi qui te l’ai appris.",
+     "second": "Je priais pour que tu ne le voies jamais.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "Ne t’ai-je pas tout donné ?",
+     "second": "Tout sauf le temps d’en jouir.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Et ta parole ?",
+     "second": "Vous aviez promis mon retour à ma mère.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "Sire, on meurt encore pour vous !",
+     "second": "Que mon nom soit votre dernier sacrifice.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Qui devons-nous servir ?",
+     "second": "Je viens de le demander au vainqueur.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "Que demandes-tu ?",
+     "second": "Un peu de terre à cultiver avant d’y dormir.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Prends nos couleurs.",
+     "second": "Voilà un jour que je vous garde la place.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "Je te tiens enfin !",
+     "second": "Ferme la main. Que reste-t-il ?",
+     "narration": "Une feuille morte met une éternité à toucher terre.",
+     "weight": 1
+    },
+    {
+     "first": "Attends ton destin !",
+     "second": "Qu’il apprenne à courir.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "Je t’ai vu mourir !",
+     "second": "Moi aussi. Bien avant toi.",
+     "narration": "Un peu de terre tombe d’une manche.",
+     "weight": 1
+    },
+    {
+     "first": "Combien de vies as-tu ?",
+     "second": "Une. Le scribe perd la page.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Va. Je couvre tes arrières.",
+     "second": "Je porte donc deux cœurs.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Entends-tu les tambours ?",
+     "second": "Je croyais que c’était mon cœur.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "Que désires-tu ?",
+     "second": "Me retourner pour voir le chemin.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Plus besoin de t’agenouiller.",
+     "second": "Alors laissez-moi souffler, sire.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "de": {
+   "royal": [
+    {
+     "first": "Noch einen Schritt. Wenn du es wagst.",
+     "second": "…Bis morgen darfst du die Krone behalten.",
+     "narration": "Der König entblößt die Kehle. Seine Hand ist ruhig. Auf {from} zittert eine Klinge.",
+     "weight": 1
+    },
+    {
+     "first": "Du willst meinen Kopf?",
+     "second": "Ich wollte nur den meinen neigen.",
+     "narration": "Die Krone sitzt schief. Niemand wagt es, sie zu richten.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "Wer ist der Nächste?",
+     "second": "Der Tod soll mich selber holen.",
+     "narration": "Ein Schritt nach vorn. Die Speere weichen auseinander.",
+     "weight": 1
+    },
+    {
+     "first": "Dein Name für den Grabstein?",
+     "second": "Lass Platz für deinen.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "Bereit zu sterben?",
+     "second": "Heute nicht. Morgen auch nicht.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Letzte Worte?",
+     "second": "Frag mich in hundert Wintern.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "Wer rief zum Sturm?",
+     "second": "Ich. Laufen sollten die anderen.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Warum zögerst du?",
+     "second": "Von hier sieht man den Abgrund.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Sieh mich an.",
+     "second": "Beim Himmel, schließ das Visier.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Was klappert da?",
+     "second": "Meine Zähne. Der Rest ist erstarrt.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "Wohin so eilig?",
+     "second": "Vom Brett herunter!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Dort endet die Welt!",
+     "second": "Danke für den Wegweiser!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Sieh mir in die Augen.",
+     "second": "Du hast zuerst geblinzelt.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Fürchtest du den Tod nicht?",
+     "second": "Er soll warten, bis er dran ist.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "Noch ein Schritt und du stirbst!",
+     "second": "Dann merk dir diese Stelle.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ganz allein?",
+     "second": "Bin ich schon zu viel?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "Der Rückweg ist abgeschnitten.",
+     "second": "Ich sah nur nach vorn.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Eine Stunde schenke ich dir.",
+     "second": "Behalt sie. Dein Tag geht zur Neige.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "Auf die Knie.",
+     "second": "Wenn ich falle, mag es so aussehen.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ich lasse keine Zeugen übrig.",
+     "second": "Wer besingt dann deine Taten?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "Meine besten Worte sind verbraucht.",
+     "second": "Nun sind wir beide ärmer.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Keine Antwort?",
+     "second": "Ich wartete auf die Stille.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "Wie willst du deinem König ins Gesicht sehen?",
+     "second": "Ich sehe wenigstens noch das Morgenrot.",
+     "narration": "Das alte Wappen löst sich von der Brust. Ein letzter Faden hält noch stand.",
+     "weight": 1
+    },
+    {
+     "first": "Gestern teilten wir ein Brot.",
+     "second": "Dir ließ ich das größere Stück.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "Das schworst du gestern schon!",
+     "second": "Gestern meinte ich es auch ernst.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Welche Fahne trägst du morgen?",
+     "second": "Woher weht der Wind?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "Erkennst du mich noch?",
+     "second": "Vor dem Hieb hebst du die Schulter. Genau so.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Den Hieb habe ich dich gelehrt.",
+     "second": "Ich betete, du würdest ihn nie sehen.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "Hab ich dir nicht alles gegeben?",
+     "second": "Alles außer Zeit, es zu genießen.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Und dein Eid?",
+     "second": "Ihr verspracht meiner Mutter, ich käme heim.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "Herr, wir sterben noch für Euch!",
+     "second": "Dann opfert zuletzt meinen Namen.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Wem dienen wir nun?",
+     "second": "Das habe ich den Sieger auch gefragt.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "Was verlangst du?",
+     "second": "Ein Stück Erde zum Pflügen, ehe ich darin liege.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Nimm unsere Farben.",
+     "second": "Ich halte euch den Platz seit Tagesanbruch frei.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "Endlich hab ich dich!",
+     "second": "Schließ die Faust. Was bleibt?",
+     "narration": "Ein welkes Blatt braucht eine Ewigkeit bis zum Boden.",
+     "weight": 1
+    },
+    {
+     "first": "Warte auf dein Schicksal!",
+     "second": "Es soll laufen lernen.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "Ich sah dich sterben!",
+     "second": "Ich auch. Lange vor dir.",
+     "narration": "Aus dem Ärmel rieselt Graberde.",
+     "weight": 1
+    },
+    {
+     "first": "Wie viele Leben hast du?",
+     "second": "Eins. Der Schreiber verliert die Zeile.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Geh. Ich decke dir den Rücken.",
+     "second": "Dann trage ich zwei Herzen.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Hörst du die Trommeln?",
+     "second": "Ich hielt sie für mein Herz.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "Welchen Lohn begehrst du?",
+     "second": "Einen Blick zurück auf den langen Weg.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Du musst nie mehr knien.",
+     "second": "Darf ich dann kurz sitzen?",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "ru": {
+   "royal": [
+    {
+     "first": "Ещё шаг. Кто посмеет?",
+     "second": "…До рассвета корона твоя.",
+     "narration": "Король обнажает горло. Рука его тверда. На {from} дрожит клинок.",
+     "weight": 1
+    },
+    {
+     "first": "За моей головой явились?",
+     "second": "Склонить свою, государь.",
+     "narration": "Корона съехала набок. Никто не смеет её поправить.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "Кто следующий?",
+     "second": "Пусть смерть придёт за мной сама.",
+     "narration": "Шаг вперёд. Копья расступаются.",
+     "weight": 1
+    },
+    {
+     "first": "Имя для надгробия?",
+     "second": "Оставь место и для своего.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "Пора умирать. Готовность есть?",
+     "second": "Ни сегодня, ни через сто зим.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Последнее слово?",
+     "second": "Спроси на моём столетии.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "Кто кричал «вперёд»?",
+     "second": "Я. Надежда была на чужие ноги.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Что медлишь?",
+     "second": "Отсюда видно дно пропасти.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Вглядись в моё лицо.",
+     "second": "Ради всего святого, опусти забрало.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Что там стучит?",
+     "second": "Мои зубы. Всё остальное застыло.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "Куда бежишь?",
+     "second": "За край доски!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Там конец света!",
+     "second": "Спасибо за подсказку!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Смотри мне в глаза.",
+     "second": "Уже. А ты моргнул.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Не боишься смерти?",
+     "second": "Пусть ждёт своей очереди.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "Ещё шаг — и смерть!",
+     "second": "Запомни это место.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Без свиты?",
+     "second": "А меня уже слишком много?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "Назад дороги нет.",
+     "second": "Я туда и не смотрю.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Даю тебе ещё час.",
+     "second": "Оставь себе. Твой день на исходе.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "На колени.",
+     "second": "Когда упаду, считай, что преклонил их.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Я не оставляю свидетелей.",
+     "second": "Кто же поёт о твоих подвигах?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "Я истратил лучшие слова.",
+     "second": "Теперь мы оба беднее.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Что молчишь?",
+     "second": "Жду тишины, чтобы ответить.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "Как ты взглянешь в глаза королю?",
+     "second": "Зато увижу завтрашний рассвет.",
+     "narration": "С груди срывают старый герб. Ещё миг держится последняя нить.",
+     "weight": 1
+    },
+    {
+     "first": "Вчера мы делили хлеб!",
+     "second": "Больший кусок достался тебе. Теперь знаешь почему.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "Вчера звучала та же клятва!",
+     "second": "И вчера она тоже была искренней.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Под каким знаменем встретишь утро?",
+     "second": "А откуда подует ветер?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "Узнаёшь меня?",
+     "second": "Перед ударом ты поднимаешь плечо. Вот так.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Этот удар — мой урок.",
+     "second": "Как же я надеялся, что ты его не увидишь.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "Разве я не дал тебе всего?",
+     "second": "Всего, кроме времени этим пожить.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "А твоя клятва?",
+     "second": "Вы обещали матери вернуть меня домой.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "Государь, мы ещё умираем за вас!",
+     "second": "Пусть моё имя станет последней жертвой.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Кому теперь служить?",
+     "second": "Я только что спросил об этом победителя.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "Чего ты просишь?",
+     "second": "Немного земли. Хочу вспахать её, прежде чем лечь в неё.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Вот твои новые цвета.",
+     "second": "С рассвета берегу для вас это место.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "Попался!",
+     "second": "Сожми кулак. Что осталось?",
+     "narration": "Сухой лист целую вечность летит к земле.",
+     "weight": 1
+    },
+    {
+     "first": "Погоди, судьба идёт!",
+     "second": "Пусть учится бегать.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "Я видел твою смерть!",
+     "second": "Я тоже. Задолго до тебя.",
+     "narration": "Из рукава сыплется могильная земля.",
+     "weight": 1
+    },
+    {
+     "first": "Сколько у тебя жизней?",
+     "second": "Одна. Летописец теряет строку.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Иди. Я прикрою.",
+     "second": "Теперь у меня два сердца.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Слышишь барабан?",
+     "second": "А я думал, это сердце.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "Какой награды желаешь?",
+     "second": "Оглянуться на пройденный путь.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Больше можешь не преклонять колен.",
+     "second": "Тогда позвольте присесть.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "ja": {
+   "royal": [
+    {
+     "first": "もう一歩、出てみよ。",
+     "second": "……その首、夜明けまで預けておく。",
+     "narration": "王は喉元をさらした。震えているのは、{from} の刃のほうだ。",
+     "weight": 1
+    },
+    {
+     "first": "余の首を取りに来たか。",
+     "second": "いえ、我が首を垂れに。",
+     "narration": "王冠が傾いた。直そうと手を伸ばす者はいない。",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "次は誰だ。",
+     "second": "死神に用があるなら、自分で来い！",
+     "narration": "一歩、前へ。槍の穂先が左右に割れる。",
+     "weight": 1
+    },
+    {
+     "first": "墓に刻む名を言え。",
+     "second": "お前の名も入るようにな。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "死ぬ覚悟はできたか。",
+     "second": "まだだ。百年後にまた聞け。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "言い残すことは？",
+     "second": "老衰の折にでも。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "突撃と叫んだのは誰だ。",
+     "second": "私だ。走るのは任せた。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "なぜ止まる？",
+     "second": "ここからだと谷底が見える。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "よく顔を見ろ。",
+     "second": "頼む。その面を戻してくれ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "何の音だ？",
+     "second": "歯の鳴る音だ。ほかは動かぬ。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "どこへ逃げる？",
+     "second": "盤の外まで！",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "そこは世界の果てだぞ！",
+     "second": "道案内、感謝する！",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "目を見ろ。",
+     "second": "見ている。先に瞬いたのはそっちだ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "死が怖くないのか。",
+     "second": "順番を待ってもらう。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "一歩でも出れば死ぬぞ。",
+     "second": "ならばここを覚えておけ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "たった一人で？",
+     "second": "一人では多すぎたか？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "退路はもうない。",
+     "second": "前しか見ていなかった。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "あと一刻やろう。",
+     "second": "取っておけ。お前の日も暮れる。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "ひざまずけ。",
+     "second": "倒れた時にそう見えるといいな。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "生き証人は残さぬ。",
+     "second": "では誰が武勇を語った？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "言葉は尽くした。",
+     "second": "こちらも耳を使い果たした。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "返事はまだか。",
+     "second": "静かになるのを待っていた。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "どの面下げて王に会う！",
+     "second": "少なくとも明日の朝日には会える。",
+     "narration": "胸の古い紋章をむしり取る。糸が一本だけ、なおも逆らった。",
+     "weight": 1
+    },
+    {
+     "first": "昨夜は同じパンを分けた仲だぞ。",
+     "second": "大きな方はお前に残したよ。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "昨日も同じ誓いを立てたな！",
+     "second": "昨日も本心だった。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "明日はどの旗の下だ？",
+     "second": "風向き次第さ。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "まだ私がわかるか。",
+     "second": "斬る前に左肩が上がる。ほら、今だ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "その技は私が教えた。",
+     "second": "見せる日が来ぬよう祈っていた。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "余は何でも与えたではないか。",
+     "second": "それを楽しむ寿命だけは、まだ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "誓いを忘れたか。",
+     "second": "母に私を帰すと約束なさったのは陛下です。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "陛下、我らはまだ戦っております！",
+     "second": "ならば最後に捨てるのは余の名にせよ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "これから誰に仕えれば？",
+     "second": "今、勝者に尋ねたところだ。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "何を望む？",
+     "second": "墓に入る前に、少しばかり耕す土地を。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "旗を受け取れ。",
+     "second": "夜明けからここを守ってお待ちしていました。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "ついに捕まえたぞ！",
+     "second": "拳を閉じてみろ。何が残る？",
+     "narration": "枯れ葉が地に落ちるまでに、永遠がひとつ過ぎた。",
+     "weight": 1
+    },
+    {
+     "first": "運命を待て！",
+     "second": "走り方を覚えさせろ。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "お前が死ぬのを見たぞ。",
+     "second": "私もだ。お前よりずっと前に。",
+     "narration": "袖口から墓土がこぼれた。",
+     "weight": 1
+    },
+    {
+     "first": "命がいくつある？",
+     "second": "一つ。書記が何度も行を間違える。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "行け。背中は任せろ。",
+     "second": "これで心臓が二つだ。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "太鼓が聞こえるか。",
+     "second": "自分の鼓動かと思った。",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "褒美は何がよい。",
+     "second": "来た道を一度だけ振り返る許しを。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "もうひざまずかずともよい。",
+     "second": "では少し座らせてください。",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "ko": {
+   "royal": [
+    {
+     "first": "한 발짝만 더 와 보아라.",
+     "second": "…동이 틀 때까진 왕관을 맡겨 두지.",
+     "narration": "왕이 목을 드러냈다. 떨고 있는 것은 {from} 쪽의 칼날이었다.",
+     "weight": 1
+    },
+    {
+     "first": "내 목을 가지러 왔느냐?",
+     "second": "제 고개를 숙이러 왔습니다.",
+     "narration": "왕관이 비뚤어졌다. 감히 바로잡을 자가 없다.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "다음은 누구냐?",
+     "second": "죽음이 날 원한다면 직접 오라 해라!",
+     "narration": "한 걸음 앞으로. 창끝들이 좌우로 갈라진다.",
+     "weight": 1
+    },
+    {
+     "first": "묘비에 새길 이름은?",
+     "second": "네 이름 들어갈 자리도 남겨라.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "죽을 준비는 됐나?",
+     "second": "백 년 뒤에 다시 묻게.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "유언은?",
+     "second": "늙어 죽을 때 해 주지.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "누가 돌격을 외쳤지?",
+     "second": "내가. 뛰는 건 자네 몫이야.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "왜 멈췄나?",
+     "second": "여기선 낭떠러지 밑이 보여.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "내 얼굴을 똑똑히 봐라.",
+     "second": "제발 가면부터 다시 써 줘.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "무슨 소리지?",
+     "second": "이 부딪히는 소리야. 온몸이 얼었어.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "어디까지 도망갈 셈이냐?",
+     "second": "체스판 밖까지!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "거기가 세상 끝이다!",
+     "second": "길을 알려 줘서 고맙군!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "내 눈을 봐라.",
+     "second": "네가 먼저 깜빡였군.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "죽음이 두렵지 않나?",
+     "second": "제 차례를 기다리라 해.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "한 걸음만 더 오면 죽는다!",
+     "second": "그럼 이 자리를 기억해 둬.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "혼자인가?",
+     "second": "한 명도 너무 많나?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "퇴로가 끊겼다.",
+     "second": "앞만 보느라 몰랐군.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "한 시간을 더 주지.",
+     "second": "가져 둬. 네 해도 저물고 있어.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "무릎 꿇어라.",
+     "second": "쓰러지면 그렇게 보여 줄 수도 있겠군.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "난 증인을 남기지 않는다.",
+     "second": "그럼 누가 네 무용담을 퍼뜨렸지?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "온갖 미사여구를 다 썼건만.",
+     "second": "내 인내심도 바닥났어.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "대답은?",
+     "second": "조용해지길 기다렸지.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "무슨 낯으로 왕을 뵐 셈이냐?",
+     "second": "적어도 내일 해는 보겠지.",
+     "narration": "가슴에서 옛 문장을 뜯어 낸다. 실 한 올이 끝까지 버틴다.",
+     "weight": 1
+    },
+    {
+     "first": "어젯밤 한 빵을 나눴잖아.",
+     "second": "그래서 큰 쪽을 네게 줬지.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "어제도 똑같이 맹세했잖아!",
+     "second": "어제도 진심이었어.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "내일은 어느 깃발 아래 설 텐가?",
+     "second": "바람이 어디로 불지?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "아직 날 알아보나?",
+     "second": "칼을 휘두르기 전에 왼쪽 어깨가 들리지. 지금처럼.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "그 기술은 내가 가르쳤지.",
+     "second": "보여 줄 날이 오지 않길 빌었어.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "원하는 건 다 주지 않았느냐?",
+     "second": "누릴 세월만 빼고요, 폐하.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "맹세를 잊었느냐?",
+     "second": "저를 돌려보내겠다 어머니께 약속하셨지요.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "폐하, 아직도 저희가 죽어 갑니다!",
+     "second": "마지막으로 내 이름을 버리거라.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "이제 누구를 섬겨야 합니까?",
+     "second": "나도 방금 승자에게 물었다.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "바라는 것이 무엇인가?",
+     "second": "묻히기 전에 일굴 땅 한 뙈기요.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "깃발을 받아라.",
+     "second": "새벽부터 이 자리를 지켜 왔습니다.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "드디어 잡았다!",
+     "second": "주먹을 쥐어 봐. 뭐가 남지?",
+     "narration": "마른 잎 하나가 땅에 닿기까지 영겁이 흘렀다.",
+     "weight": 1
+    },
+    {
+     "first": "운명을 기다려라!",
+     "second": "달리는 법부터 가르쳐라.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "네가 죽는 걸 봤어!",
+     "second": "나도 봤지. 너보다 훨씬 전에.",
+     "narration": "소맷자락에서 무덤의 흙이 쏟아진다.",
+     "weight": 1
+    },
+    {
+     "first": "목숨이 몇 개냐?",
+     "second": "하나. 사관이 자꾸 줄을 잘못 짚어.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "가라. 등은 내가 지킨다.",
+     "second": "그럼 심장이 둘이군.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "북소리가 들리나?",
+     "second": "내 심장 소리인 줄 알았어.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "무슨 상을 원하는가?",
+     "second": "걸어온 길을 한 번 돌아보게 해 주십시오.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "이제 무릎을 꿇지 않아도 된다.",
+     "second": "그럼 잠깐 앉아도 될까요?",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "hi": {
+   "royal": [
+    {
+     "first": "एक डग और बढ़ाकर तो देखो।",
+     "second": "…आज ताज तुम्हारे पास ही रहे।",
+     "narration": "राजा ने गर्दन आगे कर दी। {from} पर बस तलवार काँपी।",
+     "weight": 1
+    },
+    {
+     "first": "मेरा सिर चाहिए था न?",
+     "second": "अब अपना बचाने की सोच रहा हूँ।",
+     "narration": "ताज टेढ़ा हो गया। किसी का हाथ उसे सीधा करने नहीं उठा।",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "अगली बारी किसकी है?",
+     "second": "मौत को मुझसे काम है तो खुद आए।",
+     "narration": "एक कदम आगे बढ़ा। भालों के बीच राह बन गई।",
+     "weight": 1
+    },
+    {
+     "first": "कब्र पर क्या लिखूँ?",
+     "second": "अपना नाम।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "मरने को तैयार हो?",
+     "second": "न आज, न सौ बरस बाद।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "आखिरी इच्छा?",
+     "second": "यह सवाल मेरे पोते से पूछना।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "किसने कहा था आगे बढ़ो?",
+     "second": "मैंने। तुम्हारे भरोसे।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "पाँव क्यों थम गए?",
+     "second": "नीचे खाई है जनाब।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "मेरी आँखों में देखो।",
+     "second": "इनमें तो मेरी चिता जल रही है।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "ये कैसी खटखट है?",
+     "second": "मेरे दाँत हैं, हुज़ूर।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "कहाँ भागे जाते हो?",
+     "second": "बिसात के पार!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "आगे दुनिया खत्म है!",
+     "second": "तो पीछा भी खत्म होगा!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "डर नहीं लगता?",
+     "second": "था। पहली जंग में खर्च हो गया।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "मेरी आँखों में देखो।",
+     "second": "देख लिया। पलक तुम्हारी झपकी।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "एक कदम और तो जान जाएगी।",
+     "second": "गिनना शुरू करो।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "अकेले आए हो?",
+     "second": "क्यों, कम पड़ूँगा?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "पीछे कोई राह नहीं।",
+     "second": "मुझे चाहिए भी नहीं।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "एक घड़ी और जी लो।",
+     "second": "तुम रख लो। तुम्हें ज़रूरत पड़ेगी।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "घुटने टेको।",
+     "second": "गिरूँ तो समझ लेना टेक दिए।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "गवाह कोई नहीं बचेगा।",
+     "second": "तो तुम्हारे गीत कौन गाएगा?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "मेरे पास और शब्द नहीं।",
+     "second": "चलो कुछ तो अच्छा हुआ।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "जवाब नहीं दोगे?",
+     "second": "तलवार सुनाई नहीं दी?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "अब राजा को क्या मुँह दिखाओगे?",
+     "second": "कम से कम कल का सूरज तो देखूँगा।",
+     "narration": "सीने से पुराना निशान खींचा। एक धागा आखिरी दम तक अड़ा रहा।",
+     "weight": 1
+    },
+    {
+     "first": "कल एक ही रोटी बाँटी थी।",
+     "second": "बड़ा टुकड़ा तुम्हें दिया था।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "कल भी यही कसम खाई थी!",
+     "second": "कल भी दिल से खाई थी।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "किधर हो अब?",
+     "second": "हवा किधर है?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "पहचाना?",
+     "second": "वार से पहले आज भी कंधा उठता है।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "यह दाँव मैंने सिखाया था।",
+     "second": "काश आज तुम्हें दिखाना न पड़ता।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "मैंने तुम्हें क्या नहीं दिया?",
+     "second": "जीने की मोहलत।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "और वचन का क्या हुआ?",
+     "second": "माँ को भी एक वचन दिया था।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "हम तो अब भी आपके लिए लड़ रहे हैं!",
+     "second": "मेरा नाम लेकर और मत मरो।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "अब किसका हुक्म चलेगा?",
+     "second": "विजेता से यही पूछ रहा था।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "क्या इनाम चाहिए?",
+     "second": "थोड़ी मिट्टी। जीते जी जोतने को।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "यह लो हमारा निशान।",
+     "second": "इसके लिए जगह खाली रखी थी।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "आ गए मुट्ठी में!",
+     "second": "खोलकर तो देखो।",
+     "narration": "एक सूखे पत्ते को ज़मीन छूने में सदियाँ लगीं।",
+     "weight": 1
+    },
+    {
+     "first": "तकदीर से भागोगे?",
+     "second": "उसे भी दौड़ना सीखने दो।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "तुम्हारी चिता मैंने जलाई थी!",
+     "second": "लकड़ी गीली थी।",
+     "narration": "आस्तीन से मुट्ठी भर मिट्टी झर गई।",
+     "weight": 1
+    },
+    {
+     "first": "कितनी जानें हैं तुम्हारी?",
+     "second": "एक। हिसाब मुंशी का गलत है।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "चलो, पीछे मैं हूँ।",
+     "second": "तो आज दो दिल धड़केंगे।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "नगाड़ा सुन रहे हो?",
+     "second": "मुझे लगा मेरी धड़कन है।",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "क्या इनाम लोगे?",
+     "second": "एक बार मुड़कर रास्ता देख लूँ।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "अब कभी झुकना नहीं पड़ेगा।",
+     "second": "पहले ज़रा बैठ तो लूँ।",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "tl": {
+   "royal": [
+    {
+     "first": "Isa pang hakbang. Subukan mo.",
+     "second": "…Sa iyo muna ang korona.",
+     "narration": "Inilantad ng hari ang leeg. Sa {from}, ang patalim lang ang nanginig.",
+     "weight": 1
+    },
+    {
+     "first": "Ulo ko ang pakay mo?",
+     "second": "Ang mailigtas ang akin, mahal na hari.",
+     "narration": "Tumagilid ang korona. Walang nangahas na ituwid iyon.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "Sino pa?",
+     "second": "Kung ibig ako ng kamatayan, siya ang pumarito.",
+     "narration": "Isang hakbang pasulong. Nahawi ang mga sibat.",
+     "weight": 1
+    },
+    {
+     "first": "Anong iuukit ko sa lapida?",
+     "second": "Pangalan mo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "Handa ka nang mamatay?",
+     "second": "Hindi. At wala akong balak maghanda.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Huling habilin?",
+     "second": "Balikan mo ako sa katandaan ko.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "Sino ang sumigaw ng sugod?",
+     "second": "Ako. Akala ko tatakbo ka.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Bakit ka huminto?",
+     "second": "Kita ko na ang ilalim ng bangin.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Tumingin ka sa akin.",
+     "second": "Maawa ka. Ibaba mo ang salakot.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ano ang kumakalansing?",
+     "second": "Mga ngipin ko.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "Saan ka pupunta?",
+     "second": "Sa labas ng tabla!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Wala nang lupa riyan!",
+     "second": "Wala ring kaaway!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Tingnan mo ako sa mata.",
+     "second": "Tinitigan na kita. Ikaw ang pumikit.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Di ka takot sa kamatayan?",
+     "second": "Pumila siya.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "Isang hakbang pa at patay ka.",
+     "second": "Tandaan mo kung saan ako nagsimula.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Wala kang kasama?",
+     "second": "Kulang ba ako?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "Wala ka nang uurungan.",
+     "second": "Hindi naman ako pauwi.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Isang oras pa ang ibibigay ko.",
+     "second": "Itabi mo. Maikli na ang araw mo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "Lumuhod ka.",
+     "second": "Pagbagsak ko, isipin mong lumuhod ako.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Walang maiiwang saksi.",
+     "second": "Sino ang aawit ng tagumpay mo?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "Naubos na ang mga salita ko.",
+     "second": "Salamat sa langit.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Wala kang sagot?",
+     "second": "Hinihintay kong tumahimik ka.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "Paano mo ngayon haharapin ang hari?",
+     "second": "Kahit paano haharapin ko pa ang bukas.",
+     "narration": "Hinablot ang lumang sagisag sa dibdib. Isang hibla pa ang kumapit.",
+     "weight": 1
+    },
+    {
+     "first": "Kagabi naghati tayo sa tinapay.",
+     "second": "Sa iyo ang mas malaking hati.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "Iyan din ang sumpa mo kahapon!",
+     "second": "Tapat din ako kahapon.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Kanino ka ba?",
+     "second": "Saan ba ihip ng hangin?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "Kilala mo pa ako?",
+     "second": "Umaangat pa rin ang balikat mo bago ka tumaga.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ako ang nagturo sa iyo niyan.",
+     "second": "Sana di mo na nakita.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "Ano pa ang ipinagkait ko sa iyo?",
+     "second": "Panahong tamasahin ang biyaya mo.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Paano ang pangako mo?",
+     "second": "Nangako rin ako kay Inay na uuwi.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "Para sa inyo pa rin kami namamatay!",
+     "second": "Tama na. Iuwi ninyo ang buhay ninyo.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Kanino na kami susunod?",
+     "second": "Iyan din ang tanong ko sa nagwagi.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "Ano ang hiling mo?",
+     "second": "Lupang matataniman bago ako ilibing.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Heto ang aming bandila.",
+     "second": "Kanina pa ako naglaan ng puwang.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "Huli ka!",
+     "second": "Ibuka mo ang palad mo.",
+     "narration": "Isang dahong tuyo ang inabot ng walang hanggan bago sumayad sa lupa.",
+     "weight": 1
+    },
+    {
+     "first": "Hintayin mo ang tadhana!",
+     "second": "Matuto siyang tumakbo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "Inilibing kita!",
+     "second": "Mababaw ang hukay mo.",
+     "narration": "May nalaglag na lupa mula sa manggas.",
+     "weight": 1
+    },
+    {
+     "first": "Ilan ang buhay mo?",
+     "second": "Isa. Mali ang tala.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Sugod. Ako ang bahala sa likod mo.",
+     "second": "Dalawa na ang puso ko.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Narinig mo ang tambol?",
+     "second": "Akala ko dibdib ko iyon.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "Ano ang gantimpalang nais mo?",
+     "second": "Malingon ang dinaanan ko.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Di mo na kailangang lumuhod.",
+     "second": "Maupo muna ako. Kay layo ng nilakad ko.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "ar": {
+   "royal": [
+    {
+     "first": "اخطُ خطوة أخرى إن جرؤت.",
+     "second": "…احتفظ بتاجك حتى الفجر.",
+     "narration": "كشف الملك عن عنقه. في {from} ارتجف النصل وحده.",
+     "weight": 1
+    },
+    {
+     "first": "جئت تطلب رأسي؟",
+     "second": "بل أرجو أن أعود برأسي.",
+     "narration": "مال التاج. لم تجرؤ يد على تقويمه.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "من التالي؟",
+     "second": "إن أرادني الموت فليأت بنفسه.",
+     "narration": "خطوة إلى الأمام. تفرّقت أسنّة الرماح.",
+     "weight": 1
+    },
+    {
+     "first": "أي اسم أنقش على القبر؟",
+     "second": "اكتب اسمك.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "هل تهيأت للموت؟",
+     "second": "لا، ولن أفعل.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "وصية أخيرة؟",
+     "second": "سلني يوم أموت من الهرم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "من صاح بالهجوم؟",
+     "second": "أنا. كنت أعوّل على ساقيك.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "ما أوقفك؟",
+     "second": "أبصرت قاع الهاوية.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "انظر في عينيّ.",
+     "second": "أطبق جفنيك رحمة بي.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "ما هذه القعقعة؟",
+     "second": "أسناني يا سيدي.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "إلى أين؟",
+     "second": "إلى ما وراء الرقعة!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "هنا تنتهي الدنيا!",
+     "second": "وينتهي المطاردون!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "انظر في عينيّ.",
+     "second": "نظرت. وأنت من رمش.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "أما تخشى الموت؟",
+     "second": "فلينتظر دوره.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "خطوة أخرى وتهلك.",
+     "second": "احفظ موضع قدمي إذن.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "أتيت وحدك؟",
+     "second": "أما أكفيك؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "انقطع طريق الرجوع.",
+     "second": "ما نويت الرجوع.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "أمهلك ساعة.",
+     "second": "خذها لنفسك. أوشك نهارك أن ينقضي.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "اركع.",
+     "second": "إذا سقطت فاحسبني ركعت.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "لن أترك شاهدًا.",
+     "second": "فمن يروي بطولتك؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "أنفقت أجمل ما عندي من كلام.",
+     "second": "ما أفقر خزانتك.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "ألا تجيب؟",
+     "second": "كنت أنتظر منك صمتًا.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "بأي وجه تلقى ملكك؟",
+     "second": "يكفيني أن ألقى شمس الغد.",
+     "narration": "انتُزعت الشارة القديمة عن الصدر. صمد خيط أخير لحظة أخرى.",
+     "weight": 1
+    },
+    {
+     "first": "تقاسمنا رغيفًا بالأمس.",
+     "second": "وتركت لك النصف الأكبر.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "أقسمت بالأمس مثل هذا!",
+     "second": "وكنت صادقًا بالأمس أيضًا.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "مع من أنت؟",
+     "second": "من أين تهب الريح؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "أما عرفتني؟",
+     "second": "ترفع كتفك قبل الضربة. كما تفعل الآن.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "أنا علّمتك هذه الضربة.",
+     "second": "وددت لو لم ترها قط.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "ماذا بخلت به عليك؟",
+     "second": "وقت أهنأ فيه بعطاياك.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "وعهدك لي؟",
+     "second": "عاهدت أمي أيضًا أن أعود.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "ما زلنا نموت في سبيلك!",
+     "second": "كفى. عودوا إلى بيوتكم.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "لمن الطاعة الآن؟",
+     "second": "هذا سؤالي للمنتصر.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "ماذا تسأل ملكك الجديد؟",
+     "second": "أرضًا أحرثها قبل أن تضمّني.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "هذه رايتنا.",
+     "second": "تركت لها موضعًا منذ الصباح.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "صرت في قبضتي!",
+     "second": "افتح كفك وانظر.",
+     "narration": "مرّ دهر قبل أن تلامس ورقة يابسة الأرض.",
+     "weight": 1
+    },
+    {
+     "first": "انتظر قدرك!",
+     "second": "فليتعلم الركض.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "دفنتك بيدي!",
+     "second": "ما أضيق حفرتك.",
+     "narration": "تناثر من الكمّ تراب القبر.",
+     "weight": 1
+    },
+    {
+     "first": "كم لك من روح؟",
+     "second": "واحدة. أخطأ الكاتب في العد.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "تقدّم. ظهرك في حماي.",
+     "second": "إذن في صدري قلبان.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "أتسمع الطبول؟",
+     "second": "حسبتها دقّات قلبي.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "ما جزاؤك الذي تشتهي؟",
+     "second": "أن ألتفت فأرى الطريق.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "لن تركع بعد اليوم.",
+     "second": "دعني أجلس أولًا. طال المسير.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "fa": {
+   "royal": [
+    {
+     "first": "اگر دلی داری یک گام دیگر بردار.",
+     "second": "…تا سپیده تاج از آن تو باشد.",
+     "narration": "شاه گردن پیش آورد. در {from} تنها تیغه لرزید.",
+     "weight": 1
+    },
+    {
+     "first": "پی سر من آمده‌ای؟",
+     "second": "حالا در فکر نجات سر خویشم.",
+     "narration": "تاج کج شد. کسی جرئت نکرد آن را راست کند.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "نوبت کیست؟",
+     "second": "اگر مرگ مرا می‌خواهد خودش بیاید.",
+     "narration": "یک گام پیش. نیزه‌ها از هم باز شدند.",
+     "weight": 1
+    },
+    {
+     "first": "روی سنگ گور چه بنویسم؟",
+     "second": "نام خودت را.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "آمادهٔ مرگ هستی؟",
+     "second": "نه، هرگز هم نخواهم بود.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "حرف آخر؟",
+     "second": "وقت پیری دوباره بپرس.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "که فریاد حمله زد؟",
+     "second": "من. به پاهای تو امید بسته بودم.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "چرا ایستادی؟",
+     "second": "ته دره را دیدم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "در چشمم نگاه کن.",
+     "second": "رحم کن و نقاب بینداز.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "این چه صدایی است؟",
+     "second": "دندان‌هایم به هم می‌خورند.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "کجا می‌روی؟",
+     "second": "آن سوی صفحه!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "آنجا دنیا تمام می‌شود!",
+     "second": "تعقیب هم همین‌طور!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "در چشمم نگاه کن.",
+     "second": "کردم. اول تو پلک زدی.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "از مرگ نمی‌ترسی؟",
+     "second": "بگذارد نوبتش برسد.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "یک گام دیگر و کارت تمام است.",
+     "second": "پس جای پایم را به یاد بسپار.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "تنها آمده‌ای؟",
+     "second": "مگر کم هستم؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "راه بازگشتی نیست.",
+     "second": "خیال برگشتن نداشتم.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "یک ساعت دیگر مهلت داری.",
+     "second": "برای خودت نگه دار. روزت کوتاه است.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "زانو بزن.",
+     "second": "وقتی افتادم چنین خیال کن.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "شاهدی نمی‌گذارم.",
+     "second": "پس که دلاوری‌ات را خواهد سرود؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "بهترین حرف‌هایم را خرج کردم.",
+     "second": "چه خزانهٔ تنگی.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "پاسخی نداری؟",
+     "second": "منتظر سکوتت بودم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "با چه رویی به شاه نگاه می‌کنی؟",
+     "second": "دست‌کم آفتاب فردا را خواهم دید.",
+     "narration": "نشان کهنه را از سینه کند. یک رشته نخ هنوز ایستادگی می‌کرد.",
+     "weight": 1
+    },
+    {
+     "first": "دیشب یک قرص نان قسمت کردیم.",
+     "second": "تکهٔ بزرگ‌تر را به تو دادم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "دیروز هم همین سوگند را خوردی!",
+     "second": "دیروز هم از ته دل بود.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "طرف کی هستی؟",
+     "second": "باد از کدام سو می‌وزد؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "هنوز مرا می‌شناسی؟",
+     "second": "پیش از ضربه شانه‌ات بالا می‌رود. مثل همین حالا.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "این ضربه را من یادت دادم.",
+     "second": "کاش هرگز نمی‌دیدی.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "از تو چه دریغ کردم؟",
+     "second": "فرصت بهره بردن از بخشش‌هایت.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "پیمانت چه شد؟",
+     "second": "به مادرم هم قول بازگشت دادم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "هنوز در راهت جان می‌دهیم!",
+     "second": "بس است. جانتان را به خانه ببرید.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "حالا فرمان از کیست؟",
+     "second": "همین را از فاتح پرسیدم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "از شاه تازه چه می‌خواهی؟",
+     "second": "خاکی که پیش از خفتن در آن شخمش بزنم.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "این هم پرچم ما.",
+     "second": "از صبح برایش جا گذاشته بودم.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "در مشتم هستی!",
+     "second": "مشتت را باز کن و ببین.",
+     "narration": "یک عمر گذشت تا برگی خشک به زمین رسید.",
+     "weight": 1
+    },
+    {
+     "first": "منتظر سرنوشتت بمان!",
+     "second": "بگذار دویدن بیاموزد.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "خودم تو را دفن کردم!",
+     "second": "گورت کم‌عمق بود.",
+     "narration": "خاک گور از آستین فرو ریخت.",
+     "weight": 1
+    },
+    {
+     "first": "چند جان داری؟",
+     "second": "یکی. کاتب حسابش را گم کرده.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "برو. پشتت با من.",
+     "second": "پس دو دل در سینه دارم.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "طبل را می‌شنوی؟",
+     "second": "گمان کردم تپش دلم است.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "چه پاداشی می‌خواهی؟",
+     "second": "برگردم و راهی را که آمده‌ام ببینم.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "دیگر زانو نخواهی زد.",
+     "second": "بگذار اول بنشینم. راه درازی بود.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  },
+  "sw": {
+   "royal": [
+    {
+     "first": "Piga hatua moja zaidi nione.",
+     "second": "…Basi vaa taji lako mpaka mapambazuko.",
+     "narration": "Mfalme alinyoosha shingo yake bila hofu. Huko {from}, upanga pekee ulitetemeka.",
+     "weight": 1
+    },
+    {
+     "first": "Ulikuja kuchukua kichwa changu?",
+     "second": "Sasa naomba kurudi na changu.",
+     "narration": "Taji limeinama. Hakuna anayethubutu kulinyoosha.",
+     "weight": 1
+    }
+   ],
+   "defiance": [
+    {
+     "first": "Nani anafuata?",
+     "second": "Mauti yakinitaka yaje yenyewe.",
+     "narration": "Hatua moja mbele. Mikuki inapisha njia.",
+     "weight": 1
+    },
+    {
+     "first": "Niandike jina gani kaburini?",
+     "second": "Lako.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "mercy": [
+    {
+     "first": "Uko tayari kufa?",
+     "second": "La. Wala sitakuwa tayari.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Neno la mwisho?",
+     "second": "Niulize tena nikizeeka.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "fear": [
+    {
+     "first": "Nani alipaza sauti tuvamie?",
+     "second": "Mimi. Nilitegemea miguu yako.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Mbona umesimama?",
+     "second": "Naona chini ya korongo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "terror": [
+    {
+     "first": "Nitazame machoni.",
+     "second": "Tafadhali fumba macho.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Nini kinagongana?",
+     "second": "Meno yangu, bwana.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "panic": [
+    {
+     "first": "Unakimbilia wapi?",
+     "second": "Ng’ambo ya ubao!",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Hapo ndipo dunia inaishia!",
+     "second": "Na wanaonifuata pia!",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "unafraid": [
+    {
+     "first": "Nitazame machoni.",
+     "second": "Nimekutazama. Umepepesa kwanza.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Huogopi mauti?",
+     "second": "Yangoje zamu yake.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "advance": [
+    {
+     "first": "Hatua moja zaidi utakufa.",
+     "second": "Basi kumbuka niliposimama.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Umekuja peke yako?",
+     "second": "Sikutoshi?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastStand": [
+    {
+     "first": "Njia ya kurudi imefungwa.",
+     "second": "Sikuwa na nia ya kurudi.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Nakupa saa moja zaidi.",
+     "second": "Iweke. Siku yako ni fupi.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "execution": [
+    {
+     "first": "Piga magoti.",
+     "second": "Nikianguka jifanye nimepiga.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Sitamwacha shahidi.",
+     "second": "Nani ataimba sifa zako?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "failedPitch": [
+    {
+     "first": "Nimetumia maneno yangu bora.",
+     "second": "Hazina yako ni ndogo mno.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Hutanijibu?",
+     "second": "Nilikuwa nasubiri unyamaze.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "betrayal": [
+    {
+     "first": "Utamtazamaje mfalme wako usoni?",
+     "second": "Angalau nitaliona jua la kesho.",
+     "narration": "Beji ya zamani inang’olewa kifuani. Uzi mmoja bado unashikilia.",
+     "weight": 1
+    },
+    {
+     "first": "Jana tuligawana mkate.",
+     "second": "Nilikupa kipande kikubwa.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "again": [
+    {
+     "first": "Jana uliapa vivyo hivyo!",
+     "second": "Jana pia nilimaanisha.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Uko upande gani?",
+     "second": "Upepo unavuma kutoka wapi?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "reunion": [
+    {
+     "first": "Bado unanitambua?",
+     "second": "Unainua bega kabla ya kupiga. Kama sasa.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Mimi ndiye niliyekufundisha pigo hilo.",
+     "second": "Nilitumaini hutaliona kamwe.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "desertion": [
+    {
+     "first": "Nimekunyima nini?",
+     "second": "Muda wa kufurahia zawadi zako.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Na ahadi yako je?",
+     "second": "Mama pia nilimwahidi nitarudi.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "kingChanges": [
+    {
+     "first": "Bado tunakufa kwa ajili yako!",
+     "second": "Inatosha. Rudini nyumbani hai.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Sasa tumtii nani?",
+     "second": "Nimemuuliza mshindi swali hilo.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "alone": [
+    {
+     "first": "Unataka nini kwa mfalme wako mpya?",
+     "second": "Ardhi ya kulima kabla sijazikwa ndani yake.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Chukua bendera yetu.",
+     "second": "Nimeiachia nafasi tangu asubuhi.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "swift": [
+    {
+     "first": "Uko mkononi mwangu!",
+     "second": "Fungua kiganja uone.",
+     "narration": "Jani kavu linachukua karne nzima kufika ardhini.",
+     "weight": 1
+    },
+    {
+     "first": "Ngoja hatima yako!",
+     "second": "Na ijifunze kukimbia.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "prophet": [
+    {
+     "first": "Nilikuzika mwenyewe!",
+     "second": "Hukuchimba sana.",
+     "narration": "Udongo wa kaburi unamwagika kutoka mkononi.",
+     "weight": 1
+    },
+    {
+     "first": "Una roho ngapi?",
+     "second": "Moja. Mwandishi amekosea hesabu.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "rally": [
+    {
+     "first": "Songa. Nitakulinda nyuma.",
+     "second": "Basi nina mioyo miwili.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Unasikia ngoma?",
+     "second": "Nilidhani ni moyo wangu.",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "promotion": [
+    {
+     "first": "Unataka tuzo gani?",
+     "second": "Nigeuke nione njia niliyopita.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Hutapiga magoti tena.",
+     "second": "Acha niketi kwanza. Safari ilikuwa ndefu.",
+     "narration": "",
+     "weight": 1
+    }
+   ]
+  }
+ }
+}

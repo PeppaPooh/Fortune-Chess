@@ -1,3 +1,5 @@
+<img src="packaging/icon.png" width="128" alt="Fortune Chess knight and die">
+
 # Fortune Chess · 时运棋局
 
 **Your queen has mate in one. She has other plans.**
@@ -24,7 +26,9 @@ Fortune Chess is a local chess variant where pieces can disobey orders, defect t
 
 The launcher opens a local game in your default browser. Keep the launcher or terminal open while you play. Use **Quit** in the desktop launcher or press **Ctrl+C** in the terminal to stop the server. Desktop builds include Python. Maia needs a separate chess engine.
 
-The globe menu switches between 13 languages. English and Simplified Chinese include dramatic narration and editable dialogue.
+Use the globe menu to switch the battle chronicle, dialogue and game interface between 13 languages. Each language has its own narration and exchanges for all 21 scenes. Switching languages retells the same moves and dice rolls.
+
+English, Simplified Chinese, Spanish, French, German, Russian, Japanese, Korean, Hindi, Tagalog, Arabic, Persian and Swahili are supported.
 
 ### Play against Maia
 
@@ -59,9 +63,9 @@ Use **Export game** to save a match. There is no autosave. **See past games** le
 
 Server-backed games use `saved_games/` for matches and `dialogue.json` for edits. When moving between versions or launch methods, import your JSON files or copy these items into the new data directory.
 
-Choose **Edit dialogue** beside **Battle chronicle**, or **编辑对白** beside **棋局记录**. Search the 21 scenes, preview different speakers and edit the opening line, narration and reply. The game fills in `{first}`, `{second}`, `{from}` and `{to}` from the position. Set a version’s weight to zero to mute it. Equal weights avoid consecutive repeats when alternatives exist.
+Choose **Edit dialogue** beside **Battle chronicle**, or **编辑对白** beside **棋局记录**. The editor opens in the current game language. Its controls are in English or Simplified Chinese. Search the 21 scenes, preview different speakers and edit the opening line, narration and reply. The game fills in `{first}`, `{second}`, `{from}` and `{to}` from the position. Set a version’s weight to zero to mute it. Equal weights avoid consecutive repeats when alternatives exist.
 
-**Save changes** applies your writing from the next action. Export both languages to carry your collection between versions. [dialogue-defaults.json](dialogue-defaults.json) contains the original collection.
+**Save changes** applies your writing from the next action. Export all 13 languages to carry your collection between versions. [dialogue-defaults.json](dialogue-defaults.json) contains the original collection.
 
 ## Development
 
@@ -92,7 +96,7 @@ On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist
 
 - [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. The macOS job also exercises Maia.
 - [Build and release](.github/workflows/release.yml) runs the tests first. Use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
-- Pushing a version tag such as `v1.1.7` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
+- Pushing a version tag such as `v1.1.8` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
 
 ## Credits and licence
 
