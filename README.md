@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md)
 
-**Your queen has mate in one. She has other plans.**
+**Your have mate in one. Your queen has other plans.**
 
-Fortune Chess is a chess variant where every piece has a skill and a mind of its own. A single roll can halt a charge, turn an enemy into an ally, or bring a fallen piece back. The battle chronicle tells the story through the pieces’ own words.
+Fortune Chess is a chess variant where every piece has a skill and a mind of its own. The battle chronicle tells the story through the pieces’ own words.
 
 **[Download for Mac or Windows](https://github.com/PeppaPooh/Fortune-Chess/releases/tag/v1.1.10)** · **[Download the browser edition](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
 
