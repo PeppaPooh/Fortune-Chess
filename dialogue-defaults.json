@@ -344,6 +344,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "I yield! I’ve already yielded!",
+     "second": "And when did I agree to take prisoners?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "I laid down my sword!",
+     "second": "Good. Now you can beg with both hands.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Please. Make it quick.",
+     "second": "Who gave you leave to die so easily?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Beg, and I might make it quick.",
+     "second": "You’ll wear out that blade before you hear me beg.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Good. I like my prey to put up a fight."
+    },
+    {
+     "first": "On your knees. One stroke, I promise.",
+     "second": "My knees are harder than your steel.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Let’s see which breaks first."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "So even you know fear.",
+     "second": "Hold your tongue. The time isn’t ripe, that’s all.",
+     "narration": "The {second} had spent lives like copper. How dear a single life had suddenly become.",
+     "weight": 1
+    },
+    {
+     "first": "What’s the delay? You were in such a hurry to send us to our deaths.",
+     "second": "I was waiting for the right moment!",
+     "narration": "The {second} had brought whole ranks to their knees. Now a single pair of trembling knees held up the advance.",
+     "weight": 1
+    }
    ]
   },
   "zh": {
@@ -688,6 +738,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "我投降！我已经投降了！",
+     "second": "可我什么时候说过要接受你的投降？",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "我连剑都扔了！",
+     "second": "那就腾出手来，好好求饶。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "求你了，给我个痛快……",
+     "second": "谁允许你这么轻易地死去？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "现在求饶，也许我会让你死得痛快些。",
+     "second": "休想从我嘴里听到一句求饶的话。",
+     "narration": "",
+     "weight": 1,
+     "closing": "很好。我最讨厌没有骨气的猎物。"
+    },
+    {
+     "first": "跪下，我只用一刀。",
+     "second": "省省吧。我的膝盖比你的刀硬。",
+     "narration": "",
+     "weight": 1,
+     "closing": "那就看看哪样先断。"
+    }
+   ],
+   "flinch": [
+    {
+     "first": "原来你也会害怕。",
+     "second": "闭嘴！我只是觉得现在还不是时候！",
+     "narration": "一向视人命如草芥的{second}，此刻竟对自己的性命格外珍惜。",
+     "weight": 1
+    },
+    {
+     "first": "怎么不走了？刚才催我们送死的时候，你可急得很。",
+     "second": "你懂什么？这叫审时度势！",
+     "narration": "昔日令无数敌人跪地求饶的{second}，如今竟吓得寸步难行。",
+     "weight": 1
+    }
    ]
   },
   "es": {
@@ -982,6 +1082,56 @@
      "first": "Ya no tendrás que arrodillarte.",
      "second": "Dejadme descansar. Larga fue la marcha.",
      "narration": "",
+     "weight": 1
+    }
+   ],
+   "plea": [
+    {
+     "first": "¡Me rindo! ¡Ya me he rendido!",
+     "second": "¿Y quién te ha dicho que hago prisioneros?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "¡He soltado la espada!",
+     "second": "Bien. Ya tienes las dos manos libres para juntarlas y suplicar.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Por piedad, que sea rápido…",
+     "second": "¿Quién te ha dado permiso para morir tan fácilmente?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Pide clemencia y quizá acabe pronto con esto.",
+     "second": "Se gastará tu filo antes de que me oigas suplicar.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Mejor. Me gusta que mi presa dé pelea."
+    },
+    {
+     "first": "De rodillas. Te prometo que bastará un golpe.",
+     "second": "Mis rodillas son más duras que tu acero.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Veamos qué se quiebra primero."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "Así que tú también conoces el miedo.",
+     "second": "¡Calla! Solo espero el momento oportuno.",
+     "narration": "Tantas vidas ajenas a precio de saldo. Y de pronto, la propia no tenía precio.",
+     "weight": 1
+    },
+    {
+     "first": "¿A qué esperas? Para mandarnos a la muerte sí que tenías prisa.",
+     "second": "¡Eso se llama prudencia!",
+     "narration": "El verdugo había puesto de rodillas a ejércitos enteros. Ahora le temblaban tanto las piernas que no podía dar un paso.",
      "weight": 1
     }
    ]
@@ -1280,6 +1430,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "Je me rends ! Je vous dis que je me rends !",
+     "second": "Et qui t’a dit que je faisais des prisonniers ?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "J’ai jeté mon épée !",
+     "second": "Parfait. Tu as les mains libres pour les joindre et supplier.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Par pitié, que ce soit vite fini…",
+     "second": "Qui t’a permis de mourir si facilement ?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Implore ma pitié et j’abrégerai peut-être tes souffrances.",
+     "second": "Ta lame sera usée avant que tu m’entendes supplier.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Tant mieux. J’aime que ma proie se débatte."
+    },
+    {
+     "first": "À genoux. Un seul coup, je te le promets.",
+     "second": "Mes genoux sont plus durs que ton acier.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Voyons ce qui cédera en premier."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "Tiens, tu connais la peur, toi aussi ?",
+     "second": "Silence ! J’attends le bon moment, voilà tout.",
+     "narration": "Tant de vies sacrifiées sans un regret. Et soudain, la sienne n’avait pas de prix.",
+     "weight": 1
+    },
+    {
+     "first": "Qu’est-ce qui te retient ? Tu avais si hâte de nous envoyer à la mort.",
+     "second": "Ça s’appelle de la prudence !",
+     "narration": "Des rangs entiers avaient plié le genou devant le bourreau. À présent, ses propres jambes refusaient d’avancer.",
+     "weight": 1
+    }
    ]
   },
   "de": {
@@ -1574,6 +1774,56 @@
      "first": "Du musst nie mehr knien.",
      "second": "Darf ich dann kurz sitzen?",
      "narration": "",
+     "weight": 1
+    }
+   ],
+   "plea": [
+    {
+     "first": "Ich ergebe mich! Ich hab mich doch schon ergeben!",
+     "second": "Und wer hat dir gesagt, dass ich Gefangene mache?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Ich hab das Schwert weggeworfen!",
+     "second": "Gut. Dann hast du beide Hände frei, um sie zum Gebet zu falten.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Bitte. Mach es kurz.",
+     "second": "Wer hat dir erlaubt, so leicht davonzukommen?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Fleh um Gnade. Vielleicht mache ich es dann kurz.",
+     "second": "Eher wird deine Klinge stumpf, als dass du mich flehen hörst.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Gut. Ich mag es, wenn sich meine Beute wehrt."
+    },
+    {
+     "first": "Auf die Knie. Ein Hieb, versprochen.",
+     "second": "Meine Knie sind härter als dein Stahl.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Mal sehen, was zuerst bricht."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "Du kennst also doch die Angst.",
+     "second": "Schweig! Ich warte nur auf den rechten Augenblick.",
+     "narration": "Fremde Leben waren nie einen Heller wert. Das eigene war plötzlich unbezahlbar.",
+     "weight": 1
+    },
+    {
+     "first": "Worauf wartest du? Uns konntest du gar nicht schnell genug in den Tod schicken.",
+     "second": "Das nennt man Vorsicht!",
+     "narration": "Ganze Heere hatte der Henker in die Knie gezwungen. Nun trugen ihn die eigenen Beine keinen Schritt mehr.",
      "weight": 1
     }
    ]
@@ -1872,6 +2122,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "Сдаюсь! Да сдаюсь же я!",
+     "second": "А кто тебе сказал, что я беру пленных?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Вот мой меч, на земле!",
+     "second": "Вот и славно. Теперь можешь сложить руки и молить о пощаде.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Умоляю, пусть всё кончится поскорее…",
+     "second": "Кто тебе позволил так легко отделаться?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Взмолись о пощаде. Может, и прикончу тебя одним ударом.",
+     "second": "Скорее затупится твой клинок, чем ты услышишь мои мольбы.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Отлично. Люблю, когда добыча сопротивляется."
+    },
+    {
+     "first": "На колени. Обещаю, хватит одного удара.",
+     "second": "Мои колени крепче твоей стали.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Посмотрим, что сломается первым."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "Так и тебе знаком страх?",
+     "second": "Молчи! Я просто жду удобного случая.",
+     "narration": "Чужая жизнь не стоила и гроша. Своя вдруг оказалась бесценной.",
+     "weight": 1
+    },
+    {
+     "first": "Что же ты медлишь? А нас на смерть так торопишься отправить.",
+     "second": "Это называется осмотрительностью!",
+     "narration": "Перед палачом целые полки падали на колени. Теперь у него самого ноги отнялись.",
+     "weight": 1
+    }
    ]
   },
   "ja": {
@@ -2166,6 +2466,56 @@
      "first": "もうひざまずかずともよい。",
      "second": "では少し座らせてください。",
      "narration": "",
+     "weight": 1
+    }
+   ],
+   "plea": [
+    {
+     "first": "降参だ！　もう降参したじゃないか！",
+     "second": "ほう。いつ捕虜を取ると言った？",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "剣ならもう捨てた！",
+     "second": "ちょうどいい。両手を合わせて命乞いができるな。",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "頼む、せめてひと思いに……。",
+     "second": "そう楽に死ねると誰が言った？",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "命乞いをすれば、ひと思いに楽にしてやってもいいぞ。",
+     "second": "この口から命乞いの言葉が出るものか。",
+     "narration": "",
+     "weight": 1,
+     "closing": "いいぞ。獲物は威勢がいい方が楽しい。"
+    },
+    {
+     "first": "ひざまずけ。一太刀で済ませてやる。",
+     "second": "この膝はお前の剣よりも硬いぞ。",
+     "narration": "",
+     "weight": 1,
+     "closing": "どちらが先に折れるか、試してみよう。"
+    }
+   ],
+   "flinch": [
+    {
+     "first": "お前にも怖いものがあったのか。",
+     "second": "黙れ！　まだその時ではないだけだ！",
+     "narration": "人の命など塵ほどにも思わぬ{second}も、我が命となると、ずいぶん惜しいらしい。",
+     "weight": 1
+    },
+    {
+     "first": "どうした？　味方を死地に送るときは、あんなにせっかちなのに。",
+     "second": "慎重と言え！",
+     "narration": "幾多の敵をひざまずかせてきた{second}。今はその膝が震え、一歩も踏み出せない。",
      "weight": 1
     }
    ]
@@ -2464,6 +2814,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "항복이야! 이미 항복했잖아!",
+     "second": "내가 언제 포로를 받겠다고 했지?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "칼도 버렸어!",
+     "second": "잘됐군. 이제 두 손 모아 빌 수 있겠어.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "제발, 단칼에 끝내 줘…",
+     "second": "누가 그렇게 편하게 죽어도 된댔지?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "살려 달라고 빌어 봐. 단칼에 끝내 줄지도 모르지.",
+     "second": "내 입에서 그런 말이 나오길 바라느니 네 칼이 닳아 없어지길 기다려라.",
+     "narration": "",
+     "weight": 1,
+     "closing": "좋아. 사냥감은 저항할 줄 알아야 제맛이지."
+    },
+    {
+     "first": "무릎 꿇어. 한 번이면 돼.",
+     "second": "내 무릎은 네 칼보다 단단하다.",
+     "narration": "",
+     "weight": 1,
+     "closing": "어느 쪽이 먼저 부러지나 볼까?"
+    }
+   ],
+   "flinch": [
+    {
+     "first": "너도 무서운 게 있구나.",
+     "second": "닥쳐! 아직 때가 아닐 뿐이야!",
+     "narration": "남의 목숨은 파리 목숨으로 여기더니, 제 목숨은 금쪽같이 아까운 모양이다.",
+     "weight": 1
+    },
+    {
+     "first": "왜 꾸물거려? 우릴 사지로 보낼 땐 그렇게 서두르더니.",
+     "second": "이걸 신중하다고 하는 거야!",
+     "narration": "수많은 적을 무릎 꿇린 장본인이 이제는 제 다리가 후들거려 한 발짝도 떼지 못했다.",
+     "weight": 1
+    }
    ]
   },
   "hi": {
@@ -2758,6 +3158,56 @@
      "first": "अब कभी झुकना नहीं पड़ेगा।",
      "second": "पहले ज़रा बैठ तो लूँ।",
      "narration": "",
+     "weight": 1
+    }
+   ],
+   "plea": [
+    {
+     "first": "हार मान ली! मैंने हार मान ली है!",
+     "second": "मैंने कब कहा था कि यहाँ बंदियों की जान बख़्शी जाती है?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "मैंने तलवार भी फेंक दी!",
+     "second": "अच्छा है। अब दोनों हाथ जोड़कर रहम की भीख माँगो।",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "बस एक ही वार में ख़त्म कर दो, दया करो…",
+     "second": "इतनी आसान मौत की इजाज़त किसने दी तुम्हें?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "रहम की भीख माँगो। शायद एक ही वार में काम तमाम कर दूँ।",
+     "second": "मेरे मुँह से ऐसी बात सुनने से पहले तुम्हारी तलवार की धार घिस जाएगी।",
+     "narration": "",
+     "weight": 1,
+     "closing": "खूब! शिकार में थोड़ा दम हो तभी तो मज़ा आता है।"
+    },
+    {
+     "first": "घुटने टेको। बस एक वार लगेगा।",
+     "second": "मेरे घुटने तुम्हारे फ़ौलाद से भी सख़्त हैं।",
+     "narration": "",
+     "weight": 1,
+     "closing": "देखते हैं, पहले क्या टूटता है।"
+    }
+   ],
+   "flinch": [
+    {
+     "first": "तो तुम्हें भी डर लगता है?",
+     "second": "चुप! अभी सही वक़्त नहीं आया है, बस।",
+     "narration": "दूसरों की जान की क़ीमत एक कौड़ी भी नहीं थी। अपनी जान अचानक अनमोल हो गई।",
+     "weight": 1
+    },
+    {
+     "first": "अब किस बात की देर है? हमें मौत के मुँह में भेजने की तो बड़ी जल्दी थी।",
+     "second": "इसे समझदारी कहते हैं!",
+     "narration": "जिस जल्लाद के आगे न जाने कितनों ने घुटने टेके थे, आज उसी के पाँव डर के मारे जम गए।",
      "weight": 1
     }
    ]
@@ -3056,6 +3506,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "Sumusuko ako! Sumuko na nga ako!",
+     "second": "Kailan ko sinabing tumatanggap ako ng bihag?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Binitiwan ko na ang espada ko!",
+     "second": "Mabuti. Maipagdadaop mo na ang mga kamay mo sa pagmamakaawa.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Maawa ka. Bilisan mo na…",
+     "second": "Sino’ng nagsabing hahayaan kitang mamatay nang ganoon kadali?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Magmakaawa ka. Baka sakaling isang taga lang ang abutin mo.",
+     "second": "Pupurol muna ang talim mo bago mo ako marinig na magmakaawa.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Mabuti. Mas masarap mangaso kapag lumalaban ang biktima."
+    },
+    {
+     "first": "Lumuhod ka. Isang taga lang, pangako.",
+     "second": "Mas matigas pa sa bakal mo ang mga tuhod ko.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Tingnan natin kung alin ang unang mababali."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "Marunong ka rin palang matakot.",
+     "second": "Tumahimik ka! Hindi pa lang oras!",
+     "narration": "Barya lang sa kaniya ang buhay ng iba. Ang sarili pala niyang buhay, hindi matutumbasan ng ginto.",
+     "weight": 1
+    },
+    {
+     "first": "Ano pang hinihintay mo? Kanina, nagmamadali kang ipadala kami sa kamatayan.",
+     "second": "Ang tawag diyan, pag-iingat!",
+     "narration": "Kay rami nang napaluhod ng berdugo. Ngayon, sa tindi ng panginginig ng sarili niyang mga tuhod, hindi siya makahakbang.",
+     "weight": 1
+    }
    ]
   },
   "ar": {
@@ -3350,6 +3850,56 @@
      "first": "لن تركع بعد اليوم.",
      "second": "دعني أجلس أولًا. طال المسير.",
      "narration": "",
+     "weight": 1
+    }
+   ],
+   "plea": [
+    {
+     "first": "أستسلم! قلت إنني أستسلم!",
+     "second": "ومتى قلت إنني آخذ أسرى؟",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "ألقيت سيفي أرضًا!",
+     "second": "حسنًا. ها قد فرغت يداك للتوسّل.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "بالله عليك، ضربة واحدة تكفيني…",
+     "second": "ومن أذن لك أن تموت بهذه السهولة؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "كلمة رجاء واحدة، ولعلّي أكتفي بضربة.",
+     "second": "سوف يكلّ حدّ سيفك قبل أن تسمع منّي رجاءً.",
+     "narration": "",
+     "weight": 1,
+     "closing": "حسنًا. لا لذّة في صيد لا يقاوم."
+    },
+    {
+     "first": "على ركبتيك. ضربة واحدة، أعدك.",
+     "second": "ركبتاي أصلب من حديدك.",
+     "narration": "",
+     "weight": 1,
+     "closing": "لنرَ أيّهما ينكسر أولًا."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "حتى أنت تعرف للخوف طعمًا؟",
+     "second": "صه! لم يحن الوقت بعد، هذا كل ما في الأمر!",
+     "narration": "ما أرخص أرواح الناس، وما أغلى الروح حين تكون روح المرء نفسه!",
+     "weight": 1
+    },
+    {
+     "first": "ما هذا التردّد؟ أين تلك العجلة في إرسالنا إلى الموت؟",
+     "second": "هذا ما يسمّونه الحذر!",
+     "narration": "كم من عدوّ خرّ على ركبتيه أمام الجلّاد! والآن ترتجف ركبتا الجلّاد فلا يقوى على التقدّم خطوة.",
      "weight": 1
     }
    ]
@@ -3648,6 +4198,56 @@
      "narration": "",
      "weight": 1
     }
+   ],
+   "plea": [
+    {
+     "first": "تسلیمم! گفتم که تسلیمم!",
+     "second": "مگر من کی گفتم اسیر می‌گیرم؟",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "شمشیرم را هم انداختم!",
+     "second": "چه بهتر. حالا هر دو دستت برای التماس آزاد است.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "خواهش می‌کنم، زود خلاصم کن…",
+     "second": "کی به تو اجازه داد به این راحتی بمیری؟",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "التماس کن. شاید با یک ضربه خلاصت کردم.",
+     "second": "لبهٔ شمشیرت کند می‌شود و باز هم از من صدای التماس نمی‌شنوی.",
+     "narration": "",
+     "weight": 1,
+     "closing": "چه بهتر. شکار اگر تقلا نکند که لذتی ندارد."
+    },
+    {
+     "first": "زانو بزن. قول می‌دهم یک ضربه بیشتر نباشد.",
+     "second": "زانوی من از فولاد تو هم سخت‌تر است.",
+     "narration": "",
+     "weight": 1,
+     "closing": "ببینیم اول کدام می‌شکند."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "پس تو هم می‌ترسی؟",
+     "second": "ساکت شو! فقط هنوز وقتش نرسیده!",
+     "narration": "جان دیگران یک پشیز هم نمی‌ارزید. نوبت به جان خودش که رسید، ناگهان قیمت نداشت.",
+     "weight": 1
+    },
+    {
+     "first": "منتظر چه هستی؟ برای به کشتن دادن ما که خیلی عجله داشتی.",
+     "second": "اسم این کار احتیاط است!",
+     "narration": "جلاد چه بسیار دشمنانی را که به زانو درآورده بود. حالا زانوهای خودش چنان می‌لرزید که نمی‌توانست قدم از قدم بردارد.",
+     "weight": 1
+    }
    ]
   },
   "sw": {
@@ -3942,6 +4542,56 @@
      "first": "Hutapiga magoti tena.",
      "second": "Acha niketi kwanza. Safari ilikuwa ndefu.",
      "narration": "",
+     "weight": 1
+    }
+   ],
+   "plea": [
+    {
+     "first": "Najisalimisha! Nimeshajisalimisha!",
+     "second": "Kwani nilisema lini kwamba nachukua mateka?",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Nimeutupa upanga wangu!",
+     "second": "Vizuri. Sasa unaweza kukunja mikono yako yote miwili na kuniomba rehema.",
+     "narration": "",
+     "weight": 1
+    },
+    {
+     "first": "Tafadhali, nimalize kwa pigo moja…",
+     "second": "Nani aliyekuruhusu ufe kirahisi hivyo?",
+     "narration": "",
+     "weight": 1
+    }
+   ],
+   "lastMercy": [
+    {
+     "first": "Omba rehema. Labda nitakumaliza kwa pigo moja.",
+     "second": "Upanga wako utakosa makali kabla hujanisikia nikiomba rehema.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Vizuri. Nawinda kwa raha zaidi nikiona mawindo yangu yakipambana."
+    },
+    {
+     "first": "Piga magoti. Nakuahidi pigo moja tu.",
+     "second": "Magoti yangu ni magumu kuliko chuma chako.",
+     "narration": "",
+     "weight": 1,
+     "closing": "Tuone kitakachovunjika kwanza."
+    }
+   ],
+   "flinch": [
+    {
+     "first": "Kumbe hata wewe unaogopa?",
+     "second": "Nyamaza! Bado wakati haujafika!",
+     "narration": "Uhai wa wengine haukuwa na thamani yoyote kwake. Kumbe uhai wake mwenyewe ulikuwa wa thamani kuliko dhahabu.",
+     "weight": 1
+    },
+    {
+     "first": "Unangoja nini? Ulipotupeleka kufa ulikuwa na haraka sana.",
+     "second": "Hiyo ndiyo tahadhari!",
+     "narration": "Wengi walipiga magoti mbele ya mnyongaji. Sasa magoti yake mwenyewe yalitetemeka hata akashindwa kupiga hatua.",
      "weight": 1
     }
    ]
