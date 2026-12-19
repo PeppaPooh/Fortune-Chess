@@ -4,7 +4,7 @@
 
 **Your have mate in one. Your queen has other plans.**
 
-Fortune Chess is a chess variant where every piece has a skill and a mind of its own. The battle chronicle tells the story through the pieces’ own words.
+You love gambits, but what if your pieces want to live? Fortune Chess gives pieces individual personalities and skills. Think twice about sacrificing that rook to attack your opponent's king, because your rook might refuse your orders or even turn traitor. The battle chronicle tells the story through the pieces’ own words.
 
 **[Download for Mac or Windows](https://github.com/PeppaPooh/Fortune-Chess/releases/tag/v1.1.10)** · **[Download the browser edition](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
 
