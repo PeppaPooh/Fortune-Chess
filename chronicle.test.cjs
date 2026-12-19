@@ -35,12 +35,18 @@ for(const code of Object.keys(EPIC)){
  assert.equal(entry.filter(r=>r.kind==='hit'&&r.text.includes('a1')&&r.text.includes(L('roll')+' 1')).length,2,code);
  assert(log().includes('b8')&&log().includes('b2')&&!/Turncoat|undefined|NaN|[{}]/.test(log()),code);
  assert.equal($('log').dir,['fa','ar'].includes(lang)?'rtl':'ltr');
+ if(code==='fr'){
+  assert.match(log(),/La dame noire peut mettre fin au règne en un coup, de b8 à b2\./);
+  assert.match(log(),/La dame noire reste en b8\./);
+ }
 }
 lang='en';render();assert.match(log(),/White king/);assert(!/[一-龥]/.test(log()));
 lang='zh';render();assert.equal(log(),second);
 const save=JSON.parse(JSON.stringify(record()));openSaved(decode(save));assert.equal(log(),second);$('returnGame').onclick();assert.equal(log(),second);
 blank([0,.9]);put(1,'b','q');put(48,'w','r');render();act(1,49);
 assert.match(log(),/白车/);assert(!log().includes('怒目而视'));assert.match(log(),/a1 · 掷出 6 · 未生效/);
+lang='fr';render();assert.match(log(),/Si la dame noire gagne b2 depuis b8, le roi en a1 sera en échec\./);
+lang='zh';render();
 blank([0]);put(1,'b','r');render();act(1,49);assert(!log().includes('剑指'));
 blank([0,0]);put(1,'b','q');put(49,'w','p','terrifying');render();act(1,49);
 assert(!game.board[1]);assert.match(log(),/惊吓/);assert.match(log(),/逃出了棋盘/);

@@ -31,8 +31,8 @@
      "weight": 1
     },
     {
-     "first": "What rattles in the dark?",
-     "second": "My teeth, my lord. The rest of me is still.",
+     "first": "What’s rattling in the dark?",
+     "second": "My teeth. The rest of me is still.",
      "narration": "For a moment the whole field listens.",
      "weight": 1
     },
@@ -45,8 +45,8 @@
    ],
    "royal": [
     {
-     "first": "One step more. I would see who dares.",
-     "second": "…Keep your crown. I shall have it in the morning.",
+     "first": "One step more. Let’s see who dares.",
+     "second": "…Keep your crown. I shall come for it at dawn.",
      "narration": "The {first} bares his throat. His hand is steady. On {from}, the {second} lowers a trembling blade.",
      "weight": 1
     },
@@ -59,7 +59,7 @@
     {
      "first": "They tell me you have come for my head.",
      "second": "I came to bow my own.",
-     "narration": "The {first} tips back his crown. A sword once laid his brow open from temple to temple. The {second} bows low on {from}.",
+     "narration": "The {first} tips back his crown to reveal an old scar across his brow. On {from}, the {second} bows low.",
      "weight": 1
     }
    ],
@@ -168,7 +168,7 @@
     },
     {
      "first": "Last night we broke the same loaf.",
-     "second": "I left you the larger half. I knew.",
+     "second": "I left you the bigger piece. I knew.",
      "narration": "A few crumbs still cling to the lining of an old campaign coat.",
      "weight": 1
     },
@@ -188,7 +188,7 @@
     },
     {
      "first": "I taught you that stroke.",
-     "second": "I prayed you would never see how well.",
+     "second": "I prayed I would never have to use it against you.",
      "narration": "The {second} settles into the old, familiar guard.",
      "weight": 1
     },
@@ -334,7 +334,7 @@
    "advance": [
     {
      "first": "One step more and you are dead.",
-     "second": "Then mark the spot where I stood.",
+     "second": "Then remember where I stood.",
      "narration": "",
      "weight": 1
     },
@@ -693,14 +693,14 @@
   "es": {
    "royal": [
     {
-     "first": "Da un paso más. Quiero ver quién se atreve.",
-     "second": "…Conserva la corona hasta el alba.",
+     "first": "Da otro paso, si te atreves.",
+     "second": "…Conservad la corona. Volveré al alba.",
      "narration": "El rey ofrece el cuello sin temblar. En {from}, tiembla el acero.",
      "weight": 1
     },
     {
      "first": "¿Venías por mi cabeza?",
-     "second": "A inclinar la mía, majestad.",
+     "second": "Venía a inclinar la mía, majestad.",
      "narration": "La corona se ladea. Nadie se atreve a enderezarla.",
      "weight": 1
     }
@@ -709,12 +709,12 @@
     {
      "first": "¿Quién sigue?",
      "second": "Si la muerte me quiere, que venga en persona.",
-     "narration": "Un paso al frente. Se hace sitio entre las lanzas.",
+     "narration": "Al dar un paso al frente, se apartan las lanzas.",
      "weight": 1
     },
     {
      "first": "Dime tu nombre para la lápida.",
-     "second": "Deja sitio para el tuyo.",
+     "second": "Deja sitio para el tuyo también.",
      "narration": "",
      "weight": 1
     }
@@ -728,15 +728,15 @@
     },
     {
      "first": "¿Últimas palabras?",
-     "second": "Pregúntame cuando muera de viejo.",
+     "second": "Vuelve a preguntarme cuando esté para morir de viejo.",
      "narration": "",
      "weight": 1
     }
    ],
    "fear": [
     {
-     "first": "¿Quién gritó «a la carga»?",
-     "second": "Yo. Confiaba en tus piernas.",
+     "first": "¿Quién gritó «¡A la carga!»?",
+     "second": "Yo. Contaba con que corrieras tú.",
      "narration": "",
      "weight": 1
     },
@@ -764,7 +764,7 @@
    "panic": [
     {
      "first": "¿Adónde vas?",
-     "second": "¡Al otro lado del tablero!",
+     "second": "¡Fuera del tablero!",
      "narration": "",
      "weight": 1
     },
@@ -798,7 +798,7 @@
     },
     {
      "first": "¿Sin escolta?",
-     "second": "¿Acaso sobro?",
+     "second": "¿Con uno ya tienes de sobra?",
      "narration": "",
      "weight": 1
     }
@@ -812,7 +812,7 @@
     },
     {
      "first": "Te doy una hora más.",
-     "second": "Guárdala. Te queda poco día.",
+     "second": "Guárdatela. También a ti se te acaba el día.",
      "narration": "",
      "weight": 1
     }
@@ -820,7 +820,7 @@
    "execution": [
     {
      "first": "De rodillas.",
-     "second": "Cuando caiga, imagínatelo.",
+     "second": "Cuando caiga, podrás decir que obedecí.",
      "narration": "",
      "weight": 1
     },
@@ -834,13 +834,13 @@
    "failedPitch": [
     {
      "first": "He gastado mis mejores palabras.",
-     "second": "Pobre tesoro.",
+     "second": "Pues nos hemos quedado los dos más pobres.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "¿No vas a contestar?",
-     "second": "Esperaba un silencio.",
+     "second": "Esperaba a que te callaras.",
      "narration": "",
      "weight": 1
     }
@@ -849,12 +849,12 @@
     {
      "first": "¡Traición! ¿Cómo mirarás al rey a la cara?",
      "second": "Al menos veré el sol de mañana.",
-     "narration": "Una mano arranca del pecho la vieja insignia. La tela se desgarra primero.",
+     "narration": "Arranca la vieja insignia del peto. Un último hilo resiste un instante.",
      "weight": 1
     },
     {
      "first": "Anoche partimos el mismo pan.",
-     "second": "Te dejé la mitad más grande.",
+     "second": "Te dejé el trozo más grande.",
      "narration": "",
      "weight": 1
     }
@@ -882,7 +882,7 @@
     },
     {
      "first": "Yo te enseñé ese golpe.",
-     "second": "Recé para que nunca lo vieras.",
+     "second": "Recé para no tener que usarlo contra ti.",
      "narration": "",
      "weight": 1
     }
@@ -896,7 +896,7 @@
     },
     {
      "first": "¿Y tu juramento?",
-     "second": "Prometiste a mi madre que volvería.",
+     "second": "Prometisteis a mi madre que volvería a casa.",
      "narration": "",
      "weight": 1
     }
@@ -923,7 +923,7 @@
      "weight": 1
     },
     {
-     "first": "Toma nuestros colores.",
+     "first": "Ponte bajo nuestra bandera.",
      "second": "Llevo todo el día guardándoos este sitio.",
      "narration": "",
      "weight": 1
@@ -937,7 +937,7 @@
      "weight": 1
     },
     {
-     "first": "¡Espera a tu destino!",
+     "first": "¡Quieto! Afronta tu destino.",
      "second": "Que aprenda a correr.",
      "narration": "",
      "weight": 1
@@ -952,21 +952,21 @@
     },
     {
      "first": "¿Cuántas vidas tienes?",
-     "second": "Una. El cronista pierde la página.",
+     "second": "Una. El cronista siempre se pierde al contar.",
      "narration": "",
      "weight": 1
     }
    ],
    "rally": [
     {
-     "first": "Ve. Cubro tu espalda.",
+     "first": "Ve. Te cubro las espaldas.",
      "second": "Entonces llevo dos corazones.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "¿Oyes los tambores?",
-     "second": "Creía que era mi pecho.",
+     "second": "Creí que eran los latidos de mi corazón.",
      "narration": "",
      "weight": 1
     }
@@ -989,15 +989,15 @@
   "fr": {
    "royal": [
     {
-     "first": "Encore un pas. Qui ose ?",
-     "second": "…Gardez la couronne jusqu’à l’aube.",
-     "narration": "Le roi tend la gorge. Sa main est ferme. En {from}, une lame tremble.",
+     "first": "Encore un pas. Qui osera ?",
+     "second": "… Gardez donc votre couronne. Je reviendrai à l’aube.",
+     "narration": "Le roi offre sa gorge sans ciller. En {from}, la lame qui le menace se met à trembler.",
      "weight": 1
     },
     {
-     "first": "Tu venais prendre ma tête ?",
-     "second": "Incliner la mienne, sire.",
-     "narration": "La couronne penche. Personne n’ose y porter la main.",
+     "first": "Tu venais me trancher la tête ?",
+     "second": "Je venais incliner la mienne, sire.",
+     "narration": "La couronne du roi penche. Nul n’ose la redresser.",
      "weight": 1
     }
    ],
@@ -1005,12 +1005,12 @@
     {
      "first": "À qui le tour ?",
      "second": "Que la Mort vienne en personne !",
-     "narration": "Un pas en avant. Les lances s’écartent.",
+     "narration": "Un pas en avant, et les lances s’écartent.",
      "weight": 1
     },
     {
-     "first": "Un nom pour la pierre ?",
-     "second": "Garde une place pour le tien.",
+     "first": "Quel nom dois-je graver sur la pierre ?",
+     "second": "Fais donc de la place pour le tien.",
      "narration": "",
      "weight": 1
     }
@@ -1024,49 +1024,49 @@
     },
     {
      "first": "Un dernier mot ?",
-     "second": "Reviens au soir de mes vieux jours.",
+     "second": "Reviens me le demander quand je mourrai de vieillesse.",
      "narration": "",
      "weight": 1
     }
    ],
    "fear": [
     {
-     "first": "Qui a sonné la charge ?",
-     "second": "Moi. Je comptais sur tes jambes.",
+     "first": "Qui a crié « À la charge ! » ?",
+     "second": "Moi. Pour courir, je comptais sur toi.",
      "narration": "",
      "weight": 1
     },
     {
-     "first": "Pourquoi t’arrêter ?",
-     "second": "D’ici, on voit le fond.",
+     "first": "Pourquoi t’arrêtes-tu ?",
+     "second": "D’ici, je vois le fond du ravin.",
      "narration": "",
      "weight": 1
     }
    ],
    "terror": [
     {
-     "first": "Regarde-moi de près.",
-     "second": "Par pitié, baisse ta visière.",
+     "first": "Regarde-moi bien.",
+     "second": "Par pitié, rabats ta visière.",
      "narration": "",
      "weight": 1
     },
     {
-     "first": "Qu’est-ce qui claque ?",
-     "second": "Mes dents. Le reste est de glace.",
+     "first": "Qu’est-ce qui claque comme ça ?",
+     "second": "Mes dents. Le reste ne bouge plus.",
      "narration": "",
      "weight": 1
     }
    ],
    "panic": [
     {
-     "first": "Où cours-tu ?",
+     "first": "Où cours-tu comme ça ?",
      "second": "Au-delà de l’échiquier !",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Le monde finit là !",
-     "second": "Merci du chemin !",
+     "second": "Merci pour le renseignement !",
      "narration": "",
      "weight": 1
     }
@@ -1074,7 +1074,7 @@
    "unafraid": [
     {
      "first": "Regarde-moi dans les yeux.",
-     "second": "Tu as cillé.",
+     "second": "C’est fait. C’est toi qui as cillé.",
      "narration": "",
      "weight": 1
     },
@@ -1087,14 +1087,14 @@
    ],
    "advance": [
     {
-     "first": "Un pas de plus et tu meurs !",
-     "second": "Souviens-toi donc de cette place.",
+     "first": "Un pas de plus et tu meurs.",
+     "second": "Alors retiens bien l’endroit.",
      "narration": "",
      "weight": 1
     },
     {
-     "first": "Sans escorte ?",
-     "second": "Je suis déjà de trop ?",
+     "first": "Tu viens sans escorte ?",
+     "second": "À moi seul, je te fais déjà peur ?",
      "narration": "",
      "weight": 1
     }
@@ -1102,13 +1102,13 @@
    "lastStand": [
     {
      "first": "La retraite est coupée.",
-     "second": "Je ne regardais pas derrière moi.",
+     "second": "Je ne comptais pas faire demi-tour.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Je t’offre une heure.",
-     "second": "Garde-la. Ton jour décline.",
+     "second": "Garde-la. Ton jour aussi touche à sa fin.",
      "narration": "",
      "weight": 1
     }
@@ -1116,13 +1116,13 @@
    "execution": [
     {
      "first": "À genoux.",
-     "second": "Quand je tomberai, tu pourras le croire.",
+     "second": "Quand je tomberai, tu pourras toujours dire que j’ai obéi.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Je ne laisse aucun témoin.",
-     "second": "Qui donc chante tes exploits ?",
+     "second": "Qui chantera tes exploits, alors ?",
      "narration": "",
      "weight": 1
     }
@@ -1130,41 +1130,41 @@
    "failedPitch": [
     {
      "first": "J’ai épuisé mes plus beaux mots.",
-     "second": "Nous voilà pauvres tous les deux.",
+     "second": "Tu es à court de mots. Moi, je suis à court de patience.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Pas de réponse ?",
-     "second": "J’attendais le silence.",
+     "second": "J’attendais que tu te taises.",
      "narration": "",
      "weight": 1
     }
    ],
    "betrayal": [
     {
-     "first": "Comment regarderas-tu ton roi en face ?",
-     "second": "Je verrai au moins le soleil se lever.",
-     "narration": "On arrache du plastron le vieil écusson. Le fil résiste un instant.",
+     "first": "Comment oseras-tu regarder ton roi en face ?",
+     "second": "Au moins, je verrai le soleil se lever.",
+     "narration": "Sur la cuirasse, le vieil écusson ne tient plus qu’à un fil. Puis le fil cède.",
      "weight": 1
     },
     {
-     "first": "Hier nous partagions le pain.",
-     "second": "Je t’avais laissé la plus grosse part.",
+     "first": "Hier encore, nous partagions le même pain.",
+     "second": "Je t’avais laissé le plus gros morceau.",
      "narration": "",
      "weight": 1
     }
    ],
    "again": [
     {
-     "first": "Hier déjà tu jurais cela !",
+     "first": "Hier, tu faisais le même serment !",
      "second": "Hier aussi, je le pensais.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Sous quelle bannière demain ?",
-     "second": "D’où viendra le vent ?",
+     "second": "Dis-moi d’abord d’où soufflera le vent.",
      "narration": "",
      "weight": 1
     }
@@ -1172,13 +1172,13 @@
    "reunion": [
     {
      "first": "Tu me reconnais ?",
-     "second": "Ton épaule se lève avant le coup. La voilà.",
+     "second": "Tu lèves toujours l’épaule avant de frapper. Comme à l’instant.",
      "narration": "",
      "weight": 1
     },
     {
-     "first": "Ce coup, c’est moi qui te l’ai appris.",
-     "second": "Je priais pour que tu ne le voies jamais.",
+     "first": "C’est moi qui t’ai appris cette botte.",
+     "second": "J’espérais ne jamais avoir à m’en servir contre toi.",
      "narration": "",
      "weight": 1
     }
@@ -1186,27 +1186,27 @@
    "desertion": [
     {
      "first": "Ne t’ai-je pas tout donné ?",
-     "second": "Tout sauf le temps d’en jouir.",
+     "second": "Tout, sauf les années pour en profiter, sire.",
      "narration": "",
      "weight": 1
     },
     {
-     "first": "Et ta parole ?",
-     "second": "Vous aviez promis mon retour à ma mère.",
+     "first": "Et le serment que tu m’as prêté ?",
+     "second": "Vous aviez promis à ma mère que je rentrerais.",
      "narration": "",
      "weight": 1
     }
    ],
    "kingChanges": [
     {
-     "first": "Sire, on meurt encore pour vous !",
-     "second": "Que mon nom soit votre dernier sacrifice.",
+     "first": "Sire, les nôtres meurent encore pour vous !",
+     "second": "Alors renoncez à mon nom en dernier.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Qui devons-nous servir ?",
-     "second": "Je viens de le demander au vainqueur.",
+     "second": "Je viens de poser la même question au vainqueur.",
      "narration": "",
      "weight": 1
     }
@@ -1214,13 +1214,13 @@
    "alone": [
     {
      "first": "Que demandes-tu ?",
-     "second": "Un peu de terre à cultiver avant d’y dormir.",
+     "second": "Un peu de terre à cultiver avant qu’elle ne me recouvre.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Prends nos couleurs.",
-     "second": "Voilà un jour que je vous garde la place.",
+     "second": "Je vous tiens cette place depuis l’aube.",
      "narration": "",
      "weight": 1
     }
@@ -1228,12 +1228,12 @@
    "swift": [
     {
      "first": "Je te tiens enfin !",
-     "second": "Ferme la main. Que reste-t-il ?",
+     "second": "Serre le poing. Que te reste-t-il ?",
      "narration": "Une feuille morte met une éternité à toucher terre.",
      "weight": 1
     },
     {
-     "first": "Attends ton destin !",
+     "first": "Ne bouge pas. Ton destin t’attend.",
      "second": "Qu’il apprenne à courir.",
      "narration": "",
      "weight": 1
@@ -1242,41 +1242,41 @@
    "prophet": [
     {
      "first": "Je t’ai vu mourir !",
-     "second": "Moi aussi. Bien avant toi.",
-     "narration": "Un peu de terre tombe d’une manche.",
+     "second": "J’avais vu ma mort bien avant toi.",
+     "narration": "Un peu de terre du tombeau s’échappe d’une manche.",
      "weight": 1
     },
     {
      "first": "Combien de vies as-tu ?",
-     "second": "Une. Le scribe perd la page.",
+     "second": "Une seule. Le scribe se trompe de ligne.",
      "narration": "",
      "weight": 1
     }
    ],
    "rally": [
     {
-     "first": "Va. Je couvre tes arrières.",
-     "second": "Je porte donc deux cœurs.",
+     "first": "Va. Je protège tes arrières.",
+     "second": "J’aurai donc deux cœurs pour aller au combat.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Entends-tu les tambours ?",
-     "second": "Je croyais que c’était mon cœur.",
+     "second": "Je les prenais pour les battements de mon cœur.",
      "narration": "",
      "weight": 1
     }
    ],
    "promotion": [
     {
-     "first": "Que désires-tu ?",
-     "second": "Me retourner pour voir le chemin.",
+     "first": "Quelle récompense veux-tu ?",
+     "second": "La permission de me retourner un instant sur le chemin parcouru.",
      "narration": "",
      "weight": 1
     },
     {
-     "first": "Plus besoin de t’agenouiller.",
-     "second": "Alors laissez-moi souffler, sire.",
+     "first": "Tu n’auras plus à t’agenouiller.",
+     "second": "Alors, laissez-moi m’asseoir un instant, sire.",
      "narration": "",
      "weight": 1
     }
@@ -1285,8 +1285,8 @@
   "de": {
    "royal": [
     {
-     "first": "Noch einen Schritt. Wenn du es wagst.",
-     "second": "…Bis morgen darfst du die Krone behalten.",
+     "first": "Noch einen Schritt, wenn du es wagst.",
+     "second": "…Behaltet die Krone. Im Morgengrauen komme ich wieder.",
      "narration": "Der König entblößt die Kehle. Seine Hand ist ruhig. Auf {from} zittert eine Klinge.",
      "weight": 1
     },
@@ -1327,8 +1327,8 @@
    ],
    "fear": [
     {
-     "first": "Wer rief zum Sturm?",
-     "second": "Ich. Laufen sollten die anderen.",
+     "first": "Wer rief zum Angriff?",
+     "second": "Ich. Ich hatte gehofft, du würdest loslaufen.",
      "narration": "",
      "weight": 1
     },
@@ -1362,7 +1362,7 @@
     },
     {
      "first": "Dort endet die Welt!",
-     "second": "Danke für den Wegweiser!",
+     "second": "Danke für den Hinweis!",
      "narration": "",
      "weight": 1
     }
@@ -1390,7 +1390,7 @@
     },
     {
      "first": "Ganz allein?",
-     "second": "Bin ich schon zu viel?",
+     "second": "Bin ich dir schon einer zu viel?",
      "narration": "",
      "weight": 1
     }
@@ -1412,7 +1412,7 @@
    "execution": [
     {
      "first": "Auf die Knie.",
-     "second": "Wenn ich falle, mag es so aussehen.",
+     "second": "Wenn ich falle, kannst du behaupten, ich hätte gehorcht.",
      "narration": "",
      "weight": 1
     },
@@ -1441,12 +1441,12 @@
     {
      "first": "Wie willst du deinem König ins Gesicht sehen?",
      "second": "Ich sehe wenigstens noch das Morgenrot.",
-     "narration": "Das alte Wappen löst sich von der Brust. Ein letzter Faden hält noch stand.",
+     "narration": "Das alte Abzeichen wird von der Brust gerissen. Ein letzter Faden hält noch einen Augenblick.",
      "weight": 1
     },
     {
      "first": "Gestern teilten wir ein Brot.",
-     "second": "Dir ließ ich das größere Stück.",
+     "second": "Das größere Stück hab ich dir gelassen.",
      "narration": "",
      "weight": 1
     }
@@ -1473,8 +1473,8 @@
      "weight": 1
     },
     {
-     "first": "Den Hieb habe ich dich gelehrt.",
-     "second": "Ich betete, du würdest ihn nie sehen.",
+     "first": "Den Hieb hab ich dir beigebracht.",
+     "second": "Ich habe gehofft, ihn nie gegen dich einsetzen zu müssen.",
      "narration": "",
      "weight": 1
     }
@@ -1488,7 +1488,7 @@
     },
     {
      "first": "Und dein Eid?",
-     "second": "Ihr verspracht meiner Mutter, ich käme heim.",
+     "second": "Ihr habt meiner Mutter versprochen, dass ich heimkehre.",
      "narration": "",
      "weight": 1
     }
@@ -1496,13 +1496,13 @@
    "kingChanges": [
     {
      "first": "Herr, wir sterben noch für Euch!",
-     "second": "Dann opfert zuletzt meinen Namen.",
+     "second": "Dann gebt meinen Namen als Letztes preis.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Wem dienen wir nun?",
-     "second": "Das habe ich den Sieger auch gefragt.",
+     "second": "Genau das habe ich eben den Sieger gefragt.",
      "narration": "",
      "weight": 1
     }
@@ -1515,7 +1515,7 @@
      "weight": 1
     },
     {
-     "first": "Nimm unsere Farben.",
+     "first": "Kämpfe unter unserem Banner.",
      "second": "Ich halte euch den Platz seit Tagesanbruch frei.",
      "narration": "",
      "weight": 1
@@ -1558,7 +1558,7 @@
     },
     {
      "first": "Hörst du die Trommeln?",
-     "second": "Ich hielt sie für mein Herz.",
+     "second": "Ich dachte, das wäre mein Herzschlag.",
      "narration": "",
      "weight": 1
     }
@@ -1581,8 +1581,8 @@
   "ru": {
    "royal": [
     {
-     "first": "Ещё шаг. Кто посмеет?",
-     "second": "…До рассвета корона твоя.",
+     "first": "Ещё шаг, если посмеешь.",
+     "second": "…Оставьте себе корону. Я вернусь на рассвете.",
      "narration": "Король обнажает горло. Рука его тверда. На {from} дрожит клинок.",
      "weight": 1
     },
@@ -1609,22 +1609,22 @@
    ],
    "mercy": [
     {
-     "first": "Пора умирать. Готовность есть?",
+     "first": "Смерть близко. Ты готов?",
      "second": "Ни сегодня, ни через сто зим.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Последнее слово?",
-     "second": "Спроси на моём столетии.",
+     "second": "Спроси, когда я буду умирать от старости.",
      "narration": "",
      "weight": 1
     }
    ],
    "fear": [
     {
-     "first": "Кто кричал «вперёд»?",
-     "second": "Я. Надежда была на чужие ноги.",
+     "first": "Кто крикнул «В атаку!»?",
+     "second": "Я. Думал, побежишь ты.",
      "narration": "",
      "weight": 1
     },
@@ -1686,7 +1686,7 @@
     },
     {
      "first": "Без свиты?",
-     "second": "А меня уже слишком много?",
+     "second": "А меня одного мало?",
      "narration": "",
      "weight": 1
     }
@@ -1708,7 +1708,7 @@
    "execution": [
     {
      "first": "На колени.",
-     "second": "Когда упаду, считай, что преклонил их.",
+     "second": "Когда упаду, можешь сказать, что я подчинился.",
      "narration": "",
      "weight": 1
     },
@@ -1737,12 +1737,12 @@
     {
      "first": "Как ты взглянешь в глаза королю?",
      "second": "Зато увижу завтрашний рассвет.",
-     "narration": "С груди срывают старый герб. Ещё миг держится последняя нить.",
+     "narration": "С груди срывают старую нашивку. Последняя нитка держится ещё миг.",
      "weight": 1
     },
     {
      "first": "Вчера мы делили хлеб!",
-     "second": "Больший кусок достался тебе. Теперь знаешь почему.",
+     "second": "Я оставил тебе кусок побольше. Теперь знаешь почему.",
      "narration": "",
      "weight": 1
     }
@@ -1769,8 +1769,8 @@
      "weight": 1
     },
     {
-     "first": "Этот удар — мой урок.",
-     "second": "Как же я надеялся, что ты его не увидишь.",
+     "first": "Этому удару я тебя научил.",
+     "second": "Я надеялся, что не придётся применять его против тебя.",
      "narration": "",
      "weight": 1
     }
@@ -1778,13 +1778,13 @@
    "desertion": [
     {
      "first": "Разве я не дал тебе всего?",
-     "second": "Всего, кроме времени этим пожить.",
+     "second": "Всего, кроме лет, чтобы этим насладиться.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "А твоя клятва?",
-     "second": "Вы обещали матери вернуть меня домой.",
+     "second": "Вы обещали моей матери, что я вернусь домой.",
      "narration": "",
      "weight": 1
     }
@@ -1792,7 +1792,7 @@
    "kingChanges": [
     {
      "first": "Государь, мы ещё умираем за вас!",
-     "second": "Пусть моё имя станет последней жертвой.",
+     "second": "Тогда от моего имени отрекитесь в последнюю очередь.",
      "narration": "",
      "weight": 1
     },
@@ -1811,7 +1811,7 @@
      "weight": 1
     },
     {
-     "first": "Вот твои новые цвета.",
+     "first": "Вставай под наше знамя.",
      "second": "С рассвета берегу для вас это место.",
      "narration": "",
      "weight": 1
@@ -1854,7 +1854,7 @@
     },
     {
      "first": "Слышишь барабан?",
-     "second": "А я думал, это сердце.",
+     "second": "Я думал, это сердце стучит.",
      "narration": "",
      "weight": 1
     }
@@ -1877,14 +1877,14 @@
   "ja": {
    "royal": [
     {
-     "first": "もう一歩、出てみよ。",
-     "second": "……その首、夜明けまで預けておく。",
+     "first": "もう一歩、踏み出してみよ。",
+     "second": "……王冠はお預けします。夜明けにまた参ります。",
      "narration": "王は喉元をさらした。震えているのは、{from} の刃のほうだ。",
      "weight": 1
     },
     {
      "first": "余の首を取りに来たか。",
-     "second": "いえ、我が首を垂れに。",
+     "second": "いえ、頭を垂れに参りました。",
      "narration": "王冠が傾いた。直そうと手を伸ばす者はいない。",
      "weight": 1
     }
@@ -1898,7 +1898,7 @@
     },
     {
      "first": "墓に刻む名を言え。",
-     "second": "お前の名も入るようにな。",
+     "second": "お前の名を刻む場所も空けておけ。",
      "narration": "",
      "weight": 1
     }
@@ -1912,7 +1912,7 @@
     },
     {
      "first": "言い残すことは？",
-     "second": "老衰の折にでも。",
+     "second": "老衰で死ぬときにでも聞いてくれ。",
      "narration": "",
      "weight": 1
     }
@@ -1934,13 +1934,13 @@
    "terror": [
     {
      "first": "よく顔を見ろ。",
-     "second": "頼む。その面を戻してくれ。",
+     "second": "頼む。兜の面頬を下ろしてくれ。",
      "narration": "",
      "weight": 1
     },
     {
      "first": "何の音だ？",
-     "second": "歯の鳴る音だ。ほかは動かぬ。",
+     "second": "歯が鳴ってる。体はぴくりとも動かない。",
      "narration": "",
      "weight": 1
     }
@@ -1954,7 +1954,7 @@
     },
     {
      "first": "そこは世界の果てだぞ！",
-     "second": "道案内、感謝する！",
+     "second": "教えてくれてかたじけない！",
      "narration": "",
      "weight": 1
     }
@@ -1982,7 +1982,7 @@
     },
     {
      "first": "たった一人で？",
-     "second": "一人では多すぎたか？",
+     "second": "私一人で手に余るか？",
      "narration": "",
      "weight": 1
     }
@@ -2004,7 +2004,7 @@
    "execution": [
     {
      "first": "ひざまずけ。",
-     "second": "倒れた時にそう見えるといいな。",
+     "second": "倒れたら、従ったことにしてくれ。",
      "narration": "",
      "weight": 1
     },
@@ -2031,14 +2031,14 @@
    ],
    "betrayal": [
     {
-     "first": "どの面下げて王に会う！",
-     "second": "少なくとも明日の朝日には会える。",
+     "first": "どの面下げて王に会うつもりだ！",
+     "second": "少なくとも明日の朝日は拝める。",
      "narration": "胸の古い紋章をむしり取る。糸が一本だけ、なおも逆らった。",
      "weight": 1
     },
     {
      "first": "昨夜は同じパンを分けた仲だぞ。",
-     "second": "大きな方はお前に残したよ。",
+     "second": "大きい方はお前に残しておいたよ。",
      "narration": "",
      "weight": 1
     }
@@ -2066,7 +2066,7 @@
     },
     {
      "first": "その技は私が教えた。",
-     "second": "見せる日が来ぬよう祈っていた。",
+     "second": "お前に向けて使う日が来ないよう祈っていた。",
      "narration": "",
      "weight": 1
     }
@@ -2074,13 +2074,13 @@
    "desertion": [
     {
      "first": "余は何でも与えたではないか。",
-     "second": "それを楽しむ寿命だけは、まだ。",
+     "second": "それを楽しむだけの歳月は、いただいておりません。",
      "narration": "",
      "weight": 1
     },
     {
      "first": "誓いを忘れたか。",
-     "second": "母に私を帰すと約束なさったのは陛下です。",
+     "second": "私が無事に帰ると母に約束なさったのは、陛下です。",
      "narration": "",
      "weight": 1
     }
@@ -2121,8 +2121,8 @@
      "weight": 1
     },
     {
-     "first": "運命を待て！",
-     "second": "走り方を覚えさせろ。",
+     "first": "逃げるな。運命を受け入れろ！",
+     "second": "運命に走り方を教えておけ。",
      "narration": "",
      "weight": 1
     }
@@ -2136,7 +2136,7 @@
     },
     {
      "first": "命がいくつある？",
-     "second": "一つ。書記が何度も行を間違える。",
+     "second": "一つだ。記録係が何度も行を読み違える。",
      "narration": "",
      "weight": 1
     }
@@ -2174,13 +2174,13 @@
    "royal": [
     {
      "first": "한 발짝만 더 와 보아라.",
-     "second": "…동이 틀 때까진 왕관을 맡겨 두지.",
+     "second": "…왕관은 맡겨 두겠습니다. 동이 트면 다시 오지요.",
      "narration": "왕이 목을 드러냈다. 떨고 있는 것은 {from} 쪽의 칼날이었다.",
      "weight": 1
     },
     {
      "first": "내 목을 가지러 왔느냐?",
-     "second": "제 고개를 숙이러 왔습니다.",
+     "second": "고개를 숙이러 왔습니다, 폐하.",
      "narration": "왕관이 비뚤어졌다. 감히 바로잡을 자가 없다.",
      "weight": 1
     }
@@ -2230,13 +2230,13 @@
    "terror": [
     {
      "first": "내 얼굴을 똑똑히 봐라.",
-     "second": "제발 가면부터 다시 써 줘.",
+     "second": "제발 투구의 면갑부터 내려 줘.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "무슨 소리지?",
-     "second": "이 부딪히는 소리야. 온몸이 얼었어.",
+     "second": "이가 부딪치는 소리야. 몸은 꼼짝도 못 해.",
      "narration": "",
      "weight": 1
     }
@@ -2292,7 +2292,7 @@
     },
     {
      "first": "한 시간을 더 주지.",
-     "second": "가져 둬. 네 해도 저물고 있어.",
+     "second": "네가 써. 네 하루도 곧 저무니까.",
      "narration": "",
      "weight": 1
     }
@@ -2300,7 +2300,7 @@
    "execution": [
     {
      "first": "무릎 꿇어라.",
-     "second": "쓰러지면 그렇게 보여 줄 수도 있겠군.",
+     "second": "내가 쓰러지면 무릎을 꿇었다고 해 둬.",
      "narration": "",
      "weight": 1
     },
@@ -2329,12 +2329,12 @@
     {
      "first": "무슨 낯으로 왕을 뵐 셈이냐?",
      "second": "적어도 내일 해는 보겠지.",
-     "narration": "가슴에서 옛 문장을 뜯어 낸다. 실 한 올이 끝까지 버틴다.",
+     "narration": "가슴의 낡은 표장을 뜯어 낸다. 마지막 실 한 올이 잠시 버틴다.",
      "weight": 1
     },
     {
-     "first": "어젯밤 한 빵을 나눴잖아.",
-     "second": "그래서 큰 쪽을 네게 줬지.",
+     "first": "어젯밤 같은 빵을 나눠 먹었잖아.",
+     "second": "그래서 더 큰 조각을 네게 남겼지.",
      "narration": "",
      "weight": 1
     }
@@ -2362,7 +2362,7 @@
     },
     {
      "first": "그 기술은 내가 가르쳤지.",
-     "second": "보여 줄 날이 오지 않길 빌었어.",
+     "second": "너한테 그 기술을 쓸 날이 오지 않길 빌었어.",
      "narration": "",
      "weight": 1
     }
@@ -2376,7 +2376,7 @@
     },
     {
      "first": "맹세를 잊었느냐?",
-     "second": "저를 돌려보내겠다 어머니께 약속하셨지요.",
+     "second": "제가 무사히 돌아올 거라고 어머니께 약속하셨지요.",
      "narration": "",
      "weight": 1
     }
@@ -2417,8 +2417,8 @@
      "weight": 1
     },
     {
-     "first": "운명을 기다려라!",
-     "second": "달리는 법부터 가르쳐라.",
+     "first": "도망치지 말고 네 운명을 받아들여라!",
+     "second": "운명더러 달리는 법부터 배우라고 해.",
      "narration": "",
      "weight": 1
     }
@@ -2469,9 +2469,9 @@
   "hi": {
    "royal": [
     {
-     "first": "एक डग और बढ़ाकर तो देखो।",
-     "second": "…आज ताज तुम्हारे पास ही रहे।",
-     "narration": "राजा ने गर्दन आगे कर दी। {from} पर बस तलवार काँपी।",
+     "first": "एक कदम और बढ़ाकर तो देखो।",
+     "second": "…ताज अपने पास रखिए। भोर में फिर आऊँगा।",
+     "narration": "राजा ने गर्दन आगे कर दी। {from} पर सिर्फ़ तलवार काँपी।",
      "weight": 1
     },
     {
@@ -2504,15 +2504,15 @@
     },
     {
      "first": "आखिरी इच्छा?",
-     "second": "यह सवाल मेरे पोते से पूछना।",
+     "second": "जब बुढ़ापे में मरने लगूँ, तब पूछना।",
      "narration": "",
      "weight": 1
     }
    ],
    "fear": [
     {
-     "first": "किसने कहा था आगे बढ़ो?",
-     "second": "मैंने। तुम्हारे भरोसे।",
+     "first": "धावा बोलने को किसने कहा?",
+     "second": "मैंने। सोचा था दौड़ोगे तुम।",
      "narration": "",
      "weight": 1
     },
@@ -2596,7 +2596,7 @@
    "execution": [
     {
      "first": "घुटने टेको।",
-     "second": "गिरूँ तो समझ लेना टेक दिए।",
+     "second": "जब गिरूँ, तब मान लेना कि घुटने टेक दिए।",
      "narration": "",
      "weight": 1
     },
@@ -2625,7 +2625,7 @@
     {
      "first": "अब राजा को क्या मुँह दिखाओगे?",
      "second": "कम से कम कल का सूरज तो देखूँगा।",
-     "narration": "सीने से पुराना निशान खींचा। एक धागा आखिरी दम तक अड़ा रहा।",
+     "narration": "सीने से पुराना तमगा उखड़ा। बस एक धागा पल भर और टिका रहा।",
      "weight": 1
     },
     {
@@ -2658,7 +2658,7 @@
     },
     {
      "first": "यह दाँव मैंने सिखाया था।",
-     "second": "काश आज तुम्हें दिखाना न पड़ता।",
+     "second": "दुआ की थी कि कभी तुम्हीं पर इसे आज़माना न पड़े।",
      "narration": "",
      "weight": 1
     }
@@ -2672,7 +2672,7 @@
     },
     {
      "first": "और वचन का क्या हुआ?",
-     "second": "माँ को भी एक वचन दिया था।",
+     "second": "माँ से भी वादा किया था कि घर लौटूँगा।",
      "narration": "",
      "weight": 1
     }
@@ -2680,7 +2680,7 @@
    "kingChanges": [
     {
      "first": "हम तो अब भी आपके लिए लड़ रहे हैं!",
-     "second": "मेरा नाम लेकर और मत मरो।",
+     "second": "अब मेरे नाम पर और जानें मत दो।",
      "narration": "",
      "weight": 1
     },
@@ -2699,8 +2699,8 @@
      "weight": 1
     },
     {
-     "first": "यह लो हमारा निशान।",
-     "second": "इसके लिए जगह खाली रखी थी।",
+     "first": "अब इस झंडे के नीचे लड़ो।",
+     "second": "सुबह से इसी के लिए जगह बचा रखी थी।",
      "narration": "",
      "weight": 1
     }
@@ -2728,7 +2728,7 @@
     },
     {
      "first": "कितनी जानें हैं तुम्हारी?",
-     "second": "एक। हिसाब मुंशी का गलत है।",
+     "second": "एक। मुंशी ने गिनती में गड़बड़ की है।",
      "narration": "",
      "weight": 1
     }
@@ -2765,22 +2765,22 @@
   "tl": {
    "royal": [
     {
-     "first": "Isa pang hakbang. Subukan mo.",
-     "second": "…Sa iyo muna ang korona.",
-     "narration": "Inilantad ng hari ang leeg. Sa {from}, ang patalim lang ang nanginig.",
+     "first": "Humakbang ka pa, kung nangangahas ka.",
+     "second": "…Sa inyo muna ang korona. Babalik ako sa madaling-araw.",
+     "narration": "Inilantad ng hari ang leeg niya. Sa {from}, ang patalim lang ang nanginig.",
      "weight": 1
     },
     {
      "first": "Ulo ko ang pakay mo?",
-     "second": "Ang mailigtas ang akin, mahal na hari.",
+     "second": "Ang iligtas na lang ang sarili kong ulo, mahal na hari.",
      "narration": "Tumagilid ang korona. Walang nangahas na ituwid iyon.",
      "weight": 1
     }
    ],
    "defiance": [
     {
-     "first": "Sino pa?",
-     "second": "Kung ibig ako ng kamatayan, siya ang pumarito.",
+     "first": "Sino ang susunod?",
+     "second": "Kung ako ang nais kunin ng kamatayan, siya mismo ang pumarito.",
      "narration": "Isang hakbang pasulong. Nahawi ang mga sibat.",
      "weight": 1
     },
@@ -2807,14 +2807,14 @@
    ],
    "fear": [
     {
-     "first": "Sino ang sumigaw ng sugod?",
+     "first": "Sino ang sumigaw ng “Sugod!”?",
      "second": "Ako. Akala ko tatakbo ka.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Bakit ka huminto?",
-     "second": "Kita ko na ang ilalim ng bangin.",
+     "second": "Tanaw ko na ang ilalim ng bangin.",
      "narration": "",
      "weight": 1
     }
@@ -2822,7 +2822,7 @@
    "terror": [
     {
      "first": "Tumingin ka sa akin.",
-     "second": "Maawa ka. Ibaba mo ang salakot.",
+     "second": "Maawa ka. Ibaba mo ang panangga sa mukha.",
      "narration": "",
      "weight": 1
     },
@@ -2835,8 +2835,8 @@
    ],
    "panic": [
     {
-     "first": "Saan ka pupunta?",
-     "second": "Sa labas ng tabla!",
+     "first": "Saan ka tatakas?",
+     "second": "Sa labas ng pisara!",
      "narration": "",
      "weight": 1
     },
@@ -2850,13 +2850,13 @@
    "unafraid": [
     {
      "first": "Tingnan mo ako sa mata.",
-     "second": "Tinitigan na kita. Ikaw ang pumikit.",
+     "second": "Tumingin na ako. Ikaw ang unang kumurap.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Di ka takot sa kamatayan?",
-     "second": "Pumila siya.",
+     "second": "Maghintay siya ng pagkakataon niya.",
      "narration": "",
      "weight": 1
     }
@@ -2877,14 +2877,14 @@
    ],
    "lastStand": [
     {
-     "first": "Wala ka nang uurungan.",
+     "first": "Putol na ang daan pabalik.",
      "second": "Hindi naman ako pauwi.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Isang oras pa ang ibibigay ko.",
-     "second": "Itabi mo. Maikli na ang araw mo.",
+     "second": "Itabi mo. Malapit na ring lumubog ang araw mo.",
      "narration": "",
      "weight": 1
     }
@@ -2920,27 +2920,27 @@
    "betrayal": [
     {
      "first": "Paano mo ngayon haharapin ang hari?",
-     "second": "Kahit paano haharapin ko pa ang bukas.",
+     "second": "Kahit paano, aabutan ko pa ang pagsikat ng araw bukas.",
      "narration": "Hinablot ang lumang sagisag sa dibdib. Isang hibla pa ang kumapit.",
      "weight": 1
     },
     {
      "first": "Kagabi naghati tayo sa tinapay.",
-     "second": "Sa iyo ang mas malaking hati.",
+     "second": "Iniwan ko sa iyo ang mas malaking piraso.",
      "narration": "",
      "weight": 1
     }
    ],
    "again": [
     {
-     "first": "Iyan din ang sumpa mo kahapon!",
+     "first": "Iyan din ang ipinangako mo kahapon!",
      "second": "Tapat din ako kahapon.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Kanino ka ba?",
-     "second": "Saan ba ihip ng hangin?",
+     "second": "Saan ba galing ang hangin?",
      "narration": "",
      "weight": 1
     }
@@ -2954,7 +2954,7 @@
     },
     {
      "first": "Ako ang nagturo sa iyo niyan.",
-     "second": "Sana di mo na nakita.",
+     "second": "Sana hindi ko na kinailangang gamitin iyan laban sa iyo.",
      "narration": "",
      "weight": 1
     }
@@ -2976,7 +2976,7 @@
    "kingChanges": [
     {
      "first": "Para sa inyo pa rin kami namamatay!",
-     "second": "Tama na. Iuwi ninyo ang buhay ninyo.",
+     "second": "Tama na. Umuwi kayong buhay.",
      "narration": "",
      "weight": 1
     },
@@ -2990,7 +2990,7 @@
    "alone": [
     {
      "first": "Ano ang hiling mo?",
-     "second": "Lupang matataniman bago ako ilibing.",
+     "second": "Lupang mabubungkal ko bago ako mahimlay roon.",
      "narration": "",
      "weight": 1
     },
@@ -3005,12 +3005,12 @@
     {
      "first": "Huli ka!",
      "second": "Ibuka mo ang palad mo.",
-     "narration": "Isang dahong tuyo ang inabot ng walang hanggan bago sumayad sa lupa.",
+     "narration": "Tila walang katapusan ang pagbagsak ng isang tuyong dahon.",
      "weight": 1
     },
     {
-     "first": "Hintayin mo ang tadhana!",
-     "second": "Matuto siyang tumakbo.",
+     "first": "Huminto ka at harapin mo ang tadhana mo!",
+     "second": "Matuto muna siyang tumakbo.",
      "narration": "",
      "weight": 1
     }
@@ -3018,12 +3018,12 @@
    "prophet": [
     {
      "first": "Inilibing kita!",
-     "second": "Mababaw ang hukay mo.",
+     "second": "Mababaw ang hukay na pinaglibingan mo sa akin.",
      "narration": "May nalaglag na lupa mula sa manggas.",
      "weight": 1
     },
     {
-     "first": "Ilan ang buhay mo?",
+     "first": "Ilang buhay ba ang mayroon ka?",
      "second": "Isa. Mali ang tala.",
      "narration": "",
      "weight": 1
@@ -3038,7 +3038,7 @@
     },
     {
      "first": "Narinig mo ang tambol?",
-     "second": "Akala ko dibdib ko iyon.",
+     "second": "Akala ko tibok ng puso ko iyon.",
      "narration": "",
      "weight": 1
     }
@@ -3062,7 +3062,7 @@
    "royal": [
     {
      "first": "اخطُ خطوة أخرى إن جرؤت.",
-     "second": "…احتفظ بتاجك حتى الفجر.",
+     "second": "…احتفظ بتاجك. سأعود عند الفجر.",
      "narration": "كشف الملك عن عنقه. في {from} ارتجف النصل وحده.",
      "weight": 1
     },
@@ -3217,7 +3217,7 @@
     {
      "first": "بأي وجه تلقى ملكك؟",
      "second": "يكفيني أن ألقى شمس الغد.",
-     "narration": "انتُزعت الشارة القديمة عن الصدر. صمد خيط أخير لحظة أخرى.",
+     "narration": "انتُزعت الشارة القديمة من على الصدر. صمد خيط أخير لحظة أخرى.",
      "weight": 1
     },
     {
@@ -3250,7 +3250,7 @@
     },
     {
      "first": "أنا علّمتك هذه الضربة.",
-     "second": "وددت لو لم ترها قط.",
+     "second": "تمنّيت ألّا أضطر إلى استعمالها ضدّك.",
      "narration": "",
      "weight": 1
     }
@@ -3264,7 +3264,7 @@
     },
     {
      "first": "وعهدك لي؟",
-     "second": "عاهدت أمي أيضًا أن أعود.",
+     "second": "وعدت أمي أيضًا أن أعود إلى البيت.",
      "narration": "",
      "weight": 1
     }
@@ -3285,7 +3285,7 @@
    ],
    "alone": [
     {
-     "first": "ماذا تسأل ملكك الجديد؟",
+     "first": "ماذا تطلب من ملكك الجديد؟",
      "second": "أرضًا أحرثها قبل أن تضمّني.",
      "narration": "",
      "weight": 1
@@ -3314,7 +3314,7 @@
    "prophet": [
     {
      "first": "دفنتك بيدي!",
-     "second": "ما أضيق حفرتك.",
+     "second": "ولكنك لم تعمّق الحفرة.",
      "narration": "تناثر من الكمّ تراب القبر.",
      "weight": 1
     },
@@ -3341,7 +3341,7 @@
    ],
    "promotion": [
     {
-     "first": "ما جزاؤك الذي تشتهي؟",
+     "first": "أيّ مكافأة تريد؟",
      "second": "أن ألتفت فأرى الطريق.",
      "narration": "",
      "weight": 1
@@ -3357,9 +3357,9 @@
   "fa": {
    "royal": [
     {
-     "first": "اگر دلی داری یک گام دیگر بردار.",
-     "second": "…تا سپیده تاج از آن تو باشد.",
-     "narration": "شاه گردن پیش آورد. در {from} تنها تیغه لرزید.",
+     "first": "اگر جرئت داری، یک گام دیگر بردار.",
+     "second": "…تاج را نگه دارید. سپیده‌دم بازمی‌گردم.",
+     "narration": "شاه بی‌هراس گردنش را پیش آورد. در {from} فقط تیغه لرزید.",
      "weight": 1
     },
     {
@@ -3414,7 +3414,7 @@
    "terror": [
     {
      "first": "در چشمم نگاه کن.",
-     "second": "رحم کن و نقاب بینداز.",
+     "second": "رحم کن و نقابت را پایین بیاور.",
      "narration": "",
      "weight": 1
     },
@@ -3448,7 +3448,7 @@
     },
     {
      "first": "از مرگ نمی‌ترسی؟",
-     "second": "بگذارد نوبتش برسد.",
+     "second": "بگذار منتظر نوبتش بماند.",
      "narration": "",
      "weight": 1
     }
@@ -3484,7 +3484,7 @@
    "execution": [
     {
      "first": "زانو بزن.",
-     "second": "وقتی افتادم چنین خیال کن.",
+     "second": "وقتی افتادم، خیال کن زانو زده‌ام.",
      "narration": "",
      "weight": 1
     },
@@ -3546,7 +3546,7 @@
     },
     {
      "first": "این ضربه را من یادت دادم.",
-     "second": "کاش هرگز نمی‌دیدی.",
+     "second": "کاش هیچ‌وقت مجبور نمی‌شدم آن را علیه خودت به کار ببرم.",
      "narration": "",
      "weight": 1
     }
@@ -3560,7 +3560,7 @@
     },
     {
      "first": "پیمانت چه شد؟",
-     "second": "به مادرم هم قول بازگشت دادم.",
+     "second": "به مادرم هم قول داده بودم که به خانه برگردم.",
      "narration": "",
      "weight": 1
     }
@@ -3568,7 +3568,7 @@
    "kingChanges": [
     {
      "first": "هنوز در راهت جان می‌دهیم!",
-     "second": "بس است. جانتان را به خانه ببرید.",
+     "second": "بس است. زنده به خانه برگردید.",
      "narration": "",
      "weight": 1
     },
@@ -3582,7 +3582,7 @@
    "alone": [
     {
      "first": "از شاه تازه چه می‌خواهی؟",
-     "second": "خاکی که پیش از خفتن در آن شخمش بزنم.",
+     "second": "تکه‌زمینی که پیش از خفتن در آن بتوانم شخمش بزنم.",
      "narration": "",
      "weight": 1
     },
@@ -3610,20 +3610,20 @@
    "prophet": [
     {
      "first": "خودم تو را دفن کردم!",
-     "second": "گورت کم‌عمق بود.",
+     "second": "گودال را کم‌عمق کنده بودی.",
      "narration": "خاک گور از آستین فرو ریخت.",
      "weight": 1
     },
     {
      "first": "چند جان داری؟",
-     "second": "یکی. کاتب حسابش را گم کرده.",
+     "second": "یکی. کاتب در شمارش اشتباه کرده.",
      "narration": "",
      "weight": 1
     }
    ],
    "rally": [
     {
-     "first": "برو. پشتت با من.",
+     "first": "برو. پشت سرت را می‌پایم.",
      "second": "پس دو دل در سینه دارم.",
      "narration": "",
      "weight": 1
@@ -3653,9 +3653,9 @@
   "sw": {
    "royal": [
     {
-     "first": "Piga hatua moja zaidi nione.",
-     "second": "…Basi vaa taji lako mpaka mapambazuko.",
-     "narration": "Mfalme alinyoosha shingo yake bila hofu. Huko {from}, upanga pekee ulitetemeka.",
+     "first": "Piga hatua moja zaidi kama una ujasiri.",
+     "second": "…Baki na taji lako. Nitarudi alfajiri.",
+     "narration": "Mfalme akaweka shingo yake wazi bila kutetemeka. Huko {from}, upanga wa adui pekee ndio uliotetemeka.",
      "weight": 1
     },
     {
@@ -3695,14 +3695,14 @@
    ],
    "fear": [
     {
-     "first": "Nani alipaza sauti tuvamie?",
-     "second": "Mimi. Nilitegemea miguu yako.",
+     "first": "Nani aliyepaza sauti, ‘Shambulieni!’?",
+     "second": "Mimi. Nilidhani wewe ndiye ungekimbia.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Mbona umesimama?",
-     "second": "Naona chini ya korongo.",
+     "second": "Naona chini kabisa ya korongo.",
      "narration": "",
      "weight": 1
     }
@@ -3715,7 +3715,7 @@
      "weight": 1
     },
     {
-     "first": "Nini kinagongana?",
+     "first": "Ni nini kinachogongana?",
      "second": "Meno yangu, bwana.",
      "narration": "",
      "weight": 1
@@ -3744,21 +3744,21 @@
     },
     {
      "first": "Huogopi mauti?",
-     "second": "Yangoje zamu yake.",
+     "second": "Mauti yasubiri zamu yake.",
      "narration": "",
      "weight": 1
     }
    ],
    "advance": [
     {
-     "first": "Hatua moja zaidi utakufa.",
+     "first": "Ukisonga hatua moja zaidi, utakufa.",
      "second": "Basi kumbuka niliposimama.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Umekuja peke yako?",
-     "second": "Sikutoshi?",
+     "second": "Mimi peke yangu sikutoshi?",
      "narration": "",
      "weight": 1
     }
@@ -3772,7 +3772,7 @@
     },
     {
      "first": "Nakupa saa moja zaidi.",
-     "second": "Iweke. Siku yako ni fupi.",
+     "second": "Ibaki kwako. Siku yako nayo inaelekea ukingoni.",
      "narration": "",
      "weight": 1
     }
@@ -3780,7 +3780,7 @@
    "execution": [
     {
      "first": "Piga magoti.",
-     "second": "Nikianguka jifanye nimepiga.",
+     "second": "Nikianguka, sema kwamba nilipiga magoti.",
      "narration": "",
      "weight": 1
     },
@@ -3809,7 +3809,7 @@
     {
      "first": "Utamtazamaje mfalme wako usoni?",
      "second": "Angalau nitaliona jua la kesho.",
-     "narration": "Beji ya zamani inang’olewa kifuani. Uzi mmoja bado unashikilia.",
+     "narration": "Beji ya zamani inang’olewa kifuani. Uzi wa mwisho unashikilia kwa muda mfupi.",
      "weight": 1
     },
     {
@@ -3822,7 +3822,7 @@
    "again": [
     {
      "first": "Jana uliapa vivyo hivyo!",
-     "second": "Jana pia nilimaanisha.",
+     "second": "Jana pia nilisema kwa dhati.",
      "narration": "",
      "weight": 1
     },
@@ -3842,7 +3842,7 @@
     },
     {
      "first": "Mimi ndiye niliyekufundisha pigo hilo.",
-     "second": "Nilitumaini hutaliona kamwe.",
+     "second": "Nilitumaini sitawahi kulazimika kulitumia dhidi yako.",
      "narration": "",
      "weight": 1
     }
@@ -3856,7 +3856,7 @@
     },
     {
      "first": "Na ahadi yako je?",
-     "second": "Mama pia nilimwahidi nitarudi.",
+     "second": "Nilimwahidi pia mama yangu kwamba nitarudi nyumbani.",
      "narration": "",
      "weight": 1
     }
@@ -3877,7 +3877,7 @@
    ],
    "alone": [
     {
-     "first": "Unataka nini kwa mfalme wako mpya?",
+     "first": "Unamwomba nini mfalme wako mpya?",
      "second": "Ardhi ya kulima kabla sijazikwa ndani yake.",
      "narration": "",
      "weight": 1
@@ -3906,8 +3906,8 @@
    "prophet": [
     {
      "first": "Nilikuzika mwenyewe!",
-     "second": "Hukuchimba sana.",
-     "narration": "Udongo wa kaburi unamwagika kutoka mkononi.",
+     "second": "Hukulichimba kaburi kwa kina.",
+     "narration": "Udongo wa kaburini unadondoka kutoka kwenye mkono wa vazi.",
      "weight": 1
     },
     {
@@ -3919,14 +3919,14 @@
    ],
    "rally": [
     {
-     "first": "Songa. Nitakulinda nyuma.",
+     "first": "Songa mbele. Nitakulinda kwa nyuma.",
      "second": "Basi nina mioyo miwili.",
      "narration": "",
      "weight": 1
     },
     {
      "first": "Unasikia ngoma?",
-     "second": "Nilidhani ni moyo wangu.",
+     "second": "Nilidhani ni mapigo ya moyo wangu.",
      "narration": "",
      "weight": 1
     }
