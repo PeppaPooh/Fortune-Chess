@@ -11,7 +11,14 @@ windows = sys.platform == "win32"
 name = "Fortune Chess"
 game = project / "fortune-chess.html"
 version = re.search(r"Fortune Chess v(\d+\.\d+\.\d+)", game.read_text(encoding="utf-8")).group(1)
+staging = project / "build" / "lc0"
+engine = staging / ("lc0.exe" if windows else "lc0")
+for required in (engine, staging / "COPYING", staging / "COPYING.MPL2", staging / "NOTICE.txt"):
+    if not required.is_file():
+        raise SystemExit(f"Missing {required}. Run python packaging/build_lc0.py first.")
 resources = [
+    (str(project / "README.zh-CN.md"), "."),
+    *[(str(f), "licenses/lc0") for f in staging.iterdir() if f.is_file() and f != engine],
     (str(game), "."),
     (str(project / "dialogue-defaults.json"), "."),
     (str(project / "LICENSE.txt"), "."),
@@ -24,7 +31,7 @@ a = Analysis(
     pathex=[str(project / "vendor")],
     datas=resources,
     hiddenimports=["chess", "chess.engine", "tkinter", "tkinter.ttk"],
-    binaries=[],
+    binaries=[(str(engine), "engine")],
 )
 pyz = PYZ(a.pure)
 exe = EXE(

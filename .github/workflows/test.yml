@@ -31,7 +31,9 @@ jobs:
           node-version: '22'
           package-manager-cache: false
       - name: Check resources and server imports
-        run: python server.py --smoke-test
+        run: |
+          python server.py --smoke-test
+          python engine_test.py
       - name: Run engine, interface and chronicle tests
         shell: bash
         run: |

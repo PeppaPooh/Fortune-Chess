@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'vendor'))
 import chess,chess.engine
 import shutil
+import subprocess
 
 FROZEN = getattr(sys, 'frozen', False)
 
@@ -21,9 +22,19 @@ def player_directory():
 
 DATA = player_directory()
 
+ENGINE_NAME = 'lc0.exe' if sys.platform == 'win32' else 'lc0'
+BUNDLED_ENGINE = root / 'engine' / ENGINE_NAME
+
 def lc0_command():
+    if FROZEN:
+        if not BUNDLED_ENGINE.is_file() or not os.access(BUNDLED_ENGINE, os.X_OK):
+            raise FileNotFoundError('Missing bundled Lc0. Extract the full Fortune Chess archive again.')
+        return str(BUNDLED_ENGINE)
     if os.getenv('LC0_PATH'):
         return os.environ['LC0_PATH']
+    staged = root / 'build' / 'lc0' / ENGINE_NAME
+    if staged.is_file():
+        return str(staged)
     engine = shutil.which('lc0')
     if engine:
         return engine
@@ -53,7 +64,15 @@ def choose(data):
     allowed=set(data['moves'])
     moves=[m for m in board.legal_moves if m.uci() in allowed]
     if not moves:return dict(fallback=True)
-    with lock, chess.engine.SimpleEngine.popen_uci([lc0_command(),'--backend=eigen','--weights='+str(MODELS[rating])],timeout=20) as engine:
+    # Use relative weight names in the bundle, including under non-ASCII Windows profiles.
+    weights = MODELS[rating].name if FROZEN else str(MODELS[rating])
+    command = [lc0_command(), '--config=', '--backend=eigen', '--weights='+weights]
+    launch = {'cwd': str(root)} if FROZEN else {}
+    if sys.platform == 'win32':
+        launch['creationflags'] = subprocess.CREATE_NO_WINDOW
+    with lock, chess.engine.SimpleEngine.popen_uci(command, timeout=20, **launch) as engine:
+        if FROZEN and engine.options['Backend'].default != 'eigen':
+            raise RuntimeError('The bundled engine did not start in Eigen CPU mode')
         engine.configure({k:1 for k in ('Threads','MinibatchSize') if k in engine.options})
         move=engine.play(board,chess.engine.Limit(nodes=1),root_moves=moves).move
         if move not in moves:raise RuntimeError('Invalid Maia suggestion')
@@ -192,6 +211,14 @@ def smoke_test():
         raise RuntimeError('Chess engine import failed')
     if FROZEN and DATA == root:
         raise RuntimeError('Unsafe data directory')
+    if FROZEN:
+        # Test the same subprocess and model paths used by live games.
+        board = chess.Board()
+        legal = [m.uci() for m in board.legal_moves]
+        for rating in MODELS:
+            result = choose(dict(fen=board.fen(), moves=legal, rating=rating))
+            if result.get('move') not in legal:
+                raise RuntimeError(f'Bundled Maia {rating} failed to play a legal move')
 
 def desktop():
     import tkinter as tk

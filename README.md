@@ -2,6 +2,8 @@
 
 # Fortune Chess · 时运棋局
 
+English · [简体中文](README.zh-CN.md)
+
 **Your queen has mate in one. She has other plans.**
 
 Fortune Chess is a local chess variant where pieces can disobey orders, defect to the enemy or return from the dead. Play a friend on the same screen or face Maia at 1200, 1500 or 1800. Every die roll is public. The battle chronicle gives the pieces a voice.
@@ -21,10 +23,10 @@ Fortune Chess is a local chess variant where pieces can disobey orders, defect t
 | What you want | How to start |
 | --- | --- |
 | Two players, no installation | Download [fortune-chess.html](fortune-chess.html) and open the saved file in a modern browser. Both sides play on the same device. |
-| Desktop launcher | If a build is available under **Releases**, download the ZIP for your system and extract the entire archive. On macOS, open **Fortune Chess.app**. On Windows, run **Fortune Chess.exe** from inside its folder. |
+| Desktop launcher | From [Releases](https://github.com/PeppaPooh/Fortune-Chess/releases), choose the macOS-arm64 (Apple silicon), macOS-x64 (Intel) or Windows-x64 ZIP and extract the entire archive. On macOS, open **Fortune Chess.app**. On Windows, run **Fortune Chess.exe** from inside its folder. |
 | Run from source | Use Python 3.10 or newer. In the project folder, run `python3 server.py` on macOS or Linux, or `py -3 server.py` on Windows. Mac users can also double-click [Play.command](Play.command). |
 
-The launcher opens a local game in your default browser. Keep the launcher or terminal open while you play. Use **Quit** in the desktop launcher or press **Ctrl+C** in the terminal to stop the server. Desktop builds include Python. Maia needs a separate chess engine.
+The launcher opens a local game in your default browser. Keep the launcher or terminal open while you play. Use **Quit** in the desktop launcher or press **Ctrl+C** in the terminal to stop the server. Choose the desktop ZIP to play Maia. The standalone HTML supports two players on one device.
 
 Use the globe menu to switch the battle chronicle, dialogue and game interface between 13 languages. Each language has its own narration and exchanges for all 21 scenes. Switching languages retells the same moves and dice rolls.
 
@@ -32,9 +34,7 @@ English, Simplified Chinese, Spanish, French, German, Russian, Japanese, Korean,
 
 ### Play against Maia
 
-All three [Maia](https://github.com/CSSLab/maia-chess) models and [python-chess](https://github.com/niklasf/python-chess) are included. Install [Leela Chess Zero (Lc0)](https://lczero.org/play/download/) with the Eigen CPU backend. On a Mac with Homebrew, run `brew install lc0`.
-
-The launcher looks for `lc0` on your PATH and in the usual Mac Homebrew locations. To use a different executable, set the `LC0_PATH` environment variable to its full path before launching. Then choose a Maia level and your colour.
+**Desktop builds from v1.1.9 include everything needed for offline play.** Choose Maia 1200, 1500 or 1800 and pick your colour. The app includes Python, [python-chess](https://github.com/niklasf/python-chess), all three [Maia](https://github.com/CSSLab/maia-chess) models and [Leela Chess Zero (Lc0)](https://github.com/LeelaChessZero/lc0). Eigen runs the models on your CPU. No separate engine, model download or GPU setup is required.
 
 Maia uses a one-node search on the current board. It prioritises taking the enemy king. When standard chess has no matching legal move, a labelled fallback weighs material and safety. The numbers identify the models. Skills and dice affect their strength here.
 
@@ -69,10 +69,13 @@ Choose **Edit dialogue** beside **Battle chronicle**, or **编辑对白** beside
 
 ## Development
 
+The source checkout does not contain compiled binaries. For Maia, either build the engine below or install Lc0 with Eigen support (on macOS, `brew install lc0`). The source launcher checks `LC0_PATH`, the local `build/lc0/` directory, the system PATH and common Homebrew locations, in that order. Packaged apps always use their bundled executable.
+
 Run commands from the repository root. The workflows use Python 3.12 and Node.js 22. Game tests use Node’s built-in modules. The HTTP archive test also needs Node on PATH.
 
 ```bash
 python3 server.py --smoke-test
+python3 engine_test.py
 for suite in engine.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
   node "$suite" || exit 1
 done
@@ -83,22 +86,22 @@ With Lc0 installed, run `python3 models_test.py` and `python3 conversion.py` to 
 
 ### Build a desktop launcher
 
-Use a Python installation with Tk support on the target platform. In a clean virtual environment, run the following commands.
+Use Python with Tk, Git and a C++17 toolchain on the target platform. Install Xcode Command Line Tools on macOS or Visual Studio with Desktop development with C++ on Windows. The first build downloads the engine sources and build dependencies. In a clean virtual environment, run the following commands.
 
 ```bash
-python -m pip install pyinstaller==6.22.3
+python -m pip install pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python packaging/build_lc0.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 ```
 
-On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. Lc0 is installed separately.
+On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. The [engine build](packaging/build_lc0.py) pins Lc0 v0.31.2 and Eigen 3.4.0 and statically links zlib on Windows. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that each Maia level plays a legal move with the bundled Eigen backend.
 
 ### GitHub Actions
 
 - [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. The macOS job also exercises Maia.
-- [Build and release](.github/workflows/release.yml) runs the tests first. Use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
-- Pushing a version tag such as `v1.1.8` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
+- [Build and release](.github/workflows/release.yml) runs the tests first. Changes to packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
+- Pushing a version tag such as `v1.1.9` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
 
 ## Credits and licence
 
-Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored python-chess licence](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt) is included. The three networks come from the [Maia Chess project](https://github.com/CSSLab/maia-chess/tree/master/maia_weights). [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the networks locally.
-
+Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored python-chess licence](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt) is included. The three networks come from the [Maia Chess project](https://github.com/CSSLab/maia-chess/tree/master/maia_weights). [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the networks locally. The desktop bundle includes engine notices and licensing information in `licenses/lc0/`. Automated builds include the Lc0 source, its submodule, [Eigen](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) and any bundled zlib source there as well.
