@@ -9,6 +9,7 @@ import secrets
 import socket
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from socketserver import TCPServer
 
 VERSION = 1
 SNAPSHOT_LIMIT = 32 * 1024 * 1024
@@ -35,10 +36,11 @@ def host_addresses():
             addresses.add(sock.getsockname()[0])
         except OSError:
             pass
-    try:
-        addresses.update(info[4][0] for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET))
-    except OSError:
-        pass
+    if not any(local_address(ip) and not ipaddress.ip_address(ip).is_loopback for ip in addresses):
+        try:
+            addresses.update(info[4][0] for info in socket.getaddrinfo(socket.gethostname(), None, socket.AF_INET))
+        except OSError:
+            pass
     return sorted(a for a in addresses if local_address(a) and not ipaddress.ip_address(a).is_loopback)
 
 
@@ -194,6 +196,14 @@ class GuestHandler(BaseHTTPRequestHandler):
         pass
 
 
+class GuestServer(ThreadingHTTPServer):
+    def server_bind(self):
+        # HTTPServer resolves a host name during bind. The guest listener
+        # advertises a numeric address and needs no reverse DNS lookup.
+        TCPServer.server_bind(self)
+        self.server_name, self.server_port = self.server_address
+
+
 class LanService:
     def __init__(self, html_path):
         self.html_path = html_path
@@ -211,7 +221,7 @@ class LanService:
                 if not addresses:
                     raise LanError('network', 409)
                 try:
-                    server = ThreadingHTTPServer(('0.0.0.0', 0), GuestHandler)
+                    server = GuestServer(('0.0.0.0', 0), GuestHandler)
                 except OSError as exc:
                     raise LanError('network', 409) from exc
                 server.html_path = self.html_path

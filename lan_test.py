@@ -25,7 +25,8 @@ class LanTests(unittest.TestCase):
             replacement.start()
             self.addCleanup(replacement.stop)
         self.local = f'http://127.0.0.1:{httpd.server_port}'
-        started = self.post(self.local, '/lan/host/start')
+        with patch('socket.getfqdn', side_effect=AssertionError('Guest listener must bind without DNS')):
+            started = self.post(self.local, '/lan/host/start')
         self.host_key = started['token']
         self.remote, self.invite = started['invites'][0].split('/#invite=')
         self.guest_key = 'b' * 64
