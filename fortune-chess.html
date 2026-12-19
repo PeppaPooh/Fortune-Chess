@@ -601,7 +601,7 @@ const locales={
   "next": "Suivant",
   "live": "Dernier",
   "turn": "Au trait",
-  "skip": "Céder l’initiative",
+  "skip": "Renoncer au coup supplémentaire",
   "thinking": "Réflexion…",
   "retry": "Réessayer",
   "review": "Revoir",
@@ -629,7 +629,7 @@ const locales={
   "draw": "Partie nulle",
   "repetition": "Triple répétition",
   "repeatRule": "La troisième apparition d’une position, même non consécutive, entraîne la nulle. Le trait, les pièces, les capacités, les effets et les droits de jeu doivent coïncider. La position initiale compte. On termine d’abord la riposte rapide.",
-  "repeatLog": "Pour la troisième fois, le même roulement de tambour. Les deux armées baissent leurs étendards. Partie nulle.",
+  "repeatLog": "Pour la troisième fois, les pièces se retrouvent dans la même position. Les deux armées baissent leurs étendards. Partie nulle.",
   "winW": "Les blancs gagnent",
   "winB": "Les noirs gagnent",
   "reviewGame": "Revoir la partie",
@@ -643,7 +643,7 @@ const locales={
   "removed": "L’épouvante emporte l’assaillant qui hésitait.",
   "captured": "Prise",
   "converted": "Change d’allégeance",
-  "prevented": "Nulle reddition",
+  "prevented": "Pourparlers écartés",
   "returned": "Revient en",
   "blocked": "La case d’origine est occupée. Le Prophète tombe.",
   "continueMove": "L’assaut reprend.",
@@ -2541,8 +2541,8 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "What rattles in the dark?",
-    "second": "My teeth, my lord. The rest of me is still.",
+    "first": "What’s rattling in the dark?",
+    "second": "My teeth. The rest of me is still.",
     "narration": "For a moment the whole field listens.",
     "weight": 1
    },
@@ -2555,8 +2555,8 @@ const DIALOGUE={
   ],
   "royal": [
    {
-    "first": "One step more. I would see who dares.",
-    "second": "…Keep your crown. I shall have it in the morning.",
+    "first": "One step more. Let’s see who dares.",
+    "second": "…Keep your crown. I shall come for it at dawn.",
     "narration": "The {first} bares his throat. His hand is steady. On {from}, the {second} lowers a trembling blade.",
     "weight": 1
    },
@@ -2569,7 +2569,7 @@ const DIALOGUE={
    {
     "first": "They tell me you have come for my head.",
     "second": "I came to bow my own.",
-    "narration": "The {first} tips back his crown. A sword once laid his brow open from temple to temple. The {second} bows low on {from}.",
+    "narration": "The {first} tips back his crown to reveal an old scar across his brow. On {from}, the {second} bows low.",
     "weight": 1
    }
   ],
@@ -2678,7 +2678,7 @@ const DIALOGUE={
    },
    {
     "first": "Last night we broke the same loaf.",
-    "second": "I left you the larger half. I knew.",
+    "second": "I left you the bigger piece. I knew.",
     "narration": "A few crumbs still cling to the lining of an old campaign coat.",
     "weight": 1
    },
@@ -2698,7 +2698,7 @@ const DIALOGUE={
    },
    {
     "first": "I taught you that stroke.",
-    "second": "I prayed you would never see how well.",
+    "second": "I prayed I would never have to use it against you.",
     "narration": "The {second} settles into the old, familiar guard.",
     "weight": 1
    },
@@ -2844,7 +2844,7 @@ const DIALOGUE={
   "advance": [
    {
     "first": "One step more and you are dead.",
-    "second": "Then mark the spot where I stood.",
+    "second": "Then remember where I stood.",
     "narration": "",
     "weight": 1
    },
@@ -3203,14 +3203,14 @@ const DIALOGUE={
  "es": {
   "royal": [
    {
-    "first": "Da un paso más. Quiero ver quién se atreve.",
-    "second": "…Conserva la corona hasta el alba.",
+    "first": "Da otro paso, si te atreves.",
+    "second": "…Conservad la corona. Volveré al alba.",
     "narration": "El rey ofrece el cuello sin temblar. En {from}, tiembla el acero.",
     "weight": 1
    },
    {
     "first": "¿Venías por mi cabeza?",
-    "second": "A inclinar la mía, majestad.",
+    "second": "Venía a inclinar la mía, majestad.",
     "narration": "La corona se ladea. Nadie se atreve a enderezarla.",
     "weight": 1
    }
@@ -3219,12 +3219,12 @@ const DIALOGUE={
    {
     "first": "¿Quién sigue?",
     "second": "Si la muerte me quiere, que venga en persona.",
-    "narration": "Un paso al frente. Se hace sitio entre las lanzas.",
+    "narration": "Al dar un paso al frente, se apartan las lanzas.",
     "weight": 1
    },
    {
     "first": "Dime tu nombre para la lápida.",
-    "second": "Deja sitio para el tuyo.",
+    "second": "Deja sitio para el tuyo también.",
     "narration": "",
     "weight": 1
    }
@@ -3238,15 +3238,15 @@ const DIALOGUE={
    },
    {
     "first": "¿Últimas palabras?",
-    "second": "Pregúntame cuando muera de viejo.",
+    "second": "Vuelve a preguntarme cuando esté para morir de viejo.",
     "narration": "",
     "weight": 1
    }
   ],
   "fear": [
    {
-    "first": "¿Quién gritó «a la carga»?",
-    "second": "Yo. Confiaba en tus piernas.",
+    "first": "¿Quién gritó «¡A la carga!»?",
+    "second": "Yo. Contaba con que corrieras tú.",
     "narration": "",
     "weight": 1
    },
@@ -3274,7 +3274,7 @@ const DIALOGUE={
   "panic": [
    {
     "first": "¿Adónde vas?",
-    "second": "¡Al otro lado del tablero!",
+    "second": "¡Fuera del tablero!",
     "narration": "",
     "weight": 1
    },
@@ -3308,7 +3308,7 @@ const DIALOGUE={
    },
    {
     "first": "¿Sin escolta?",
-    "second": "¿Acaso sobro?",
+    "second": "¿Con uno ya tienes de sobra?",
     "narration": "",
     "weight": 1
    }
@@ -3322,7 +3322,7 @@ const DIALOGUE={
    },
    {
     "first": "Te doy una hora más.",
-    "second": "Guárdala. Te queda poco día.",
+    "second": "Guárdatela. También a ti se te acaba el día.",
     "narration": "",
     "weight": 1
    }
@@ -3330,7 +3330,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "De rodillas.",
-    "second": "Cuando caiga, imagínatelo.",
+    "second": "Cuando caiga, podrás decir que obedecí.",
     "narration": "",
     "weight": 1
    },
@@ -3344,13 +3344,13 @@ const DIALOGUE={
   "failedPitch": [
    {
     "first": "He gastado mis mejores palabras.",
-    "second": "Pobre tesoro.",
+    "second": "Pues nos hemos quedado los dos más pobres.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "¿No vas a contestar?",
-    "second": "Esperaba un silencio.",
+    "second": "Esperaba a que te callaras.",
     "narration": "",
     "weight": 1
    }
@@ -3359,12 +3359,12 @@ const DIALOGUE={
    {
     "first": "¡Traición! ¿Cómo mirarás al rey a la cara?",
     "second": "Al menos veré el sol de mañana.",
-    "narration": "Una mano arranca del pecho la vieja insignia. La tela se desgarra primero.",
+    "narration": "Arranca la vieja insignia del peto. Un último hilo resiste un instante.",
     "weight": 1
    },
    {
     "first": "Anoche partimos el mismo pan.",
-    "second": "Te dejé la mitad más grande.",
+    "second": "Te dejé el trozo más grande.",
     "narration": "",
     "weight": 1
    }
@@ -3392,7 +3392,7 @@ const DIALOGUE={
    },
    {
     "first": "Yo te enseñé ese golpe.",
-    "second": "Recé para que nunca lo vieras.",
+    "second": "Recé para no tener que usarlo contra ti.",
     "narration": "",
     "weight": 1
    }
@@ -3406,7 +3406,7 @@ const DIALOGUE={
    },
    {
     "first": "¿Y tu juramento?",
-    "second": "Prometiste a mi madre que volvería.",
+    "second": "Prometisteis a mi madre que volvería a casa.",
     "narration": "",
     "weight": 1
    }
@@ -3433,7 +3433,7 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "Toma nuestros colores.",
+    "first": "Ponte bajo nuestra bandera.",
     "second": "Llevo todo el día guardándoos este sitio.",
     "narration": "",
     "weight": 1
@@ -3447,7 +3447,7 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "¡Espera a tu destino!",
+    "first": "¡Quieto! Afronta tu destino.",
     "second": "Que aprenda a correr.",
     "narration": "",
     "weight": 1
@@ -3462,21 +3462,21 @@ const DIALOGUE={
    },
    {
     "first": "¿Cuántas vidas tienes?",
-    "second": "Una. El cronista pierde la página.",
+    "second": "Una. El cronista siempre se pierde al contar.",
     "narration": "",
     "weight": 1
    }
   ],
   "rally": [
    {
-    "first": "Ve. Cubro tu espalda.",
+    "first": "Ve. Te cubro las espaldas.",
     "second": "Entonces llevo dos corazones.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "¿Oyes los tambores?",
-    "second": "Creía que era mi pecho.",
+    "second": "Creí que eran los latidos de mi corazón.",
     "narration": "",
     "weight": 1
    }
@@ -3499,15 +3499,15 @@ const DIALOGUE={
  "fr": {
   "royal": [
    {
-    "first": "Encore un pas. Qui ose ?",
-    "second": "…Gardez la couronne jusqu’à l’aube.",
-    "narration": "Le roi tend la gorge. Sa main est ferme. En {from}, une lame tremble.",
+    "first": "Encore un pas. Qui osera ?",
+    "second": "… Gardez donc votre couronne. Je reviendrai à l’aube.",
+    "narration": "Le roi offre sa gorge sans ciller. En {from}, la lame qui le menace se met à trembler.",
     "weight": 1
    },
    {
-    "first": "Tu venais prendre ma tête ?",
-    "second": "Incliner la mienne, sire.",
-    "narration": "La couronne penche. Personne n’ose y porter la main.",
+    "first": "Tu venais me trancher la tête ?",
+    "second": "Je venais incliner la mienne, sire.",
+    "narration": "La couronne du roi penche. Nul n’ose la redresser.",
     "weight": 1
    }
   ],
@@ -3515,12 +3515,12 @@ const DIALOGUE={
    {
     "first": "À qui le tour ?",
     "second": "Que la Mort vienne en personne !",
-    "narration": "Un pas en avant. Les lances s’écartent.",
+    "narration": "Un pas en avant, et les lances s’écartent.",
     "weight": 1
    },
    {
-    "first": "Un nom pour la pierre ?",
-    "second": "Garde une place pour le tien.",
+    "first": "Quel nom dois-je graver sur la pierre ?",
+    "second": "Fais donc de la place pour le tien.",
     "narration": "",
     "weight": 1
    }
@@ -3534,49 +3534,49 @@ const DIALOGUE={
    },
    {
     "first": "Un dernier mot ?",
-    "second": "Reviens au soir de mes vieux jours.",
+    "second": "Reviens me le demander quand je mourrai de vieillesse.",
     "narration": "",
     "weight": 1
    }
   ],
   "fear": [
    {
-    "first": "Qui a sonné la charge ?",
-    "second": "Moi. Je comptais sur tes jambes.",
+    "first": "Qui a crié « À la charge ! » ?",
+    "second": "Moi. Pour courir, je comptais sur toi.",
     "narration": "",
     "weight": 1
    },
    {
-    "first": "Pourquoi t’arrêter ?",
-    "second": "D’ici, on voit le fond.",
+    "first": "Pourquoi t’arrêtes-tu ?",
+    "second": "D’ici, je vois le fond du ravin.",
     "narration": "",
     "weight": 1
    }
   ],
   "terror": [
    {
-    "first": "Regarde-moi de près.",
-    "second": "Par pitié, baisse ta visière.",
+    "first": "Regarde-moi bien.",
+    "second": "Par pitié, rabats ta visière.",
     "narration": "",
     "weight": 1
    },
    {
-    "first": "Qu’est-ce qui claque ?",
-    "second": "Mes dents. Le reste est de glace.",
+    "first": "Qu’est-ce qui claque comme ça ?",
+    "second": "Mes dents. Le reste ne bouge plus.",
     "narration": "",
     "weight": 1
    }
   ],
   "panic": [
    {
-    "first": "Où cours-tu ?",
+    "first": "Où cours-tu comme ça ?",
     "second": "Au-delà de l’échiquier !",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Le monde finit là !",
-    "second": "Merci du chemin !",
+    "second": "Merci pour le renseignement !",
     "narration": "",
     "weight": 1
    }
@@ -3584,7 +3584,7 @@ const DIALOGUE={
   "unafraid": [
    {
     "first": "Regarde-moi dans les yeux.",
-    "second": "Tu as cillé.",
+    "second": "C’est fait. C’est toi qui as cillé.",
     "narration": "",
     "weight": 1
    },
@@ -3597,14 +3597,14 @@ const DIALOGUE={
   ],
   "advance": [
    {
-    "first": "Un pas de plus et tu meurs !",
-    "second": "Souviens-toi donc de cette place.",
+    "first": "Un pas de plus et tu meurs.",
+    "second": "Alors retiens bien l’endroit.",
     "narration": "",
     "weight": 1
    },
    {
-    "first": "Sans escorte ?",
-    "second": "Je suis déjà de trop ?",
+    "first": "Tu viens sans escorte ?",
+    "second": "À moi seul, je te fais déjà peur ?",
     "narration": "",
     "weight": 1
    }
@@ -3612,13 +3612,13 @@ const DIALOGUE={
   "lastStand": [
    {
     "first": "La retraite est coupée.",
-    "second": "Je ne regardais pas derrière moi.",
+    "second": "Je ne comptais pas faire demi-tour.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Je t’offre une heure.",
-    "second": "Garde-la. Ton jour décline.",
+    "second": "Garde-la. Ton jour aussi touche à sa fin.",
     "narration": "",
     "weight": 1
    }
@@ -3626,13 +3626,13 @@ const DIALOGUE={
   "execution": [
    {
     "first": "À genoux.",
-    "second": "Quand je tomberai, tu pourras le croire.",
+    "second": "Quand je tomberai, tu pourras toujours dire que j’ai obéi.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Je ne laisse aucun témoin.",
-    "second": "Qui donc chante tes exploits ?",
+    "second": "Qui chantera tes exploits, alors ?",
     "narration": "",
     "weight": 1
    }
@@ -3640,41 +3640,41 @@ const DIALOGUE={
   "failedPitch": [
    {
     "first": "J’ai épuisé mes plus beaux mots.",
-    "second": "Nous voilà pauvres tous les deux.",
+    "second": "Tu es à court de mots. Moi, je suis à court de patience.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Pas de réponse ?",
-    "second": "J’attendais le silence.",
+    "second": "J’attendais que tu te taises.",
     "narration": "",
     "weight": 1
    }
   ],
   "betrayal": [
    {
-    "first": "Comment regarderas-tu ton roi en face ?",
-    "second": "Je verrai au moins le soleil se lever.",
-    "narration": "On arrache du plastron le vieil écusson. Le fil résiste un instant.",
+    "first": "Comment oseras-tu regarder ton roi en face ?",
+    "second": "Au moins, je verrai le soleil se lever.",
+    "narration": "Sur la cuirasse, le vieil écusson ne tient plus qu’à un fil. Puis le fil cède.",
     "weight": 1
    },
    {
-    "first": "Hier nous partagions le pain.",
-    "second": "Je t’avais laissé la plus grosse part.",
+    "first": "Hier encore, nous partagions le même pain.",
+    "second": "Je t’avais laissé le plus gros morceau.",
     "narration": "",
     "weight": 1
    }
   ],
   "again": [
    {
-    "first": "Hier déjà tu jurais cela !",
+    "first": "Hier, tu faisais le même serment !",
     "second": "Hier aussi, je le pensais.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Sous quelle bannière demain ?",
-    "second": "D’où viendra le vent ?",
+    "second": "Dis-moi d’abord d’où soufflera le vent.",
     "narration": "",
     "weight": 1
    }
@@ -3682,13 +3682,13 @@ const DIALOGUE={
   "reunion": [
    {
     "first": "Tu me reconnais ?",
-    "second": "Ton épaule se lève avant le coup. La voilà.",
+    "second": "Tu lèves toujours l’épaule avant de frapper. Comme à l’instant.",
     "narration": "",
     "weight": 1
    },
    {
-    "first": "Ce coup, c’est moi qui te l’ai appris.",
-    "second": "Je priais pour que tu ne le voies jamais.",
+    "first": "C’est moi qui t’ai appris cette botte.",
+    "second": "J’espérais ne jamais avoir à m’en servir contre toi.",
     "narration": "",
     "weight": 1
    }
@@ -3696,27 +3696,27 @@ const DIALOGUE={
   "desertion": [
    {
     "first": "Ne t’ai-je pas tout donné ?",
-    "second": "Tout sauf le temps d’en jouir.",
+    "second": "Tout, sauf les années pour en profiter, sire.",
     "narration": "",
     "weight": 1
    },
    {
-    "first": "Et ta parole ?",
-    "second": "Vous aviez promis mon retour à ma mère.",
+    "first": "Et le serment que tu m’as prêté ?",
+    "second": "Vous aviez promis à ma mère que je rentrerais.",
     "narration": "",
     "weight": 1
    }
   ],
   "kingChanges": [
    {
-    "first": "Sire, on meurt encore pour vous !",
-    "second": "Que mon nom soit votre dernier sacrifice.",
+    "first": "Sire, les nôtres meurent encore pour vous !",
+    "second": "Alors renoncez à mon nom en dernier.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Qui devons-nous servir ?",
-    "second": "Je viens de le demander au vainqueur.",
+    "second": "Je viens de poser la même question au vainqueur.",
     "narration": "",
     "weight": 1
    }
@@ -3724,13 +3724,13 @@ const DIALOGUE={
   "alone": [
    {
     "first": "Que demandes-tu ?",
-    "second": "Un peu de terre à cultiver avant d’y dormir.",
+    "second": "Un peu de terre à cultiver avant qu’elle ne me recouvre.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Prends nos couleurs.",
-    "second": "Voilà un jour que je vous garde la place.",
+    "second": "Je vous tiens cette place depuis l’aube.",
     "narration": "",
     "weight": 1
    }
@@ -3738,12 +3738,12 @@ const DIALOGUE={
   "swift": [
    {
     "first": "Je te tiens enfin !",
-    "second": "Ferme la main. Que reste-t-il ?",
+    "second": "Serre le poing. Que te reste-t-il ?",
     "narration": "Une feuille morte met une éternité à toucher terre.",
     "weight": 1
    },
    {
-    "first": "Attends ton destin !",
+    "first": "Ne bouge pas. Ton destin t’attend.",
     "second": "Qu’il apprenne à courir.",
     "narration": "",
     "weight": 1
@@ -3752,41 +3752,41 @@ const DIALOGUE={
   "prophet": [
    {
     "first": "Je t’ai vu mourir !",
-    "second": "Moi aussi. Bien avant toi.",
-    "narration": "Un peu de terre tombe d’une manche.",
+    "second": "J’avais vu ma mort bien avant toi.",
+    "narration": "Un peu de terre du tombeau s’échappe d’une manche.",
     "weight": 1
    },
    {
     "first": "Combien de vies as-tu ?",
-    "second": "Une. Le scribe perd la page.",
+    "second": "Une seule. Le scribe se trompe de ligne.",
     "narration": "",
     "weight": 1
    }
   ],
   "rally": [
    {
-    "first": "Va. Je couvre tes arrières.",
-    "second": "Je porte donc deux cœurs.",
+    "first": "Va. Je protège tes arrières.",
+    "second": "J’aurai donc deux cœurs pour aller au combat.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Entends-tu les tambours ?",
-    "second": "Je croyais que c’était mon cœur.",
+    "second": "Je les prenais pour les battements de mon cœur.",
     "narration": "",
     "weight": 1
    }
   ],
   "promotion": [
    {
-    "first": "Que désires-tu ?",
-    "second": "Me retourner pour voir le chemin.",
+    "first": "Quelle récompense veux-tu ?",
+    "second": "La permission de me retourner un instant sur le chemin parcouru.",
     "narration": "",
     "weight": 1
    },
    {
-    "first": "Plus besoin de t’agenouiller.",
-    "second": "Alors laissez-moi souffler, sire.",
+    "first": "Tu n’auras plus à t’agenouiller.",
+    "second": "Alors, laissez-moi m’asseoir un instant, sire.",
     "narration": "",
     "weight": 1
    }
@@ -3795,8 +3795,8 @@ const DIALOGUE={
  "de": {
   "royal": [
    {
-    "first": "Noch einen Schritt. Wenn du es wagst.",
-    "second": "…Bis morgen darfst du die Krone behalten.",
+    "first": "Noch einen Schritt, wenn du es wagst.",
+    "second": "…Behaltet die Krone. Im Morgengrauen komme ich wieder.",
     "narration": "Der König entblößt die Kehle. Seine Hand ist ruhig. Auf {from} zittert eine Klinge.",
     "weight": 1
    },
@@ -3837,8 +3837,8 @@ const DIALOGUE={
   ],
   "fear": [
    {
-    "first": "Wer rief zum Sturm?",
-    "second": "Ich. Laufen sollten die anderen.",
+    "first": "Wer rief zum Angriff?",
+    "second": "Ich. Ich hatte gehofft, du würdest loslaufen.",
     "narration": "",
     "weight": 1
    },
@@ -3872,7 +3872,7 @@ const DIALOGUE={
    },
    {
     "first": "Dort endet die Welt!",
-    "second": "Danke für den Wegweiser!",
+    "second": "Danke für den Hinweis!",
     "narration": "",
     "weight": 1
    }
@@ -3900,7 +3900,7 @@ const DIALOGUE={
    },
    {
     "first": "Ganz allein?",
-    "second": "Bin ich schon zu viel?",
+    "second": "Bin ich dir schon einer zu viel?",
     "narration": "",
     "weight": 1
    }
@@ -3922,7 +3922,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "Auf die Knie.",
-    "second": "Wenn ich falle, mag es so aussehen.",
+    "second": "Wenn ich falle, kannst du behaupten, ich hätte gehorcht.",
     "narration": "",
     "weight": 1
    },
@@ -3951,12 +3951,12 @@ const DIALOGUE={
    {
     "first": "Wie willst du deinem König ins Gesicht sehen?",
     "second": "Ich sehe wenigstens noch das Morgenrot.",
-    "narration": "Das alte Wappen löst sich von der Brust. Ein letzter Faden hält noch stand.",
+    "narration": "Das alte Abzeichen wird von der Brust gerissen. Ein letzter Faden hält noch einen Augenblick.",
     "weight": 1
    },
    {
     "first": "Gestern teilten wir ein Brot.",
-    "second": "Dir ließ ich das größere Stück.",
+    "second": "Das größere Stück hab ich dir gelassen.",
     "narration": "",
     "weight": 1
    }
@@ -3983,8 +3983,8 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "Den Hieb habe ich dich gelehrt.",
-    "second": "Ich betete, du würdest ihn nie sehen.",
+    "first": "Den Hieb hab ich dir beigebracht.",
+    "second": "Ich habe gehofft, ihn nie gegen dich einsetzen zu müssen.",
     "narration": "",
     "weight": 1
    }
@@ -3998,7 +3998,7 @@ const DIALOGUE={
    },
    {
     "first": "Und dein Eid?",
-    "second": "Ihr verspracht meiner Mutter, ich käme heim.",
+    "second": "Ihr habt meiner Mutter versprochen, dass ich heimkehre.",
     "narration": "",
     "weight": 1
    }
@@ -4006,13 +4006,13 @@ const DIALOGUE={
   "kingChanges": [
    {
     "first": "Herr, wir sterben noch für Euch!",
-    "second": "Dann opfert zuletzt meinen Namen.",
+    "second": "Dann gebt meinen Namen als Letztes preis.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Wem dienen wir nun?",
-    "second": "Das habe ich den Sieger auch gefragt.",
+    "second": "Genau das habe ich eben den Sieger gefragt.",
     "narration": "",
     "weight": 1
    }
@@ -4025,7 +4025,7 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "Nimm unsere Farben.",
+    "first": "Kämpfe unter unserem Banner.",
     "second": "Ich halte euch den Platz seit Tagesanbruch frei.",
     "narration": "",
     "weight": 1
@@ -4068,7 +4068,7 @@ const DIALOGUE={
    },
    {
     "first": "Hörst du die Trommeln?",
-    "second": "Ich hielt sie für mein Herz.",
+    "second": "Ich dachte, das wäre mein Herzschlag.",
     "narration": "",
     "weight": 1
    }
@@ -4091,8 +4091,8 @@ const DIALOGUE={
  "ru": {
   "royal": [
    {
-    "first": "Ещё шаг. Кто посмеет?",
-    "second": "…До рассвета корона твоя.",
+    "first": "Ещё шаг, если посмеешь.",
+    "second": "…Оставьте себе корону. Я вернусь на рассвете.",
     "narration": "Король обнажает горло. Рука его тверда. На {from} дрожит клинок.",
     "weight": 1
    },
@@ -4119,22 +4119,22 @@ const DIALOGUE={
   ],
   "mercy": [
    {
-    "first": "Пора умирать. Готовность есть?",
+    "first": "Смерть близко. Ты готов?",
     "second": "Ни сегодня, ни через сто зим.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Последнее слово?",
-    "second": "Спроси на моём столетии.",
+    "second": "Спроси, когда я буду умирать от старости.",
     "narration": "",
     "weight": 1
    }
   ],
   "fear": [
    {
-    "first": "Кто кричал «вперёд»?",
-    "second": "Я. Надежда была на чужие ноги.",
+    "first": "Кто крикнул «В атаку!»?",
+    "second": "Я. Думал, побежишь ты.",
     "narration": "",
     "weight": 1
    },
@@ -4196,7 +4196,7 @@ const DIALOGUE={
    },
    {
     "first": "Без свиты?",
-    "second": "А меня уже слишком много?",
+    "second": "А меня одного мало?",
     "narration": "",
     "weight": 1
    }
@@ -4218,7 +4218,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "На колени.",
-    "second": "Когда упаду, считай, что преклонил их.",
+    "second": "Когда упаду, можешь сказать, что я подчинился.",
     "narration": "",
     "weight": 1
    },
@@ -4247,12 +4247,12 @@ const DIALOGUE={
    {
     "first": "Как ты взглянешь в глаза королю?",
     "second": "Зато увижу завтрашний рассвет.",
-    "narration": "С груди срывают старый герб. Ещё миг держится последняя нить.",
+    "narration": "С груди срывают старую нашивку. Последняя нитка держится ещё миг.",
     "weight": 1
    },
    {
     "first": "Вчера мы делили хлеб!",
-    "second": "Больший кусок достался тебе. Теперь знаешь почему.",
+    "second": "Я оставил тебе кусок побольше. Теперь знаешь почему.",
     "narration": "",
     "weight": 1
    }
@@ -4279,8 +4279,8 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "Этот удар — мой урок.",
-    "second": "Как же я надеялся, что ты его не увидишь.",
+    "first": "Этому удару я тебя научил.",
+    "second": "Я надеялся, что не придётся применять его против тебя.",
     "narration": "",
     "weight": 1
    }
@@ -4288,13 +4288,13 @@ const DIALOGUE={
   "desertion": [
    {
     "first": "Разве я не дал тебе всего?",
-    "second": "Всего, кроме времени этим пожить.",
+    "second": "Всего, кроме лет, чтобы этим насладиться.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "А твоя клятва?",
-    "second": "Вы обещали матери вернуть меня домой.",
+    "second": "Вы обещали моей матери, что я вернусь домой.",
     "narration": "",
     "weight": 1
    }
@@ -4302,7 +4302,7 @@ const DIALOGUE={
   "kingChanges": [
    {
     "first": "Государь, мы ещё умираем за вас!",
-    "second": "Пусть моё имя станет последней жертвой.",
+    "second": "Тогда от моего имени отрекитесь в последнюю очередь.",
     "narration": "",
     "weight": 1
    },
@@ -4321,7 +4321,7 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "Вот твои новые цвета.",
+    "first": "Вставай под наше знамя.",
     "second": "С рассвета берегу для вас это место.",
     "narration": "",
     "weight": 1
@@ -4364,7 +4364,7 @@ const DIALOGUE={
    },
    {
     "first": "Слышишь барабан?",
-    "second": "А я думал, это сердце.",
+    "second": "Я думал, это сердце стучит.",
     "narration": "",
     "weight": 1
    }
@@ -4387,14 +4387,14 @@ const DIALOGUE={
  "ja": {
   "royal": [
    {
-    "first": "もう一歩、出てみよ。",
-    "second": "……その首、夜明けまで預けておく。",
+    "first": "もう一歩、踏み出してみよ。",
+    "second": "……王冠はお預けします。夜明けにまた参ります。",
     "narration": "王は喉元をさらした。震えているのは、{from} の刃のほうだ。",
     "weight": 1
    },
    {
     "first": "余の首を取りに来たか。",
-    "second": "いえ、我が首を垂れに。",
+    "second": "いえ、頭を垂れに参りました。",
     "narration": "王冠が傾いた。直そうと手を伸ばす者はいない。",
     "weight": 1
    }
@@ -4408,7 +4408,7 @@ const DIALOGUE={
    },
    {
     "first": "墓に刻む名を言え。",
-    "second": "お前の名も入るようにな。",
+    "second": "お前の名を刻む場所も空けておけ。",
     "narration": "",
     "weight": 1
    }
@@ -4422,7 +4422,7 @@ const DIALOGUE={
    },
    {
     "first": "言い残すことは？",
-    "second": "老衰の折にでも。",
+    "second": "老衰で死ぬときにでも聞いてくれ。",
     "narration": "",
     "weight": 1
    }
@@ -4444,13 +4444,13 @@ const DIALOGUE={
   "terror": [
    {
     "first": "よく顔を見ろ。",
-    "second": "頼む。その面を戻してくれ。",
+    "second": "頼む。兜の面頬を下ろしてくれ。",
     "narration": "",
     "weight": 1
    },
    {
     "first": "何の音だ？",
-    "second": "歯の鳴る音だ。ほかは動かぬ。",
+    "second": "歯が鳴ってる。体はぴくりとも動かない。",
     "narration": "",
     "weight": 1
    }
@@ -4464,7 +4464,7 @@ const DIALOGUE={
    },
    {
     "first": "そこは世界の果てだぞ！",
-    "second": "道案内、感謝する！",
+    "second": "教えてくれてかたじけない！",
     "narration": "",
     "weight": 1
    }
@@ -4492,7 +4492,7 @@ const DIALOGUE={
    },
    {
     "first": "たった一人で？",
-    "second": "一人では多すぎたか？",
+    "second": "私一人で手に余るか？",
     "narration": "",
     "weight": 1
    }
@@ -4514,7 +4514,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "ひざまずけ。",
-    "second": "倒れた時にそう見えるといいな。",
+    "second": "倒れたら、従ったことにしてくれ。",
     "narration": "",
     "weight": 1
    },
@@ -4541,14 +4541,14 @@ const DIALOGUE={
   ],
   "betrayal": [
    {
-    "first": "どの面下げて王に会う！",
-    "second": "少なくとも明日の朝日には会える。",
+    "first": "どの面下げて王に会うつもりだ！",
+    "second": "少なくとも明日の朝日は拝める。",
     "narration": "胸の古い紋章をむしり取る。糸が一本だけ、なおも逆らった。",
     "weight": 1
    },
    {
     "first": "昨夜は同じパンを分けた仲だぞ。",
-    "second": "大きな方はお前に残したよ。",
+    "second": "大きい方はお前に残しておいたよ。",
     "narration": "",
     "weight": 1
    }
@@ -4576,7 +4576,7 @@ const DIALOGUE={
    },
    {
     "first": "その技は私が教えた。",
-    "second": "見せる日が来ぬよう祈っていた。",
+    "second": "お前に向けて使う日が来ないよう祈っていた。",
     "narration": "",
     "weight": 1
    }
@@ -4584,13 +4584,13 @@ const DIALOGUE={
   "desertion": [
    {
     "first": "余は何でも与えたではないか。",
-    "second": "それを楽しむ寿命だけは、まだ。",
+    "second": "それを楽しむだけの歳月は、いただいておりません。",
     "narration": "",
     "weight": 1
    },
    {
     "first": "誓いを忘れたか。",
-    "second": "母に私を帰すと約束なさったのは陛下です。",
+    "second": "私が無事に帰ると母に約束なさったのは、陛下です。",
     "narration": "",
     "weight": 1
    }
@@ -4631,8 +4631,8 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "運命を待て！",
-    "second": "走り方を覚えさせろ。",
+    "first": "逃げるな。運命を受け入れろ！",
+    "second": "運命に走り方を教えておけ。",
     "narration": "",
     "weight": 1
    }
@@ -4646,7 +4646,7 @@ const DIALOGUE={
    },
    {
     "first": "命がいくつある？",
-    "second": "一つ。書記が何度も行を間違える。",
+    "second": "一つだ。記録係が何度も行を読み違える。",
     "narration": "",
     "weight": 1
    }
@@ -4684,13 +4684,13 @@ const DIALOGUE={
   "royal": [
    {
     "first": "한 발짝만 더 와 보아라.",
-    "second": "…동이 틀 때까진 왕관을 맡겨 두지.",
+    "second": "…왕관은 맡겨 두겠습니다. 동이 트면 다시 오지요.",
     "narration": "왕이 목을 드러냈다. 떨고 있는 것은 {from} 쪽의 칼날이었다.",
     "weight": 1
    },
    {
     "first": "내 목을 가지러 왔느냐?",
-    "second": "제 고개를 숙이러 왔습니다.",
+    "second": "고개를 숙이러 왔습니다, 폐하.",
     "narration": "왕관이 비뚤어졌다. 감히 바로잡을 자가 없다.",
     "weight": 1
    }
@@ -4740,13 +4740,13 @@ const DIALOGUE={
   "terror": [
    {
     "first": "내 얼굴을 똑똑히 봐라.",
-    "second": "제발 가면부터 다시 써 줘.",
+    "second": "제발 투구의 면갑부터 내려 줘.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "무슨 소리지?",
-    "second": "이 부딪히는 소리야. 온몸이 얼었어.",
+    "second": "이가 부딪치는 소리야. 몸은 꼼짝도 못 해.",
     "narration": "",
     "weight": 1
    }
@@ -4802,7 +4802,7 @@ const DIALOGUE={
    },
    {
     "first": "한 시간을 더 주지.",
-    "second": "가져 둬. 네 해도 저물고 있어.",
+    "second": "네가 써. 네 하루도 곧 저무니까.",
     "narration": "",
     "weight": 1
    }
@@ -4810,7 +4810,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "무릎 꿇어라.",
-    "second": "쓰러지면 그렇게 보여 줄 수도 있겠군.",
+    "second": "내가 쓰러지면 무릎을 꿇었다고 해 둬.",
     "narration": "",
     "weight": 1
    },
@@ -4839,12 +4839,12 @@ const DIALOGUE={
    {
     "first": "무슨 낯으로 왕을 뵐 셈이냐?",
     "second": "적어도 내일 해는 보겠지.",
-    "narration": "가슴에서 옛 문장을 뜯어 낸다. 실 한 올이 끝까지 버틴다.",
+    "narration": "가슴의 낡은 표장을 뜯어 낸다. 마지막 실 한 올이 잠시 버틴다.",
     "weight": 1
    },
    {
-    "first": "어젯밤 한 빵을 나눴잖아.",
-    "second": "그래서 큰 쪽을 네게 줬지.",
+    "first": "어젯밤 같은 빵을 나눠 먹었잖아.",
+    "second": "그래서 더 큰 조각을 네게 남겼지.",
     "narration": "",
     "weight": 1
    }
@@ -4872,7 +4872,7 @@ const DIALOGUE={
    },
    {
     "first": "그 기술은 내가 가르쳤지.",
-    "second": "보여 줄 날이 오지 않길 빌었어.",
+    "second": "너한테 그 기술을 쓸 날이 오지 않길 빌었어.",
     "narration": "",
     "weight": 1
    }
@@ -4886,7 +4886,7 @@ const DIALOGUE={
    },
    {
     "first": "맹세를 잊었느냐?",
-    "second": "저를 돌려보내겠다 어머니께 약속하셨지요.",
+    "second": "제가 무사히 돌아올 거라고 어머니께 약속하셨지요.",
     "narration": "",
     "weight": 1
    }
@@ -4927,8 +4927,8 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "운명을 기다려라!",
-    "second": "달리는 법부터 가르쳐라.",
+    "first": "도망치지 말고 네 운명을 받아들여라!",
+    "second": "운명더러 달리는 법부터 배우라고 해.",
     "narration": "",
     "weight": 1
    }
@@ -4979,9 +4979,9 @@ const DIALOGUE={
  "hi": {
   "royal": [
    {
-    "first": "एक डग और बढ़ाकर तो देखो।",
-    "second": "…आज ताज तुम्हारे पास ही रहे।",
-    "narration": "राजा ने गर्दन आगे कर दी। {from} पर बस तलवार काँपी।",
+    "first": "एक कदम और बढ़ाकर तो देखो।",
+    "second": "…ताज अपने पास रखिए। भोर में फिर आऊँगा।",
+    "narration": "राजा ने गर्दन आगे कर दी। {from} पर सिर्फ़ तलवार काँपी।",
     "weight": 1
    },
    {
@@ -5014,15 +5014,15 @@ const DIALOGUE={
    },
    {
     "first": "आखिरी इच्छा?",
-    "second": "यह सवाल मेरे पोते से पूछना।",
+    "second": "जब बुढ़ापे में मरने लगूँ, तब पूछना।",
     "narration": "",
     "weight": 1
    }
   ],
   "fear": [
    {
-    "first": "किसने कहा था आगे बढ़ो?",
-    "second": "मैंने। तुम्हारे भरोसे।",
+    "first": "धावा बोलने को किसने कहा?",
+    "second": "मैंने। सोचा था दौड़ोगे तुम।",
     "narration": "",
     "weight": 1
    },
@@ -5106,7 +5106,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "घुटने टेको।",
-    "second": "गिरूँ तो समझ लेना टेक दिए।",
+    "second": "जब गिरूँ, तब मान लेना कि घुटने टेक दिए।",
     "narration": "",
     "weight": 1
    },
@@ -5135,7 +5135,7 @@ const DIALOGUE={
    {
     "first": "अब राजा को क्या मुँह दिखाओगे?",
     "second": "कम से कम कल का सूरज तो देखूँगा।",
-    "narration": "सीने से पुराना निशान खींचा। एक धागा आखिरी दम तक अड़ा रहा।",
+    "narration": "सीने से पुराना तमगा उखड़ा। बस एक धागा पल भर और टिका रहा।",
     "weight": 1
    },
    {
@@ -5168,7 +5168,7 @@ const DIALOGUE={
    },
    {
     "first": "यह दाँव मैंने सिखाया था।",
-    "second": "काश आज तुम्हें दिखाना न पड़ता।",
+    "second": "दुआ की थी कि कभी तुम्हीं पर इसे आज़माना न पड़े।",
     "narration": "",
     "weight": 1
    }
@@ -5182,7 +5182,7 @@ const DIALOGUE={
    },
    {
     "first": "और वचन का क्या हुआ?",
-    "second": "माँ को भी एक वचन दिया था।",
+    "second": "माँ से भी वादा किया था कि घर लौटूँगा।",
     "narration": "",
     "weight": 1
    }
@@ -5190,7 +5190,7 @@ const DIALOGUE={
   "kingChanges": [
    {
     "first": "हम तो अब भी आपके लिए लड़ रहे हैं!",
-    "second": "मेरा नाम लेकर और मत मरो।",
+    "second": "अब मेरे नाम पर और जानें मत दो।",
     "narration": "",
     "weight": 1
    },
@@ -5209,8 +5209,8 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "यह लो हमारा निशान।",
-    "second": "इसके लिए जगह खाली रखी थी।",
+    "first": "अब इस झंडे के नीचे लड़ो।",
+    "second": "सुबह से इसी के लिए जगह बचा रखी थी।",
     "narration": "",
     "weight": 1
    }
@@ -5238,7 +5238,7 @@ const DIALOGUE={
    },
    {
     "first": "कितनी जानें हैं तुम्हारी?",
-    "second": "एक। हिसाब मुंशी का गलत है।",
+    "second": "एक। मुंशी ने गिनती में गड़बड़ की है।",
     "narration": "",
     "weight": 1
    }
@@ -5275,22 +5275,22 @@ const DIALOGUE={
  "tl": {
   "royal": [
    {
-    "first": "Isa pang hakbang. Subukan mo.",
-    "second": "…Sa iyo muna ang korona.",
-    "narration": "Inilantad ng hari ang leeg. Sa {from}, ang patalim lang ang nanginig.",
+    "first": "Humakbang ka pa, kung nangangahas ka.",
+    "second": "…Sa inyo muna ang korona. Babalik ako sa madaling-araw.",
+    "narration": "Inilantad ng hari ang leeg niya. Sa {from}, ang patalim lang ang nanginig.",
     "weight": 1
    },
    {
     "first": "Ulo ko ang pakay mo?",
-    "second": "Ang mailigtas ang akin, mahal na hari.",
+    "second": "Ang iligtas na lang ang sarili kong ulo, mahal na hari.",
     "narration": "Tumagilid ang korona. Walang nangahas na ituwid iyon.",
     "weight": 1
    }
   ],
   "defiance": [
    {
-    "first": "Sino pa?",
-    "second": "Kung ibig ako ng kamatayan, siya ang pumarito.",
+    "first": "Sino ang susunod?",
+    "second": "Kung ako ang nais kunin ng kamatayan, siya mismo ang pumarito.",
     "narration": "Isang hakbang pasulong. Nahawi ang mga sibat.",
     "weight": 1
    },
@@ -5317,14 +5317,14 @@ const DIALOGUE={
   ],
   "fear": [
    {
-    "first": "Sino ang sumigaw ng sugod?",
+    "first": "Sino ang sumigaw ng “Sugod!”?",
     "second": "Ako. Akala ko tatakbo ka.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Bakit ka huminto?",
-    "second": "Kita ko na ang ilalim ng bangin.",
+    "second": "Tanaw ko na ang ilalim ng bangin.",
     "narration": "",
     "weight": 1
    }
@@ -5332,7 +5332,7 @@ const DIALOGUE={
   "terror": [
    {
     "first": "Tumingin ka sa akin.",
-    "second": "Maawa ka. Ibaba mo ang salakot.",
+    "second": "Maawa ka. Ibaba mo ang panangga sa mukha.",
     "narration": "",
     "weight": 1
    },
@@ -5345,8 +5345,8 @@ const DIALOGUE={
   ],
   "panic": [
    {
-    "first": "Saan ka pupunta?",
-    "second": "Sa labas ng tabla!",
+    "first": "Saan ka tatakas?",
+    "second": "Sa labas ng pisara!",
     "narration": "",
     "weight": 1
    },
@@ -5360,13 +5360,13 @@ const DIALOGUE={
   "unafraid": [
    {
     "first": "Tingnan mo ako sa mata.",
-    "second": "Tinitigan na kita. Ikaw ang pumikit.",
+    "second": "Tumingin na ako. Ikaw ang unang kumurap.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Di ka takot sa kamatayan?",
-    "second": "Pumila siya.",
+    "second": "Maghintay siya ng pagkakataon niya.",
     "narration": "",
     "weight": 1
    }
@@ -5387,14 +5387,14 @@ const DIALOGUE={
   ],
   "lastStand": [
    {
-    "first": "Wala ka nang uurungan.",
+    "first": "Putol na ang daan pabalik.",
     "second": "Hindi naman ako pauwi.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Isang oras pa ang ibibigay ko.",
-    "second": "Itabi mo. Maikli na ang araw mo.",
+    "second": "Itabi mo. Malapit na ring lumubog ang araw mo.",
     "narration": "",
     "weight": 1
    }
@@ -5430,27 +5430,27 @@ const DIALOGUE={
   "betrayal": [
    {
     "first": "Paano mo ngayon haharapin ang hari?",
-    "second": "Kahit paano haharapin ko pa ang bukas.",
+    "second": "Kahit paano, aabutan ko pa ang pagsikat ng araw bukas.",
     "narration": "Hinablot ang lumang sagisag sa dibdib. Isang hibla pa ang kumapit.",
     "weight": 1
    },
    {
     "first": "Kagabi naghati tayo sa tinapay.",
-    "second": "Sa iyo ang mas malaking hati.",
+    "second": "Iniwan ko sa iyo ang mas malaking piraso.",
     "narration": "",
     "weight": 1
    }
   ],
   "again": [
    {
-    "first": "Iyan din ang sumpa mo kahapon!",
+    "first": "Iyan din ang ipinangako mo kahapon!",
     "second": "Tapat din ako kahapon.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Kanino ka ba?",
-    "second": "Saan ba ihip ng hangin?",
+    "second": "Saan ba galing ang hangin?",
     "narration": "",
     "weight": 1
    }
@@ -5464,7 +5464,7 @@ const DIALOGUE={
    },
    {
     "first": "Ako ang nagturo sa iyo niyan.",
-    "second": "Sana di mo na nakita.",
+    "second": "Sana hindi ko na kinailangang gamitin iyan laban sa iyo.",
     "narration": "",
     "weight": 1
    }
@@ -5486,7 +5486,7 @@ const DIALOGUE={
   "kingChanges": [
    {
     "first": "Para sa inyo pa rin kami namamatay!",
-    "second": "Tama na. Iuwi ninyo ang buhay ninyo.",
+    "second": "Tama na. Umuwi kayong buhay.",
     "narration": "",
     "weight": 1
    },
@@ -5500,7 +5500,7 @@ const DIALOGUE={
   "alone": [
    {
     "first": "Ano ang hiling mo?",
-    "second": "Lupang matataniman bago ako ilibing.",
+    "second": "Lupang mabubungkal ko bago ako mahimlay roon.",
     "narration": "",
     "weight": 1
    },
@@ -5515,12 +5515,12 @@ const DIALOGUE={
    {
     "first": "Huli ka!",
     "second": "Ibuka mo ang palad mo.",
-    "narration": "Isang dahong tuyo ang inabot ng walang hanggan bago sumayad sa lupa.",
+    "narration": "Tila walang katapusan ang pagbagsak ng isang tuyong dahon.",
     "weight": 1
    },
    {
-    "first": "Hintayin mo ang tadhana!",
-    "second": "Matuto siyang tumakbo.",
+    "first": "Huminto ka at harapin mo ang tadhana mo!",
+    "second": "Matuto muna siyang tumakbo.",
     "narration": "",
     "weight": 1
    }
@@ -5528,12 +5528,12 @@ const DIALOGUE={
   "prophet": [
    {
     "first": "Inilibing kita!",
-    "second": "Mababaw ang hukay mo.",
+    "second": "Mababaw ang hukay na pinaglibingan mo sa akin.",
     "narration": "May nalaglag na lupa mula sa manggas.",
     "weight": 1
    },
    {
-    "first": "Ilan ang buhay mo?",
+    "first": "Ilang buhay ba ang mayroon ka?",
     "second": "Isa. Mali ang tala.",
     "narration": "",
     "weight": 1
@@ -5548,7 +5548,7 @@ const DIALOGUE={
    },
    {
     "first": "Narinig mo ang tambol?",
-    "second": "Akala ko dibdib ko iyon.",
+    "second": "Akala ko tibok ng puso ko iyon.",
     "narration": "",
     "weight": 1
    }
@@ -5572,7 +5572,7 @@ const DIALOGUE={
   "royal": [
    {
     "first": "اخطُ خطوة أخرى إن جرؤت.",
-    "second": "…احتفظ بتاجك حتى الفجر.",
+    "second": "…احتفظ بتاجك. سأعود عند الفجر.",
     "narration": "كشف الملك عن عنقه. في {from} ارتجف النصل وحده.",
     "weight": 1
    },
@@ -5727,7 +5727,7 @@ const DIALOGUE={
    {
     "first": "بأي وجه تلقى ملكك؟",
     "second": "يكفيني أن ألقى شمس الغد.",
-    "narration": "انتُزعت الشارة القديمة عن الصدر. صمد خيط أخير لحظة أخرى.",
+    "narration": "انتُزعت الشارة القديمة من على الصدر. صمد خيط أخير لحظة أخرى.",
     "weight": 1
    },
    {
@@ -5760,7 +5760,7 @@ const DIALOGUE={
    },
    {
     "first": "أنا علّمتك هذه الضربة.",
-    "second": "وددت لو لم ترها قط.",
+    "second": "تمنّيت ألّا أضطر إلى استعمالها ضدّك.",
     "narration": "",
     "weight": 1
    }
@@ -5774,7 +5774,7 @@ const DIALOGUE={
    },
    {
     "first": "وعهدك لي؟",
-    "second": "عاهدت أمي أيضًا أن أعود.",
+    "second": "وعدت أمي أيضًا أن أعود إلى البيت.",
     "narration": "",
     "weight": 1
    }
@@ -5795,7 +5795,7 @@ const DIALOGUE={
   ],
   "alone": [
    {
-    "first": "ماذا تسأل ملكك الجديد؟",
+    "first": "ماذا تطلب من ملكك الجديد؟",
     "second": "أرضًا أحرثها قبل أن تضمّني.",
     "narration": "",
     "weight": 1
@@ -5824,7 +5824,7 @@ const DIALOGUE={
   "prophet": [
    {
     "first": "دفنتك بيدي!",
-    "second": "ما أضيق حفرتك.",
+    "second": "ولكنك لم تعمّق الحفرة.",
     "narration": "تناثر من الكمّ تراب القبر.",
     "weight": 1
    },
@@ -5851,7 +5851,7 @@ const DIALOGUE={
   ],
   "promotion": [
    {
-    "first": "ما جزاؤك الذي تشتهي؟",
+    "first": "أيّ مكافأة تريد؟",
     "second": "أن ألتفت فأرى الطريق.",
     "narration": "",
     "weight": 1
@@ -5867,9 +5867,9 @@ const DIALOGUE={
  "fa": {
   "royal": [
    {
-    "first": "اگر دلی داری یک گام دیگر بردار.",
-    "second": "…تا سپیده تاج از آن تو باشد.",
-    "narration": "شاه گردن پیش آورد. در {from} تنها تیغه لرزید.",
+    "first": "اگر جرئت داری، یک گام دیگر بردار.",
+    "second": "…تاج را نگه دارید. سپیده‌دم بازمی‌گردم.",
+    "narration": "شاه بی‌هراس گردنش را پیش آورد. در {from} فقط تیغه لرزید.",
     "weight": 1
    },
    {
@@ -5924,7 +5924,7 @@ const DIALOGUE={
   "terror": [
    {
     "first": "در چشمم نگاه کن.",
-    "second": "رحم کن و نقاب بینداز.",
+    "second": "رحم کن و نقابت را پایین بیاور.",
     "narration": "",
     "weight": 1
    },
@@ -5958,7 +5958,7 @@ const DIALOGUE={
    },
    {
     "first": "از مرگ نمی‌ترسی؟",
-    "second": "بگذارد نوبتش برسد.",
+    "second": "بگذار منتظر نوبتش بماند.",
     "narration": "",
     "weight": 1
    }
@@ -5994,7 +5994,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "زانو بزن.",
-    "second": "وقتی افتادم چنین خیال کن.",
+    "second": "وقتی افتادم، خیال کن زانو زده‌ام.",
     "narration": "",
     "weight": 1
    },
@@ -6056,7 +6056,7 @@ const DIALOGUE={
    },
    {
     "first": "این ضربه را من یادت دادم.",
-    "second": "کاش هرگز نمی‌دیدی.",
+    "second": "کاش هیچ‌وقت مجبور نمی‌شدم آن را علیه خودت به کار ببرم.",
     "narration": "",
     "weight": 1
    }
@@ -6070,7 +6070,7 @@ const DIALOGUE={
    },
    {
     "first": "پیمانت چه شد؟",
-    "second": "به مادرم هم قول بازگشت دادم.",
+    "second": "به مادرم هم قول داده بودم که به خانه برگردم.",
     "narration": "",
     "weight": 1
    }
@@ -6078,7 +6078,7 @@ const DIALOGUE={
   "kingChanges": [
    {
     "first": "هنوز در راهت جان می‌دهیم!",
-    "second": "بس است. جانتان را به خانه ببرید.",
+    "second": "بس است. زنده به خانه برگردید.",
     "narration": "",
     "weight": 1
    },
@@ -6092,7 +6092,7 @@ const DIALOGUE={
   "alone": [
    {
     "first": "از شاه تازه چه می‌خواهی؟",
-    "second": "خاکی که پیش از خفتن در آن شخمش بزنم.",
+    "second": "تکه‌زمینی که پیش از خفتن در آن بتوانم شخمش بزنم.",
     "narration": "",
     "weight": 1
    },
@@ -6120,20 +6120,20 @@ const DIALOGUE={
   "prophet": [
    {
     "first": "خودم تو را دفن کردم!",
-    "second": "گورت کم‌عمق بود.",
+    "second": "گودال را کم‌عمق کنده بودی.",
     "narration": "خاک گور از آستین فرو ریخت.",
     "weight": 1
    },
    {
     "first": "چند جان داری؟",
-    "second": "یکی. کاتب حسابش را گم کرده.",
+    "second": "یکی. کاتب در شمارش اشتباه کرده.",
     "narration": "",
     "weight": 1
    }
   ],
   "rally": [
    {
-    "first": "برو. پشتت با من.",
+    "first": "برو. پشت سرت را می‌پایم.",
     "second": "پس دو دل در سینه دارم.",
     "narration": "",
     "weight": 1
@@ -6163,9 +6163,9 @@ const DIALOGUE={
  "sw": {
   "royal": [
    {
-    "first": "Piga hatua moja zaidi nione.",
-    "second": "…Basi vaa taji lako mpaka mapambazuko.",
-    "narration": "Mfalme alinyoosha shingo yake bila hofu. Huko {from}, upanga pekee ulitetemeka.",
+    "first": "Piga hatua moja zaidi kama una ujasiri.",
+    "second": "…Baki na taji lako. Nitarudi alfajiri.",
+    "narration": "Mfalme akaweka shingo yake wazi bila kutetemeka. Huko {from}, upanga wa adui pekee ndio uliotetemeka.",
     "weight": 1
    },
    {
@@ -6205,14 +6205,14 @@ const DIALOGUE={
   ],
   "fear": [
    {
-    "first": "Nani alipaza sauti tuvamie?",
-    "second": "Mimi. Nilitegemea miguu yako.",
+    "first": "Nani aliyepaza sauti, ‘Shambulieni!’?",
+    "second": "Mimi. Nilidhani wewe ndiye ungekimbia.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Mbona umesimama?",
-    "second": "Naona chini ya korongo.",
+    "second": "Naona chini kabisa ya korongo.",
     "narration": "",
     "weight": 1
    }
@@ -6225,7 +6225,7 @@ const DIALOGUE={
     "weight": 1
    },
    {
-    "first": "Nini kinagongana?",
+    "first": "Ni nini kinachogongana?",
     "second": "Meno yangu, bwana.",
     "narration": "",
     "weight": 1
@@ -6254,21 +6254,21 @@ const DIALOGUE={
    },
    {
     "first": "Huogopi mauti?",
-    "second": "Yangoje zamu yake.",
+    "second": "Mauti yasubiri zamu yake.",
     "narration": "",
     "weight": 1
    }
   ],
   "advance": [
    {
-    "first": "Hatua moja zaidi utakufa.",
+    "first": "Ukisonga hatua moja zaidi, utakufa.",
     "second": "Basi kumbuka niliposimama.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Umekuja peke yako?",
-    "second": "Sikutoshi?",
+    "second": "Mimi peke yangu sikutoshi?",
     "narration": "",
     "weight": 1
    }
@@ -6282,7 +6282,7 @@ const DIALOGUE={
    },
    {
     "first": "Nakupa saa moja zaidi.",
-    "second": "Iweke. Siku yako ni fupi.",
+    "second": "Ibaki kwako. Siku yako nayo inaelekea ukingoni.",
     "narration": "",
     "weight": 1
    }
@@ -6290,7 +6290,7 @@ const DIALOGUE={
   "execution": [
    {
     "first": "Piga magoti.",
-    "second": "Nikianguka jifanye nimepiga.",
+    "second": "Nikianguka, sema kwamba nilipiga magoti.",
     "narration": "",
     "weight": 1
    },
@@ -6319,7 +6319,7 @@ const DIALOGUE={
    {
     "first": "Utamtazamaje mfalme wako usoni?",
     "second": "Angalau nitaliona jua la kesho.",
-    "narration": "Beji ya zamani inang’olewa kifuani. Uzi mmoja bado unashikilia.",
+    "narration": "Beji ya zamani inang’olewa kifuani. Uzi wa mwisho unashikilia kwa muda mfupi.",
     "weight": 1
    },
    {
@@ -6332,7 +6332,7 @@ const DIALOGUE={
   "again": [
    {
     "first": "Jana uliapa vivyo hivyo!",
-    "second": "Jana pia nilimaanisha.",
+    "second": "Jana pia nilisema kwa dhati.",
     "narration": "",
     "weight": 1
    },
@@ -6352,7 +6352,7 @@ const DIALOGUE={
    },
    {
     "first": "Mimi ndiye niliyekufundisha pigo hilo.",
-    "second": "Nilitumaini hutaliona kamwe.",
+    "second": "Nilitumaini sitawahi kulazimika kulitumia dhidi yako.",
     "narration": "",
     "weight": 1
    }
@@ -6366,7 +6366,7 @@ const DIALOGUE={
    },
    {
     "first": "Na ahadi yako je?",
-    "second": "Mama pia nilimwahidi nitarudi.",
+    "second": "Nilimwahidi pia mama yangu kwamba nitarudi nyumbani.",
     "narration": "",
     "weight": 1
    }
@@ -6387,7 +6387,7 @@ const DIALOGUE={
   ],
   "alone": [
    {
-    "first": "Unataka nini kwa mfalme wako mpya?",
+    "first": "Unamwomba nini mfalme wako mpya?",
     "second": "Ardhi ya kulima kabla sijazikwa ndani yake.",
     "narration": "",
     "weight": 1
@@ -6416,8 +6416,8 @@ const DIALOGUE={
   "prophet": [
    {
     "first": "Nilikuzika mwenyewe!",
-    "second": "Hukuchimba sana.",
-    "narration": "Udongo wa kaburi unamwagika kutoka mkononi.",
+    "second": "Hukulichimba kaburi kwa kina.",
+    "narration": "Udongo wa kaburini unadondoka kutoka kwenye mkono wa vazi.",
     "weight": 1
    },
    {
@@ -6429,14 +6429,14 @@ const DIALOGUE={
   ],
   "rally": [
    {
-    "first": "Songa. Nitakulinda nyuma.",
+    "first": "Songa mbele. Nitakulinda kwa nyuma.",
     "second": "Basi nina mioyo miwili.",
     "narration": "",
     "weight": 1
    },
    {
     "first": "Unasikia ngoma?",
-    "second": "Nilidhani ni moyo wangu.",
+    "second": "Nilidhani ni mapigo ya moyo wangu.",
     "narration": "",
     "weight": 1
    }
@@ -6481,30 +6481,30 @@ const EPIC={
   "traitor": "Traición",
   "march": "Suena el cuerno. {m} avanza de {a} a {b}.",
   "march2": "{m} deja {a} y monta guardia en {b}.",
-  "danger": "{m} mira desde {a} hacia {b}. Hay acero entre las espigas.",
-  "danger2": "Orden de marchar de {a} a {b}. Una emboscada aguarda a {m}.",
-  "attack": "En {a}, {m} desenvaina. En {b}, {v} oye el filo.",
-  "attack2": "{m} acecha desde {a}. En {b} peligra una vida. {v} está en la mira.",
-  "check": "{m} apunta desde {a} a {b}. La corona peligra en {k}.",
-  "mate": "De {a} a {b}. Un golpe de {m} pondría fin al reinado.",
-  "crown": "Desde {a}, {m} va por la corona de {b}.",
-  "castle": "Enroque. {m} deja {a} por {b} al amparo de la torre.",
-  "ep": "{m} cruza de {a} a {b} para cortar el paso en {s}.",
-  "halt": "La orden muere en el viento. {m} sigue en {a}.",
-  "fled": "En {a} queda un yelmo vacío. {m} ha huido del tablero.",
+  "danger": "Desde {a}, {m} vigila la casilla {b}. El acero brilla entre las espigas.",
+  "danger2": "{m} tiene orden de avanzar de {a} a {b}. Allí le espera una emboscada.",
+  "attack": "En {a}, {m} desenvaina. En {b}, {v} oye el roce del acero.",
+  "attack2": "Desde {a}, {m} prepara el golpe. En {b}, {v} está en su punto de mira.",
+  "check": "Si {m} va de {a} a {b}, el rey en {k} quedará en jaque.",
+  "mate": "{m} pondría fin al reinado de un solo golpe si fuera de {a} a {b}.",
+  "crown": "Desde {a}, {m} va por la corona que se alza en {b}.",
+  "castle": "{m} se enroca de {a} a {b} al amparo de la torre.",
+  "ep": "Desde {a}, {m} apunta a {b} para capturar al paso al peón de {s}.",
+  "halt": "{m} sigue en {a}. La orden se pierde con el viento.",
+  "fled": "{m} huye del tablero. En {a} no queda más que un yelmo vacío.",
   "terms": "Las espadas se detienen. Una vida a cambio de un juramento.",
-  "blocked": "Nadie escucha a los emisarios.",
+  "blocked": "No habrá parlamento.",
   "convert": "En {s}, {v} cambia de bandera sin dar un paso.",
-  "convert2": "Un juramento basta. {v} cambia de bando en {s}.",
-  "swift": "{v} roba un latido al destino. Puede mover o pasar.",
+  "convert2": "En {s}, {v} jura lealtad al otro bando.",
+  "swift": "{v} le roba un latido al destino. Puede mover ahora o renunciar a la jugada.",
   "resume": "El filo vuelve a caer sobre {s}.",
   "cancel": "El golpe se pierde en el aire.",
-  "promote": "En {b} acaba la marcha del peón. Se abren las filas.",
-  "fall": "Cae {v} en {s}. El eco del golpe aún perdura.",
-  "fall2": "En {s} se apaga una voz. Ha caído {v}.",
+  "promote": "En {b} termina la marcha del peón. Otra pieza ocupa su lugar.",
+  "fall": "{v} cae en {s}. El golpe aún resuena.",
+  "fall2": "En {s}, {v} cae y una voz se apaga.",
   "dread": "El terror guardará ese terreno un turno más.",
   "reborn": "La tinta del obituario sigue fresca. {v} vuelve a {h}.",
-  "shut": "La puerta de {h} está ocupada. Los muertos no vuelven.",
+  "shut": "La casilla {h} ya está ocupada. La tumba no se abre.",
   "win": "Calla el último tambor.",
   "draw": "Dos coronas en el polvo.",
   "break": "{m} alza su bandera en {b}.",
@@ -6527,52 +6527,52 @@ const EPIC={
   },
   "edit": "Modifier les dialogues",
   "peril": [
-   "en péril",
-   "à l’agonie"
+   "en danger",
+   "au bord de la défaite"
   ],
   "traitor": "Transfuge",
-  "march": "Au son du cor, {m} quitte {a} pour {b}.",
-  "march2": "{m} délaisse {a} et monte la garde en {b}.",
-  "danger": "De {a}, {m} guette {b}. Du fer luit dans les blés.",
-  "danger2": "De {a} à {b}, une embuscade attend {m}.",
-  "attack": "En {a}, {m} tire l’épée. En {b}, {v} l’entend.",
-  "attack2": "{m} prend pour cible {v} en {b}. Le défi vient de {a}.",
-  "check": "Depuis {a}, {m} vise {b}. La couronne tremble en {k}.",
-  "mate": "De {a} à {b}, un seul coup de {m} suffirait à clore le règne.",
-  "crown": "De {a}, {m} convoite la couronne en {b}.",
-  "castle": "Roque. {m} gagne {b} depuis {a} sous la garde de la tour.",
-  "ep": "{m} file de {a} vers {b} pour frapper en passant en {s}.",
-  "halt": "Le vent emporte l’ordre. {m} reste en {a}.",
-  "fled": "Un heaume vide roule en {a}. {m} a fui l’échiquier.",
-  "terms": "Les lames s’arrêtent. Une vie contre un serment.",
-  "blocked": "On renvoie les émissaires.",
-  "convert": "Sans faire un pas, {v} change de bannière en {s}.",
-  "convert2": "En {s}, {v} renie son serment et change de camp.",
-  "swift": "{v} dérobe un instant au destin. Jouer ou passer ?",
-  "resume": "La lame suspendue retombe en {s}.",
+  "march": "Au son du cor, {m} avance de {a} à {b}.",
+  "march2": "{m} quitte {a} et prend position en {b}.",
+  "danger": "Depuis {a}, {m} observe la case {b}. Des lames brillent dans les hautes herbes.",
+  "danger2": "{m} a reçu l’ordre de gagner {b} depuis {a}. Une embuscade l’y attend.",
+  "attack": "En {a}, {m} dégaine. En {b}, {v} entend l’acier glisser hors du fourreau.",
+  "attack2": "Depuis {a}, {m} braque son arme sur {v} en {b}.",
+  "check": "Si {m} gagne {b} depuis {a}, le roi en {k} sera en échec.",
+  "mate": "{m} peut mettre fin au règne en un coup, de {a} à {b}.",
+  "crown": "Depuis {a}, {m} s’apprête à prendre la couronne en {b}.",
+  "castle": "{m} roque de {a} à {b} sous la protection de la tour.",
+  "ep": "{m} oblique de {a} vers {b} pour prendre en passant la pièce en {s}.",
+  "halt": "L’ordre se perd dans le vent. {m} reste en {a}.",
+  "fled": "{m} s’enfuit hors de l’échiquier. Il ne reste en {a} qu’un heaume vide.",
+  "terms": "Les lames s’immobilisent. On épargnera une vie en échange d’un serment.",
+  "blocked": "Les armes restent levées.",
+  "convert": "Sans quitter la case {s}, {v} change de camp.",
+  "convert2": "En {s}, {v} prête serment à l’autre camp.",
+  "swift": "{v} arrache un instant au destin. La pièce peut jouer tout de suite ou passer.",
+  "resume": "La lame, un instant suspendue, s’abat en {s}.",
   "cancel": "Le premier coup se perd dans le vide.",
-  "promote": "En {b}, la marche du pion s’achève. Les rangs s’écartent.",
-  "fall": "{v} tombe en {s} avant que l’écho ne meure.",
-  "fall2": "En {s}, une voix se tait. {v} succombe.",
-  "dread": "La peur tiendra ces terres un tour de plus.",
-  "reborn": "L’encre du registre est encore fraîche. {v} revient en {h}.",
-  "shut": "La porte de {h} est occupée. Les morts restent en terre.",
+  "promote": "En {b}, le pion achève sa marche. Une nouvelle pièce prend sa place.",
+  "fall": "{v} tombe en {s}. L’écho du coup résonne encore.",
+  "fall2": "{v} s’effondre en {s}. Une voix se tait.",
+  "dread": "La terreur régnera sur ces cases un tour de plus.",
+  "reborn": "L’encre du registre des morts est à peine sèche que {v} reparaît en {h}.",
+  "shut": "La case {h} est déjà occupée. La tombe reste close.",
   "win": "Le dernier tambour se tait.",
-  "draw": "Deux couronnes dans la poussière.",
+  "draw": "Deux couronnes gisent dans la poussière.",
   "break": "{m} plante son étendard en {b}.",
-  "guard": "Un cri de guerre couvre la peur."
+  "guard": "Un cri de guerre fait taire la peur."
  },
  "de": {
   "names": {
    "wk": "Weißer König",
    "wq": "Weiße Dame",
-   "wr": "Weiße Turm",
+   "wr": "Weißer Turm",
    "wb": "Weißer Läufer",
    "wn": "Weißer Springer",
    "wp": "Weißer Bauer",
    "bk": "Schwarzer König",
    "bq": "Schwarze Dame",
-   "br": "Schwarze Turm",
+   "br": "Schwarzer Turm",
    "bb": "Schwarzer Läufer",
    "bn": "Schwarzer Springer",
    "bp": "Schwarzer Bauer"
@@ -6586,29 +6586,29 @@ const EPIC={
   "march": "Das Horn ruft. {m} zieht von {a} nach {b}.",
   "march2": "{m} verlässt {a} und hält auf {b} Wache.",
   "danger": "{m} späht von {a} nach {b}. Stahl blitzt im Korn.",
-  "danger2": "{m} · Der Befehl führt von {a} nach {b}. Dort lauert der Feind.",
-  "attack": "Auf {a} zieht {m} blank. Auf {b} hört es {v}.",
-  "attack2": "{m} · Von {a} droht der Angriff auf {b}. Ziel ist {v}.",
-  "check": "{m} nimmt von {a} aus {b} ins Visier. Auf {k} wankt die Krone.",
-  "mate": "{m} · Ein Zug von {a} nach {b} könnte die Herrschaft beenden.",
+  "danger2": "{m} soll von {a} nach {b}. Dort lauert der Feind.",
+  "attack": "{m} zieht auf {a} die Klinge. Auf {b} hört {v} das Scharren des Stahls.",
+  "attack2": "Auf {b} gerät {v} ins Visier. {m} lauert auf {a}.",
+  "check": "Zieht {m} von {a} nach {b}, steht der König auf {k} im Schach.",
+  "mate": "{m} könnte mit einem Zug von {a} nach {b} die Herrschaft beenden.",
   "crown": "Von {a} greift {m} nach der Krone auf {b}.",
   "castle": "Rochade. Unter dem Schutz des Turms zieht {m} von {a} nach {b}.",
-  "ep": "{m} will von {a} nach {b}, um auf {s} im Vorbeigehen zu schlagen.",
+  "ep": "{m} will von {a} nach {b} ziehen und den Bauern auf {s} im Vorbeigehen schlagen.",
   "halt": "Der Befehl verhallt. {m} bleibt auf {a}.",
   "fled": "Auf {a} rollt ein leerer Helm. {m} ist vom Brett geflohen.",
-  "terms": "Die Klingen ruhen. Ein Leben für einen Eid.",
-  "blocked": "Die Boten kehren unverrichteter Dinge um.",
-  "convert": "{v} wechselt auf {s} die Fahne, ohne einen Schritt zu tun.",
+  "terms": "Die Klingen ruhen. Ein Leben für einen Treueeid.",
+  "blocked": "Zu Verhandlungen kommt es nicht.",
+  "convert": "{v} wechselt auf {s} die Seiten und rührt sich dabei nicht vom Fleck.",
   "convert2": "Auf {s} bricht {v} den Eid und wechselt die Seite.",
-  "swift": "{v} stiehlt dem Schicksal einen Atemzug. Ziehen oder passen?",
+  "swift": "{v} stiehlt dem Schicksal einen Atemzug. Jetzt ziehen oder auf den Zug verzichten?",
   "resume": "Die Klinge fällt doch noch auf {s}.",
   "cancel": "Der erste Hieb geht ins Leere.",
-  "promote": "Auf {b} endet der Marsch des Bauern. Die Reihen öffnen sich.",
+  "promote": "Auf {b} endet der Marsch des Bauern. Eine neue Figur tritt an seine Stelle.",
   "fall": "{v} fällt auf {s}, ehe der Hieb verhallt.",
   "fall2": "Auf {s} verstummt eine Stimme. {v} ist gefallen.",
-  "dread": "Noch einen Zug hält die Furcht das Land besetzt.",
+  "dread": "Noch einen Zug lang herrscht auf diesem Feld die Furcht.",
   "reborn": "Die Tinte ist noch feucht. {v} steht wieder auf {h}.",
-  "shut": "Der Heimweg ist auf {h} versperrt. Das Grab bleibt zu.",
+  "shut": "Das Ausgangsfeld {h} ist besetzt. Das Grab bleibt verschlossen.",
   "win": "Die letzte Trommel schweigt.",
   "draw": "Zwei Kronen im Staub.",
   "break": "{m} hisst das Banner auf {b}.",
@@ -6635,32 +6635,32 @@ const EPIC={
    "на краю гибели"
   ],
   "traitor": "Перебежчик",
-  "march": "Зовёт рог. {m} идёт с {a} на {b}.",
-  "march2": "{m} покидает {a} и встаёт на страже на {b}.",
+  "march": "Трубит рог. {m} идёт с {a} на {b}.",
+  "march2": "{m} оставляет {a} и заступает на караул на {b}.",
   "danger": "{m} смотрит с {a} на {b}. В траве блестит сталь.",
-  "danger2": "{m} · Приказ ведёт с {a} на {b}. Впереди засада.",
-  "attack": "{m} · На {a} звенит клинок. На {b} слышит его {v}.",
-  "attack2": "{m} · С {a} грозит удар по {b}. Цель — {v}.",
-  "check": "{m} метит с {a} на {b}. На {k} дрогнула корона.",
-  "mate": "{m} · Один ход с {a} на {b} может положить конец царствованию.",
-  "crown": "{m} · С {a} тянется рука за короной на {b}.",
-  "castle": "{m} · Рокировка. Король уходит с {a} на {b} под защиту ладьи.",
-  "ep": "{m} · Бросок с {a} на {b}. На {s} грозит взятие на проходе.",
+  "danger2": "Приказано идти с {a} на {b}. Впереди {m} ждёт засада.",
+  "attack": "На {a} {m} обнажает клинок. На {b} {v} слышит звон стали.",
+  "attack2": "На {a} готовится к удару {m}. На {b} под угрозой {v}.",
+  "check": "После хода с {a} на {b} {m} объявит шах королю на {k}.",
+  "mate": "Один ход с {a} на {b}, и {m} положит конец царствованию.",
+  "crown": "С поля {a} {m} тянется за короной на {b}.",
+  "castle": "Рокировка. Под прикрытием ладьи {m} идёт с {a} на {b}.",
+  "ep": "{m} целится с {a} на {b}. Пешка на {s} может попасть под взятие на проходе.",
   "halt": "Приказ уносит ветер. {m} остаётся на {a}.",
   "fled": "На {a} катится пустой шлем. {m} бежит за край доски.",
   "terms": "Клинки замерли. Жизнь в обмен на клятву.",
-  "blocked": "Послов не стали слушать.",
+  "blocked": "Переговоров не будет.",
   "convert": "На {s} меняется знамя. {v} переходит на другую сторону.",
-  "convert2": "{v} приносит новую присягу, не сходя с {s}.",
-  "swift": "{v} крадёт у судьбы мгновение. Ходить или пропустить?",
+  "convert2": "{v} приносит новую присягу, оставаясь на поле {s}.",
+  "swift": "{v} крадёт у судьбы мгновение. Можно сделать ход вне очереди или уступить.",
   "resume": "Клинок всё же обрушивается на {s}.",
   "cancel": "Первый удар уходит в пустоту.",
-  "promote": "На {b} окончен путь пешки. Ряды расступаются.",
-  "fall": "{v} падает на {s}. Эхо удара ещё живо.",
+  "promote": "На {b} окончен путь пешки. Её место занимает новая фигура.",
+  "fall": "{v} падает на {s}, а эхо удара ещё не стихло.",
   "fall2": "На {s} умолкает голос. {v} выбывает из боя.",
   "dread": "Ещё один ход здесь будет править страх.",
   "reborn": "Чернила ещё не высохли. {v} вновь на {h}.",
-  "shut": "Путь домой перекрыт на {h}. Могила не откроется.",
+  "shut": "Поле {h} занято. Могила не откроется.",
   "win": "Смолкает последний барабан.",
   "draw": "Две короны в пыли.",
   "break": "{m} поднимает знамя на {b}.",
@@ -6690,29 +6690,29 @@ const EPIC={
   "march": "角笛が鳴る。{m}は {a} から {b} へ進む。",
   "march2": "{m}は {a} を離れ、{b} の守りに就いた。",
   "danger": "{a} の{m}が {b} をうかがう。草むらに刃が光る。",
-  "danger2": "{m} · {a} から {b} へ進めとの命。伏兵が息を殺す。",
+  "danger2": "{m}に {a} から {b} へ進めとの命が下る。伏兵は息を殺す。",
   "attack": "{a} で{m}が剣を抜く。{b} の{v}にまで音が届いた。",
   "attack2": "{m}が {a} から狙うは {b} の{v}。",
-  "check": "{m}は {a} から {b} へと狙いを定めた。{k} の王冠が危うい。",
-  "mate": "{a} から {b} へ。{m}の一手で王の治世が終わるはずだった。",
+  "check": "{m}が {a} から {b} に進めば、{k} の王に王手がかかる。",
+  "mate": "{m}が {a} から {b} へ進めば、王の治世はその一手で終わる。",
   "crown": "{m}が {a} から {b} の王冠に手を伸ばす。",
   "castle": "キャスリング。{m}は {a} から {b} へ。ルークが脇を固める。",
-  "ep": "{m} · {a} から {b} へ斜めに走り、{s} で敵を討つ構え。",
-  "halt": "命令は風に消えた。{m}は {a} を動かない。",
+  "ep": "{m}は {a} から {b} へ斜めに進み、{s} のポーンをアンパッサンで取る構え。",
+  "halt": "命令は風に消えた。{m}は {a} にとどまった。",
   "fled": "{a} に空の兜が転がる。{m}は盤外に逃げ去った。",
   "terms": "刃が止まる。誓い一つで命を助けようというのだ。",
-  "blocked": "使者は追い返された。",
+  "blocked": "交渉は行われない。",
   "convert": "{v}は一歩も動かず、{s} の旗だけが替わった。",
   "convert2": "{s} で{v}が新たな主に忠誠を誓う。",
   "swift": "{v}が運命から一瞬を奪った。先に動くか、見送るか。",
   "resume": "宙で止まった刃が再び {s} に落ちる。",
   "cancel": "先の一撃は空を切った。",
-  "promote": "{b} で歩兵の旅は終わり、新たな道が開く。",
+  "promote": "{b} でポーンの行軍は終わり、新たな駒に姿を変えた。",
   "fall": "剣の響きが消えるより早く、{v}は {s} に倒れた。",
   "fall2": "{s} で声が一つ途絶えた。{v}、討ち死に。",
   "dread": "次の一手、この地は恐怖が支配する。",
   "reborn": "戦死者名簿の墨も乾かぬうちに、{v}が {h} に帰還した。",
-  "shut": "故郷の {h} は既に埋まっていた。墓は開かない。",
+  "shut": "帰るはずの {h} はすでに駒で埋まっていた。墓は開かない。",
   "win": "最後の陣太鼓が鳴りやむ。",
   "draw": "二つの王冠が土にまみれた。",
   "break": "{m}が {b} に旗を立てた。",
@@ -6742,29 +6742,29 @@ const EPIC={
   "march": "뿔나팔이 울린다. {m}, {a}에서 {b}로 진군한다.",
   "march2": "{a}를 떠난 {m}, 이제 {b}를 지킨다.",
   "danger": "{m}, {a}에서 {b}를 살핀다. 풀숲에 칼날이 번뜩인다.",
-  "danger2": "{m} · {a}에서 {b}로 가라는 명령이다. 복병이 숨을 죽인다.",
+  "danger2": "{m}, {a}에서 {b}로 진군하라는 명을 받았다. 복병은 숨을 죽인다.",
   "attack": "{a}에서 칼을 뽑는 {m}. {b}의 {v}에게도 그 소리가 들린다.",
   "attack2": "{a}의 {m}, {b}의 {v}에게 칼끝을 겨눈다.",
-  "check": "{a}의 {m}, {b}를 노린다. {k}의 왕관이 위태롭다.",
-  "mate": "{m} · {a}에서 {b}로 한 수면 왕의 시대가 끝날 수도 있다.",
+  "check": "{m}, {a}에서 {b}로 가면 {k}의 왕에게 체크다.",
+  "mate": "{m}, {a}에서 {b}로 한 수면 왕의 시대가 끝난다.",
   "crown": "{a}에서 {b}의 왕관을 향해 손을 뻗는 {m}.",
   "castle": "{m} · 캐슬링. 룩의 호위를 받으며 왕이 {a}에서 {b}로 옮겨 간다.",
-  "ep": "{m} · {a}에서 {b}로 비껴가며 {s}의 적을 노린다.",
+  "ep": "{m}, {a}에서 {b}로 비껴가며 {s}의 폰을 앙파상으로 잡으려 한다.",
   "halt": "명령은 바람에 흩어졌다. {m}, {a}에 남는다.",
   "fled": "{a}에 빈 투구만 구른다. {m}, 체스판 밖으로 달아났다.",
   "terms": "칼날이 멈춘다. 맹세 하나로 목숨을 사라는 제안이다.",
-  "blocked": "사절이 쫓겨났다.",
+  "blocked": "협상은 열리지 않는다.",
   "convert": "{s}의 {v}, 한 걸음도 떼지 않고 깃발을 바꿨다.",
   "convert2": "{s}의 {v}, 새 주인에게 충성을 맹세한다.",
   "swift": "{v}, 운명에서 한순간을 훔쳤다. 먼저 움직일까, 넘길까?",
   "resume": "허공에 멈춘 칼이 다시 {s}에 떨어진다.",
   "cancel": "첫 공격은 허공을 갈랐다.",
-  "promote": "{b}에서 병사의 행군이 끝나고 새 길이 열린다.",
+  "promote": "{b}에서 폰의 행군이 끝났다. 그 자리에 새 기물이 선다.",
   "fall": "쇳소리도 가시기 전에 {v}, {s}에서 쓰러졌다.",
   "fall2": "{s}에서 목소리 하나가 끊겼다. {v} 전사.",
   "dread": "다음 한 수 동안 공포가 이 땅을 지킨다.",
   "reborn": "전사자 명단의 먹이 마르기도 전에 {v}, {h}에 돌아왔다.",
-  "shut": "고향 {h}에는 이미 누군가 있다. 무덤이 닫힌다.",
+  "shut": "돌아갈 칸 {h}에는 이미 다른 기물이 있다. 무덤은 열리지 않는다.",
   "win": "마지막 북소리가 멎는다.",
   "draw": "두 왕관이 흙에 뒹군다.",
   "break": "{m}, {b}에 깃발을 꽂았다.",
@@ -6791,24 +6791,24 @@ const EPIC={
    "मौत के कगार पर"
   ],
   "traitor": "गद्दार",
-  "march": "रणभेरी बजी। {m} की चाल {a} से {b} तक।",
+  "march": "रणभेरी बजी। {m} ने {a} से {b} की ओर कूच किया।",
   "march2": "{a} सूना हुआ। {b} पर अब {m} का पहरा है।",
   "danger": "{m} के लिए {a} से {b} की राह पर भाले बिछे हैं।",
-  "danger2": "{a} से {b} का हुक्म मिला। मौत को {m} का इंतज़ार है।",
+  "danger2": "{a} से {b} जाने का हुक्म मिला। मौत {m} की राह देख रही है।",
   "attack": "{a} पर {m} की तलवार खिंची। {b} पर निशाना है {v}।",
   "attack2": "{m} की नज़र {a} से {b} पर पड़ी। ख़तरे में है {v}।",
-  "check": "{m} की चाल {a} से {b} हुई तो {k} पर ताज डोलेगा।",
-  "mate": "{a} से {b} तक {m} की एक चाल और राज खत्म।",
+  "check": "{m} ने {a} से {b} की चाल चली तो {k} पर शह लगेगी।",
+  "mate": "अगर {m} ने {a} से {b} की चाल चली, तो एक ही वार में राज खत्म।",
   "crown": "{a} से {m} की नज़र {b} के ताज पर है।",
-  "castle": "किलेबंदी। हाथी की ओट में {m} की चाल {a} से {b}।",
-  "ep": "{m} का धावा {a} से {b} तक। {s} पर रास्ता कट गया।",
+  "castle": "किलेबंदी। हाथी की ओट में {m} ने {a} से {b} की चाल चली।",
+  "ep": "{m} का इरादा {a} से {b} जाकर {s} के प्यादे को एन पासां में मारने का है।",
   "halt": "हुक्म हवा में खो गया। {m} अब भी {a} पर है।",
   "fled": "{a} पर खाली कवच है। {m} बिसात छोड़कर भाग निकला।",
   "terms": "तलवारें थमीं। जान के बदले वफ़ा माँगी गई।",
-  "blocked": "दूत की बात अनसुनी रही।",
+  "blocked": "बातचीत की नौबत ही नहीं आई।",
   "convert": "{s} पर {v} ने झंडा बदल लिया।",
-  "convert2": "एक कसम में {v} ने {s} पर पाला बदल लिया।",
-  "swift": "{v} को एक पल मिला। चाल चलने या रुकने का वक़्त है।",
+  "convert2": "{v} ने {s} पर नए पक्ष की वफ़ादारी की कसम खाई।",
+  "swift": "{v} ने तक़दीर से एक पल चुरा लिया। अब पहले चाल चलने या यह मौका छोड़ने का विकल्प है।",
   "resume": "{s} पर फिर वार हुआ।",
   "cancel": "वार हवा चीर गया।",
   "promote": "{b} पर प्यादे का सफ़र पूरा हुआ।",
@@ -6816,7 +6816,7 @@ const EPIC={
   "fall2": "{s} पर एक आवाज़ बुझ गई। {v} का अंत हुआ।",
   "dread": "अगली बारी तक यहाँ दहशत का पहरा है।",
   "reborn": "मौत की स्याही अभी गीली है। {h} पर फिर {v} है।",
-  "shut": "{h} पर जगह नहीं। कब्र बंद रही।",
+  "shut": "{h} पर पहले से एक मोहरा है। कब्र बंद रही।",
   "win": "आखिरी नगाड़ा चुप हुआ।",
   "draw": "दोनों ताज धूल में।",
   "break": "{b} पर {m} का झंडा लहराया।",
@@ -6830,12 +6830,12 @@ const EPIC={
    "wb": "Puting obispo",
    "wn": "Puting kabayo",
    "wp": "Puting pawn",
-   "bk": "Itimng hari",
-   "bq": "Itimng reyna",
-   "br": "Itimng tore",
-   "bb": "Itimng obispo",
-   "bn": "Itimng kabayo",
-   "bp": "Itimng pawn"
+   "bk": "Itim na hari",
+   "bq": "Itim na reyna",
+   "br": "Itim na tore",
+   "bb": "Itim na obispo",
+   "bn": "Itim na kabayo",
+   "bp": "Itim na pawn"
   },
   "edit": "Baguhin ang usapan",
   "peril": [
@@ -6844,35 +6844,35 @@ const EPIC={
   ],
   "traitor": "Taksil",
   "march": "Umalingawngaw ang tambuli. Mula {a} tumungo sa {b} ang {m}.",
-  "march2": "Nilisan ng {m} ang {a}. Sa {b} ang bagong bantay.",
+  "march2": "Nilisan ng {m} ang {a} at nagbantay sa {b}.",
   "danger": "May mga sibat sa daan ng {m} mula {a} hanggang {b}.",
-  "danger2": "Mula {a} patungong {b} ang utos. Nakaabang ang kamatayan sa {m}.",
+  "danger2": "Iniutos na tumungo ang {m} mula {a} sa {b}. Naghihintay roon ang kamatayan.",
   "attack": "Humugot ng tabak ang {m} sa {a}. Puntirya sa {b} ang {v}.",
   "attack2": "Mula {a}, ang {m} ay nagbabanta sa {v} sa {b}.",
-  "check": "Mula {a} patungong {b} ang balak ng {m}. Nanganganib ang trono sa {k}.",
-  "mate": "Isang hakbang ng {m} mula {a} hanggang {b} at tapos ang paghahari.",
+  "check": "Kapag tumira ang {m} mula {a} patungong {b}, malalagay sa tsek ang hari sa {k}.",
+  "mate": "Kayang wakasan ng {m} ang paghahari sa isang tira mula {a} patungong {b}.",
   "crown": "Mula {a}, puntirya ng {m} ang korona sa {b}.",
   "castle": "Sa lilim ng tore lumipat ang {m} mula {a} sa {b}.",
-  "ep": "Mula {a} patungong {b} ang {m} upang harangin ang nasa {s}.",
+  "ep": "Balak ng {m} na tumira mula {a} patungong {b} para kainin nang en passant ang pawn sa {s}.",
   "halt": "Namatay ang utos sa hangin. Nasa {a} pa rin ang {m}.",
-  "fled": "Baluting walang laman sa {a}. Tumakas sa tabla ang {m}.",
-  "terms": "Huminto ang mga tabak. Isang sumpa kapalit ng buhay.",
-  "blocked": "Walang nakinig sa sugo.",
+  "fled": "Tumakas sa pisara ang {m}. Isang bakanteng helmet na lang ang naiwan sa {a}.",
+  "terms": "Pinigil ang mga talim. Buhay kapalit ng panunumpa.",
+  "blocked": "Walang magaganap na pag-uusap.",
   "convert": "Nagpalit ng bandila ang {v} sa {s}.",
-  "convert2": "Sa isang sumpa, lumipat ng panig ang {v} sa {s}.",
-  "swift": "May sandaling hiniram ang {v}. Maaaring kumilos o palampasin ito.",
+  "convert2": "Nanumpa sa kabilang hukbo ang {v} nang hindi umaalis sa {s}.",
+  "swift": "Nagnakaw ng isang saglit sa tadhana ang {v}. Maaari siyang maunang tumira o palampasin ang pagkakataon.",
   "resume": "Bumagsak muli ang talim sa {s}.",
   "cancel": "Hangin lamang ang tinamaan.",
-  "promote": "Sa {b} natapos ang martsa ng kawal.",
+  "promote": "Sa {b} natapos ang martsa ng pawn. Nagbagong-anyo ang piyesa.",
   "fall": "Bumagsak ang {v} sa {s}.",
   "fall2": "Nawala ang isang tinig sa {s}. Patay na ang {v}.",
-  "dread": "Isang turno pang maghahari ang lagim dito.",
+  "dread": "Isang tira pang maghahari ang lagim dito.",
   "reborn": "Basa pa ang tinta sa tala ng mga patay. Nagbalik ang {v} sa {h}.",
-  "shut": "May nakaharang sa {h}. Nanatiling sarado ang libingan.",
+  "shut": "Okupado na ang {h}. Hindi bumukas ang libingan.",
   "win": "Tumahimik ang huling tambol.",
   "draw": "Dalawang korona sa alabok.",
   "break": "Itinaas ng {m} ang watawat sa {b}.",
-  "guard": "Nilunod ng sigaw ang takot."
+  "guard": "Nilunod ng sigaw ng digmaan ang takot."
  },
  "ar": {
   "names": {
@@ -6895,33 +6895,33 @@ const EPIC={
    "على شفا الموت"
   ],
   "traitor": "خائن",
-  "march": "دوّى البوق. مسير {m} من {a} إلى {b}.",
+  "march": "دوّى البوق. تحرّك {m} من {a} إلى {b}.",
   "march2": "خلا موضع {a}. على {b} راية {m}.",
   "danger": "طريق {m} من {a} إلى {b} مفروش بالرماح.",
   "danger2": "أمر بالمسير من {a} إلى {b}. الموت في انتظار {m}.",
   "attack": "سُلّ سيف {m} في {a}. الهدف في {b} هو {v}.",
-  "attack2": "من {a} تتعقب عين {m} خصمًا في {b} هو {v}.",
-  "check": "وجهة {m} من {a} إلى {b}. التاج في {k} على شفا السقوط.",
-  "mate": "ضربة من {m} من {a} إلى {b} تكفي لإنهاء العهد.",
+  "attack2": "من {a} يستعدّ {m} للانقضاض على {v} في {b}.",
+  "check": "إذا انتقل {m} من {a} إلى {b}، تعرّض الملك في {k} للكشّ.",
+  "mate": "تكفي {m} نقلة واحدة من {a} إلى {b} لإنهاء العهد.",
   "crown": "من {a} يطمع {m} في تاج {b}.",
   "castle": "التبييت. في كنف الرخ انتقل {m} من {a} إلى {b}.",
-  "ep": "انطلق {m} من {a} إلى {b} لقطع الطريق عند {s}.",
+  "ep": "يتأهّب {m} للنقلة من {a} إلى {b} كي يأخذ بيدق {s} بالتجاوز.",
   "halt": "ضاع الأمر في الريح. لا يزال {m} في {a}.",
   "fled": "خوذة خاوية عند {a}. فرّ {m} من الرقعة.",
   "terms": "توقفت السيوف. حياة لقاء يمين.",
-  "blocked": "لم يصغ أحد إلى الرسل.",
+  "blocked": "لن تُعقد مفاوضات.",
   "convert": "تبدّلت راية {v} في {s}.",
-  "convert2": "يمين واحدة غيّرت ولاء {v} في {s}.",
-  "swift": "ظفر {v} بلحظة من يد القدر. له أن يتحرك أو ينتظر.",
+  "convert2": "في {s} جدّد {v} قسم الولاء، ولكن للمعسكر الآخر.",
+  "swift": "اختلس {v} لحظة من القدر. يمكنه أن يلعب أولًا أو يتنازل عن الفرصة.",
   "resume": "هوى النصل مجددًا على {s}.",
   "cancel": "شقّ السيف الهواء.",
   "promote": "في {b} انتهى مسير البيدق.",
-  "fall": "سقوط {v} في {s}. ما زال صدى الضربة يتردد.",
-  "fall2": "خمد صوت في {s}. انتهى عهد {v}.",
+  "fall": "سقط {v} في {s}. ما زال صدى الضربة يتردد.",
+  "fall2": "خمد صوت في {s}. سقط {v} في المعركة.",
   "dread": "سيحرس الرعب هذا الموضع دورًا آخر.",
   "reborn": "ما جفّ حبر النعي. ها هو {v} في {h} من جديد.",
   "shut": "الموضع {h} مشغول. بقي القبر موصدًا.",
-  "win": "صمت آخر الطبول.",
+  "win": "سكت آخر طبل من طبول الحرب.",
   "draw": "تاجان في التراب.",
   "break": "في {b} ارتفعت راية {m}.",
   "guard": "غلبت صيحة الحرب صوت الخوف."
@@ -6948,35 +6948,35 @@ const EPIC={
   ],
   "traitor": "خائن",
   "march": "شیپور نواختند. {m} از {a} به {b} رفت.",
-  "march2": "{m} از {a} گذشت و در {b} به نگهبانی ایستاد.",
+  "march2": "{m} از {a} بیرون آمد و در {b} به نگهبانی ایستاد.",
   "danger": "راه {m} از {a} تا {b} پر از نیزه است.",
   "danger2": "فرمان حرکت از {a} به {b} رسید. مرگ در کمین {m} است.",
-  "attack": "در {a} شمشیر {m} از نیام درآمد. در {b} هدف {v} است.",
+  "attack": "در {a}، {m} شمشیر کشید. در {b}، {v} صدای تیغه را شنید.",
   "attack2": "{m} از {a} چشم به {v} در {b} دوخته است.",
-  "check": "آهنگ {m} از {a} به {b} است. تاج در {k} می‌لرزد.",
-  "mate": "یک ضربهٔ {m} از {a} تا {b} و پادشاهی تمام است.",
+  "check": "اگر {m} از {a} به {b} برود، شاه در {k} کیش می‌شود.",
+  "mate": "{m} با یک حرکت از {a} به {b} می‌تواند به پادشاهی پایان دهد.",
   "crown": "{m} از {a} تاج {b} را نشانه گرفت.",
   "castle": "قلعه‌گیری. {m} در پناه رخ از {a} به {b} رفت.",
-  "ep": "{m} از {a} به {b} تاخت تا راه را در {s} ببندد.",
+  "ep": "{m} می‌خواهد از {a} به {b} برود و پیادهٔ {s} را در گذر بگیرد.",
   "halt": "فرمان در باد گم شد. {m} هنوز در {a} است.",
   "fled": "کلاه‌خودی خالی در {a} ماند. {m} از صفحه گریخت.",
-  "terms": "شمشیرها ایستادند. جانی در برابر سوگندی.",
-  "blocked": "کسی به فرستاده گوش نسپرد.",
+  "terms": "تیغه‌ها از حرکت ایستادند. یک جان در برابر یک سوگند.",
+  "blocked": "مذاکره‌ای در کار نیست.",
   "convert": "پرچم {v} در {s} عوض شد.",
-  "convert2": "یک سوگند و {v} در {s} به سپاه دیگر پیوست.",
-  "swift": "{v} دمی از تقدیر ربود. می‌تواند حرکت کند یا بگذرد.",
+  "convert2": "{v} در همان خانهٔ {s} به سپاه دیگر سوگند وفاداری خورد.",
+  "swift": "{v} دمی از تقدیر ربود. می‌تواند پیش‌دستی کند یا از این فرصت بگذرد.",
   "resume": "تیغه بار دیگر بر {s} فرود آمد.",
   "cancel": "ضربه هوا را شکافت.",
-  "promote": "در {b} راه پیاده به پایان رسید.",
+  "promote": "در {b} راه پیاده به پایان رسید و مهره‌ای تازه جایش را گرفت.",
   "fall": "{v} در {s} افتاد. هنوز پژواک ضربه برجاست.",
   "fall2": "در {s} صدایی خاموش شد. {v} جان باخت.",
   "dread": "وحشت یک نوبت دیگر اینجا نگهبانی می‌دهد.",
   "reborn": "مرکب سوگنامه هنوز خشک نشده. {v} به {h} بازگشت.",
-  "shut": "خانهٔ {h} پر است. گور بسته ماند.",
+  "shut": "خانهٔ {h} اشغال شده است. گور گشوده نشد.",
   "win": "آخرین طبل خاموش شد.",
   "draw": "دو تاج در خاک.",
   "break": "در {b} پرچم {m} برافراشته شد.",
-  "guard": "فریاد جنگ ترس را فرو برد."
+  "guard": "بانگ نبرد بر ترس چیره شد."
  },
  "sw": {
   "names": {
@@ -6999,38 +6999,52 @@ const EPIC={
    "ukingoni mwa kifo"
   ],
   "traitor": "Msaliti",
-  "march": "Baragumu limelia. {m} ametoka {a} hadi {b}.",
-  "march2": "{m} ameacha {a} na kulinda {b}.",
+  "march": "Tarumbeta ya vita imelia. {m} amesonga kutoka {a} hadi {b}.",
+  "march2": "{m} ameondoka {a} na sasa analinda {b}.",
   "danger": "Njia ya {m} kutoka {a} hadi {b} imejaa mikuki.",
   "danger2": "Amri ni kutoka {a} hadi {b}. Mauti yanamvizia {m}.",
-  "attack": "Huko {a}, {m} amefuta upanga. Shabaha ni {v} huko {b}.",
+  "attack": "Huko {a}, {m} amechomoa upanga. Shabaha yake ni {v} aliye {b}.",
   "attack2": "Kutoka {a}, macho ya {m} yanamfuata {v} huko {b}.",
-  "check": "{m} analenga kutoka {a} hadi {b}. Taji la {k} liko hatarini.",
-  "mate": "Pigo la {m} kutoka {a} hadi {b} lingemaliza utawala.",
-  "crown": "Kutoka {a}, {m} analenga taji la {b}.",
+  "check": "{m} akitoka {a} kwenda {b}, mfalme aliye {k} atakuwa shakani.",
+  "mate": "Hatua moja ya {m} kutoka {a} hadi {b} ingemaliza utawala.",
+  "crown": "Kutoka {a}, {m} analenga taji lililo {b}.",
   "castle": "Chini ya ulinzi wa ngome, {m} ametoka {a} hadi {b}.",
-  "ep": "{m} anatoka {a} hadi {b} ili kufunga njia huko {s}.",
+  "ep": "{m} anataka kutoka {a} hadi {b} ili kukamata pawni wa {s} kwa en passant.",
   "halt": "Amri imepotelea upeponi. {m} angali {a}.",
-  "fled": "Kofia tupu imebaki {a}. {m} ametoroka ubaoni.",
-  "terms": "Panga zimetulia. Uhai kwa kiapo kimoja.",
-  "blocked": "Hakuna aliyemsikiliza mjumbe.",
+  "fled": "{m} ametoroka kutoka kwenye ubao. Kofia ya chuma tu imebaki {a}.",
+  "terms": "Panga zimetulia. Kiapo cha uaminifu kitaokoa uhai.",
+  "blocked": "Hakutakuwa na mazungumzo.",
   "convert": "{v} amebadili bendera huko {s}.",
-  "convert2": "Kiapo kimoja. {v} amegeukia upande mwingine huko {s}.",
-  "swift": "{v} ameiba pumzi moja ya wakati. Anaweza kusonga au kupita.",
+  "convert2": "{v} ameapa kuitumikia kambi nyingine bila kuondoka {s}.",
+  "swift": "{v} ameiba muda mfupi kutoka kwa hatima. Anaweza kusonga kwanza au kuacha nafasi hiyo ipite.",
   "resume": "Upanga umeshuka tena huko {s}.",
   "cancel": "Pigo limekata hewa.",
-  "promote": "Safari ya askari imeishia {b}.",
+  "promote": "Safari ya pawni imeishia {b}. Sasa inapandishwa cheo.",
   "fall": "{v} ameanguka huko {s}. Mwangwi wa pigo bado unasikika.",
-  "fall2": "Sauti moja imezimika huko {s}. {v} amekufa.",
+  "fall2": "Sauti moja imenyamaza huko {s}. {v} ameanguka vitani.",
   "dread": "Hofu italinda eneo hilo kwa zamu moja zaidi.",
   "reborn": "Wino wa tangazo la kifo haujakauka. {v} amerudi {h}.",
-  "shut": "Kuna mtu huko {h}. Kaburi limebaki limefungwa.",
+  "shut": "Tayari kuna kete kwenye kisanduku cha {h}. Kaburi halikufunguka.",
   "win": "Ngoma ya mwisho imenyamaza.",
   "draw": "Mataji mawili mavumbini.",
-  "break": "Bendera ya {m} imeinuka huko {b}.",
-  "guard": "Kelele ya vita imezima hofu."
+  "break": "{m} ameinua bendera yake huko {b}.",
+  "guard": "Kelele ya vita imeshinda hofu."
  }
 };
+function narrationName(piece,label){
+ if(!piece)return label;
+ if(lang==='de'){
+  const [color,noun]=label.split(' ');
+  const article=piece.type==='q'?'die':'der';
+  return article+' '+color.toLowerCase().replace(/er$/,'e')+' '+noun;
+ }
+ if(lang==='fr'||lang==='es'){
+  const feminine=piece.type==='q'||piece.type==='r';
+  const article=feminine?'la':lang==='fr'?'le':'el';
+  return article+' '+label.toLowerCase();
+ }
+ return ['ru','tl','sw'].includes(lang)?label.toLowerCase():label;
+}
 function fillLines(row,first,second,from,to,code,mate){
  const vars={first,second,from,to,peril:EPIC[code]?.peril[mate?1:0]??(code==='zh'?(mate?'命悬一线':'身陷险境'):(mate?'doomed':'embattled'))};
  return [row.first,row.second,row.narration].map(t=>t.replace(/\{(first|second|from|to|peril)\}/g,(_,k)=>vars[k]));
@@ -7261,9 +7275,15 @@ function chronicle(events,history,last,seed=0,editions={}){
   // Use the same pre-move board and event order for every language.
   // Swift can change the participants mid-action, so resolve slots on demand.
   function tale(key,home){
-   const vars={m,a:start,b:dest,v,s:spot,k:king>=0?square(king):'',h:home};
+   const vars={m:narrationName(actor,m),v:narrationName(target,v),a:start,b:dest,s:spot,k:king>=0?square(king):'',h:home};
    const template=pack[key+'2']?line(key,pack[key],pack[key+'2']):pack[key];
-   return template.replace(/\{(\w+)\}/g,(_,k)=>vars[k]);
+   return template.replace(/\{(\w+)\}/g,(_,slot,index)=>{
+    const value=vars[slot];
+    if((slot==='m'||slot==='v')&&(index===0||/[.!?]\s+$/.test(template.slice(0,index)))){
+     return value[0].toUpperCase()+value.slice(1);
+    }
+    return value;
+   });
   }
   if(pack)add(team+' · '+L(pending?'swift':'turn'),'action');
   else add(pending?say(team+' · 迅捷应对',team+' · '+L('swift')+' response'):say(team+'行动',team+' moves'),'action');
@@ -7297,7 +7317,7 @@ function chronicle(events,history,last,seed=0,editions={}){
    else add(line('attack',
     say(`${m}在 ${start} 亮剑，盯上了 ${dest} 的${v}。`,`On ${start} the ${m} draws steel. On ${dest} the ${v} hears it.`),
     say(`${dest} 告急！${m}要从 ${start} 杀来，拿下${v}。`,`The sentries at ${dest} sound the horn. From ${start} the ${m} means to take the ${v}.`),
-    say(`${m}自 ${start} 请战，扬言要取 ${dest} ${v}的首级。`,`A name goes onto the warrant at ${start}. The ${m} is to take the ${v} on ${dest}.`)));
+    say(`${m}自 ${start} 请战，扬言要取 ${dest} ${v}的首级。`,`On ${start}, the ${m} calls for the head of the ${v} on ${dest}.`)));
   }else if(threatens){
    add(line('royalThreat',say(`${m}准备从 ${start} 前往 ${dest}${aim}。`,`From ${start}, the ${m} sights a road to ${dest}. At its far end stands the ${enemyKing} on ${square(king)}.`),
     say(`只要从 ${start} 拿下 ${dest}，${m}便能直逼 ${square(king)} ${enemyKing}！`,`The ${enemyKing} watches from ${square(king)}. Should the ${m} reach ${dest} from ${start}, the crown will be within reach.`)));
@@ -7308,7 +7328,7 @@ function chronicle(events,history,last,seed=0,editions={}){
    const first={p:'挺进',n:'跃至',b:'沿斜线赶到',r:'直奔',q:'率军进驻',k:'移驾'}[p.type];
    add(line('march',say(`${m}从 ${start} ${first} ${dest}。`,`The ${m} ${({p:'marches',n:'springs',b:'cuts across the field',r:'rolls',q:'sweeps',k:'takes the field'})[p.type]} from ${start} to ${dest}.`),
     say(`${start} 的${m}奉命进驻 ${dest}。`,`At the horn, the ${m} leaves ${start} for ${dest}.`),
-    say(`${m}离开 ${start}，在 ${dest} 站稳了脚跟。`,`The ${m} quits ${start} and takes up watch at ${dest}.`),
+    say(`${m}离开 ${start}，在 ${dest} 站稳了脚跟。`,`The ${m} leaves ${start} and takes up a post on ${dest}.`),
     say(`军旗一挥，${m}自 ${start} 开赴 ${dest}。`,`A pennant dips. The ${m} crosses from ${start} to ${dest}.`)));
   }
   for(const fx of frame.fx){
@@ -7365,7 +7385,7 @@ function chronicle(events,history,last,seed=0,editions={}){
     else if(e.includes('鼓舞')){
      const guard=e.match(/受到 ([a-h][1-8])/)?.[1]||'?';
      add(say(`「鼓舞」· ${guard} 传来助威声，${v}断然拒降。`,`${L('inspire')} · A cry rises from ${guard}. The ${v} holds fast to the oath.`),'note');
-    }else add(say('无人控制目标所在格，劝降无从谈起。','No one controls the target square to offer terms.'),'note');
+    }else add(say('无人控制目标所在格，劝降无从谈起。','The attackers have no one covering the target square. No terms are offered.'),'note');
    }else if(e.startsWith('劝降成功')){
     const team=teamName(actor.color);
     if(pack)add(tale('convert')+' ('+team+')');
