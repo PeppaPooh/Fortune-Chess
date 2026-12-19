@@ -92,7 +92,9 @@ def build():
         '-Df16c=false', '-Dpext=false',
     ]
     if os.name == 'nt':
-        flags.extend(['--vsenv', '-Db_vscrt=mt'])
+        # Lc0 0.31.2 uses system_clock in logging.h without including chrono.
+        # Recent MSVC standard libraries no longer pull it in transitively.
+        flags.extend(['--vsenv', '-Db_vscrt=mt', '-Dcpp_args=/FIchrono'])
     if (OBJ / 'meson-private/coredata.dat').exists():
         flags.append('--reconfigure')
     run('meson', 'setup', OBJ, SRC, *flags)
