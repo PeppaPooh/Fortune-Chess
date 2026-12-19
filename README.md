@@ -112,6 +112,7 @@ On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist
 - [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. The macOS job also exercises Maia.
 - [Build and release](.github/workflows/release.yml) runs the tests first. Changes to the game HTML or packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
 - Pushing a version tag such as `v1.1.10` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
+- To reuse a successful build, copy the numeric run ID from its Actions URL. Open **Actions → Publish existing build artifacts → Run workflow** and enter the build run ID and release tag. The workflow attaches the three ZIPs and `SHA256SUMS.txt` to a matching release or creates a draft at the build commit. Use a run whose artifacts are still available. [Workflow](.github/workflows/publish-artifacts.yml)
 
 ## Credits and licence
 

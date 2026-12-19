@@ -1,0 +1,125 @@
+name: Publish existing build artifacts
+
+on:
+  workflow_dispatch:
+    inputs:
+      build_run_id:
+        description: "Run ID of a successful Build and release workflow"
+        required: true
+        type: string
+      release_tag:
+        description: "Release tag, for example v1.1.10"
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: publish-artifacts-${{ inputs.release_tag }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Attach desktop ZIPs and checksums
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      BUILD_RUN_ID: ${{ inputs.build_run_id }}
+      RELEASE_TAG: ${{ inputs.release_tag }}
+    steps:
+      - name: Verify the build and transfer the release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          fail() {
+            echo "::error::$1"
+            exit 1
+          }
+
+          [[ "$BUILD_RUN_ID" =~ ^[1-9][0-9]*$ ]] || fail "Enter the numeric run ID from the build's Actions URL."
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || fail "Use a version tag such as v1.1.10."
+
+          api="repos/$GH_REPO"
+          run=$(gh api "$api/actions/runs/$BUILD_RUN_ID")
+          jq -e '.path == ".github/workflows/release.yml" and .conclusion == "success"' <<< "$run" >/dev/null ||
+            fail "Select a successful Build and release run from this repository."
+          build_sha=$(jq -er '.head_sha' <<< "$run")
+
+          # Resolve the exact tag, including when it is annotated.
+          matching_refs=$(gh api "$api/git/matching-refs/tags/$RELEASE_TAG")
+          tag_args=(--target "$build_sha")
+          if jq -e --arg ref "refs/tags/$RELEASE_TAG" 'any(.[]; .ref == $ref)' <<< "$matching_refs" >/dev/null; then
+            tag_sha=$(gh api "$api/commits/tags/$RELEASE_TAG" --jq .sha)
+            [[ "$tag_sha" == "$build_sha" ]] ||
+              fail "The release tag points to a different commit than build $BUILD_RUN_ID."
+            tag_args=(--verify-tag)
+          fi
+
+          release=$(gh api --paginate "$api/releases?per_page=100" |
+            jq -cs --arg tag "$RELEASE_TAG" '[.[][] | select(.tag_name == $tag)] |
+              if length > 1 then error("Multiple releases match the tag") else first // {} end')
+          release_id=$(jq -r '.id // empty' <<< "$release")
+          if [[ -n "$release_id" && "${tag_args[0]}" == "--target" ]]; then
+            jq -e '.draft == true' <<< "$release" >/dev/null ||
+              fail "The published release has no matching Git tag."
+            # An untagged draft can point to a branch or to an exact commit.
+            target=$(jq -er '.target_commitish' <<< "$release")
+            if [[ "$target" != "$build_sha" ]]; then
+              target_sha=$(gh api "$api/commits/$target" --jq .sha)
+              [[ "$target_sha" == "$build_sha" ]] ||
+                fail "The draft release targets a different commit than build $BUILD_RUN_ID."
+              pin_draft=true
+            fi
+          fi
+
+          stage=$(mktemp -d)
+          cd "$stage"
+          archives=()
+          for platform in macOS-arm64 macOS-x64 Windows-x64; do
+            artifact="FortuneChess-$platform"
+            gh run download "$BUILD_RUN_ID" --name "$artifact" --dir "$artifact"
+            archive="$artifact.zip"
+            [[ -f "$artifact/$archive" && ! -L "$artifact/$archive" ]] ||
+              fail "Artifact $artifact does not contain $archive."
+            mv -- "$artifact/$archive" "$archive"
+            unzip -tq "$archive"
+            archives+=("$archive")
+          done
+          sha256sum "${archives[@]}" > SHA256SUMS.txt
+          assets=("${archives[@]}" SHA256SUMS.txt)
+
+          if [[ -z "$release_id" ]]; then
+            release_url=$(gh release create "$RELEASE_TAG" "${tag_args[@]}" --draft \
+              --title "Fortune Chess $RELEASE_TAG" \
+              --notes "Desktop builds from [Actions run $BUILD_RUN_ID]($GITHUB_SERVER_URL/$GH_REPO/actions/runs/$BUILD_RUN_ID) at commit $build_sha. Extract the full ZIP before launching." \
+              "${assets[@]}")
+          else
+            # Check every filename first. Retrying skips identical assets.
+            existing=$(gh api --paginate "$api/releases/$release_id/assets?per_page=100" | jq -cs 'add // []')
+            upload=()
+            for asset in "${assets[@]}"; do
+              match=$(jq -c --arg name "$asset" '.[] | select(.name == $name)' <<< "$existing")
+              if [[ -z "$match" ]]; then
+                upload+=("$asset")
+              else
+                digest=$(sha256sum "$asset")
+                jq -e --arg digest "sha256:${digest%% *}" '.state == "uploaded" and .digest == $digest' <<< "$match" >/dev/null ||
+                  fail "Release asset $asset already exists with different or unverifiable content."
+              fi
+            done
+            if [[ "${pin_draft:-false}" == "true" ]]; then
+              gh api --method PATCH "$api/releases/$release_id" -f target_commitish="$build_sha" --silent
+            fi
+            if (( ${#upload[@]} )); then
+              gh release upload "$RELEASE_TAG" "${upload[@]}"
+            fi
+            release_url=$(jq -er '.html_url' <<< "$release")
+          fi
+
+          printf 'Desktop ZIPs and SHA-256 checksums from [run %s](%s/%s/actions/runs/%s) are attached to [release %s](%s).\n' \
+            "$BUILD_RUN_ID" "$GITHUB_SERVER_URL" "$GH_REPO" "$BUILD_RUN_ID" "$RELEASE_TAG" "$release_url" >> "$GITHUB_STEP_SUMMARY"
