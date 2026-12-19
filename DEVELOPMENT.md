@@ -1,0 +1,98 @@
+# Development
+
+[简体中文](#简体中文) · [Player guide](README.md)
+
+## Run from source
+
+From the repository root, use Python 3.10 or newer. Run `python3 server.py` on macOS or Linux, or `py -3 server.py` on Windows. Mac users can also double-click [Play.command](Play.command). Keep the terminal open during play and press Ctrl+C to stop the server.
+
+The source checkout does not contain compiled binaries. For Maia, either build the engine below or install Lc0 with Eigen support (on macOS, `brew install lc0`). The source launcher checks `LC0_PATH`, the local `build/lc0/` directory, the system PATH and common Homebrew locations, in that order. Packaged apps always use their bundled executable.
+
+Run commands from the repository root. The workflows use Python 3.12 and Node.js 22. Game tests use Node’s built-in modules. The HTTP archive test also needs Node on PATH.
+
+```bash
+python3 server.py --smoke-test
+python3 engine_test.py
+for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
+  node "$suite" || exit 1
+done
+python3 archive_test.py
+```
+
+With Lc0 installed, run `python3 models_test.py` and `python3 conversion.py` to check all model files and positions with converted pieces.
+
+### Build a desktop launcher
+
+Use Python with Tk, Git and a C++17 toolchain on the target platform. Install Xcode Command Line Tools on macOS or Visual Studio with Desktop development with C++ on Windows. The first build downloads the engine sources and build dependencies. In a clean virtual environment, run the following commands.
+
+```bash
+python -m pip install pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python packaging/build_lc0.py
+python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
+```
+
+On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. The [engine build](packaging/build_lc0.py) pins Lc0 v0.31.2 and Eigen 3.4.0 and statically links zlib on Windows. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that each Maia level plays a legal move with the bundled Eigen backend.
+
+### GitHub Actions
+
+- [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. The macOS job also exercises Maia.
+- [Build and release](.github/workflows/release.yml) runs the tests first. Changes to the game HTML or packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
+- Pushing a version tag such as `v1.1.10` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
+- To reuse a successful build, copy the numeric run ID from its Actions URL. Open **Actions → Publish existing build artifacts → Run workflow** and enter the build run ID and release tag. The workflow attaches the three ZIPs and `SHA256SUMS.txt` to a matching release or creates a draft at the build commit. Use a run whose artifacts are still available. [Workflow](.github/workflows/publish-artifacts.yml)
+
+## Credits and licence
+
+Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored python-chess licence](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt) is included. The three networks come from the [Maia Chess project](https://github.com/CSSLab/maia-chess/tree/master/maia_weights). [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the networks locally. The desktop bundle includes engine notices and licensing information in `licenses/lc0/`. Automated builds include the Lc0 source, its submodule, [Eigen](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) and any bundled zlib source there as well.
+
+## 简体中文
+
+[玩家指南](README.zh-CN.md)
+
+### 从源码运行
+
+以下步骤供开发者使用。请在项目根目录运行命令，并使用 Python 3.10 或更高版本。
+
+- macOS 或 Linux 下运行 `python3 server.py`。Mac 也可双击 [Play.command](Play.command)。
+- Windows 下运行 `py -3 server.py`。
+- 源码版如需对战 Maia，请按下方说明构建引擎，或安装支持 Eigen 的 Lc0。可通过环境变量 `LC0_PATH` 指定可执行文件的完整路径。Mac 上也可使用 `brew install lc0`。
+- 保持终端开启。按 Ctrl+C 停止服务器。
+
+### 测试
+
+自动测试使用 Python 3.12 和 Node.js 22。下列命令适用于 Bash。棋谱测试也需要 Node.js。
+
+```bash
+python3 server.py --smoke-test
+python3 engine_test.py
+for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
+  node "$suite" || exit 1
+done
+python3 archive_test.py
+```
+
+构建或安装 Lc0 后，再运行 `python3 models_test.py` 和 `python3 conversion.py`，检查三个模型及棋子倒戈后的特殊局面。
+
+### 打包桌面版
+
+请在目标平台上使用带 Tk 的 Python、Git 和 C++17 编译器。macOS 需要 Xcode 命令行工具。Windows 需要 Visual Studio 的“使用 C++ 的桌面开发”工具。首次构建时需联网获取引擎和依赖。在干净的虚拟环境中运行以下命令。
+
+```bash
+python -m pip install pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python packaging/build_lc0.py
+python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
+```
+
+[引擎构建脚本](packaging/build_lc0.py) 固定使用 Lc0 v0.31.2 和 Eigen 3.4.0，在 Windows 上静态链接 zlib。打包前会检查 Eigen 是否可用。[打包配置](packaging/fortune_chess.spec) 会将引擎、模型、游戏资源、中英文说明和许可文件一起打包。
+
+macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Chess/` 目录。对打包后的程序运行 `--smoke-test` 会让三个 Maia 模型各走一步，任何一个失败都会使检查失败。
+
+### GitHub Actions
+
+- [测试工作流](.github/workflows/test.yml) 在 Linux、Windows 和 macOS 上检查游戏、存档和复盘。
+- [构建工作流](.github/workflows/release.yml) 在 main 分支的游戏网页或打包文件更新后运行，也可通过 **Run workflow** 手动触发。三个平台的构建产物分别为 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 压缩包。
+- 推送形如 `v1.1.10` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
+- 如需复用已有的构建产物，请从成功构建的 Actions 链接中复制数字运行 ID，再打开 **Actions → Publish existing build artifacts → Run workflow**，填入运行 ID 和发布标签。工作流会把三个 ZIP 包和 `SHA256SUMS.txt` 添加到对应的发布，或在该构建的提交上新建发布草稿。请选用产物尚未过期的构建。 [工作流](.github/workflows/publish-artifacts.yml)
+
+### 鸣谢与许可
+
+项目随附 [GNU GPL v3](LICENSE.txt) 和 [python-chess 许可文件](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt)。三个模型来自 [Maia Chess](https://github.com/CSSLab/maia-chess/tree/master/maia_weights)。[Leela Chess Zero](https://github.com/LeelaChessZero/lc0/tree/v0.31.2) 通过 [Eigen](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) 在本机运行模型。桌面包内的 `licenses/lc0/` 包含引擎出处及相关许可，自动构建的版本还附带引擎和依赖的源码。
