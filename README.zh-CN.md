@@ -54,6 +54,17 @@
 
 打开 **规则与判定** 可查看全部七项技能及其相互作用。点选棋子可查看技能。金色标记表示最近一次尝试的走法，包括未执行的军令。蓝色标记表示受技能影响的格子。
 
+## 和棋与特殊走法
+
+**同一局面第三次出现时，游戏自动判和。** 开局计一次，三次不必连续，走子顺序也可以不同。除了棋子的位置、颜色和种类，还要看轮到哪方行动、王车易位权、能否吃过路兵、兵能否走两格、棋子技能、仍在生效的“残暴”以及影响“先知”回归的初始格。拒绝执行也会消耗一回合。“迅捷”应对与原先的进攻全部结算后才计一次。存档续弈会保留次数。
+
+例如，从开局开始依次走 **白马 g1 到 f3、黑马 g8 到 f6、白马返回 g1、黑马返回 g8**。将这四步再走一遍，开局便第三次出现，双方和棋。
+
+- **吃过路兵**　对方的兵从初始格走两格，落在己方兵的相邻列、同一横排时，己方兵可立即斜进到它经过的格子并吃掉它。错过这一回合便不能再吃。
+- **王车易位**　长易位和短易位均可。王和车都不能移动过，中间不能有棋子。王的起点、经过的格子和终点均不能受敌方控制。
+- **升变**　兵可以升为后、车、象或马，并获得本方为该兵种选择的技能。
+- 双方的王都离开棋盘时也判和。游戏没有引入逼和、死局、子力不足、提和、五十回合或七十五回合规则。即使只剩两王，仍可互相吃王。第三次重复时棋局已结束，因此没有单独的五次重复判定。
+
 ## 存档、复盘与对白编辑
 
 **游戏不会自动存档。** 点击 **导出棋谱** 保存本局。在 **历史棋局** 中可以导入 JSON、复盘或续弈。用方向键逐步查看棋谱，按 Home 回到开局，按 End 跳到最新一步。
@@ -87,7 +98,7 @@
 ```bash
 python3 server.py --smoke-test
 python3 engine_test.py
-for suite in engine.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
+for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
   node "$suite" || exit 1
 done
 python3 archive_test.py
@@ -112,8 +123,8 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Ch
 ### GitHub Actions
 
 - [测试工作流](.github/workflows/test.yml) 在 Linux、Windows 和 macOS 上检查游戏、存档和复盘。
-- [构建工作流](.github/workflows/release.yml) 在 main 分支的打包文件更新后运行，也可通过 **Run workflow** 手动触发。三个平台的构建产物分别为 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 压缩包。
-- 推送形如 `v1.1.9` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
+- [构建工作流](.github/workflows/release.yml) 在 main 分支的游戏网页或打包文件更新后运行，也可通过 **Run workflow** 手动触发。三个平台的构建产物分别为 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 压缩包。
+- 推送形如 `v1.1.10` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
 
 ## 鸣谢与许可
 

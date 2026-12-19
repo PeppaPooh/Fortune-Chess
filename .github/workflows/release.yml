@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['packaging/**', '.github/workflows/release.yml']
+    paths: ['fortune-chess.html', 'packaging/**', '.github/workflows/release.yml']
     tags: ['v*.*.*']
 
 permissions:

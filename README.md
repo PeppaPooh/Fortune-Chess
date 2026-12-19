@@ -50,6 +50,17 @@ White assigns one skill to each of the six piece types. Black follows. You can r
 
 Open **Rules** for all seven skills and their interactions. Select a piece to inspect its abilities. Gold marks the attempted move, including a failed order. Blue marks squares affected by skills.
 
+### Draws and special moves
+
+**Threefold repetition automatically ends the game in a draw.** The opening counts. The same position must occur three times with the same side to move, even if the moves between occurrences differ. Castling rights, available en passant captures, pawn double steps, skills, active Brutal effects and relevant return squares must match. A refusal spends a turn. A Swift response and the interrupted attack count together once settled. Saving and resuming preserves the count.
+
+For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The opening position has now appeared three times.
+
+- A pawn can capture **en passant** immediately after an adjacent enemy pawn advances two squares. The opportunity expires when the turn is spent.
+- **Castling** works on both sides. The king and rook must be unmoved, the path clear, and the king's starting, transit and destination squares safe.
+- Promote a pawn to a **queen, rook, bishop or knight**. It takes the skill assigned to that type.
+- Both kings being absent also scores a draw. Stalemate, dead positions, insufficient material, draw offers and the 50- and 75-move rules are not implemented. Even two lone kings can fight here. There is no separate fivefold threshold because the third occurrence ends the game.
+
 ## Save, replay and write dialogue
 
 Use **Export game** to save a match. There is no autosave. **See past games** lets you review, import and resume matches. Use the arrow keys to step through the record, **Home** for the opening and **End** for the latest action.
@@ -76,7 +87,7 @@ Run commands from the repository root. The workflows use Python 3.12 and Node.js
 ```bash
 python3 server.py --smoke-test
 python3 engine_test.py
-for suite in engine.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
+for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
   node "$suite" || exit 1
 done
 python3 archive_test.py
@@ -99,8 +110,8 @@ On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist
 ### GitHub Actions
 
 - [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. The macOS job also exercises Maia.
-- [Build and release](.github/workflows/release.yml) runs the tests first. Changes to packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
-- Pushing a version tag such as `v1.1.9` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
+- [Build and release](.github/workflows/release.yml) runs the tests first. Changes to the game HTML or packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
+- Pushing a version tag such as `v1.1.10` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
 
 ## Credits and licence
 
