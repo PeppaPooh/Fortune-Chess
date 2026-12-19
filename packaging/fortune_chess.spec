@@ -6,6 +6,8 @@ import sys
 
 assets = Path(SPECPATH).resolve()
 project = assets.parent
+sys.path.insert(0, str(project))
+from sound_files import available_files
 mac = sys.platform == "darwin"
 windows = sys.platform == "win32"
 name = "Fortune Chess"
@@ -20,6 +22,7 @@ resources = [
     (str(project / "README.zh-CN.md"), "."),
     *[(str(f), "licenses/lc0") for f in staging.iterdir() if f.is_file() and f != engine],
     (str(game), "."),
+    *[(str(path), "sounds") for path in available_files(project / "sounds")],
     (str(project / "dialogue-defaults.json"), "."),
     (str(project / "LICENSE.txt"), "."),
     (str(project / "README.md"), "."),

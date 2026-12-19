@@ -7,6 +7,7 @@ import chess,chess.engine
 import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
+from sound_files import serve_sound, with_sound_files
 
 FROZEN = getattr(sys, 'frozen', False)
 
@@ -159,7 +160,7 @@ def save_dialogue(data):
     return {'saved':True}
 
 def game_html():
-    html=(root/'fortune-chess.html').read_bytes()
+    html=with_sound_files((root/'fortune-chess.html').read_bytes(), root / 'sounds')
     if not DIALOGUE_FILE.exists():return html
     try:
         if DIALOGUE_FILE.is_symlink() or not DIALOGUE_FILE.is_file() or DIALOGUE_FILE.stat().st_size>DIALOGUE_LIMIT:
@@ -185,6 +186,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
+        if self.path.startswith('/sounds/'):
+            return serve_sound(self, root / 'sounds')
         if self.path.startswith('/games'):
             if self.headers.get('Host')!='127.0.0.1:'+str(self.server.server_port):return self.send_error(403)
             try:
