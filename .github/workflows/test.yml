@@ -43,6 +43,8 @@ jobs:
           done
       - name: Test local HTTP saves, replay and resumption
         run: python archive_test.py
+      - name: Test LAN room transport
+        run: python lan_test.py
       - name: Install Lc0 for the model tests
         if: runner.os == 'macOS'
         run: brew list --versions lc0 || brew install lc0

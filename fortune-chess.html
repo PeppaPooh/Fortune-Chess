@@ -168,6 +168,10 @@ html:lang(en) #log .speech strong{display:block;margin-bottom:2px}
 #editor #edFirst,#editor #edSecond{font-size:13px;padding-inline:5px}
 #editor[open] .edGrid{overscroll-behavior:contain}
 #editor .edFoot button{white-space:nowrap}
+
+#lanPanel{margin:16px auto;padding:0 20px;max-width:1200px}
+#lanInvites input{display:block;width:min(100%,680px);margin:6px 0;padding:7px;color:inherit;background:#14251c;border:1px solid #506757;border-radius:5px}
+html[data-lan-wait] main{display:none}
 </style>
 <dialog id="editor" dir="ltr" aria-labelledby="edTitle">
  <div class="edBox">
@@ -213,7 +217,12 @@ html:lang(en) #log .speech strong{display:block;margin-bottom:2px}
 <small id="over"></small><i class="wood" aria-hidden="true"></i>
 <h2 id="resultTitle"></h2><div id="score"></div><div id="resultReason" hidden></div>
 <div class="toolbar"><button id="reviewGame"></button><button id="newGame" class="primary"></button></div>
-</dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · v1.1.10</small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><button id="languages" aria-haspopup="dialog" aria-controls="languageDialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language">语言</span></button><button id="past">See past games</button><button id="rulesBtn">规则与判定</button></div></header><main><section><div class="toolbar" id="archiveBar" hidden><button id="returnGame">返回原对局</button><button id="resume" class="primary" hidden>继续存档对局</button></div><div class="status" id="status"></div><p class="muted" id="hint"></p><button id="retry" hidden>重试 Maia</button><div class="mat" id="upper"></div><div id="board" class="board" aria-label="棋盘"></div><div class="mat" id="lower"></div>
+</dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · v1.1.10</small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><button id="languages" aria-haspopup="dialog" aria-controls="languageDialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language">语言</span></button><button id="lanStart" hidden>Host a LAN game</button><button id="past">See past games</button><button id="rulesBtn">规则与判定</button></div></header>
+<section id="lanPanel" hidden>
+ <p id="lanStatus" role="status" aria-live="polite"></p>
+ <p id="lanInviteLabel" hidden></p><div id="lanInvites" hidden></div>
+ <button id="lanLeave" hidden></button>
+</section><main><section><div class="toolbar" id="archiveBar" hidden><button id="returnGame">返回原对局</button><button id="resume" class="primary" hidden>继续存档对局</button></div><div class="status" id="status"></div><p class="muted" id="hint"></p><button id="retry" hidden>重试 Maia</button><div class="mat" id="upper"></div><div id="board" class="board" aria-label="棋盘"></div><div class="mat" id="lower"></div>
 <nav class="nav" id="navigation" aria-label="回看棋局">
 <button id="first" title="初始局面" aria-label="初始局面">⇤</button>
 <button id="prev" title="上一步" aria-label="上一步">←</button>
@@ -7631,7 +7640,7 @@ function finishScreen(g,delay){
 }
 $('showResult').onclick=openResult;
 $('reviewGame').onclick=()=>{$('result').close();seek(frames.length-1)};
-$('newGame').onclick=()=>{$('result').close();resetMatch()};
+$('newGame').onclick=()=>{if(lan){leaveLan();return}$('result').close();resetMatch()};
 function seek(i){
  if(!frames.length||queued)return;
  showMarks=true;$('burst').replaceChildren();cursor=suspended?Math.min(frames.length-1,Math.max(0,i)):i>=frames.length-1?-1:Math.max(0,i);
@@ -7650,10 +7659,16 @@ document.onkeydown=e=>{
 };
 function render(){
  const playing=$('setup').hidden;
- $('editVoices').disabled=!!busy||!!queued;
- $('past').disabled=!!busy||!!queued;
+ const network=!!lan||LAN_GUEST;
+ showLan();
+ if(LAN_GUEST)document.documentElement.toggleAttribute('data-lan-wait',!playing);
+ $('editVoices').hidden=network;
+ $('editVoices').disabled=!!busy||!!queued||network;
+ $('past').hidden=network;
+ $('past').disabled=!!busy||!!queued||network;
+ $('confirm').disabled=lanOpening||lan?.role==='host'&&lan.revision<0;
  $('archiveBar').hidden=!suspended;
- $('restart').hidden=!!suspended;
+ $('restart').hidden=!!suspended||network;
  $('export').disabled=!playing||!!suspended;
  $('export').hidden=!!suspended;
  if(playing&&!suspended){
@@ -7687,8 +7702,8 @@ function render(){
  btn.title=marks.map(f=>pieceText(f.name)+' · '+L(f.k)).join(' / ');
  }
  }
- btn.onclick=()=>click(i);btn.disabled=review||aiTurn()||!playing||!!view.winner||!!queued;$('board').append(btn);}
- $('status').textContent=!playing?teamName(setupSide)+' · '+L('choose'):view.winner?resultText.over+' · '+resultLabel(game):teamName(view.turn)+' · '+(view.pending?L('swift')+' · '+L('extra'):L('turn'));$('hint').textContent=view.pending?descFor('swift'):L('hint');$('ply').textContent=' · '+view.ply;drawLog(view.events,index);let skip=$('skip');if(skip)skip.remove();if(!review&&view.pending&&!aiTurn()){let b=document.createElement('button');b.id='skip';b.textContent=L('skip');b.onclick=()=>{view.skipSwift();selected=null;render()};$('status').append(' ',b);}
+ btn.onclick=()=>click(i);btn.disabled=review||aiTurn()||!lanCanAct()||!playing||!!view.winner||!!queued;$('board').append(btn);}
+ $('status').textContent=!playing?teamName(setupSide)+' · '+L('choose'):view.winner?resultText.over+' · '+resultLabel(game):teamName(view.turn)+' · '+(view.pending?L('swift')+' · '+L('extra'):L('turn'));$('hint').textContent=view.pending?descFor('swift'):L('hint');$('ply').textContent=' · '+view.ply;drawLog(view.events,index);let skip=$('skip');if(skip)skip.remove();if(!review&&view.pending&&!aiTurn()&&lanCanAct()){let b=document.createElement('button');b.id='skip';b.textContent=L('skip');b.onclick=()=>{playLanCommand({type:'skip'});selected=null;render()};$('status').append(' ',b);}
  $('retry').hidden=review||!failure;
  if(playing&&(review||showMarks))$('inspect').textContent=frames[index].fx.map(f=>pieceText(f.name)+' · '+square(f.at)+' 【'+L(f.k)+'】').join(' / ')||L('noFx');
  if(review){
@@ -7701,17 +7716,19 @@ function render(){
  if(!busy&&!failure)setTimeout(playBot,300);
  }
 }
-function click(i){showMarks=false;let p=game.board[i];if(selected!==null&&game.moves(selected).includes(i)){let mover=game.board[selected];if(mover.type==='p'&&(i<8||i>=56)){choosePromotion(selected,i);return;}game.command(selected,i);selected=null;}else if(p?.color===game.turn&&(!game.pending||p.id===game.pending.pieceId)){selected=i;$('inspect').textContent=pieceInfo(p,i);}else selected=null;render();}
+function click(i){if(!lanCanAct())return;showMarks=false;let p=game.board[i];if(selected!==null&&game.moves(selected).includes(i)){let mover=game.board[selected];if(mover.type==='p'&&(i<8||i>=56)){choosePromotion(selected,i);return;}playLanCommand({type:'move',from:selected,to:i,promotion:'q'});selected=null;}else if(p?.color===game.turn&&(!game.pending||p.id===game.pending.pieceId)){selected=i;$('inspect').textContent=pieceInfo(p,i);}else selected=null;render();}
 $('randomizeSkills').onclick=()=>{draft[setupSide]=randomSkillLoadout();setup();$('inspect').textContent=teamName(setupSide)+' · '+L('shuffle')};
 $('confirm').onclick=()=>{
+ if(lanOpening||LAN_GUEST||(lan&&lan.revision<0))return;
  if(!bot&&setupSide==='w'){
   $('mode').disabled=true;setupSide='b';setupLabels();
  }else{
   $('setup').hidden=true;if(bot==='b')draft.b=randomSkillLoadout();
-  flipped=bot==='w'||(!bot&&flipped);game.localColor=bot?other(bot):null;
+  flipped=bot==='w'||(!bot&&flipped);game.localColor=lan?'w':bot?other(bot):null;
   game.storySeed=Date.now()%65536;game.start(draft);refreshPanel();
  }
  render();
+ if(lan?.role==='host'&&$('setup').hidden)pushLanState();
 };
 function choosePromotion(a,b){
  const pawn=game.board[a],dialog=$('promotion');
@@ -7724,7 +7741,7 @@ function choosePromotion(a,b){
   button.onclick=()=>{
    if(queued!==request)return;
    queued=null;selected=null;dialog.close();
-   try{game.command(a,b,type)}finally{render()}
+   try{playLanCommand({type:'move',from:a,to:b,promotion:type})}finally{render()}
   };
   $('promoChoices').append(button);
  }
@@ -7736,7 +7753,281 @@ function cancelPromotion(){
 $('cancelPromo').onclick=cancelPromotion;
 $('promotion').oncancel=e=>{e.preventDefault();cancelPromotion()};
 $('flip').onclick=()=>{flipped=!flipped;render()};$('restart').onclick=()=>{if(confirm(L('reset')))resetMatch()};function resetMatch(){$('notice').textContent='';game=new Engine();frames=[];cursor=-1;showMarks=false;$('burst').replaceChildren();busy=null;failure='';draft={b:{},w:{}};$('mode').disabled=false;setupSide='w';selected=null;queued=null;if($('promotion').open)$('promotion').close();$('setup').hidden=false;configure()};let suspended=null;
-const hosted=location.protocol!=='file:';
+const LAN_GUEST=false;
+const LAN_PROTOCOL=1;
+let lan=null,lanOpening=false;
+const lanText=(en,zh)=>lang==='zh'?zh:en;
+const lanLauncher=()=>hosted&&location.hostname==='127.0.0.1';
+function lanCanAct(){
+ return !lan||lan.connected&&lan.joined&&!lan.outgoing&&!lan.sending&&!lan.waiting&&
+  game.turn===(lan.role==='host'?'w':'b');
+}
+
+async function lanRequest(role,action,data={}){
+ const endpoint=(role==='host'?'/lan/host/':'/lan/')+action;
+ const response=await fetch(endpoint,{
+  method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({protocol:LAN_PROTOCOL,...data}),signal:AbortSignal.timeout(5000)
+ });
+ const result=await response.json();
+ if(!response.ok)throw Error(result.error||'network');
+ return result;
+}
+
+function showLan(){
+ if(!LAN_GUEST&&!lan&&!lanOpening&&!lanLauncher())return;
+ $('lanStart').hidden=LAN_GUEST||!!lan||$('setup').hidden||!!suspended;
+ $('lanStart').disabled=lanOpening;
+ $('lanStart').textContent=lanText('Host a LAN game','创建局域网对局');
+ $('lanPanel').hidden=!LAN_GUEST&&!lan&&!lanOpening;
+ $('lanLeave').hidden=!lan;
+ $('lanLeave').disabled=!!lan?.leaving;
+ $('lanLeave').textContent=lanText('Leave LAN game','离开局域网对局');
+ if(lan)$('newGame').textContent=$('lanLeave').textContent;
+ $('lanInviteLabel').hidden=lan?.role!=='host';
+ $('lanInviteLabel').textContent=lanText('Share an invite with your opponent on the same network','把邀请发给同一网络上的对手');
+ $('lanInvites').hidden=lan?.role!=='host';
+ if(lan?.role==='host'&&!$('lanInvites').children.length){
+  for(const address of lan.invites){
+   const input=document.createElement('input');
+   input.type='text';input.readOnly=true;input.value=address;
+   input.setAttribute('aria-label',lanText('LAN invite link','局域网邀请链接'));
+   input.onclick=()=>input.select();
+   $('lanInvites').append(input);
+  }
+ }
+ const status=lan?.error||(
+  lanOpening?lanText('Opening LAN room…','正在打开局域网房间…'):
+  !lan?lanText('Open an invite link from the host to join.','请打开房主发来的邀请链接。'):
+  lan.joining?lanText('Joining the LAN game…','正在加入局域网对局…'):
+  !lan.connected?lanText('Connection lost. Reconnecting…','连接中断，正在重连…'):
+  !lan.joined?lanText('Waiting for your opponent to join. You play White.','等待对手加入。你执白。'):
+  $('setup').hidden?lanText('LAN game · You play ','局域网对局 · 你执')+teamName(lan.role==='host'?'w':'b'):
+   lan.role==='host'?lanText('Opponent joined. Choose both armies’ skills to begin.','对手已加入。为双方选好技能后开局。'):
+   lanText('You play Black. Waiting for the host to set up the game.','你执黑，正在等待房主布置棋局。')
+ );
+ $('lanStatus').textContent=status;
+}
+
+function lanStatusMessage(code){
+ switch(code){
+  case 'active':return lanText('A LAN room is already open. Return to its host tab or restart the launcher.','已有局域网房间。请返回房主标签页，或重启启动器。');
+  case 'network':return lanText('Could not open the LAN room. Check your Wi-Fi or Ethernet connection.','无法打开局域网房间，请检查 Wi-Fi 或网线连接。');
+  case 'full':return lanText('This room already has two players.','这个房间已有两名玩家。');
+  case 'invite':case 'seat':case 'closed':
+   return lanText('This invite or seat is no longer active. Ask the host for a new link.','此邀请或席位已失效，请向房主索取新链接。');
+  case 'protocol':return lanText('The game versions differ. Reload the host’s link.','游戏版本不同，请重新打开房主的链接。');
+  default:return lanText('The move was not accepted. Try again on your turn.','走法未获接受，请在自己的回合重试。');
+ }
+}
+
+function lanStore(key,data){
+ try{if(data)sessionStorage.setItem(key,JSON.stringify(data));else sessionStorage.removeItem(key)}catch{}
+}
+function lanLoad(key){
+ try{return JSON.parse(sessionStorage.getItem(key))}catch{return null}
+}
+function lanSession(role,info){
+ return {role,...info,revision:-1,connected:false,joined:false,outgoing:null,waiting:false,sending:false};
+}
+
+async function hostLan(){
+ if(!lanLauncher()||lan||lanOpening||$('setup').hidden)return;
+ lanOpening=true;
+ showLan();
+ try{
+  const info=await lanRequest('host','start');
+  if(lan||$('setup').hidden){
+   await lanRequest('host','close',{token:info.token});
+   return;
+  }
+  lanStore('fortuneLanHost',info);
+  lan=lanSession('host',info);
+  $('mode').value='';configure();$('mode').disabled=true;
+  lanPoll(lan);
+ }catch(e){
+  $('notice').textContent=lanStatusMessage(e.message);
+ }finally{
+  lanOpening=false;
+  showLan();
+ }
+}
+
+function lanRecord(){
+ // Keep the host's personal dialogue collection on their own machine.
+ return {...record(),editions:{}};
+}
+
+function loadLanState(state,session){
+ const r=decode(state);
+ game=new Engine();
+ for(const key of ['board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])
+  game[key]=r[key]??null;
+ game.storySeed=r.storySeed;
+ game.editions={};
+ game.localColor=session.role==='host'?'w':'b';
+ // Preserve the result dialog's dismissal across reconnects to the same revision.
+ game.resultSeen=!!session.seenResult;
+ frames=r.frames;game.restorePositions(frames);
+ draft=r.loadouts;bot='';selected=null;
+ if(!session.loaded)flipped=session.role==='guest';
+ session.loaded=true;
+ if(queued){
+  queued=null;
+  if($('promotion').open)$('promotion').close();
+ }
+ $('setup').hidden=true;
+ refreshPanel();
+ render();
+ session.seenResult=game.resultSeen;
+}
+
+function applyLanCommand(command){
+ if(command.type==='skip'){
+  if(!game.pending||game.winner)return false;
+  game.skipSwift();return true;
+ }
+ return game.command(command.from,command.to,command.promotion);
+}
+function pushLanState(){
+ lan.outgoing=lanRecord();
+ render();
+}
+
+async function playLanCommand(command){
+ if(!lan){applyLanCommand(command);return}
+ if(!lanCanAct())return;
+ const session=lan;
+ session.error='';
+ if(session.role==='host'){
+  if(applyLanCommand(command)){render();pushLanState()}
+  return;
+ }
+ session.sending=true;
+ session.waiting=true;
+ render();
+ try{
+  await lanRequest('guest','action',{token:session.token,revision:session.revision,command});
+ }catch(e){
+  if(['turn','stale','pending','invalid'].includes(e.message))session.error=lanStatusMessage(e.message);
+  else session.connected=false;
+  // Polling resolves whether the request made it to the host.
+ }finally{
+  session.sending=false;
+  if(lan===session)render();
+ }
+}
+
+async function lanPoll(session){
+ if(lan!==session||session.leaving||session.stopped)return;
+ try{
+  if(session.joining){
+   await lanRequest('guest','join',{token:session.invite,key:session.token});
+   if(lan!==session||session.leaving)return;
+   session.joining=false;
+  }
+  let needsRender=false;
+  if(session.outgoing&&session.role==='host'){
+   try{
+    const ack=await lanRequest('host','commit',{
+     token:session.token,revision:session.revision,state:session.outgoing
+    });
+    if(lan!==session||session.leaving)return;
+    session.revision=ack.revision;
+    session.outgoing=null;
+    needsRender=true;
+   }catch(e){
+    if(e.message!=='stale')throw e;
+    // The last reply may have been lost. Reload the accepted snapshot.
+    session.outgoing=null;
+    session.revision=-1;
+   }
+  }
+  if(session.sending)return;
+  const sync=await lanRequest(session.role,'sync',{token:session.token,revision:session.revision});
+  if(lan!==session||session.leaving||session.sending)return;
+  const changed=!session.connected||session.joined!==sync.joined||session.waiting!==!!sync.pending;
+  session.connected=true;
+  session.joined=sync.joined;
+  session.waiting=session.role==='guest'&&sync.pending;
+  if(sync.revision!==session.revision){
+   needsRender=true;
+   session.revision=sync.revision;
+   if(sync.state)loadLanState(sync.state,session);
+  }
+  if(session.role==='host'&&sync.pending&&!session.outgoing){
+   if(game.turn==='b')applyLanCommand(sync.pending);
+   render();
+   // A rejected intent is also acknowledged, so the guest can try again.
+   pushLanState();
+  }else if(changed||needsRender)render();
+ }catch(e){
+  if(lan!==session||session.leaving)return;
+  session.connected=false;
+  if(['full','invite','seat','closed','protocol','size','invalid'].includes(e.message)){
+   session.error=lanStatusMessage(e.message);
+   session.stopped=true;
+   lanStore(session.role==='host'?'fortuneLanHost':'fortuneLanGuest',null);
+  }
+  render();
+ }finally{
+  if(lan===session&&!session.leaving&&!session.stopped)setTimeout(()=>lanPoll(session),session.connected?450:1300);
+ }
+}
+
+async function leaveLan(){
+ if(!lan||lan.leaving)return;
+ const session=lan;
+ if((!$('setup').hidden&&session.role==='guest')||confirm(lanText('Leave this LAN game?','要离开这场局域网对局吗？'))){
+  session.leaving=true;
+  showLan();
+  try{
+   if(session.role==='host'&&!session.stopped)await lanRequest('host','close',{token:session.token});
+  }catch(e){
+   if(!['closed','seat'].includes(e.message)){
+    session.leaving=false;session.error=lanStatusMessage(e.message);lanPoll(session);render();return;
+   }
+  }
+  lanStore(session.role==='host'?'fortuneLanHost':'fortuneLanGuest',null);
+  lan=null;
+  $('lanInvites').replaceChildren();
+  if($('result').open)$('result').close();
+  $('newGame').textContent=resultText.newGame;
+  resetMatch();
+ }
+}
+
+function initLan(){
+ $('lanStart').onclick=hostLan;
+ $('lanLeave').onclick=leaveLan;
+ if(LAN_GUEST){
+  const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
+  let info=lanLoad('fortuneLanGuest');
+  if(invite){
+   if(info?.invite!==invite){
+    const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+    info={invite,token};
+   }
+   history.replaceState(null,'',location.pathname);
+   lanStore('fortuneLanGuest',info);
+  }
+  if(info){
+   lan=lanSession('guest',info);
+   lan.joining=true;
+   lanPoll(lan);
+  }
+ }else if(lanLauncher()){
+  const info=lanLoad('fortuneLanHost');
+  if(info){
+   lan=lanSession('host',info);
+   $('mode').value='';configure();$('mode').disabled=true;
+   lanPoll(lan);
+  }
+ }
+ render();
+}
+
+const hosted=location.protocol!=='file:'&&!LAN_GUEST;
 function record(){
  return {version:4,gameVersion:'1.1.10',savedAt:new Date().toISOString(),bot,rating,storySeed:game.storySeed??0,editions:game.editions??{},frames,
   ...Object.fromEntries(['action','lastMove','loadouts','commands','events','board','turn','ply','pending','winner','ep'].map(k=>[k,game[k]]))};
@@ -8139,5 +8430,5 @@ function wireEditor(){
  dialog.onclose=()=>{if(!suspended&&aiTurn())render()};
 }
 
-if(document.documentElement){loadBook();wireEditor();applyLanguage(readLanguage())}else{drawRules();setup();render()}
+if(document.documentElement){loadBook();wireEditor();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
 </script></html>

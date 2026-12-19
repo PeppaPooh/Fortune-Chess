@@ -6,6 +6,7 @@ sys.path.insert(0,str(root/'vendor'))
 import chess,chess.engine
 import shutil
 import subprocess
+from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
 
 FROZEN = getattr(sys, 'frozen', False)
 
@@ -168,6 +169,12 @@ def game_html():
     return html.replace(b'const INITIAL_EDITS=null;',b'const INITIAL_EDITS='+literal+b';',1)
 
 class Handler(BaseHTTPRequestHandler):
+    lan = LanService(root / "fortune-chess.html")
+
+    def log_request(self, code='-', size='-'):
+        if self.path != '/lan/host/sync':
+            super().log_request(code, size)
+
     def reply(self,data,code=200,mime='application/json'):
         self.send_response(code)
         self.send_header('Content-Type',mime+'; charset=utf-8')
@@ -188,6 +195,16 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(game_html(),200,'text/html')
     def do_POST(self):
         host='127.0.0.1:'+str(self.server.server_port)
+        if self.path.startswith('/lan/host/'):
+            if self.headers.get('Host') != host or self.headers.get('Origin') != 'http://' + host:
+                return self.send_error(403)
+            action = self.path.rsplit('/', 1)[1]
+            try:
+                limit = SNAPSHOT_LIMIT if action == 'commit' else COMMAND_LIMIT
+                body = self.lan.request(action, lan_json(self, limit))
+                return self.reply(json.dumps(body).encode())
+            except LanError as exc:
+                return self.reply(json.dumps({'error': str(exc)}).encode(), exc.status)
         if self.path not in ('/choose','/games','/dialogue') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length',0))
@@ -250,6 +267,7 @@ def desktop():
         window.after(200, lambda: webbrowser.open(url))
         window.mainloop()
     finally:
+        Handler.lan.close()
         httpd.shutdown()
         httpd.server_close()
         thread.join()
@@ -272,4 +290,8 @@ if __name__=='__main__':
     url='http://127.0.0.1:'+str(server.server_port)
     print(url,flush=True)
     webbrowser.open(url)
-    server.serve_forever()
+    try:
+        server.serve_forever()
+    finally:
+        Handler.lan.close()
+        server.server_close()

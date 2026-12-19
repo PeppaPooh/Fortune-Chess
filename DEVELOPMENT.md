@@ -13,6 +13,7 @@ Run commands from the repository root. The workflows use Python 3.12 and Node.js
 ```bash
 python3 server.py --smoke-test
 python3 engine_test.py
+python3 lan_test.py
 for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
   node "$suite" || exit 1
 done
@@ -40,6 +41,18 @@ On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist
 - Pushing a version tag such as `v1.1.10` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
 - To reuse a successful build, copy the numeric run ID from its Actions URL. Open **Actions → Publish existing build artifacts → Run workflow** and enter the build run ID and release tag. The workflow attaches the three ZIPs and `SHA256SUMS.txt` to a matching release or creates a draft at the build commit. Use a run whose artifacts are still available. [Workflow](.github/workflows/publish-artifacts.yml)
 
+## LAN multiplayer
+
+Launch the current source checkout or a desktop build containing LAN support. In the game, choose **Host a LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host chooses both armies' skills and plays White. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
+
+A match reserves the Black seat for the joining browser tab. Refreshing that tab keeps the seat. Use **Leave LAN game** on the host to end the room and start a fresh match. Export the game to retain its replay.
+
+### Multiplayer protocol
+
+`lan.py` defines protocol version 1. It uses same-origin HTTP polling, a private invitation, separate seat credentials, and monotonically increasing revisions. The host runs the shared JavaScript rules engine and publishes snapshots after applying move, promotion, or Swift-pass intents. Guests submit commands against the last confirmed revision and wait for the host's snapshot before changing their boards. The guest listener serves the game and its room endpoints, while the launcher keeps Maia, saved games, and dialogue files on loopback.
+
+For internet play, the same command and snapshot contract can be served by a dedicated rules authority running the shared game engine. That deployment will need HTTPS, authenticated room access, and its own reconnect policy. The LAN listener uses plain HTTP on private IPv4 networks.
+
 ## Credits and licence
 
 Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored python-chess licence](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt) is included. The three networks come from the [Maia Chess project](https://github.com/CSSLab/maia-chess/tree/master/maia_weights). [Leela Chess Zero](https://github.com/LeelaChessZero/lc0) runs the networks locally. The desktop bundle includes engine notices and licensing information in `licenses/lc0/`. Automated builds include the Lc0 source, its submodule, [Eigen](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) and any bundled zlib source there as well.
@@ -64,6 +77,7 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 ```bash
 python3 server.py --smoke-test
 python3 engine_test.py
+python3 lan_test.py
 for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
   node "$suite" || exit 1
 done
@@ -92,6 +106,12 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Ch
 - [构建工作流](.github/workflows/release.yml) 在 main 分支的游戏网页或打包文件更新后运行，也可通过 **Run workflow** 手动触发。三个平台的构建产物分别为 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 压缩包。
 - 推送形如 `v1.1.10` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
 - 如需复用已有的构建产物，请从成功构建的 Actions 链接中复制数字运行 ID，再打开 **Actions → Publish existing build artifacts → Run workflow**，填入运行 ID 和发布标签。工作流会把三个 ZIP 包和 `SHA256SUMS.txt` 添加到对应的发布，或在该构建的提交上新建发布草稿。请选用产物尚未过期的构建。 [工作流](.github/workflows/publish-artifacts.yml)
+
+### 局域网联机
+
+启动支持联机的桌面版或当前源码版，点击 **创建局域网对局**。将邀请链接发给连接到同一可信 Wi-Fi 或有线网络的对手。房主为双方选择技能并执白。对手在浏览器打开链接并执黑。对局时请保持启动器和房主标签页开启。若系统询问是否允许访问局域网，请在可信网络上放行。部分访客网络会隔离设备，导致无法互相连接。
+
+刷新对手的标签页可保留席位。房主可点击 **离开局域网对局** 来结束房间。需要保留复盘时，请先导出棋谱。
 
 ### 鸣谢与许可
 
