@@ -142,8 +142,10 @@ def save_dialogue(data):
             if not key.isalpha() or not isinstance(lines,list) or not 1<=len(lines)<=100:
                 raise ValueError('Invalid scene')
             for row in lines:
-                if not isinstance(row,dict) or set(row)!={'first','second','narration','weight'} or type(row['weight'])!=int or not 0<=row['weight']<=100:
+                if not isinstance(row,dict) or set(row)-{'closing'}!={'first','second','narration','weight'} or type(row['weight'])!=int or not 0<=row['weight']<=100:
                     raise ValueError('Invalid exchange')
+                if not isinstance(row.get('closing',''),str) or len(row.get('closing',''))>600:
+                    raise ValueError('Invalid closing line')
                 if any(not isinstance(row[k],str) or len(row[k])>600 or (k!='narration' and not row[k].strip()) for k in ('first','second','narration')):
                     raise ValueError('Invalid lines')
     raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()

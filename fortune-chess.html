@@ -61,6 +61,10 @@
 #notice{overflow-wrap:anywhere;color:var(--gold)}
 header{flex-wrap:wrap;gap:10px}
 header{gap:12px;flex-wrap:wrap}header>div:first-child{margin-inline-end:auto}
+.soundControl{display:inline-flex;align-items:center;gap:5px}
+#volume{width:74px;accent-color:var(--gold);margin:0;cursor:pointer}
+#mute{display:grid;place-items:center;padding:9px}
+#mute svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 header .toolbar{margin:0}header button{min-height:42px}
 #languages{display:flex;align-items:center;gap:7px;color:var(--gold)}
 #languageDialog{width:min(92vw,590px);max-height:88dvh;padding:24px}
@@ -192,6 +196,7 @@ html[data-lan-wait] main{display:none}
     <label><span id="edLabelA"></span><textarea id="edA" rows="2" maxlength="600"></textarea></label>
     <label><span id="edLabelN"></span><textarea id="edN" rows="2" maxlength="600"></textarea></label>
     <label><span id="edLabelB"></span><textarea id="edB" rows="2" maxlength="600"></textarea></label>
+    <label><span id="edLabelC"></span><textarea id="edC" rows="2" maxlength="600"></textarea></label>
     <div class="edBar"><label for="edWeight" id="edWeightLabel"></label><input type="range" min="0" max="100" id="edWeight"><output id="edShare"></output></div>
     <small id="edOdds"></small>
    </div>
@@ -217,7 +222,11 @@ html[data-lan-wait] main{display:none}
 <small id="over"></small><i class="wood" aria-hidden="true"></i>
 <h2 id="resultTitle"></h2><div id="score"></div><div id="resultReason" hidden></div>
 <div class="toolbar"><button id="reviewGame"></button><button id="newGame" class="primary"></button></div>
-</dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · v1.1.10</small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><button id="languages" aria-haspopup="dialog" aria-controls="languageDialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language">语言</span></button><button id="lanStart" hidden>Host a LAN game</button><button id="past">See past games</button><button id="rulesBtn">规则与判定</button></div></header>
+</dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · v1.1.10</small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><div class="soundControl">
+<button id="mute" type="button" aria-label="音效">
+<span id="soundWaves"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></span>
+<span id="soundOff" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg></span>
+</button><input type="range" id="volume" min="0" max="100" value="45" aria-label="音效"></div><button id="languages" aria-haspopup="dialog" aria-controls="languageDialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language">语言</span></button><button id="lanStart" hidden>Host a LAN game</button><button id="past">See past games</button><button id="rulesBtn">规则与判定</button></div></header>
 <section id="lanPanel" hidden>
  <p id="lanStatus" role="status" aria-live="polite"></p>
  <p id="lanInviteLabel" hidden></p><div id="lanInvites" hidden></div>
@@ -235,6 +244,7 @@ html[data-lan-wait] main{display:none}
 'use strict';
 const locales={
  "zh": {
+  "sound": "音效",
   "native": "简体中文",
   "language": "语言",
   "white": "白方",
@@ -337,6 +347,7 @@ const locales={
   "aiError": "Maia 未能完成走子"
  },
  "en": {
+  "sound": "Sound effects",
   "native": "English",
   "language": "Language",
   "white": "White",
@@ -451,6 +462,7 @@ const locales={
   "aiError": "Maia could not finish its move"
  },
  "es": {
+  "sound": "Efectos de sonido",
   "native": "Español",
   "language": "Idioma",
   "white": "Blancas",
@@ -565,6 +577,7 @@ const locales={
   "aiError": "Maia no pudo completar su jugada"
  },
  "fr": {
+  "sound": "Effets sonores",
   "native": "Français",
   "language": "Langue",
   "white": "Blancs",
@@ -679,6 +692,7 @@ const locales={
   "aiError": "Maia n’a pas pu terminer son coup"
  },
  "de": {
+  "sound": "Soundeffekte",
   "native": "Deutsch",
   "language": "Sprache",
   "white": "Weiß",
@@ -793,6 +807,7 @@ const locales={
   "aiError": "Maia konnte den Zug nicht abschließen"
  },
  "ru": {
+  "sound": "Звуковые эффекты",
   "native": "Русский",
   "language": "Язык",
   "white": "Белые",
@@ -907,6 +922,7 @@ const locales={
   "aiError": "Maia не удалось завершить ход"
  },
  "ja": {
+  "sound": "効果音",
   "native": "日本語",
   "language": "言語",
   "white": "白",
@@ -1021,6 +1037,7 @@ const locales={
   "aiError": "Maia が手を完了できませんでした"
  },
  "ko": {
+  "sound": "효과음",
   "native": "한국어",
   "language": "언어",
   "white": "백",
@@ -1135,6 +1152,7 @@ const locales={
   "aiError": "Maia가 수를 마치지 못했습니다"
  },
  "hi": {
+  "sound": "ध्वनि प्रभाव",
   "native": "हिन्दी",
   "language": "भाषा",
   "white": "सफ़ेद",
@@ -1249,6 +1267,7 @@ const locales={
   "aiError": "Maia चाल पूरी नहीं कर पाया"
  },
  "tl": {
+  "sound": "Mga tunog",
   "native": "Tagalog",
   "language": "Wika",
   "white": "Puti",
@@ -1363,6 +1382,7 @@ const locales={
   "aiError": "Hindi natapos ni Maia ang tira"
  },
  "ar": {
+  "sound": "المؤثرات الصوتية",
   "native": "العربية",
   "language": "اللغة",
   "white": "الأبيض",
@@ -1477,6 +1497,7 @@ const locales={
   "aiError": "تعذر على Maia إكمال النقلة"
  },
  "fa": {
+  "sound": "جلوه‌های صوتی",
   "native": "فارسی",
   "language": "زبان",
   "white": "سفید",
@@ -1591,6 +1612,7 @@ const locales={
   "aiError": "Maia نتوانست حرکت را تمام کند"
  },
  "sw": {
+  "sound": "Athari za sauti",
   "native": "Kiswahili",
   "language": "Lugha",
   "white": "Nyeupe",
@@ -1897,7 +1919,9 @@ class Engine{
      target.skill==='brave'?label+'有【勇猛】':
      guard!==undefined?label+'受到 '+square(guard)+' 的【鼓舞】保护':
      !allies.length?'进攻方没有棋子控制目标所在格':'';
-   if(reason){this.events.push(reason+'，不进行劝降。');return false}
+   if(reason){
+    if(attacker.skill!=='brutal'&&target.skill!=='brave'&&guard!==undefined)this.mark('inspire',guard);
+    this.events.push(reason+'，不进行劝降。');return false}
    const twice=attacker.skill==='eloquent';
    this.events.push(side(team)+TYPES[attacker.type]+'尝试劝降'+label+'，共 '+allies.length+' 枚棋子控制该格'+(twice?'，因【善辩】各掷两次。':'，各掷一次。'));
    let success=false;
@@ -2518,6 +2542,92 @@ const SCENES={
   "ar": "جزاء البيدق",
   "fa": "پاداش پیاده",
   "sw": "Tuzo ya askari"
+ },
+ "plea": {
+  "cast": [
+   "wp",
+   "bq"
+  ],
+  "roles": [
+   "-",
+   "brutal"
+  ],
+  "a": "b8",
+  "b": "b2",
+  "skills": [
+   "brutal"
+  ],
+  "zh": "求饶无用",
+  "en": "Terms refused",
+  "fr": "La reddition refusée",
+  "es": "Rendición denegada",
+  "de": "Keine Gefangenen",
+  "ru": "Пленных не берут",
+  "ja": "降伏は許さぬ",
+  "ko": "항복은 없다",
+  "hi": "समर्पण नामंज़ूर",
+  "tl": "Walang bihag",
+  "ar": "لا أسرى",
+  "fa": "تسلیم بی‌فایده است",
+  "sw": "Hakuna mateka"
+ },
+ "lastMercy": {
+  "cast": [
+   "bq",
+   "wn"
+  ],
+  "roles": [
+   "brutal",
+   "brave"
+  ],
+  "a": "b8",
+  "b": "b2",
+  "skills": [
+   "brutal",
+   "brave"
+  ],
+  "zh": "宁死不屈",
+  "en": "A quick death",
+  "fr": "Une mort rapide",
+  "es": "Una muerte rápida",
+  "de": "Ein schneller Tod",
+  "ru": "Быстрая смерть",
+  "ja": "せめてひと思いに",
+  "ko": "단칼에",
+  "hi": "एक ही वार",
+  "tl": "Isang taga lang",
+  "ar": "ضربة واحدة",
+  "fa": "یک ضربه",
+  "sw": "Pigo moja"
+ },
+ "flinch": {
+  "cast": [
+   "bn",
+   "bq"
+  ],
+  "roles": [
+   "-",
+   "brutal"
+  ],
+  "a": "b8",
+  "b": "b2",
+  "skills": [
+   "brutal",
+   "fear"
+  ],
+  "zh": "原来你也会怕",
+  "en": "The butcher flinches",
+  "fr": "La peur du bourreau",
+  "es": "El miedo del verdugo",
+  "de": "Der Henker zögert",
+  "ru": "Страх палача",
+  "ja": "処刑人の足がすくむ",
+  "ko": "망나니의 두려움",
+  "hi": "जल्लाद का डर",
+  "tl": "Takot ng berdugo",
+  "ar": "خوف الجلاد",
+  "fa": "ترس جلاد",
+  "sw": "Hofu ya mnyongaji"
  }
 };
 const DIALOGUE={
@@ -2861,6 +2971,56 @@ const DIALOGUE={
     "first": "Do you come alone?",
     "second": "Count me again when the dust has settled.",
     "narration": "",
+    "weight": 1
+   }
+  ],
+  "plea": [
+   {
+    "first": "I yield! I’ve already yielded!",
+    "second": "And when did I agree to take prisoners?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "I laid down my sword!",
+    "second": "Good. Now you can beg with both hands.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Please. Make it quick.",
+    "second": "Who gave you leave to die so easily?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Beg, and I might make it quick.",
+    "second": "You’ll wear out that blade before you hear me beg.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Good. I like my prey to put up a fight."
+   },
+   {
+    "first": "On your knees. One stroke, I promise.",
+    "second": "My knees are harder than your steel.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Let’s see which breaks first."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "So even you know fear.",
+    "second": "Hold your tongue. The time isn’t ripe, that’s all.",
+    "narration": "The {second} had spent lives like copper. How dear a single life had suddenly become.",
+    "weight": 1
+   },
+   {
+    "first": "What’s the delay? You were in such a hurry to send us to our deaths.",
+    "second": "I was waiting for the right moment!",
+    "narration": "The {second} had brought whole ranks to their knees. Now a single pair of trembling knees held up the advance.",
     "weight": 1
    }
   ]
@@ -3207,6 +3367,56 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "我投降！我已经投降了！",
+    "second": "可我什么时候说过要接受你的投降？",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "我连剑都扔了！",
+    "second": "那就腾出手来，好好求饶。",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "求你了，给我个痛快……",
+    "second": "谁允许你这么轻易地死去？",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "现在求饶，也许我会让你死得痛快些。",
+    "second": "休想从我嘴里听到一句求饶的话。",
+    "narration": "",
+    "weight": 1,
+    "closing": "很好。我最讨厌没有骨气的猎物。"
+   },
+   {
+    "first": "跪下，我只用一刀。",
+    "second": "省省吧。我的膝盖比你的刀硬。",
+    "narration": "",
+    "weight": 1,
+    "closing": "那就看看哪样先断。"
+   }
+  ],
+  "flinch": [
+   {
+    "first": "原来你也会害怕。",
+    "second": "闭嘴！我只是觉得现在还不是时候！",
+    "narration": "一向视人命如草芥的{second}，此刻竟对自己的性命格外珍惜。",
+    "weight": 1
+   },
+   {
+    "first": "怎么不走了？刚才催我们送死的时候，你可急得很。",
+    "second": "你懂什么？这叫审时度势！",
+    "narration": "昔日令无数敌人跪地求饶的{second}，如今竟吓得寸步难行。",
+    "weight": 1
+   }
   ]
  },
  "es": {
@@ -3501,6 +3711,56 @@ const DIALOGUE={
     "first": "Ya no tendrás que arrodillarte.",
     "second": "Dejadme descansar. Larga fue la marcha.",
     "narration": "",
+    "weight": 1
+   }
+  ],
+  "plea": [
+   {
+    "first": "¡Me rindo! ¡Ya me he rendido!",
+    "second": "¿Y quién te ha dicho que hago prisioneros?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "¡He soltado la espada!",
+    "second": "Bien. Ya tienes las dos manos libres para juntarlas y suplicar.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Por piedad, que sea rápido…",
+    "second": "¿Quién te ha dado permiso para morir tan fácilmente?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Pide clemencia y quizá acabe pronto con esto.",
+    "second": "Se gastará tu filo antes de que me oigas suplicar.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Mejor. Me gusta que mi presa dé pelea."
+   },
+   {
+    "first": "De rodillas. Te prometo que bastará un golpe.",
+    "second": "Mis rodillas son más duras que tu acero.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Veamos qué se quiebra primero."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "Así que tú también conoces el miedo.",
+    "second": "¡Calla! Solo espero el momento oportuno.",
+    "narration": "Tantas vidas ajenas a precio de saldo. Y de pronto, la propia no tenía precio.",
+    "weight": 1
+   },
+   {
+    "first": "¿A qué esperas? Para mandarnos a la muerte sí que tenías prisa.",
+    "second": "¡Eso se llama prudencia!",
+    "narration": "El verdugo había puesto de rodillas a ejércitos enteros. Ahora le temblaban tanto las piernas que no podía dar un paso.",
     "weight": 1
    }
   ]
@@ -3799,6 +4059,56 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "Je me rends ! Je vous dis que je me rends !",
+    "second": "Et qui t’a dit que je faisais des prisonniers ?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "J’ai jeté mon épée !",
+    "second": "Parfait. Tu as les mains libres pour les joindre et supplier.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Par pitié, que ce soit vite fini…",
+    "second": "Qui t’a permis de mourir si facilement ?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Implore ma pitié et j’abrégerai peut-être tes souffrances.",
+    "second": "Ta lame sera usée avant que tu m’entendes supplier.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Tant mieux. J’aime que ma proie se débatte."
+   },
+   {
+    "first": "À genoux. Un seul coup, je te le promets.",
+    "second": "Mes genoux sont plus durs que ton acier.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Voyons ce qui cédera en premier."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "Tiens, tu connais la peur, toi aussi ?",
+    "second": "Silence ! J’attends le bon moment, voilà tout.",
+    "narration": "Tant de vies sacrifiées sans un regret. Et soudain, la sienne n’avait pas de prix.",
+    "weight": 1
+   },
+   {
+    "first": "Qu’est-ce qui te retient ? Tu avais si hâte de nous envoyer à la mort.",
+    "second": "Ça s’appelle de la prudence !",
+    "narration": "Des rangs entiers avaient plié le genou devant le bourreau. À présent, ses propres jambes refusaient d’avancer.",
+    "weight": 1
+   }
   ]
  },
  "de": {
@@ -4093,6 +4403,56 @@ const DIALOGUE={
     "first": "Du musst nie mehr knien.",
     "second": "Darf ich dann kurz sitzen?",
     "narration": "",
+    "weight": 1
+   }
+  ],
+  "plea": [
+   {
+    "first": "Ich ergebe mich! Ich hab mich doch schon ergeben!",
+    "second": "Und wer hat dir gesagt, dass ich Gefangene mache?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Ich hab das Schwert weggeworfen!",
+    "second": "Gut. Dann hast du beide Hände frei, um sie zum Gebet zu falten.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Bitte. Mach es kurz.",
+    "second": "Wer hat dir erlaubt, so leicht davonzukommen?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Fleh um Gnade. Vielleicht mache ich es dann kurz.",
+    "second": "Eher wird deine Klinge stumpf, als dass du mich flehen hörst.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Gut. Ich mag es, wenn sich meine Beute wehrt."
+   },
+   {
+    "first": "Auf die Knie. Ein Hieb, versprochen.",
+    "second": "Meine Knie sind härter als dein Stahl.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Mal sehen, was zuerst bricht."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "Du kennst also doch die Angst.",
+    "second": "Schweig! Ich warte nur auf den rechten Augenblick.",
+    "narration": "Fremde Leben waren nie einen Heller wert. Das eigene war plötzlich unbezahlbar.",
+    "weight": 1
+   },
+   {
+    "first": "Worauf wartest du? Uns konntest du gar nicht schnell genug in den Tod schicken.",
+    "second": "Das nennt man Vorsicht!",
+    "narration": "Ganze Heere hatte der Henker in die Knie gezwungen. Nun trugen ihn die eigenen Beine keinen Schritt mehr.",
     "weight": 1
    }
   ]
@@ -4391,6 +4751,56 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "Сдаюсь! Да сдаюсь же я!",
+    "second": "А кто тебе сказал, что я беру пленных?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Вот мой меч, на земле!",
+    "second": "Вот и славно. Теперь можешь сложить руки и молить о пощаде.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Умоляю, пусть всё кончится поскорее…",
+    "second": "Кто тебе позволил так легко отделаться?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Взмолись о пощаде. Может, и прикончу тебя одним ударом.",
+    "second": "Скорее затупится твой клинок, чем ты услышишь мои мольбы.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Отлично. Люблю, когда добыча сопротивляется."
+   },
+   {
+    "first": "На колени. Обещаю, хватит одного удара.",
+    "second": "Мои колени крепче твоей стали.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Посмотрим, что сломается первым."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "Так и тебе знаком страх?",
+    "second": "Молчи! Я просто жду удобного случая.",
+    "narration": "Чужая жизнь не стоила и гроша. Своя вдруг оказалась бесценной.",
+    "weight": 1
+   },
+   {
+    "first": "Что же ты медлишь? А нас на смерть так торопишься отправить.",
+    "second": "Это называется осмотрительностью!",
+    "narration": "Перед палачом целые полки падали на колени. Теперь у него самого ноги отнялись.",
+    "weight": 1
+   }
   ]
  },
  "ja": {
@@ -4685,6 +5095,56 @@ const DIALOGUE={
     "first": "もうひざまずかずともよい。",
     "second": "では少し座らせてください。",
     "narration": "",
+    "weight": 1
+   }
+  ],
+  "plea": [
+   {
+    "first": "降参だ！　もう降参したじゃないか！",
+    "second": "ほう。いつ捕虜を取ると言った？",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "剣ならもう捨てた！",
+    "second": "ちょうどいい。両手を合わせて命乞いができるな。",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "頼む、せめてひと思いに……。",
+    "second": "そう楽に死ねると誰が言った？",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "命乞いをすれば、ひと思いに楽にしてやってもいいぞ。",
+    "second": "この口から命乞いの言葉が出るものか。",
+    "narration": "",
+    "weight": 1,
+    "closing": "いいぞ。獲物は威勢がいい方が楽しい。"
+   },
+   {
+    "first": "ひざまずけ。一太刀で済ませてやる。",
+    "second": "この膝はお前の剣よりも硬いぞ。",
+    "narration": "",
+    "weight": 1,
+    "closing": "どちらが先に折れるか、試してみよう。"
+   }
+  ],
+  "flinch": [
+   {
+    "first": "お前にも怖いものがあったのか。",
+    "second": "黙れ！　まだその時ではないだけだ！",
+    "narration": "人の命など塵ほどにも思わぬ{second}も、我が命となると、ずいぶん惜しいらしい。",
+    "weight": 1
+   },
+   {
+    "first": "どうした？　味方を死地に送るときは、あんなにせっかちなのに。",
+    "second": "慎重と言え！",
+    "narration": "幾多の敵をひざまずかせてきた{second}。今はその膝が震え、一歩も踏み出せない。",
     "weight": 1
    }
   ]
@@ -4983,6 +5443,56 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "항복이야! 이미 항복했잖아!",
+    "second": "내가 언제 포로를 받겠다고 했지?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "칼도 버렸어!",
+    "second": "잘됐군. 이제 두 손 모아 빌 수 있겠어.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "제발, 단칼에 끝내 줘…",
+    "second": "누가 그렇게 편하게 죽어도 된댔지?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "살려 달라고 빌어 봐. 단칼에 끝내 줄지도 모르지.",
+    "second": "내 입에서 그런 말이 나오길 바라느니 네 칼이 닳아 없어지길 기다려라.",
+    "narration": "",
+    "weight": 1,
+    "closing": "좋아. 사냥감은 저항할 줄 알아야 제맛이지."
+   },
+   {
+    "first": "무릎 꿇어. 한 번이면 돼.",
+    "second": "내 무릎은 네 칼보다 단단하다.",
+    "narration": "",
+    "weight": 1,
+    "closing": "어느 쪽이 먼저 부러지나 볼까?"
+   }
+  ],
+  "flinch": [
+   {
+    "first": "너도 무서운 게 있구나.",
+    "second": "닥쳐! 아직 때가 아닐 뿐이야!",
+    "narration": "남의 목숨은 파리 목숨으로 여기더니, 제 목숨은 금쪽같이 아까운 모양이다.",
+    "weight": 1
+   },
+   {
+    "first": "왜 꾸물거려? 우릴 사지로 보낼 땐 그렇게 서두르더니.",
+    "second": "이걸 신중하다고 하는 거야!",
+    "narration": "수많은 적을 무릎 꿇린 장본인이 이제는 제 다리가 후들거려 한 발짝도 떼지 못했다.",
+    "weight": 1
+   }
   ]
  },
  "hi": {
@@ -5277,6 +5787,56 @@ const DIALOGUE={
     "first": "अब कभी झुकना नहीं पड़ेगा।",
     "second": "पहले ज़रा बैठ तो लूँ।",
     "narration": "",
+    "weight": 1
+   }
+  ],
+  "plea": [
+   {
+    "first": "हार मान ली! मैंने हार मान ली है!",
+    "second": "मैंने कब कहा था कि यहाँ बंदियों की जान बख़्शी जाती है?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "मैंने तलवार भी फेंक दी!",
+    "second": "अच्छा है। अब दोनों हाथ जोड़कर रहम की भीख माँगो।",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "बस एक ही वार में ख़त्म कर दो, दया करो…",
+    "second": "इतनी आसान मौत की इजाज़त किसने दी तुम्हें?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "रहम की भीख माँगो। शायद एक ही वार में काम तमाम कर दूँ।",
+    "second": "मेरे मुँह से ऐसी बात सुनने से पहले तुम्हारी तलवार की धार घिस जाएगी।",
+    "narration": "",
+    "weight": 1,
+    "closing": "खूब! शिकार में थोड़ा दम हो तभी तो मज़ा आता है।"
+   },
+   {
+    "first": "घुटने टेको। बस एक वार लगेगा।",
+    "second": "मेरे घुटने तुम्हारे फ़ौलाद से भी सख़्त हैं।",
+    "narration": "",
+    "weight": 1,
+    "closing": "देखते हैं, पहले क्या टूटता है।"
+   }
+  ],
+  "flinch": [
+   {
+    "first": "तो तुम्हें भी डर लगता है?",
+    "second": "चुप! अभी सही वक़्त नहीं आया है, बस।",
+    "narration": "दूसरों की जान की क़ीमत एक कौड़ी भी नहीं थी। अपनी जान अचानक अनमोल हो गई।",
+    "weight": 1
+   },
+   {
+    "first": "अब किस बात की देर है? हमें मौत के मुँह में भेजने की तो बड़ी जल्दी थी।",
+    "second": "इसे समझदारी कहते हैं!",
+    "narration": "जिस जल्लाद के आगे न जाने कितनों ने घुटने टेके थे, आज उसी के पाँव डर के मारे जम गए।",
     "weight": 1
    }
   ]
@@ -5575,6 +6135,56 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "Sumusuko ako! Sumuko na nga ako!",
+    "second": "Kailan ko sinabing tumatanggap ako ng bihag?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Binitiwan ko na ang espada ko!",
+    "second": "Mabuti. Maipagdadaop mo na ang mga kamay mo sa pagmamakaawa.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Maawa ka. Bilisan mo na…",
+    "second": "Sino’ng nagsabing hahayaan kitang mamatay nang ganoon kadali?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Magmakaawa ka. Baka sakaling isang taga lang ang abutin mo.",
+    "second": "Pupurol muna ang talim mo bago mo ako marinig na magmakaawa.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Mabuti. Mas masarap mangaso kapag lumalaban ang biktima."
+   },
+   {
+    "first": "Lumuhod ka. Isang taga lang, pangako.",
+    "second": "Mas matigas pa sa bakal mo ang mga tuhod ko.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Tingnan natin kung alin ang unang mababali."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "Marunong ka rin palang matakot.",
+    "second": "Tumahimik ka! Hindi pa lang oras!",
+    "narration": "Barya lang sa kaniya ang buhay ng iba. Ang sarili pala niyang buhay, hindi matutumbasan ng ginto.",
+    "weight": 1
+   },
+   {
+    "first": "Ano pang hinihintay mo? Kanina, nagmamadali kang ipadala kami sa kamatayan.",
+    "second": "Ang tawag diyan, pag-iingat!",
+    "narration": "Kay rami nang napaluhod ng berdugo. Ngayon, sa tindi ng panginginig ng sarili niyang mga tuhod, hindi siya makahakbang.",
+    "weight": 1
+   }
   ]
  },
  "ar": {
@@ -5869,6 +6479,56 @@ const DIALOGUE={
     "first": "لن تركع بعد اليوم.",
     "second": "دعني أجلس أولًا. طال المسير.",
     "narration": "",
+    "weight": 1
+   }
+  ],
+  "plea": [
+   {
+    "first": "أستسلم! قلت إنني أستسلم!",
+    "second": "ومتى قلت إنني آخذ أسرى؟",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "ألقيت سيفي أرضًا!",
+    "second": "حسنًا. ها قد فرغت يداك للتوسّل.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "بالله عليك، ضربة واحدة تكفيني…",
+    "second": "ومن أذن لك أن تموت بهذه السهولة؟",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "كلمة رجاء واحدة، ولعلّي أكتفي بضربة.",
+    "second": "سوف يكلّ حدّ سيفك قبل أن تسمع منّي رجاءً.",
+    "narration": "",
+    "weight": 1,
+    "closing": "حسنًا. لا لذّة في صيد لا يقاوم."
+   },
+   {
+    "first": "على ركبتيك. ضربة واحدة، أعدك.",
+    "second": "ركبتاي أصلب من حديدك.",
+    "narration": "",
+    "weight": 1,
+    "closing": "لنرَ أيّهما ينكسر أولًا."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "حتى أنت تعرف للخوف طعمًا؟",
+    "second": "صه! لم يحن الوقت بعد، هذا كل ما في الأمر!",
+    "narration": "ما أرخص أرواح الناس، وما أغلى الروح حين تكون روح المرء نفسه!",
+    "weight": 1
+   },
+   {
+    "first": "ما هذا التردّد؟ أين تلك العجلة في إرسالنا إلى الموت؟",
+    "second": "هذا ما يسمّونه الحذر!",
+    "narration": "كم من عدوّ خرّ على ركبتيه أمام الجلّاد! والآن ترتجف ركبتا الجلّاد فلا يقوى على التقدّم خطوة.",
     "weight": 1
    }
   ]
@@ -6167,6 +6827,56 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "تسلیمم! گفتم که تسلیمم!",
+    "second": "مگر من کی گفتم اسیر می‌گیرم؟",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "شمشیرم را هم انداختم!",
+    "second": "چه بهتر. حالا هر دو دستت برای التماس آزاد است.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "خواهش می‌کنم، زود خلاصم کن…",
+    "second": "کی به تو اجازه داد به این راحتی بمیری؟",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "التماس کن. شاید با یک ضربه خلاصت کردم.",
+    "second": "لبهٔ شمشیرت کند می‌شود و باز هم از من صدای التماس نمی‌شنوی.",
+    "narration": "",
+    "weight": 1,
+    "closing": "چه بهتر. شکار اگر تقلا نکند که لذتی ندارد."
+   },
+   {
+    "first": "زانو بزن. قول می‌دهم یک ضربه بیشتر نباشد.",
+    "second": "زانوی من از فولاد تو هم سخت‌تر است.",
+    "narration": "",
+    "weight": 1,
+    "closing": "ببینیم اول کدام می‌شکند."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "پس تو هم می‌ترسی؟",
+    "second": "ساکت شو! فقط هنوز وقتش نرسیده!",
+    "narration": "جان دیگران یک پشیز هم نمی‌ارزید. نوبت به جان خودش که رسید، ناگهان قیمت نداشت.",
+    "weight": 1
+   },
+   {
+    "first": "منتظر چه هستی؟ برای به کشتن دادن ما که خیلی عجله داشتی.",
+    "second": "اسم این کار احتیاط است!",
+    "narration": "جلاد چه بسیار دشمنانی را که به زانو درآورده بود. حالا زانوهای خودش چنان می‌لرزید که نمی‌توانست قدم از قدم بردارد.",
+    "weight": 1
+   }
   ]
  },
  "sw": {
@@ -6463,6 +7173,292 @@ const DIALOGUE={
     "narration": "",
     "weight": 1
    }
+  ],
+  "plea": [
+   {
+    "first": "Najisalimisha! Nimeshajisalimisha!",
+    "second": "Kwani nilisema lini kwamba nachukua mateka?",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Nimeutupa upanga wangu!",
+    "second": "Vizuri. Sasa unaweza kukunja mikono yako yote miwili na kuniomba rehema.",
+    "narration": "",
+    "weight": 1
+   },
+   {
+    "first": "Tafadhali, nimalize kwa pigo moja…",
+    "second": "Nani aliyekuruhusu ufe kirahisi hivyo?",
+    "narration": "",
+    "weight": 1
+   }
+  ],
+  "lastMercy": [
+   {
+    "first": "Omba rehema. Labda nitakumaliza kwa pigo moja.",
+    "second": "Upanga wako utakosa makali kabla hujanisikia nikiomba rehema.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Vizuri. Nawinda kwa raha zaidi nikiona mawindo yangu yakipambana."
+   },
+   {
+    "first": "Piga magoti. Nakuahidi pigo moja tu.",
+    "second": "Magoti yangu ni magumu kuliko chuma chako.",
+    "narration": "",
+    "weight": 1,
+    "closing": "Tuone kitakachovunjika kwanza."
+   }
+  ],
+  "flinch": [
+   {
+    "first": "Kumbe hata wewe unaogopa?",
+    "second": "Nyamaza! Bado wakati haujafika!",
+    "narration": "Uhai wa wengine haukuwa na thamani yoyote kwake. Kumbe uhai wake mwenyewe ulikuwa wa thamani kuliko dhahabu.",
+    "weight": 1
+   },
+   {
+    "first": "Unangoja nini? Ulipotupeleka kufa ulikuwa na haraka sana.",
+    "second": "Hiyo ndiyo tahadhari!",
+    "narration": "Wengi walipiga magoti mbele ya mnyongaji. Sasa magoti yake mwenyewe yalitetemeka hata akashindwa kupiga hatua.",
+    "weight": 1
+   }
+  ]
+ }
+};
+const BRUTAL_STORIES={
+ "zh": {
+  "cruelty": [
+   "{m}忠实地执行了吃子的命令，只是在执行方式上发挥了过多的个人想象力。",
+   "{m}下手之狠，连自家将士都不忍直视。最后一声惨叫消散许久，阵中仍无人敢抬头。"
+  ],
+  "reckoning": [
+   "{v}曾无数次嘲笑敌人临死前的恐惧。如今轮到自己，终于笑不出来了。",
+   "从前，{v}最爱听人临终前的哀求。这一回，求饶声竟出自自己口中。"
+  ],
+  "equals": [
+   "{v}终于亲身体会到了自己曾经给予敌人的待遇。",
+   "曾经令无数敌人痛不欲生的{v}，终于遇到了一个和自己一样不懂仁慈的对手。"
+  ],
+  "turncoat": [
+   "{v}欣然换了旗帜。旗子是什么颜色并不打紧，要紧的是仗还能接着打。",
+   "{v}从未给过敌人半分仁慈，如今却欣然接受了敌人给予的宽恕。"
+  ]
+ },
+ "en": {
+  "cruelty": [
+   "The {m} obeyed to the letter. The order said nothing about how. That was a grave oversight.",
+   "Even the soldiers behind the {m} turned away. Long after the screaming stopped, they stood with their eyes on the ground."
+  ],
+  "reckoning": [
+   "The {v} used to laugh at the terror in a dying face. No laughter came now.",
+   "How often the {v} had savoured those last pleas for mercy. How strange to hear them in one’s own voice."
+  ],
+  "equals": [
+   "The {v} knew every stroke by heart. For the first time, each one hurt.",
+   "At last the {v} met a kindred spirit. Neither knew the meaning of mercy."
+  ],
+  "turncoat": [
+   "The {v} took the new colours gladly. Any banner would do, so long as the war went on.",
+   "The {v} had never once shown mercy. How graciously it was received."
+  ]
+ },
+ "fr": {
+  "cruelty": [
+   "L’ordre a été exécuté à la lettre. Quant à la manière, on avait laissé un peu trop de place à l’imagination.",
+   "Même dans les rangs du vainqueur, on a détourné le regard. Les cris se sont tus. Personne n’a relevé la tête."
+  ],
+  "reckoning": [
+   "La terreur des mourants prêtait jadis à rire. À l’heure de mourir, le rire s’est étranglé.",
+   "Ces supplications, quel délice autrefois ! Comme elles sonnent faux quand on les entend sortir de sa propre bouche."
+  ],
+  "equals": [
+   "Le bourreau a découvert, coup après coup, le sort qu’il réservait à ses victimes.",
+   "Enfin, deux âmes sœurs. Pas une once de pitié entre elles."
+  ],
+  "turncoat": [
+   "Qu’importe la couleur de l’étendard, pourvu que la guerre continue !",
+   "Jamais le bourreau n’avait fait grâce à personne. Il a pourtant accepté de fort bonne grâce qu’on lui laisse la vie."
+  ]
+ },
+ "es": {
+  "cruelty": [
+   "La orden se cumplió al pie de la letra. En cuanto al método, se dejó demasiado margen a la imaginación.",
+   "Hasta las tropas del bando vencedor apartaron la vista. Hacía rato que habían cesado los gritos y nadie levantaba la cabeza."
+  ],
+  "reckoning": [
+   "Antes le hacía gracia el terror de los moribundos. Cuando le llegó la hora, se le borró la sonrisa.",
+   "Cuánto le gustaba oír súplicas de clemencia. Qué distinto era oírlas en su propia voz."
+  ],
+  "equals": [
+   "El verdugo descubrió, golpe a golpe, lo que había hecho sufrir a sus víctimas.",
+   "Por fin se encontraron dos almas gemelas. Entre las dos no sumaban ni una pizca de piedad."
+  ],
+  "turncoat": [
+   "¡Qué más da el color de la bandera mientras siga la guerra!",
+   "Jamás concedió clemencia a nadie. Aceptó la del enemigo sin pensárselo dos veces."
+  ]
+ },
+ "de": {
+  "cruelty": [
+   "Der Befehl wurde aufs Wort befolgt. Bei der Wahl der Mittel hatte man der Fantasie allerdings zu viel Spielraum gelassen.",
+   "Selbst in den eigenen Reihen wandte man sich ab. Die Schreie waren längst verstummt, als die Ersten wieder aufblickten."
+  ],
+  "reckoning": [
+   "Sonst gab es immer ein Lachen für die Todesangst der anderen. Diesmal blieb es in der Kehle stecken.",
+   "Wie süß das Flehen um Gnade immer geklungen hatte. Wie fremd es klang, wenn es aus dem eigenen Mund kam."
+  ],
+  "equals": [
+   "Hieb für Hieb erfuhr der Henker am eigenen Leib, was er anderen angetan hatte.",
+   "Endlich zwei verwandte Seelen. In keiner von beiden regte sich auch nur ein Funken Erbarmen."
+  ],
+  "turncoat": [
+   "Die Farbe des Banners war einerlei. Hauptsache, der Krieg ging weiter.",
+   "Nie zuvor hatte der Henker Gnade walten lassen. Die des Feindes nahm er nur zu gern an."
+  ]
+ },
+ "ru": {
+  "cruelty": [
+   "Приказ исполнен в точности. Жаль, что в выборе средств оставили такой простор для фантазии.",
+   "Даже в своих рядах отвели глаза. Крики давно смолкли, а головы всё ещё были опущены."
+  ],
+  "reckoning": [
+   "Прежде чужой предсмертный ужас вызывал смех. Когда пришёл свой черёд, стало не до смеха.",
+   "Как сладко было слушать мольбы о пощаде. Как страшно услышать их в собственном голосе."
+  ],
+  "equals": [
+   "С каждым ударом палач всё лучше понимал, что чувствовали его жертвы.",
+   "Наконец-то встретились две родственные души. Ни в одной не нашлось и капли жалости."
+  ],
+  "turncoat": [
+   "Какая разница, какого цвета знамя, лишь бы война продолжалась!",
+   "Палач никогда никого не щадил. А вот пощаду из рук врага принял с радостью."
+  ]
+ },
+ "ja": {
+  "cruelty": [
+   "{m}は忠実に命令を遂行した。ただ、その手口には少々独創性を発揮しすぎたようだ。",
+   "{m}のあまりにむごい仕打ちに、味方さえ目を背けた。悲鳴がやんでも、誰も顔を上げなかった。"
+  ],
+  "reckoning": [
+   "死にゆく敵の怯えようを、さんざん笑ってきた{v}。いざ我が身となると、笑みも消えた。",
+   "あれほど聞くのが好きだった命乞い。いざ自分の口から出ると、なんと耳障りなことか。"
+  ],
+  "equals": [
+   "{v}はとうとう、これまで敵に味わわせてきた苦しみを身をもって知った。",
+   "ようやく巡り会えた似た者同士。どちらの辞書にも、慈悲の二文字はなかった。"
+  ],
+  "turncoat": [
+   "{v}は喜んで旗を替えた。戦さえ続けば、旗の色など何でもよかった。",
+   "敵に情けをかけたことなど一度もない{v}が、敵の情けにはすがってみせた。"
+  ]
+ },
+ "ko": {
+  "cruelty": [
+   "명령은 한 치의 오차도 없이 이행됐다. 다만 그 방법에 있어서는 상상력을 좀 지나치게 발휘했다.",
+   "오죽 잔혹했으면 아군마저 고개를 돌렸을까. 비명이 멎고도 한참 동안 아무도 고개를 들지 못했다."
+  ],
+  "reckoning": [
+   "죽음을 앞두고 떠는 적을 그토록 비웃더니, 막상 제 차례가 되자 웃음이 싹 가셨다.",
+   "살려 달라는 소리를 그토록 즐겨 듣더니, 제 입에서 나오는 소리는 참 낯설었나 보다."
+  ],
+  "equals": [
+   "그동안 적에게 안겨 준 고통을 마침내 제 몸으로 맛보았다.",
+   "드디어 꼭 닮은 상대를 만났다. 둘을 합쳐도 자비 한 방울 나오지 않았다."
+  ],
+  "turncoat": [
+   "깃발이야 무슨 색이면 어떠랴. 전쟁만 계속된다면.",
+   "단 한 번도 적에게 자비를 베푼 적이 없건만, 적이 베푸는 자비는 냉큼 받아들였다."
+  ]
+ },
+ "hi": {
+  "cruelty": [
+   "हुक्म की तामील में कोई कसर नहीं छोड़ी गई। बस तरीक़ा चुनने में कल्पना को कुछ ज़्यादा ही छूट मिल गई।",
+   "बेरहमी का आलम ये था कि अपने सिपाहियों ने भी मुँह फेर लिया। चीखें थमने के बहुत देर बाद तक किसी ने सिर नहीं उठाया।"
+  ],
+  "reckoning": [
+   "मरते हुए दुश्मनों का डर देखकर बड़ी हँसी आती थी। अपनी बारी आई तो सारी हँसी ग़ायब हो गई।",
+   "रहम की भीख सुनने में कितना मज़ा आता था। आज वही अल्फ़ाज़ अपनी आवाज़ में कितने अजनबी लगे।"
+  ],
+  "equals": [
+   "हर वार के साथ जल्लाद को अपने शिकार का दर्द समझ में आने लगा।",
+   "आख़िर दो हममिज़ाज मिल ही गए। दोनों के दिल टटोल लो, रहम की एक बूँद नहीं मिलेगी।"
+  ],
+  "turncoat": [
+   "झंडे का रंग चाहे जो हो, जंग जारी रहनी चाहिए।",
+   "जिस जल्लाद ने कभी किसी पर रहम नहीं किया, उसने दुश्मन का रहम ख़ुशी से क़बूल कर लिया।"
+  ]
+ },
+ "tl": {
+  "cruelty": [
+   "Sinunod ang utos hanggang sa huling titik. Sa pagpili lang ng paraan medyo sumobra ang imahinasyon.",
+   "Sa tindi ng kalupitan, pati mga kakampi ay napalingon sa ibang dako. Matagal nang wala ang mga sigaw, wala pa ring makatingala."
+  ],
+  "reckoning": [
+   "Dati, tawang-tawa siya sa takot ng mga naghihingalo. Nang siya na ang sumunod, napawi ang ngiti niya.",
+   "Kay tamis noon sa pandinig niya ng mga samo para sa awa. Kay pait pala kapag sa sarili niyang bibig nanggaling."
+  ],
+  "equals": [
+   "Sa bawat taga, natikman ng berdugo ang ipinatikim niya sa iba.",
+   "Sa wakas, nagkatagpo ang magkauri. Kahit pagsamahin pa sila, wala ni katiting na awa."
+  ],
+  "turncoat": [
+   "Anong kulay man ng bandila, ayos lang sa kaniya. Basta tuloy ang digmaan.",
+   "Kailanma’y hindi siya naawa sa kaaway. Pero ang awang inialok ng kaaway, malugod niyang tinanggap."
+  ]
+ },
+ "ar": {
+  "cruelty": [
+   "نُفّذ الأمر بحذافيره. أمّا طريقة التنفيذ، فقد تُرك فيها للخيال مجال أوسع ممّا ينبغي.",
+   "بلغت القسوة حدًّا أدار معه رفاق السلاح وجوههم. وسكت الصراخ طويلًا قبل أن يجرؤ أحد على رفع رأسه."
+  ],
+  "reckoning": [
+   "لطالما كان فزع المحتضرين مدعاة للضحك. وحين جاء الدور، غصّ الحلق بالضحكة.",
+   "ما أعذب التوسّل بالرحمة حين يأتي من فم العدوّ، وما أمرّه حين يخرج من فمك!"
+  ],
+  "equals": [
+   "ضربة تلو الأخرى، ذاق الجلّاد ما كان يذيقه لضحاياه.",
+   "وأخيرًا التقى الندّان. لا أثر للرحمة في قلب أيّ منهما."
+  ],
+  "turncoat": [
+   "وما همّ لون الراية ما دامت الحرب مستمرّة؟",
+   "ما رحم الجلّاد عدوًّا قطّ، لكنّه قبل رحمة العدوّ بطيب خاطر."
+  ]
+ },
+ "fa": {
+  "cruelty": [
+   "فرمان مو به مو اجرا شد. فقط در شیوهٔ اجرا کمی بیش از حد میدان به خیال‌پردازی داده بودند.",
+   "قساوت به حدی بود که حتی همرزمانش هم رو برگرداندند. مدت‌ها از خاموشی فریادها گذشت و کسی سر بلند نکرد."
+  ],
+  "reckoning": [
+   "همیشه به ترس دشمن در دم مرگ می‌خندید. نوبت خودش که رسید، خنده روی لبش خشکید.",
+   "شنیدن التماس دیگران چه لذتی داشت. همان کلمات با صدای خودش چه غریب بود."
+  ],
+  "equals": [
+   "جلاد با هر ضربه بیشتر فهمید که بر سر قربانیانش چه آورده بود.",
+   "سرانجام حریفی درست مثل خودش پیدا کرد. در دل هیچ‌کدام ذره‌ای رحم نبود."
+  ],
+  "turncoat": [
+   "رنگ پرچم چه اهمیتی داشت؟ همین که جنگ ادامه پیدا می‌کرد کافی بود.",
+   "جلاد هرگز به دشمن رحم نکرده بود، اما با کمال میل بخشش دشمن را پذیرفت."
+  ]
+ },
+ "sw": {
+  "cruelty": [
+   "Amri ilitekelezwa kama ilivyotolewa. Ila katika kuchagua jinsi ya kuitekeleza, ubunifu ulizidi kiasi.",
+   "Ukatili ule uliwafanya hata wenzake wageuze nyuso zao. Vilio vilikuwa vimekoma kitambo, lakini hakuna aliyethubutu kuinua kichwa."
+  ],
+  "reckoning": [
+   "Zamani alicheka sana alipoona adui akiogopa kifo. Zamu yake ilipofika, kicheko kikamkwama kooni.",
+   "Alipenda sana kusikia wengine wakiomba rehema. Leo alishtuka kuisikia sauti yake mwenyewe ikiomba rehema."
+  ],
+  "equals": [
+   "Pigo baada ya pigo, mnyongaji alionja uchungu aliowapa wengine.",
+   "Hatimaye wakakutana wawili waliofanana kwa kila hali. Hata ukichanganya mioyo yao, hungepata chembe ya huruma."
+  ],
+  "turncoat": [
+   "Rangi ya bendera haikuwa na maana kwake, mradi tu vita viendelee.",
+   "Mnyongaji hakuwahi kumhurumia adui hata mara moja. Lakini adui alipomhurumia, alikubali kwa furaha."
   ]
  }
 };
@@ -7056,7 +8052,7 @@ function narrationName(piece,label){
 }
 function fillLines(row,first,second,from,to,code,mate){
  const vars={first,second,from,to,peril:EPIC[code]?.peril[mate?1:0]??(code==='zh'?(mate?'命悬一线':'身陷险境'):(mate?'doomed':'embattled'))};
- return [row.first,row.second,row.narration].map(t=>t.replace(/\{(first|second|from|to|peril)\}/g,(_,k)=>vars[k]));
+ return [row.first,row.second,row.narration,row.closing??''].map(t=>t.replace(/\{(first|second|from|to|peril)\}/g,(_,k)=>vars[k]));
 }
 const INITIAL_EDITS=null;
 const storageKey='fortune-dialogue-v1';
@@ -7070,7 +8066,10 @@ function validateBook(book){
   for(const [key,rows] of Object.entries(scenes)){
    require(Object.hasOwn(SCENES,key)&&Array.isArray(rows)&&rows.length>0&&rows.length<=100);
    for(const row of rows){
-    require(obj(row)&&Object.keys(row).length===4&&Number.isInteger(row.weight)&&row.weight>=0&&row.weight<=100);
+    require(obj(row)&&Number.isInteger(row.weight)&&row.weight>=0&&row.weight<=100);
+    const closing=Object.hasOwn(row,'closing');
+    require(Object.keys(row).length===(closing?5:4));
+    if(closing)require(typeof row.closing==='string'&&row.closing.length<=600);
     for(const k of ['first','second','narration']){
      require(typeof row[k]==='string'&&row[k].length<=600&&(k==='narration'||row[k].trim()));
     }
@@ -7146,10 +8145,13 @@ function voices({entry,line,say,name,board,frame,allegiance,book,start,dest,mate
   const options=(book[lang]?.[key]??DIALOGUE[lang][key]).filter(x=>x.weight);
   if(!options.length){spoken=true;return}
   const chosen=line('voices-'+key,...options);
-  const [a,b,description]=fillLines(chosen,name(first[0]),name(second[0]),start,dest,lang,mate);
+  const [a,b,description,closing]=fillLines(chosen,name(first[0]),name(second[0]),start,dest,lang,mate);
+  const stage=()=>{if(description)entry.push({text:description,kind:'story'})};
+  if(key==='flinch')stage();
   talk(...first,a);
-  if(description)entry.push({text:description,kind:'story'});
+  if(key!=='flinch')stage();
   talk(...second,b);
+  if(closing)talk(...first,closing);
   spoken=true;
  }
  function defiance(brute,hero){
@@ -7158,7 +8160,19 @@ function voices({entry,line,say,name,board,frame,allegiance,book,start,dest,mate
  function refusal(actor,foe,scared,mate,threatens,start){
   if(!foe)return;
   
-  if(scared){
+  if(actor.skill==='brutal'&&!scared){
+   // Only a fellow soldier can complain about being sent to die.
+   const ally=board.find(q=>q?.color===actor.color&&q.type==='n'&&q.id!==actor.id)
+    ??board.find(q=>q?.color===actor.color&&q.id!==actor.id);
+   if(ally)exchange('flinch',[ally,null],[actor,'brutal']);
+   else{
+    const options=(book[lang]?.flinch??DIALOGUE[lang].flinch).filter(x=>x.weight&&x.narration&&!x.narration.includes('{first}'));
+    if(options.length){
+     const row=line('voices-flinch',...options);
+     entry.push({text:fillLines(row,'',name(actor),start,dest,lang,mate)[2],kind:'story'});
+    }
+   }
+  }else if(scared){
    exchange('terror',[foe,'terrifying'],[actor,'scare']);
   }else if(foe.type==='k'&&threatens){
    exchange('royal',[foe,null],[actor,null]);
@@ -7198,11 +8212,15 @@ function voices({entry,line,say,name,board,frame,allegiance,book,start,dest,mate
   if(changed){
    const former=changed===actor?target:actor;
    exchange('reunion',[former,null],[changed,'turncoat']);
-  }else if(actor.skill==='brutal'&&target.skill==='brave')defiance(actor,target);
+  }else if(actor.skill==='brutal'&&target.skill==='brave'){
+   exchange('lastMercy',[actor,'brutal'],[target,'brave']);
+  }
   else if(actor.skill==='brave'&&target.skill==='terrifying'){
    exchange('unafraid',[target,'terrifying'],[actor,'brave']);
   }else if(actor.skill==='brutal'&&!challenger){
-   exchange('execution',[actor,'brutal'],[target,null]);
+   if(target.skill==='brutal'||line('mercy-denied','plea','execution')==='execution')
+    exchange('execution',[actor,'brutal'],[target,null]);
+   else exchange('plea',[target,null],[actor,'brutal']);
   }else if(target.skill==='brave'){
    exchange('lastStand',[actor,null],[target,'brave']);
   }else if(actor.skill==='eloquent'){
@@ -7283,6 +8301,10 @@ function chronicle(events,history,last,seed=0,editions={}){
   const team=teamName(pending?before.turn:p.color);
   // Use the same pre-move board and event order for every language.
   // Swift can change the participants mid-action, so resolve slots on demand.
+  function brutality(key){
+   const text=line('brutal-'+key,...BRUTAL_STORIES[lang][key]);
+   add(text.replaceAll('{m}',m).replaceAll('{v}',v));
+  }
   function tale(key,home){
    const vars={m:narrationName(actor,m),v:narrationName(target,v),a:start,b:dest,s:spot,k:king>=0?square(king):'',h:home};
    const template=pack[key+'2']?line(key,pack[key],pack[key+'2']):pack[key];
@@ -7343,11 +8365,11 @@ function chronicle(events,history,last,seed=0,editions={}){
   for(const fx of frame.fx){
    if(pack){
     if(fx.k==='brave'&&fx.id===p.id&&attempt)add([L('brave'),m,tale('guard')].join(' · '),'note');
-    if(fx.k==='inspire'&&attempt)add([L('inspire'),name(board[fx.i]),square(fx.i),tale('guard')].join(' · '),'note');
+    if(fx.k==='inspire'&&attempt&&board[fx.i]?.color===actor.color)add([L('inspire'),name(board[fx.i]),square(fx.i),tale('guard')].join(' · '),'note');
     continue;
    }
    if(fx.k==='brave'&&fx.id===p.id&&attempt)add(say(`「勇猛」· ${m}连眼也没眨一下。`,`${L('brave')} · The ${m} walks straight into the teeth of it.`),'note');
-   if(fx.k==='inspire'&&attempt)add(say(`「鼓舞」· ${square(fx.i)} 的${name(board[fx.i])}擂鼓助阵，${m}无惧伏兵。`,`${L('inspire')} · From ${square(fx.i)} the ${name(board[fx.i])} beats the advance. The ${m} takes heart.`),'note');
+   if(fx.k==='inspire'&&attempt&&board[fx.i]?.color===actor.color)add(say(`「鼓舞」· ${square(fx.i)} 的${name(board[fx.i])}擂鼓助阵，${m}无惧伏兵。`,`${L('inspire')} · From ${square(fx.i)} the ${name(board[fx.i])} beats the advance. The ${m} takes heart.`),'note');
   }
   for(const e of rows){
    if(e===attempt?.[0]||/^(Maia \d+|直接吃王|备用走法) · [a-h][1-8][a-h][1-8][qrbn]?$/.test(e)||e.startsWith('标准棋无可用建议'))continue;
@@ -7361,7 +8383,7 @@ function chronicle(events,history,last,seed=0,editions={}){
     const source=loc?board[at(loc)]:target;
     add([say('「'+skill+'」',L(key)),source&&name(source),loc||spot,L('roll')+' '+d,result].filter(Boolean).join(' · '),hit?'hit':'miss');
    }else if(e.startsWith('拒绝执行')){
-    const royal=!scared&&fearSource?.type==='k'&&threatens;
+    const royal=actor.skill!=='brutal'&&!scared&&fearSource?.type==='k'&&threatens;
     voice.refusal(actor,scared?target:fearSource,scared,mate,threatens,start);
     if(pack)add(tale('halt'));
     else if(!royal||!entry.some(x=>x.kind==='speech'))add(say(m+'留在 '+start+'，这一回合的进军令就此作废。','The order dies on the wind. The '+m+' remains on '+start+'.'));
@@ -7401,6 +8423,7 @@ function chronicle(events,history,last,seed=0,editions={}){
     else add(line('betrayal',say(`${v}当场倒戈！双方寸步未移，${spot} 已换上${team}的旗帜。`,`Neither army gains an inch. On ${spot}, the ${v} tears down the old colours and raises the flag of ${team}.`),
      say(`“早说是自己人嘛！”${v}留在 ${spot}，转身替${team}作战。${m}也没挪窝。`,`The ${m} stands fast on ${start}. Across the field on ${spot}, the ${v} takes a knee and swears fealty to ${team}.`),
      say(`兵刃尚未相接，${v}已向${team}宣誓效忠。${m}在 ${start} 受降。`,`On ${spot}, the ${v} changes sides. From ${start} the ${m} accepts the oath in the name of ${team}.`)));
+    if(target?.skill==='brutal')brutality('turncoat');
     voice.betrayal(target,actor,at(spot));
    }else if(e.startsWith('迅捷：')){
     voice.exchange('swift',[actor,null],[target,'swift']);
@@ -7435,6 +8458,10 @@ function chronicle(events,history,last,seed=0,editions={}){
     else add(line('capture',say(`${victor}一击得手，${v}倒在 ${spot}！`,`The ${victor} strikes. The ${v} falls on ${spot} before the echo dies.`),
      say(`${spot} 尘埃落定，${v}已成${victor}的刀下之魂。`,`When the dust lifts over ${spot}, the ${victor} stands over the fallen ${v}.`),
      say(`${v}没能守住 ${spot}，被${victor}斩落阵前！`,`The ${v} gives up ${spot} and life together. The blow belongs to the ${victor}.`)));
+    // Promotion, revival and Swift can take the speaking slot. The
+    // attacker's pre-move skill still determines how the blow fell.
+    if(target?.skill==='brutal')brutality(actor.skill==='brutal'?'equals':'reckoning');
+    else if(actor.skill==='brutal')brutality('cruelty');
     if(challenger)voice.defiance(killer,challenger);
     if(pack){if(!frame.winner&&actor.skill==='brutal')add(tale('dread'),'note')}
     else if(!frame.winner&&actor.skill==='brutal')add(line('dread',
@@ -7622,6 +8649,182 @@ function drawMaterial(view){
  }
 }
 let showMarks=false;
+// Sound is presentation only. Read the committed position, never an attempted
+// command or the translated log. A Swift pass can settle the original capture.
+function soundCues(before,after){
+ if(!before||!after.action)return [];
+ const {from,to,victim=to}=after.action;
+ const actor=before.board[from],target=before.board[victim];
+ const moved=actor&&after.board[to]?.id===actor.id;
+ const effects=new Set(after.fx.map(f=>f.k)), cues=[];
+ if(effects.has('inspire'))cues.push('inspire');
+ if(effects.has('brave'))cues.push('brave');
+ if(effects.has('fear'))cues.push('fear');
+ if(effects.has('scare'))cues.push('scare');
+ if(effects.has('eloquent'))cues.push('eloquent');
+ if(effects.has('surrender'))cues.push('surrender');
+ if(effects.has('swift'))cues.push('swift');
+ if(moved){
+  if(target)cues.push(actor.skill==='brutal'?'brutal':'capture');
+  else if(actor.type==='k'&&Math.abs(from-to)===2)cues.push('castle');
+  else cues.push('move');
+  if(actor.type==='p'&&after.board[to].type!=='p')cues.push('promotion');
+ }
+ if(effects.has('prophet'))cues.push('prophet');
+ if(after.winner)cues.push(after.winner==='draw'?'draw':'victory');
+ return cues;
+}
+
+// Short mono samples made locally on first use. All frequencies are in Hz.
+// Keep the noise stream independent of dice, narration and network state.
+function synthesizeCue(key,rate=24000){
+ const samples=new Float32Array(Math.ceil(rate*1.6)),tau=2*Math.PI;
+ let seed=34291,end=0;
+ const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1);
+ function layer(start,duration,attack,release,sample){
+  const offset=Math.round(start*rate),n=Math.round(duration*rate);
+  end=Math.max(end,offset+n);
+  for(let i=0;i<n;i++){
+   const t=i/rate;
+   const env=Math.min(1,t/attack,(duration-t)/release);
+   samples[offset+i]+=env*sample(t,t/duration);
+  }
+ }
+ function note(start,hz,duration,level,style='pluck'){
+  const horn=style==='horn',bow=style==='bow';
+  layer(start,duration,bow ? .075 : horn ? .035 : .004,duration*.42,t=>{
+   const a=tau*hz*t+.11*Math.sin(t*33);
+   if(horn)return level*(Math.sin(a-.8*(1-Math.exp(-t*36)))+.55*Math.sin(2*a)+.35*Math.sin(3*a)+.14*Math.sin(4*a));
+   if(bow)return level*(Math.sin(a)+.34*Math.sin(a*2.002)+.16*Math.sin(a*3)+.16*Math.sin(a*.989));
+   return level*Math.exp(-3.6*t/duration)*(Math.sin(a)+.47*Math.sin(2.005*a)+.26*Math.sin(3.01*a));
+  });
+ }
+ function knock(start,pitch,level){
+  layer(start,.16,.0006,.035,t=>level*(
+   Math.exp(-39*t)*(Math.sin(tau*pitch*t)+.48*Math.sin(tau*pitch*1.68*t))+
+   Math.exp(-110*t)*(.8*noise()+.5*Math.sin(tau*pitch*3.7*t))));
+ }
+ // Band-limited breath under a rising or breaking vowel. Emphasize the
+ // harmonics nearest the vowel resonances as the pitch changes.
+ function voice(start,cry){
+  let phase=0,low=0,high=0;
+  const peak=x=>1/(1+x*x);
+  layer(start,cry ? .78 : .39,.025,cry ? .32 : .09,(t,u)=>{
+   const r=noise();
+   low+=.11*(r-low);high+=.64*(r-high);
+   const hz=cry?380+235*Math.sin(4.15*u)+18*Math.sin(55*t)+r*10:
+    215+180*Math.sin(2.7*u)+r*14;
+   phase+=tau*hz/rate;
+   let v=0;
+   for(let h=1;h<=8;h++){
+    const f=hz*h;
+    v+=Math.sin(phase*h)*(.22/h+.52*peak((f-810)/210)+.35*peak((f-1330)/210)+.2*peak((f-2750)/280));
+   }
+   return cry?(.32*v+.1*(high-low))*(.84+.16*Math.sin(182*t)):
+    .4*(high-low)*Math.sin(Math.PI*u)+.27*v*Math.exp(-u*5);
+  });
+ }
+ switch(key){
+  case 'move':knock(0,585,.5);knock(.016,302,.17);break;
+  case 'capture':knock(0,855,.49);knock(.078,322,.6);break;
+  case 'castle':knock(0,470,.54);knock(.145,640,.48);break;
+  case 'brutal':{
+   let last=0;
+   layer(0,.32,.004,.13,t=>{
+    const r=noise(),rip=(r-last)*.34;last=r;
+    return rip*(.6+.4*Math.sin(210*t+480*t*t))+.21*Math.sin(tau*(154-180*t)*t);
+   });
+   knock(.04,171,.48);voice(.095,true);break;
+  }
+  case 'fear':
+   note(0,110,.93,.21,'bow');note(0,466.16,.65,.16,'bow');
+   note(.075,440,.68,.14,'bow');note(.29,220,.71,.18,'bow');break;
+  case 'scare':voice(0,false);break;
+  case 'surrender':
+   note(0,196,1.18,.16,'bow');
+   [392,493.88,587.33,783.99].forEach((f,i)=>note(i*.116,f,.87,.23));break;
+  case 'inspire':
+   note(0,196,.25,.24,'horn');note(.19,293.66,.2,.24,'horn');
+   note(.34,392,.66,.24,'horn');note(.34,196,.66,.13,'horn');break;
+  case 'swift':
+   layer(0,.27,.11,.16,t=>.2*noise()+.12*Math.sin(tau*(990-1520*t)*t));break;
+  case 'brave':knock(0,268,.4);note(.018,1046,.39,.19);note(.02,1583,.29,.12);break;
+  case 'eloquent':note(0,659,.32,.23);note(.09,784,.29,.17);break;
+  case 'prophet':
+   note(0,329.63,1.2,.24);note(.12,659.26,1.19,.25);note(.3,987.77,1,.15);break;
+  case 'promotion':[293.66,440,587.33,880].forEach((f,i)=>note(.073*i,f,.65,.25));break;
+  case 'victory':[146.83,220,293.66,369.99].forEach((f,i)=>note(.13*i,f,1,.17,'horn'));break;
+  case 'draw':note(0,293.66,1,.25);note(.22,220,1,.25);break;
+ }
+ for(let i=0;i<end;i++)samples[i]=.76*Math.tanh(1.35*samples[i]);
+ return samples.slice(0,end);
+}
+
+function gameAudio(){
+ let ctx,master,volume=45,lastVolume=45;
+ const buffers=new Map(),active=new Set();
+ try{
+  const raw=localStorage.getItem('fortuneVolume');
+  if(raw!==null&&/^([0-9]{1,2}|100)$/.test(raw))volume=Number(raw);
+ }catch{}
+ function unlock(){
+  if(!volume)return;
+  try{
+   if(!ctx){
+    const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
+    if(!Audio)return;
+    ctx=new Audio();master=ctx.createGain();
+    master.gain.value=volume/100;master.connect(ctx.destination);
+   }
+   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
+  }catch{} // Audio may be disabled by the browser.
+ }
+ function play(cues){
+  if(!volume||!master||ctx.state!=='running'||!cues.length)return;
+  try{
+   let when=ctx.currentTime;
+   for(const key of cues){
+    if(!buffers.has(key)){
+     const samples=synthesizeCue(key);
+     const buffer=ctx.createBuffer(1,samples.length,24000);
+     buffer.getChannelData(0).set(samples);buffers.set(key,buffer);
+    }
+    const source=ctx.createBufferSource();
+    source.buffer=buffers.get(key);source.connect(master);
+    source.onended=()=>active.delete(source);
+    source.start(when);active.add(source);
+    when+=Math.min(source.buffer.duration*.62,.38);
+   }
+  }catch{} // A failed cue must never interrupt a turn or LAN update.
+ }
+ function refresh(){
+  const mute=$('mute'),label=L('sound');
+  mute.setAttribute('aria-pressed',String(volume>0));
+  mute.setAttribute('aria-label',label);mute.title=label+' · '+volume+'%';
+  $('soundWaves').hidden=!volume;$('soundOff').hidden=!!volume;
+  $('volume').setAttribute('aria-label',label);$('volume').value=volume;
+ }
+ function setVolume(level){
+  if(volume)lastVolume=volume;
+  volume=level;
+  if(!volume){
+   for(const source of active)source.stop();
+   active.clear();
+  }else unlock();
+  if(master)master.gain.setTargetAtTime(volume/100,ctx.currentTime,.012);
+  try{localStorage.setItem('fortuneVolume',String(volume))}catch{}
+  refresh();
+ }
+ function wire(){
+  for(const event of ['pointerdown','keydown','touchend','click'])document.addEventListener(event,unlock,{capture:true,passive:true});
+  $('mute').onclick=()=>setVolume(volume?0:lastVolume);
+  $('volume').oninput=e=>setVolume(Number(e.target.value));
+  $('volume').onchange=()=>play(['move']);
+ }
+ return {play,wire,refresh};
+}
+const sounds=gameAudio();
+
 function flash(fx){
  if(!fx.length)return;
  const group=document.createElement('section');
@@ -7673,7 +8876,7 @@ $('prev').onclick=()=>seek((cursor<0?frames.length-1:cursor)-1);
 $('next').onclick=()=>seek(cursor+1);
 $('live').onclick=()=>seek(frames.length-1);
 document.onkeydown=e=>{
- if(!frames.length||queued||$('library').open||$('editor').open||$('languageDialog').open||$('rules').open||$('result').open||e.altKey||e.metaKey||e.ctrlKey||e.target.tagName==='SELECT')return;
+ if(!frames.length||queued||$('library').open||$('editor').open||$('languageDialog').open||$('rules').open||$('result').open||e.altKey||e.metaKey||e.ctrlKey||['SELECT','INPUT'].includes(e.target.tagName))return;
  const id={ArrowLeft:'prev',ArrowRight:'next',Home:'first',End:'live'}[e.key];
  if(id){e.preventDefault();if(!$(id).disabled)$(id).onclick()}
 };
@@ -7700,6 +8903,7 @@ function render(){
  if(cursor<0){showMarks=false;flash(fx)}
  if(frames.length)stampEdition(game,frames.length);
  frames.push(structuredClone({action:game.action,lastMove:game.lastMove,fx,key,board,turn,ply,pending,winner,ep,end:game.events.length}));
+ if(cursor<0)sounds.play(soundCues(frames.at(-2),frames.at(-1)));
  }
  }
  $('showResult').hidden=!!suspended||!game.winner;
@@ -7880,6 +9084,7 @@ function lanRecord(){
 
 function loadLanState(state,session){
  const r=decode(state);
+ const newTurn=session.loaded&&session.role==='guest'&&r.frames.length===frames.length+1;
  game=new Engine();
  for(const key of ['board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])
   game[key]=r[key]??null;
@@ -7899,6 +9104,7 @@ function loadLanState(state,session){
  $('setup').hidden=true;
  refreshPanel();
  render();
+ if(newTurn&&cursor<0)sounds.play(soundCues(frames.at(-2),frames.at(-1)));
  session.seenResult=game.resultSeen;
 }
 
@@ -8215,6 +9421,7 @@ function applyLanguage(code){
  $('editVoices').hidden=false;
  $('editVoices').textContent=code==='zh'?'编辑对白':EPIC[code]?.edit??'Edit dialogue';
  lang=code;
+ sounds.refresh();
  document.documentElement.lang=code==='zh'?'zh-CN':code;
  document.documentElement.dir=['fa','ar'].includes(code)?'rtl':'ltr';
  const title=lang==='zh'?'时运棋局':'Fortune Chess';
@@ -8274,7 +9481,7 @@ function wireEditor(){
  const text=k=>locales[code][k];
  const copy=object=>JSON.parse(JSON.stringify(object));
  const rows=()=>draft[code][key], current=()=>rows()[index];
- const fields={A:'first',B:'second',N:'narration'};
+ const fields={A:'first',B:'second',N:'narration',C:'closing'};
  const scene=()=>SCENES[key];
  function msg(s,error=false){ed('Msg').textContent=s;ed('Msg').dataset.error=String(error)}
  function change(){dirty=true;msg(tr('Unsaved changes','尚未保存'))}
@@ -8302,8 +9509,11 @@ function wireEditor(){
  function preview(){
   const box=ed('Preview');box.replaceChildren();
   const names=cast.map(name);
-  const [a,b,n]=fillLines(current(),...names,scene().a,scene().b,code,true);
-  for(const [who,words] of [[label(0),a],['',n],[label(1),b]]){
+  const [a,b,n,c]=fillLines(current(),...names,scene().a,scene().b,code,true);
+  const lines=[[label(0),a],[label(1),b]];
+  lines.splice(key==='flinch'?0:1,0,['',n]);
+  if(c)lines.push([label(0),c]);
+  for(const [who,words] of lines){
    if(!words&&!who)continue;
    const p=document.createElement('p');
    if(who){const s=document.createElement('strong');s.textContent=who;p.append(s)}
@@ -8319,7 +9529,7 @@ function wireEditor(){
   const nav=ed('List');nav.replaceChildren();
   for(const [id,s] of Object.entries(SCENES)){
    if(filter&&!s.skills.includes(filter))continue;
-   const results=[s[code],...s.skills.map(text),...draft[code][id].flatMap(x=>[x.first,x.second,x.narration])];
+   const results=[s[code],...s.skills.map(text),...draft[code][id].flatMap(x=>[x.first,x.second,x.narration,x.closing??""])];
    if(query&&!results.join(' ').toLowerCase().includes(query))continue;
    const b=document.createElement('button'),n=document.createElement('span');
    b.type='button';b.dataset.scene=id;b.setAttribute('aria-pressed',id===key);n.textContent=draft[code][id].length;
@@ -8334,11 +9544,12 @@ function wireEditor(){
   ed('Variant').value=String(index);
   ed('Delete').disabled=rows().length===1;
   ed('Add').disabled=rows().length>=100;
-  for(const [id,k] of Object.entries(fields))ed(id).value=current()[k];
+  for(const [id,k] of Object.entries(fields))ed(id).value=current()[k]??'';
   ed('Weight').value=current().weight;focusField=ed('A');
   preview();
  }
  function showScene(){
+  ed('LabelN').textContent=key==='flinch'?tr('Opening narration · optional','开场旁白 · 可选'):tr('Narration between lines · optional','中间旁白 · 可选');
   list();cast=[...scene().cast];ed('Scene').textContent=scene()[code];ed('Tags').textContent=scene().skills.map(text).join(' · ');
   for(const [i,what] of ['First','Second'].entries()){
    const select=ed(what);select.replaceChildren();
@@ -8350,11 +9561,11 @@ function wireEditor(){
  function localize(){
   ed('Info').title=tr('first and second are the speakers. from and to are the move squares.','first 和 second 为双方棋子，from 和 to 为起止格。');
   dialog.lang=code;
-  for(const id of ['A','B','N','Preview','List','Scene','Query','First','Second'])ed(id).dir=['ar','fa'].includes(code)?'rtl':'ltr';
+  for(const id of ['A','B','C','N','Preview','List','Scene','Query','First','Second'])ed(id).dir=['ar','fa'].includes(code)?'rtl':'ltr';
   ed('Lang').value=code;
   for(const [id,en,zh] of [
    ['Title','Dialogue editor','对白编辑器'],['Add','+ Add','＋ 新增'],['Delete','Delete','删除'],
-   ['LabelA','Opening line','先手台词'],['LabelN','Narration between lines · optional','中间旁白 · 可选'],['LabelB','Reply','回应台词'],
+   ['LabelA','Opening line','先手台词'],['LabelC','First speaker’s last word · optional','第一位棋子追加台词 · 可选'],['LabelB','Reply','回应台词'],
    ['WeightLabel','Weight','权重'],['PreviewTitle','Live preview','即时预览'],['Import','Import','导入'],['Export','Export','导出'],
    ['Save','Save changes','保存修改'],['Reset','Restore scene defaults','恢复此场景默认对白'],
    ['Info','Insert a speaker’s name or a move square. Preview pieces only affect this sample.','点击标签插入棋子名或坐标。实战时自动使用当时的棋子。']
@@ -8405,7 +9616,7 @@ function wireEditor(){
  };
  for(const [id,k] of Object.entries(fields)){
   ed(id).onfocus=()=>focusField=ed(id);
-  ed(id).oninput=()=>{current()[k]=ed(id).value;change();preview();if(ed('Query').value)list()};
+  ed(id).oninput=()=>{if(k==='closing'&&!ed(id).value)delete current()[k];else current()[k]=ed(id).value;change();preview();if(ed('Query').value)list()};
  }
  ed('Weight').oninput=()=>{current().weight=Number(ed('Weight').value);change();preview()};
  ed('Export').onclick=()=>{
@@ -8450,5 +9661,5 @@ function wireEditor(){
  dialog.onclose=()=>{if(!suspended&&aiTurn())render()};
 }
 
-if(document.documentElement){loadBook();wireEditor();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
+if(document.documentElement){loadBook();wireEditor();sounds.wire();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
 </script></html>
