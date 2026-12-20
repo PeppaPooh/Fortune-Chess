@@ -31,6 +31,10 @@ with tempfile.TemporaryDirectory() as d:
             b.push_uci(choice['move'])
         print(rating, b.move_stack)
         s.save_game(dict(version=4,bot='b',rating=rating,board=[None]*64,events=[],loadouts={}))
+    mate = s.chess.Board('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1')
+    answer = s.choose(dict(fen=mate.fen(), moves=[m.uci() for m in mate.legal_moves], rating=s.WARLORD))
+    mate.push_uci(answer['move'])
+    assert mate.is_checkmate(), answer
     assert {g['rating'] for g in s.list_games()} == {*hashes, *s.MAIA3, s.WARLORD}
     try:
         s.choose(dict(rating=1600))

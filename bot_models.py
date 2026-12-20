@@ -9,12 +9,12 @@ MODEL_DIR = Path(__file__).resolve().parent / ('models' if getattr(sys, 'frozen'
 MAIA3 = (600, 1000, 2000, 2400)
 WARLORD = 'lc0'
 HUMAN = 'maia3-5m.fp32.onnx'
-LEELA = 'lc0-753723.pb.gz'
+LEELA = 'lc0-791556.pb.gz'
 ASSETS = {
     HUMAN: ('https://huggingface.co/bqrio/maia3-onnx/resolve/main/' + HUMAN,
             '02944645ab2454f628aa814887e5d4bdcd1b4f58b1aed6cfdbd1bbfbc55b7e4a'),
     LEELA: ('https://github.com/LeelaChessZero/lc0/releases/download/v0.31.2/lc0-v0.31.2-windows-cpu-openblas.zip',
-            'ca9a751e614cc753cb38aee247972558cf4dc9d82c5d9e13f2f1f464e350ec23'),
+            'b1c7047582a8ad37620849bf328935cb46f2ccbbecb7f2696c30c6b913ed690d'),
 }
 
 
@@ -47,7 +47,7 @@ def maia3_move(board, moves, rating):
 
 
 def network_bytes(url, data):
-    # The upstream CPU release includes network 753723. Read only that data
+    # The upstream CPU release includes network 791556. Read only that data
     # member in memory. The executable and libraries are never extracted.
     from io import BytesIO
     from zipfile import ZipFile
