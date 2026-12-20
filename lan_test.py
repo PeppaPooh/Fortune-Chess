@@ -93,14 +93,37 @@ class LanTests(unittest.TestCase):
             self.assertEqual(result['state']['frames'][-1]['winner'], 'draw')
             self.assertIsNone(result['remaining'])
 
+    def test_host_resignation(self):
+        self.service.server.room.seconds = 60
+        self.host('resign', revision=0, status=409)
+        state = self.setup_game()
+        self.guest('draw', decision='offer', revision=1)
+        self.host('resign', revision=0, status=409)
+        self.host('resign', revision=1, color='b')
+        self.host('commit', revision=1, state=state, status=409)
+        self.guest('resign', revision=2, status=409)
+        for seat in (self.host, self.guest):
+            result = seat('sync', revision=-1)
+            self.assertEqual(result['state']['winner'], 'b')
+            self.assertEqual(result['state']['resigned'], 'w')
+            self.assertEqual(result['state']['frames'][-1]['winner'], 'b')
+            self.assertIsNone(result['offer'])
+            self.assertIsNone(result['remaining'])
+
     def test_two_clients(self):
+        self.run_clients(False)
+
+    def test_guest_resignation(self):
+        self.run_clients(True)
+
+    def run_clients(self, resign):
         room = self.service.server.room
         room.seconds = 60
 
         def clock():
             return 70 if room.state and room.state['ply'] >= 2 else 10
 
-        info = dict(local=self.local, remote=self.remote, host=self.host_key, invite=self.invite)
+        info = dict(local=self.local, remote=self.remote, host=self.host_key, invite=self.invite, resign=resign)
         with patch.object(lan, 'monotonic', side_effect=clock):
             subprocess.run(['node', str(server.root / 'lan_flow.cjs')], check=True,
                            input=json.dumps(info), text=True, timeout=45)

@@ -17,19 +17,42 @@ for(lang of Object.keys(locales)){
  }
  for(const [mode,titles] of [['',['winW','winB','draw']],['b',['victory','loss','draw']],['w',['loss','victory','draw']]]){
  for(const [i,winner] of ['w','b','draw'].entries()){
+ stars.clear();
  configure(mode);$('confirm').onclick();if(!mode)$('confirm').onclick();
+ assert.equal($('resign').hidden,!mode);
  flipped=!flipped;
  if(winner!=='w')game.board[60]=null;
  if(winner!=='b')game.board[4]=null;
  game.checkWin();game.finish();render();
+ const earned=titles[i]==='victory'?[rating+':'+winner]:[];
+ assert.deepEqual([...stars],earned);
  assert(dialog.open);assert.equal($('resultTitle').textContent,L(titles[i]));
  $('reviewGame').onclick();seek(0);seek(1);assert(!dialog.open);
  $('showResult').onclick();assert(dialog.open);
  assert.equal($('resultTitle').textContent,L(titles[i]));
+ assert.deepEqual([...stars],earned);
  $('newGame').onclick();assert(!dialog.open);assert.equal(game.winner,null);
  }
 }
 }
 assert.equal(opens,18*Object.keys(locales).length);
+for(const side of ['w','b']){
+ stars.clear();
+ configure(side);$('confirm').onclick();
+ globalThis.confirm=()=>false;
+ $('resign').onclick();
+ assert.equal(game.winner,null);
+ globalThis.confirm=()=>true;
+ $('resign').onclick();
+ assert.equal(game.winner,side);
+ assert.equal(stars.size,0);
+ assert.equal($('resultTitle').textContent,L('loss'));
+ assert($('resign').hidden);
+ const saved=decode(structuredClone(record()));
+ assert.equal(saved.resigned,other(side));
+ assert.equal(saved.frames.at(-1).winner,side);
+ assert.throws(()=>decode({...saved,resigned:side}));
+ $('newGame').onclick();
+}
 `,ctx);
 console.log('All result perspectives, review, reopen and reset passed in 13 languages');

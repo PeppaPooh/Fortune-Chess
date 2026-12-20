@@ -37,10 +37,11 @@ Choose **Standard** or **Chess960**, then decide how your army gets its skills.
 - **Classic** lets you choose one skill for each piece type.
 - **Fortune's Hand** deals each of the 32 pieces its own random skill. Even two pawns side by side can have different talents.
 
-In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Finish a game to earn a ★ beside that opponent. White and Black have separate stars. Wins, draws and losses all count.
+In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Beat a bot to earn a ★ beside its name. Win as both White and Black to earn a star for each color.
 
 ## On the board
 
+- **Resign** during a bot or LAN game to concede the game to your opponent. The game asks for confirmation first.
 - **White moves first.** Select a piece to see what its skill does.
 - **Take the enemy king.** You can move through danger, but pieces may refuse orders or defect. All rolls are visible in the chronicle.
 - **Use familiar chess moves.** Castling, en passant and promotion are available. Three occurrences of the same position automatically end in a draw. Open **Rules** in-game for the full details.
@@ -62,7 +63,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 ## Keep the story
 
 - **Save and replay.** Choose **Export game** before leaving. Open **See past games** to import, review or resume a match.
-- **Write your own dialogue.** Select **Edit dialogue** beside the battle chronicle to revise lines and preview how pieces will deliver them.
+- **Write your own dialogue.** Open **Workshop** from the main menu to revise lines and preview how pieces will deliver them.
 - **Play in 13 languages.** Use the globe menu to switch the interface and the chronicle. The board and the dice rolls stay as you played them.
 
 <details>

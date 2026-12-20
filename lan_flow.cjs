@@ -26,7 +26,7 @@ async function client(origin, guest) {
       getElementById:id=>elements[id]??=element(), createElement:element
     },
     location:new URL(origin), Option:class{}, crypto:webcrypto, structuredClone,
-    setTimeout(){}, clearTimeout(){}, AbortSignal,
+    setTimeout(){}, clearTimeout(){}, confirm:()=>true, AbortSignal,
     fetch:(url,options)=>fetch(origin+url,{
       ...options, headers:{...options.headers,Origin:origin}
     })
@@ -64,6 +64,21 @@ async function client(origin, guest) {
     assert(seat("game.board[3].skill==='terrifying'&&game.board[59].skill==='swift'"));
     assert(seat("!$('clock').hidden && $('clock').textContent.includes('1:00')"));
   }
+  if(room.resign){
+    // Black can resign on White's turn.
+    assert(black("!$('resign').hidden && !$('resign').disabled"));
+    await black("$('resign').onclick()");
+    for(const seat of [white,black]){
+      await poll(seat);
+      assert.equal(seat('game.winner'),'w');
+      assert.equal(seat('endReason(game)'),'Black resigned');
+      assert.equal(seat('decode(structuredClone(record())).resigned'),'b');
+      assert(seat("$('resign').hidden && $('clock').hidden && !stars.size"));
+    }
+    assert(white("$('resultTitle').textContent===L('victory')"));
+    assert(black("$('resultTitle').textContent===L('loss')"));
+    return;
+  }
   async function move(player,from,to){
     assert(player('lanCanAct()'));
     await player("playLanCommand({type:'move',promotion:'q',from:"+from+",to:"+to+"})");
@@ -92,7 +107,7 @@ async function client(origin, guest) {
   for(const seat of [white,black]){
     await poll(seat);
     assert.equal(seat('game.winner'),'draw');
-    assert.equal(seat("drawReason(game)"),'Draw by agreement');
+    assert.equal(seat("endReason(game)"),'Draw by agreement');
     assert(seat("decode(structuredClone(record())).agreed"));
   }
   assert.equal(white('JSON.stringify(game.board)'),black('JSON.stringify(game.board)'));

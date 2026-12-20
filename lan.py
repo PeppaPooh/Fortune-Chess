@@ -112,20 +112,21 @@ class Room:
         self.loadouts[color] = skills.copy()
         return {'ready': True}
 
+    def _finish(self, winner):
+        self.state['winner'] = winner
+        if self.state.get('frames'):
+            self.state['frames'][-1]['winner'] = winner
+        self.revision += 1
+        self.deadline = self.offer = None
+
     def _draw(self, color, decision):
-        if not self.state or self.state['winner'] or self.pending:
-            raise LanError('turn', 409)
         if decision == 'offer' and not self.offer:
             self.offer = color
         elif decision in ('accept', 'decline') and self.offer and color != self.offer:
             self.offer = None
             if decision == 'accept':
-                self.state['winner'] = 'draw'
                 self.state['agreed'] = True
-                if self.state.get('frames'):
-                    self.state['frames'][-1]['winner'] = 'draw'
-                self.revision += 1
-                self.deadline = None
+                self._finish('draw')
         else:
             raise LanError('stale', 409)
         return {'offer': self.offer}
@@ -199,7 +200,13 @@ class Room:
             raise LanError('stale', 409)
         if action == 'skills':
             return self._choose(color, data.get('skills'))
-        if action == 'draw':
+        if action in ('draw', 'resign'):
+            if not self.state or self.state['winner'] or self.pending:
+                raise LanError('turn', 409)
+            if action == 'resign':
+                self.state['resigned'] = color
+                self._finish('b' if color == 'w' else 'w')
+                return {'revision': self.revision}
             return self._draw(color, data.get('decision'))
         if action == 'action':
             command = command_from(data.get('command'))
@@ -271,7 +278,7 @@ class GuestHandler(BaseHTTPRequestHandler):
             host = self._host()
             if self.headers.get('Origin') != 'http://' + host:
                 raise LanError('origin', 403)
-            if self.path not in ('/lan/join', '/lan/sync', '/lan/action', '/lan/skills', '/lan/draw'):
+            if self.path not in ('/lan/join', '/lan/sync', '/lan/action', '/lan/skills', '/lan/draw', '/lan/resign'):
                 raise LanError('missing', 404)
             data = lan_json(self, COMMAND_LIMIT)
             reply(self, self.server.room.request('guest', self.path.rsplit('/', 1)[1], data))
