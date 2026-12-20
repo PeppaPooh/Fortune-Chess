@@ -11,6 +11,7 @@ import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
 from sound_files import serve_sound, with_sound_files
+from game_version import game_version
 
 FROZEN = getattr(sys, 'frozen', False)
 
@@ -320,8 +321,7 @@ def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.
     if FROZEN:
         import tkinter.ttk
-    if b'Fortune Chess' not in (root / 'fortune-chess.html').read_bytes():
-        raise RuntimeError('Game HTML missing')
+    game_version()
     if not json.loads((root / 'dialogue-defaults.json').read_text(encoding='utf-8'))['scenes']:
         raise RuntimeError('Empty dialogue collection')
     if set(BOOKS) != set(MAIA3):
@@ -353,7 +353,7 @@ def desktop():
     import tkinter as tk
     from tkinter import ttk, messagebox
     window = tk.Tk()
-    window.title('Fortune Chess')
+    window.title('Fortune Chess v' + game_version())
     window.resizable(False, False)
     try:
         directory()
@@ -391,6 +391,9 @@ if __name__=='__main__':
             sys.stderr = open(os.devnull, 'w')
         if sys.stdout is None:
             sys.stdout = open(os.devnull, 'w')
+    if '--version' in sys.argv:
+        print(game_version())
+        sys.exit(0)
     if '--smoke-test' in sys.argv:
         smoke_test()
         sys.exit(0)

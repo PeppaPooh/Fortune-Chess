@@ -26,6 +26,7 @@ script = """
  check(!$('timed').checked&&$('seconds').value==='60','hourglass default');
  for(const code of Object.keys(locales)){
   applyLanguage(code);
+  check($('gameVersion').textContent==='v'+GAME_VERSION && document.title.endsWith('v'+GAME_VERSION),code+' version');
   check($('gameGrid').offsetWidth && $('botGrid').hidden,'mode screen');
   check(document.documentElement.scrollWidth<=innerWidth,code+' mode overflow');
   check($('fortuneLabel').textContent && $('classicLabel').textContent,code);
