@@ -108,13 +108,13 @@ vm.runInContext(src+ `
  $('botChoice').checked=true;
  $('playBlack').checked=true;
  $('level2000').checked=false;
- $('levellc0').checked=true;
+ $('levelwarlord').checked=true;
  await $('modeNext').onclick();
  let draws=0;
  game.rng=()=>((draws++)%7)/7;
  await $('modeNext').onclick();
  assert.equal(bot,'w');
- assert.equal(rating,'lc0');
+ assert.equal(rating,'warlord');
  assert.equal(game.bookUntil,0);
  assert.equal(draws,32);
  assert($('setup').hidden&&game.fortune);
@@ -123,10 +123,11 @@ vm.runInContext(src+ `
   assert.equal(new Set(pawns.map(p=>p.skill)).size,7);
  }
  const dealt=structuredClone(record());
- assert.equal(dealt.gameVersion,'1.4.0');
+ assert.equal(dealt.gameVersion,'1.5.0');
  assert.throws(()=>decode({...dealt,fortune:'false'}));
- openSaved(decode(structuredClone(dealt)));
- assert.equal(rating,'lc0');
+ assert.equal(dealt.rating,'warlord');
+ openSaved(decode({...structuredClone(dealt),rating:'lc0'}));
+ assert.equal(rating,'warlord');
  assert(game.fortune);
  assert.equal(JSON.stringify(game.board),JSON.stringify(dealt.board));
  $('returnGame').onclick();
@@ -150,6 +151,7 @@ vm.runInContext(src+ `
   assert($('fortuneHint').textContent);
  }
  lang='zh';labelModes();
+ assert.equal(L('hint'),'吃王获胜 · 无将军限制');
  assert.equal($('standardLabel').textContent,'标准');
  assert.equal($('classicLabel').textContent,'经典模式');
  assert.equal(botName(2000),'勇士');
@@ -167,7 +169,7 @@ vm.runInContext(src+ `
    assert.equal(payload.state.frames[0].board.filter(Boolean).length,32);
    return {revision:1};
   }
-  return {revision:Math.max(host.revision,0),joined:false};
+  return {revision:Math.max(host.revision,0),joined:true,setup:{fortune:true,chess960:518}};
  };
  await lanPoll(host);
  assert(host.outgoing);
@@ -175,4 +177,37 @@ vm.runInContext(src+ `
  assert.equal(deals,32);
  assert.equal(host.revision,1);
  assert.equal(frames.length,1);
+ // A guest's form only submits the six Black choices. A reconnect
+ // restores its locked choices without sending the host's private set.
+ lan=null;resetMatch();
+ let payload;
+ const guest=lan=lanSession('guest',{token:'test'});
+ const setupState={own:null,chess960:518,fortune:false};
+ lanRequest=async(role,action,data)=>{
+  if(action==='skills'){payload=data;return {ready:true}}
+  return {revision:0,joined:true,setup:structuredClone(setupState)};
+ };
+ await lanPoll(guest);
+ assert.equal(setupSide,'b');
+ assert.equal(game.chess960,518);
+ draft.b.r='swift';
+ await $('confirm').onclick();
+ assert.equal(payload.skills.r,'swift');
+ assert.equal(Object.keys(payload.skills).length,6);
+ assert($('confirm').disabled);
+ setupState.own=structuredClone(payload.skills);
+ const again=lan=lanSession('guest',{});
+ draft.b={};
+ await lanPoll(again);
+ assert.equal(draft.b.r,'swift');
+ assert($('confirm').disabled);
+ lan=null;resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ game.ep={};applyLanCommand({type:'timeout'});render();
+ assert.equal(game.turn,'b');
+ assert.equal(game.ply,1);
+ assert.equal(game.ep,null);
+ assert.equal(game.events.at(-1),'BONK:w');
+ const restored=decode(structuredClone(record()));
+ assert.equal(restored.frames.length,2);
+ assert.equal(restored.turn,'b');
 })()`,ctx).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});

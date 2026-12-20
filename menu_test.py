@@ -7,6 +7,22 @@ script = """
 <script>
 (async()=>{
  const check=(condition,message)=>{if(!condition)throw Error(message)};
+ applyLanguage('en');
+ check($('home').offsetWidth&&!$('modeScreen').offsetWidth,'main menu');
+ check($('homeTitle').textContent==='Fortune Chess','title');
+ check($('rulesBtn').offsetWidth&&$('languages').offsetWidth,'header controls');
+ check(document.documentElement.scrollWidth<=innerWidth,'home overflow');
+ $('workshop').click();
+ check($('editor').open,'workshop');
+ $('editor').close();
+ $('archive').click();
+ check($('library').open,'archive');
+ $('library').close();
+ $('begin').click();
+ $('homeBack').click();
+ check(!$('home').hidden,'home navigation');
+ $('begin').click();
+ check(!$('timed').checked&&$('seconds').value==='60','hourglass default');
  for(const code of Object.keys(locales)){
   applyLanguage(code);
   check($('gameGrid').offsetWidth && $('botGrid').hidden,'mode screen');
@@ -33,8 +49,21 @@ script = """
  check(bot==='b' && rating===2000 && game.chess960!=null,'bot setup');
  check(game.fortune && $('setup').hidden && document.querySelectorAll('#board .badge').length===32,'deal');
  check($('upper').textContent.includes('Champion'),'bot name');
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check($('hint').textContent===L('hint'),code+' hint');
+  check(!$('hint').textContent.includes(setupText[code][2]),code+' mode in hint');
+  check($('variantStatus').textContent.includes(setupText[code][2]),code+' missing mode');
+ }
+ applyLanguage('en');
+ check($('hint').textContent==='Take the king to win. You may ignore check.','English rules hint');
  game.winner='draw';
  game.events.push(REPETITION_EVENT);
+ render();
+ check(stars.has('2000:w')&&!stars.has('2000:b'),'completion by player color');
+ check($('rank2000').querySelector('.star'),'visible star');
+ $('playBlack').click();
+ check(!$('rank2000').querySelector('.star'),'separate star');
  openResult();
  for(const code of Object.keys(locales)){
   applyLanguage(code);

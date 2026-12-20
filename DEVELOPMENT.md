@@ -6,9 +6,9 @@
 
 From the repository root, use Python 3.10 or newer. Run `python3 server.py` on macOS or Linux, or `py -3 server.py` on Windows. Mac users can also double-click [Play.command](Play.command). Keep the terminal open during play and press Ctrl+C to stop the server.
 
-For all eight opponents, use Python 3.12 in a virtual environment. Install the CPU runtime with `python -m pip install -r requirements-bots.txt` and stage the two verified networks with `python bot_models.py`. The models live in `build/models/`. The seven human opponents share one cached Maia-3 5M session. Warlord runs a separate Lc0 search.
+For all eight opponents, use Python 3.12 in a virtual environment. Install the CPU runtime with `python -m pip install -r requirements-bots.txt` and stage the verified Maia-3 network with `python bot_models.py`. The model lives in `build/models/`. The seven human opponents share one cached Maia-3 5M session. Warlord runs Stockfish 19.
 
-For Warlord, either build the engine below or install Lc0 with Eigen support (on macOS, `brew install lc0`). The source launcher checks `LC0_PATH`, the local `build/lc0/` directory, the system PATH and common Homebrew locations, in that order. Packaged apps always use their bundled executable.
+Run `python packaging/stage_stockfish.py` to place the verified Stockfish 19 release in `build/stockfish/`. For a source checkout you can also set `STOCKFISH_PATH` to a Stockfish 19 executable. The launcher checks that override, the staged engine, PATH and common Homebrew locations in order. Packaged apps always use the bundled engine.
 
 For varied Standard openings, run `python3 opening_books.py` once (`py -3 opening_books.py` on Windows). It verifies and caches five [May 2026 Lichess Rapid books](https://github.com/Dash1971/chess-opening-book-builder/releases/tag/books-2026-05-v1) from Dash1971 (CC0) in `build/books/`. Desktop builds include these files. Gameplay never downloads books.
 
@@ -24,7 +24,7 @@ The seven Maia-3 levels pass their rating to both Elo inputs. These are human mo
 | Champion | 2000 | 1900 |
 | Commander | 2400 | 2100 |
 
-Warlord uses Lc0 network 791556 on Eigen with one worker, a minibatch of one, 8,192 cache entries and a search limit of 512 nodes or 1.5 seconds, whichever comes first. Warlord skips the opening book.
+Warlord skips the opening book. Stockfish 19 uses one thread, a 64 MiB hash table and a single one-second MultiPV search per decision. From the top three legal moves, Warlord chooses uniformly among those scoring within 30 centipawns of the best move for the side to move. A best score of +50 permits +20 but excludes +19. Forced mates are compared by distance, with random selection only among equally fast wins or equally long defenses. When a conversion produces material that Stockfish cannot represent, the game uses its normal safety and material fallback.
 
 Each Standard game against Maia saves a random last book move from 3 through 7, inclusive for both colours. Missing entries, unavailable books, Swift follow-ups and Chess960 go straight to Maia. All bot games add a random 0.65–2.35 second pause before move selection.
 
@@ -40,44 +40,46 @@ done
 python3 archive_test.py
 ```
 
-After staging the networks, run `python3 bot_test.py` to check all seven Maia-3 levels. With Lc0 installed, run `python3 models_test.py` and `python3 conversion.py` to check all model files and positions with converted pieces.
+After staging Maia-3, run `python3 bot_test.py` to check all seven Maia-3 levels. With Stockfish 19 staged, run `python3 models_test.py` and `python3 conversion.py` to check all opponents and positions with converted pieces.
 
 ### Build a desktop launcher
 
-Use Python with Tk, Git and a C++17 toolchain on the target platform. Install Xcode Command Line Tools on macOS or Visual Studio with Desktop development with C++ on Windows. The first build downloads the engine sources and build dependencies. In a clean virtual environment, run the following commands.
+Use Python with Tk. Intel Mac builds also require Xcode Command Line Tools. On the target platform, run the following commands in a clean virtual environment.
 
 ```bash
-python -m pip install -r requirements-bots.txt pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python -m pip install -r requirements-bots.txt pyinstaller==6.22.3
 python bot_models.py
 python opening_books.py
-python packaging/build_lc0.py
+python packaging/stage_stockfish.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 ```
 
-On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. The [engine build](packaging/build_lc0.py) pins Lc0 v0.31.2 and Eigen 3.4.0 and statically links zlib on Windows. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that all eight opponents play a legal move offline.
+On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. [Stockfish staging](packaging/stage_stockfish.py) verifies the official SF 19 archive against its SHA-256 digest. Intel Mac builds recompile the included source with the release's embedded network so the Intel executable remains self-contained when packaged. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that all eight opponents play a legal move offline.
 
 ### GitHub Actions
 
-- [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. Each runner exercises Maia-3. The macOS job also exercises Warlord.
+- [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. Each runner exercises all seven Maia-3 levels and Warlord.
 - [Build and release](.github/workflows/release.yml) runs the tests first. Changes to the game HTML or packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
-- Pushing a version tag such as `v1.4.0` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
+- Pushing a version tag such as `v1.5.0` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
 - To reuse a successful build, copy the numeric run ID from its Actions URL. Open **Actions → Publish existing build artifacts → Run workflow** and enter the build run ID and release tag. The workflow attaches the three ZIPs and `SHA256SUMS.txt` to a matching release or creates a draft at the build commit. Use a run whose artifacts are still available. [Workflow](.github/workflows/publish-artifacts.yml)
 
 ## LAN multiplayer
 
-Launch the current source checkout or a desktop build containing LAN support. In the game, choose **LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host plays White. In Classic the host chooses both armies' skills. In Fortune's Hand the host deals all 32 skills once and shares the board in the first snapshot. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
+Launch the current source checkout or a desktop build containing LAN support. In the game, choose **LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host plays White. In Classic each seat locks in its own six skills privately. The host receives both choices once both seats have confirmed. In Fortune's Hand the host deals all 32 skills once and shares the board in the first snapshot. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
 
 A match reserves the Black seat for the joining browser tab. Refreshing that tab keeps the seat. Use **Leave LAN game** on the host to end the room and start a fresh match. Export the game to retain its replay.
 
+Bot completion stars live in `fortune-stars.json` in the player directory. Keys pair a difficulty with the human player's starting color. Only the local launcher serves `/progress`.
+
 ### Multiplayer protocol
 
-`lan.py` defines protocol version 1. It uses same-origin HTTP polling, a private invitation, separate seat credentials, and monotonically increasing revisions. The host runs the shared JavaScript rules engine and publishes snapshots after applying move, promotion, or Swift-pass intents. Guests submit commands against the last confirmed revision and wait for the host's snapshot before changing their boards. The guest listener serves the game and its room endpoints, while the launcher keeps the engines, saved games, and dialogue files on loopback.
+`lan.py` defines protocol version 1. It uses same-origin HTTP polling, a private invitation, separate seat credentials, and monotonically increasing revisions. The host runs the shared JavaScript rules engine and publishes snapshots after applying move, promotion, or Swift-pass intents. Both seats submit commands against the last confirmed revision. The room timestamps receipt with a monotonic clock and queues at most one intent, including timeout passes. A draw by agreement ends the current revision immediately. The optional per-action clock starts with the first committed position and resets only after an action advances play. The guest listener serves the game and its room endpoints, while the launcher keeps the engines, saved games, and dialogue files on loopback.
 
 For internet play, the same command and snapshot contract can be served by a dedicated rules authority running the shared game engine. That deployment will need HTTPS, authenticated room access, and its own reconnect policy. The LAN listener uses plain HTTP on private IPv4 networks.
 
 ## Credits and licence
 
-Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored python-chess licence](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt) is included. [Maia-3](https://github.com/CSSLab/maia3) uses the [5M checkpoint](https://huggingface.co/UofTCSSLab/Maia3-5M) via the [bqrio FP32 ONNX export](https://huggingface.co/bqrio/maia3-onnx), distributed under [AGPL v3](packaging/MAIA3-LICENSE.txt). This export repeats the current board for its history inputs. See Monroe et al., [Chessformer](https://arxiv.org/abs/2605.19091). Warlord's network comes from the [Lc0 v0.31.2 CPU archive](https://github.com/LeelaChessZero/lc0/releases/tag/v0.31.2). Only the verified weights are read from the ZIP. The desktop bundle includes engine notices and licensing information in `licenses/lc0/`. Automated builds include the Lc0 source, its submodule, [Eigen](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) and any bundled zlib source there as well.
+Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored python-chess licence](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt) is included. [Maia-3](https://github.com/CSSLab/maia3) uses the [5M checkpoint](https://huggingface.co/UofTCSSLab/Maia3-5M) via the [bqrio FP32 ONNX export](https://huggingface.co/bqrio/maia3-onnx), distributed under [AGPL v3](packaging/MAIA3-LICENSE.txt). This export repeats the current board for its history inputs. See Monroe et al., [Chessformer](https://arxiv.org/abs/2605.19091). Warlord uses [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19). The bundle includes its authors, GPL licence, source and build scripts in `licenses/stockfish/`. To reproduce the embedded network in the source tree, run the bundled engine from the extracted `stockfish/src` directory and enter `export_net` followed by `quit`.
 
 ## 简体中文
 
@@ -89,15 +91,15 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 
 - macOS 或 Linux 下运行 `python3 server.py`。Mac 也可双击 [Play.command](Play.command)。
 - Windows 下运行 `py -3 server.py`。
-- 使用 Python 3.12 虚拟环境，运行 `python -m pip install -r requirements-bots.txt` 安装推理环境，再运行 `python bot_models.py` 下载并校验两个模型。七位拟人对手共用 Maia-3 5M，霸主单独使用 Lc0。
-- 如需挑战霸主，请按下方说明构建引擎，或安装支持 Eigen 的 Lc0。可通过环境变量 `LC0_PATH` 指定可执行文件的完整路径。Mac 上也可使用 `brew install lc0`。
+- 使用 Python 3.12 虚拟环境，运行 `python -m pip install -r requirements-bots.txt` 安装推理环境，再运行 `python bot_models.py` 下载并校验七位拟人对手共用的 Maia-3 5M 模型。
+- 运行 `python packaging/stage_stockfish.py` 下载并校验 Stockfish 19。源码版也可以通过 `STOCKFISH_PATH` 指定 Stockfish 19 的可执行文件。桌面版始终使用内置引擎。
 - 保持终端开启。按 Ctrl+C 停止服务器。
 
 - 标准布局下，如需让 Maia 变换开局，请先运行一次 `python3 opening_books.py`（Windows 用 `py -3 opening_books.py`）。脚本会下载并校验 Dash1971 发布的 [2026 年 5 月 Lichess 快棋开局库](https://github.com/Dash1971/chess-opening-book-builder/releases/tag/books-2026-05-v1)（CC0），保存到 `build/books/`。桌面版已内置开局库，对局时无需联网。
 
 新兵、民兵、侍从、重装步兵、骑士、勇士和指挥官的 Maia-3 输入分数依次为 600、1000、1200、1500、1800、2000 和 2400，具体开局库分段见上表。这些分数用于预测人类走法，未在时运棋局中实测定级。每局随机选择第 3 至 7 回合之一作为使用开局库的最后一回合，存档保留该设置。查不到可用走法、技能触发追加行动或使用 Chess960 布局时，由 Maia-3 直接选招。
 
-霸主从第一步就使用 Lc0 和 791556 网络。Eigen 后端使用一个工作线程，每批处理一个局面，缓存 8192 项。搜索上限为 512 个节点或 1.5 秒，任一条件达到即停止。所有电脑对手选招前会随机停顿 0.65 至 2.35 秒。
+霸主从第一步就使用 Stockfish 19，跳过开局库。引擎使用单线程、64 MiB 置换表，每次用 1 秒同时分析最多三条主线。从前三个候选着法中，等概率抽取与最佳着法相差不超过 30 厘兵的走法。若有强制将杀，优先最快取胜或尽量延缓落败，仅在步数相同时随机选择。若倒戈造成的子力分布超出引擎支持范围，游戏会按子力和安全性选招。所有电脑对手选招前会随机停顿 0.65 至 2.35 秒。
 
 ### 测试
 
@@ -113,21 +115,21 @@ done
 python3 archive_test.py
 ```
 
-下载模型后，运行 `python3 bot_test.py` 检查全部七档 Maia-3。构建或安装 Lc0 后，再运行 `python3 models_test.py` 和 `python3 conversion.py`，检查八位对手及棋子倒戈后的特殊局面。
+下载模型后，运行 `python3 bot_test.py` 检查全部七档 Maia-3。准备好 Stockfish 19 后，再运行 `python3 models_test.py` 和 `python3 conversion.py`，检查八位对手及棋子倒戈后的特殊局面。
 
 ### 打包桌面版
 
-请在目标平台上使用带 Tk 的 Python、Git 和 C++17 编译器。macOS 需要 Xcode 命令行工具。Windows 需要 Visual Studio 的“使用 C++ 的桌面开发”工具。首次构建时需联网获取引擎和依赖。在干净的虚拟环境中运行以下命令。
+请使用带 Tk 的 Python。Intel Mac 还需安装 Xcode 命令行工具。请在目标平台上新建虚拟环境并运行以下命令。
 
 ```bash
-python -m pip install -r requirements-bots.txt pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python -m pip install -r requirements-bots.txt pyinstaller==6.22.3
 python bot_models.py
 python opening_books.py
-python packaging/build_lc0.py
+python packaging/stage_stockfish.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 ```
 
-[引擎构建脚本](packaging/build_lc0.py) 固定使用 Lc0 v0.31.2 和 Eigen 3.4.0，在 Windows 上静态链接 zlib。打包前会检查 Eigen 是否可用。[打包配置](packaging/fortune_chess.spec) 会将引擎、模型、游戏资源、中英文说明和许可文件一起打包。
+[引擎准备脚本](packaging/stage_stockfish.py) 会校验 Stockfish 19 官方发布包的 SHA-256 摘要。Intel Mac 版会用随附源码及网络重新编译，以确保打包后仍可独立运行。[打包配置](packaging/fortune_chess.spec) 会将引擎、模型、游戏资源、中英文说明和许可文件一起打包。
 
 macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Chess/` 目录。对打包后的程序运行 `--smoke-test` 会让八位对手各走一步，任何一个失败都会使检查失败。
 
@@ -135,7 +137,7 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Ch
 
 - [测试工作流](.github/workflows/test.yml) 在 Linux、Windows 和 macOS 上检查游戏、存档和复盘。
 - [构建工作流](.github/workflows/release.yml) 在 main 分支的游戏网页或打包文件更新后运行，也可通过 **Run workflow** 手动触发。三个平台的构建产物分别为 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 压缩包。
-- 推送形如 `v1.4.0` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
+- 推送形如 `v1.5.0` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
 - 如需复用已有的构建产物，请从成功构建的 Actions 链接中复制数字运行 ID，再打开 **Actions → Publish existing build artifacts → Run workflow**，填入运行 ID 和发布标签。工作流会把三个 ZIP 包和 `SHA256SUMS.txt` 添加到对应的发布，或在该构建的提交上新建发布草稿。请选用产物尚未过期的构建。 [工作流](.github/workflows/publish-artifacts.yml)
 
 ### 局域网联机
@@ -146,4 +148,4 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Ch
 
 ### 鸣谢与许可
 
-项目随附 [GNU GPL v3](LICENSE.txt) 和 [python-chess 许可文件](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt)。七位拟人对手使用 [Maia-3](https://github.com/CSSLab/maia3) 的 [5M ONNX 模型](https://huggingface.co/bqrio/maia3-onnx)，随附 [AGPL v3 许可](packaging/MAIA3-LICENSE.txt)。霸主使用 [Leela Chess Zero](https://github.com/LeelaChessZero/lc0/tree/v0.31.2) 通过 [Eigen](https://gitlab.com/libeigen/eigen/-/tree/3.4.0) 在本机运行模型。桌面包内的 `licenses/lc0/` 包含引擎出处及相关许可，自动构建的版本还附带引擎和依赖的源码。
+项目随附 [GNU GPL v3](LICENSE.txt) 和 [python-chess 许可文件](vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt)。七位拟人对手使用 [Maia-3](https://github.com/CSSLab/maia3) 的 [5M ONNX 模型](https://huggingface.co/bqrio/maia3-onnx)，随附 [AGPL v3 许可](packaging/MAIA3-LICENSE.txt)。霸主使用 [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19)。桌面包内的 `licenses/stockfish/` 包含作者名单、GPL 许可、源码和构建脚本。

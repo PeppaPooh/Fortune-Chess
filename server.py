@@ -5,7 +5,8 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'vendor'))
 import chess,chess.engine,chess.polyglot
 from opening_books import BOOK_DIR, BOOKS
-from bot_models import MAIA3, WARLORD, MODEL_DIR, LEELA, maia3_move
+from bot_models import MAIA3, WARLORD, maia3_move
+import random
 import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
@@ -26,28 +27,28 @@ def player_directory():
 
 DATA = player_directory()
 
-ENGINE_NAME = 'lc0.exe' if sys.platform == 'win32' else 'lc0'
+ENGINE_NAME = 'stockfish.exe' if sys.platform == 'win32' else 'stockfish'
 BUNDLED_ENGINE = root / 'engine' / ENGINE_NAME
 
-def lc0_command():
+def stockfish_command():
     if FROZEN:
         if not BUNDLED_ENGINE.is_file() or not os.access(BUNDLED_ENGINE, os.X_OK):
-            raise FileNotFoundError('Missing bundled Lc0. Extract the full Fortune Chess archive again.')
+            raise FileNotFoundError('Missing bundled Stockfish 19. Extract the full Fortune Chess archive again.')
         return str(BUNDLED_ENGINE)
-    if os.getenv('LC0_PATH'):
-        return os.environ['LC0_PATH']
-    staged = root / 'build' / 'lc0' / ENGINE_NAME
+    if os.getenv('STOCKFISH_PATH'):
+        return os.environ['STOCKFISH_PATH']
+    staged = root / 'build' / 'stockfish' / ENGINE_NAME
     if staged.is_file():
         return str(staged)
-    engine = shutil.which('lc0')
+    engine = shutil.which('stockfish')
     if engine:
         return engine
     # Finder does not inherit the user's shell PATH.
     if sys.platform == 'darwin':
-        for path in ('/opt/homebrew/bin/lc0', '/usr/local/bin/lc0'):
+        for path in ('/opt/homebrew/bin/stockfish', '/usr/local/bin/stockfish'):
             if os.access(path, os.X_OK):
                 return path
-    return 'lc0'
+    return 'stockfish'
 
 lock=threading.Lock()
 # Conversion can change the balance between armies without adding any pieces.
@@ -57,8 +58,41 @@ COUNT_FLAGS = (chess.STATUS_TOO_MANY_WHITE_PIECES | chess.STATUS_TOO_MANY_BLACK_
 def model_compatible(board):
     return len(board.piece_map()) <= 32 and not (int(board.status()) & ~int(COUNT_FLAGS))
 
+def stockfish_material(board):
+    # Conversions can give a side extra pieces. Stockfish 19 rejects FENs
+    # where the extra officers outnumber the missing pawns.
+    for color in chess.COLORS:
+        promotions = sum(max(0, len(board.pieces(piece, color)) - count)
+                         for piece, count in ((chess.KNIGHT, 2), (chess.BISHOP, 2),
+                                              (chess.ROOK, 2), (chess.QUEEN, 1)))
+        if len(board.pieces(chess.PAWN, color)) + promotions > 8:
+            return False
+    return True
+
+
+def warlord_move(board, moves, lines):
+    """Choose uniformly within 30 cp of the best of up to three root moves."""
+    scores = {}
+    for line in lines[:3]:
+        pv = line.get('pv')
+        if pv and pv[0] in moves and 'score' in line:
+            scores.setdefault(pv[0], line['score'].pov(board.turn))
+    if not scores:
+        raise RuntimeError('Stockfish returned no usable moves')
+    best = max(scores.values())
+    if best.is_mate():
+        # Mate distances are not centipawns. Keep the fastest win or longest defense.
+        choices = [move for move, score in scores.items() if score == best]
+    else:
+        choices = [move for move, score in scores.items()
+                   if not score.is_mate() and best.score() - score.score() <= 30]
+    return random.choice(choices)
+
+
 def choose(data):
     rating = data.get('rating', 1500)
+    if rating == 'lc0':  # Legacy v1.4.0 clients and saves.
+        rating = WARLORD
     if rating != WARLORD and (type(rating) is not int or rating not in MAIA3):
         raise ValueError('Unsupported bot')
     board=chess.Board(data['fen'], chess960=data.get('chess960') is True)
@@ -80,22 +114,19 @@ def choose(data):
     if rating in MAIA3:
         with lock:
             return dict(move=maia3_move(board, moves, rating).uci())
-    # Keep the bundled engine's filename relative for non-ASCII Windows profiles.
-    model = MODEL_DIR / LEELA
-    weights = str(model.relative_to(root) if FROZEN else model)
-    command = [lc0_command(), '--config=', '--backend=eigen', '--weights='+weights]
-    command.extend(['--nncache=8192', '--move-overhead=0'])
-    launch = {'cwd': str(root)} if FROZEN else {}
-    if sys.platform == 'win32':
-        launch['creationflags'] = subprocess.CREATE_NO_WINDOW
-    with lock, chess.engine.SimpleEngine.popen_uci(command, timeout=20, **launch) as engine:
-        if FROZEN and engine.options['Backend'].default != 'eigen':
-            raise RuntimeError('The bundled engine did not start in Eigen CPU mode')
-        engine.configure({k:1 for k in ('Threads','MinibatchSize') if k in engine.options})
-        limit = chess.engine.Limit(time=1.5, nodes=512)
-        move=engine.play(board,limit,root_moves=moves).move
-        if move not in moves:raise RuntimeError('Invalid bot suggestion')
-        return dict(move=move.uci())
+    if not stockfish_material(board):
+        return dict(fallback=True, reason='position')
+    launch = {'creationflags': subprocess.CREATE_NO_WINDOW} if sys.platform == 'win32' else {}
+    with lock, chess.engine.SimpleEngine.popen_uci([stockfish_command()], timeout=20, **launch) as engine:
+        if engine.id.get('name') != 'Stockfish 19':
+            raise RuntimeError('Warlord requires Stockfish 19')
+        engine.configure({'Threads': 1, 'Hash': 64})
+        lines = engine.analyse(board, chess.engine.Limit(time=1.0),
+                               multipv=min(3, len(moves)), root_moves=moves,
+                               info=chess.engine.INFO_SCORE | chess.engine.INFO_PV)
+        return dict(move=warlord_move(board, moves, lines).uci())
+
+
 from datetime import datetime,timezone
 from uuid import uuid4
 from urllib.parse import unquote
@@ -146,6 +177,36 @@ def list_games():
                               bot=data.get('bot'),rating=data.get('rating',1500),winner=data.get('winner'),ply=data.get('ply',0)))
         except (OSError,ValueError,RecursionError):continue
     return sorted(games,key=lambda g:g['time'],reverse=True)
+
+# The launcher picks a new port each time, so browser storage alone is
+# insufficient. Keep one small, independent collection for both colors.
+progress_lock = threading.Lock()
+PROGRESS = DATA / 'fortune-stars.json'
+STAR_KEYS = {f'{level}:{side}' for level in (*MAIA3, WARLORD) for side in 'wb'}
+
+
+def stars():
+    try:
+        saved = json.loads(PROGRESS.read_text(encoding='utf-8'))
+        return sorted(STAR_KEYS.intersection(v for v in saved if isinstance(v, str)))
+    except (OSError, ValueError, TypeError):
+        return []
+
+
+def add_star(key):
+    if not isinstance(key, str) or key not in STAR_KEYS:
+        raise ValueError('Unknown opponent or color')
+    with progress_lock:
+        keys = sorted(set(stars()) | {key})
+        PROGRESS.parent.mkdir(parents=True, exist_ok=True)
+        temp = PROGRESS.with_suffix('.' + uuid4().hex + '.tmp')
+        try:
+            temp.write_text(json.dumps(keys), encoding='utf-8')
+            temp.replace(PROGRESS)
+        finally:
+            temp.unlink(missing_ok=True)
+        return keys
+
 
 DIALOGUE_FILE=DATA/'dialogue.json'
 DIALOGUE_LIMIT=4_000_000
@@ -205,10 +266,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith('/sounds/'):
             return serve_sound(self, root / 'sounds')
-        if self.path.startswith('/games'):
+        if self.path.startswith('/games') or self.path == '/progress':
             if self.headers.get('Host')!='127.0.0.1:'+str(self.server.server_port):return self.send_error(403)
             try:
-                if self.path=='/games':result=list_games()
+                if self.path=='/progress':result=stars()
+                elif self.path=='/games':result=list_games()
                 elif self.path.startswith('/games/'):result=read_game(unquote(self.path[7:]))
                 else:return self.send_error(404)
                 return self.reply(json.dumps(result).encode())
@@ -227,11 +289,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(json.dumps(body).encode())
             except LanError as exc:
                 return self.reply(json.dumps({'error': str(exc)}).encode(), exc.status)
-        if self.path not in ('/choose','/games','/dialogue') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
+        if self.path not in ('/choose','/games','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<=(LIMIT if self.path=='/games' else DIALOGUE_LIMIT if self.path=='/dialogue' else 16383):raise ValueError('Bad size')
-            self.reply(json.dumps((save_game if self.path=="/games" else save_dialogue if self.path=="/dialogue" else choose)(json.loads(self.rfile.read(n)))).encode())
+            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': add_star, '/choose': choose}
+            self.reply(json.dumps(handler[self.path](json.loads(self.rfile.read(n)))).encode())
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.

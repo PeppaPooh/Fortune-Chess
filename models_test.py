@@ -36,6 +36,7 @@ for board in (s.chess.Board.from_chess960_pos(137),
     if len(board.piece_map()) == 3:
         assert 'g1h1' in moves
         moves = ['g1h1']
-    result = s.choose(dict(fen=board.shredder_fen(), chess960=True, moves=moves))
-    assert result.get('move') in moves, result
-    print('Maia Chess960', result['move'])
+    for level in (1500, s.WARLORD):
+        result = s.choose(dict(fen=board.shredder_fen(), chess960=True, moves=moves, rating=level))
+        assert result.get('move') in moves, result
+        print(level, 'Chess960', result['move'])
