@@ -28,3 +28,15 @@ with tempfile.TemporaryDirectory() as d:
         raise AssertionError('Unexpected model')
     except ValueError:
         pass
+
+# The same bundled weights must accept file-based castling rights and
+# king-to-rook commands, including a castle with a stationary king.
+for board in (s.chess.Board.from_chess960_pos(137),
+              s.chess.Board('4k3/8/8/8/8/8/8/6KR w H - 0 1', chess960=True)):
+    moves = [m.uci() for m in board.legal_moves]
+    if len(board.piece_map()) == 3:
+        assert 'g1h1' in moves
+        moves = ['g1h1']
+    result = s.choose(dict(fen=board.shredder_fen(), chess960=True, moves=moves))
+    assert result.get('move') in moves, result
+    print('Maia Chess960', result['move'])

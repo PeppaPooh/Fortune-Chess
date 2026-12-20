@@ -176,6 +176,55 @@ html:lang(en) #log .speech strong{display:block;margin-bottom:2px}
 #lanPanel{margin:16px auto;padding:0 20px;max-width:1200px}
 #lanInvites input{display:block;width:min(100%,680px);margin:6px 0;padding:7px;color:inherit;background:#14251c;border:1px solid #506757;border-radius:5px}
 html[data-lan-wait] main{display:none}
+
+#modeScreen{
+ max-width:940px;margin:clamp(28px,7vh,84px) auto;padding:0 24px 32px;
+ color:#f4ebd9;--trim:#806644;--accent:#ecc88b
+}
+#modeTitle{display:flex;align-items:center;justify-content:center;gap:22px;
+ font:normal clamp(28px,4vw,42px) Georgia,serif;color:var(--accent);margin:0 0 30px}
+#modeTitle:before,#modeTitle:after{content:"";height:1px;width:15%;background:var(--trim)}
+.modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,4vw,44px)}
+.modeGrid fieldset{border:0;margin:0;padding:0;min-width:0;display:flex;flex-direction:column;gap:12px}
+.modeGrid legend{font-weight:600;color:#b6c5b7;padding:0;margin-bottom:12px}
+.modeCard{position:relative;cursor:pointer;display:flex;flex:1;min-height:88px;align-items:center;
+ gap:16px;padding:14px 42px 14px 16px;border-radius:8px;border:1px solid #45594b;
+ background:linear-gradient(110deg,#203329,#192b23);box-shadow:0 8px 20px #0002;
+ font:normal clamp(18px,2.1vw,23px) Georgia,serif;overflow-wrap:anywhere}
+.modeCard input{appearance:none;margin:0;position:absolute;right:18px;top:calc(50% - 8px);
+ width:16px;height:16px;border-radius:50%;border:1px solid #788877;cursor:pointer}
+.modeCard input:checked{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 4px #2b3025}
+.modeCard:hover{border-color:#958061}
+.modeCard:has(:checked){border-color:var(--accent);background:linear-gradient(115deg,#373629,#292f26);color:var(--accent)}
+.modeCard:focus-within{outline:2px solid #ffdfa7;outline-offset:3px}
+.modeCard:has(:disabled){opacity:.5;cursor:default}
+.modeCard .wood{width:56px;border-radius:50%;background-position:66.667% 62%}
+#botCard .wood{background-position:33.333% 62%}
+#networkCard .wood{background-position:100% 62%}
+.rankCard{flex-direction:column;justify-content:center;align-items:stretch;gap:12px;padding-inline-start:22px}
+.rankStrip{display:grid;grid-template-columns:repeat(8,1fr);max-width:320px;direction:ltr;border:2px solid #766248}
+.rankStrip i{display:grid;place-items:center;aspect-ratio:1;background:#cabb94;color:#17251f;font:normal clamp(17px,2.6vw,31px) "Apple Symbols","DejaVu Sans",serif}
+.rankStrip i:nth-child(even){background:#788770}
+#modeNext{display:block;margin:28px auto 0;min-width:min(100%,260px);padding:13px 24px;font-size:17px}
+#modeMessage,#modeHelp{text-align:center;color:var(--muted);margin:16px auto 0}
+#modeMessage:empty{display:none}
+#variantBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;color:var(--gold)}
+#variantBar button{padding:6px 10px;margin-inline-start:auto}
+.square.castleTarget:after{width:88%;height:88%;border:3px solid #f2d18a;border-radius:4px;background:transparent}
+@media(max-width:700px){
+ #modeScreen{margin:20px auto;padding:0 16px 24px}
+ #modeTitle{margin-bottom:18px}
+ .modeGrid{grid-template-columns:1fr;gap:18px}
+ .modeGrid fieldset{gap:8px}
+ .modeGrid legend{margin-bottom:8px}
+ .modeCard{padding:9px 40px 9px 12px;min-height:58px;gap:10px}
+ .modeCard .wood{width:40px}
+ .rankCard{flex-direction:row;align-items:center;justify-content:space-between}
+ .rankStrip{width:52%;flex-shrink:0}
+ .rankStrip i{font-size:clamp(13px,4vw,23px)}
+ #modeNext{margin-top:18px}
+}
+#castleHelp{color:var(--muted);font-size:14px;margin:6px 0 12px}
 </style>
 <dialog id="editor" dir="ltr" aria-labelledby="edTitle">
  <div class="edBox">
@@ -226,12 +275,32 @@ html[data-lan-wait] main{display:none}
 <button id="mute" type="button" aria-label="音效">
 <span id="soundWaves"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></span>
 <span id="soundOff" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 9l6 6m0-6-6 6"/></svg></span>
-</button><input type="range" id="volume" min="0" max="100" value="45" aria-label="音效"></div><button id="languages" aria-haspopup="dialog" aria-controls="languageDialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language">语言</span></button><button id="lanStart" hidden>Host a LAN game</button><button id="past">See past games</button><button id="rulesBtn">规则与判定</button></div></header>
+</button><input type="range" id="volume" min="0" max="100" value="45" aria-label="音效"></div><button id="languages" aria-haspopup="dialog" aria-controls="languageDialog"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg><span id="language">语言</span></button><button id="past">See past games</button><button id="rulesBtn">规则与判定</button></div></header>
 <section id="lanPanel" hidden>
  <p id="lanStatus" role="status" aria-live="polite"></p>
  <p id="lanInviteLabel" hidden></p><div id="lanInvites" hidden></div>
  <button id="lanLeave" hidden></button>
-</section><main><section><div class="toolbar" id="archiveBar" hidden><button id="returnGame">返回原对局</button><button id="resume" class="primary" hidden>继续存档对局</button></div><div class="status" id="status"></div><p class="muted" id="hint"></p><button id="retry" hidden>重试 Maia</button><div class="mat" id="upper"></div><div id="board" class="board" aria-label="棋盘"></div><div class="mat" id="lower"></div>
+</section>
+<section id="modeScreen" aria-labelledby="modeTitle" hidden>
+ <h2 id="modeTitle"></h2>
+ <div class="modeGrid">
+  <fieldset>
+   <legend id="opponentTitle"></legend>
+   <label class="modeCard"><input id="localChoice" type="radio" name="opponent" value="local" checked><i class="wood" aria-hidden="true"></i><span id="localLabel"></span></label>
+   <label class="modeCard" id="botCard"><input id="botChoice" type="radio" name="opponent" value="bot"><i class="wood" aria-hidden="true"></i><span id="botLabel"></span></label>
+   <label class="modeCard" id="networkCard"><input id="lanChoice" type="radio" name="opponent" value="lan"><i class="wood" aria-hidden="true"></i><span id="networkLabel"></span></label>
+  </fieldset>
+  <fieldset>
+   <legend id="variantTitle"></legend>
+   <label class="modeCard rankCard"><input type="radio" name="variant" value="classic" checked><span id="classicLabel"></span><span class="rankStrip" id="classicRank" aria-hidden="true"></span></label>
+   <label class="modeCard rankCard"><input id="randomChoice" type="radio" name="variant" value="chess960"><span id="randomLabel">Chess960</span><span class="rankStrip" id="randomRank" aria-hidden="true"></span></label>
+  </fieldset>
+ </div>
+ <p id="modeHelp" hidden></p>
+ <p id="modeMessage" role="status"></p>
+ <button type="button" class="primary" id="modeNext"></button>
+</section>
+<main id="match" hidden><section><div id="variantBar"><span id="variantStatus"></span><button id="backModes"></button></div><p id="castleHelp" hidden></p><div class="toolbar" id="archiveBar" hidden><button id="returnGame">返回原对局</button><button id="resume" class="primary" hidden>继续存档对局</button></div><div class="status" id="status"></div><p class="muted" id="hint"></p><button id="retry" hidden>重试 Maia</button><div class="mat" id="upper"></div><div id="board" class="board" aria-label="棋盘"></div><div class="mat" id="lower"></div>
 <nav class="nav" id="navigation" aria-label="回看棋局">
 <button id="first" title="初始局面" aria-label="初始局面">⇤</button>
 <button id="prev" title="上一步" aria-label="上一步">←</button>
@@ -239,7 +308,7 @@ html[data-lan-wait] main{display:none}
 <button id="next" title="下一步" aria-label="下一步">→</button>
 <button id="live" title="返回最新局面">最新 ⇥</button>
 </nav><dialog id="promotion" aria-labelledby="promoTitle"><h2 id="promoTitle">选择升变棋子</h2>
-<div id="promoChoices"></div><button id="cancelPromo">取消走子</button></dialog><div class="toolbar"><button id="showResult" lang="en" hidden></button><button id="flip">翻转棋盘</button><button id="restart">重新开局</button><button id="export">导出棋谱</button></div><div id="notice" role="status"></div><footer>子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。后9、车5、象马3、兵1，王不计分。← → 回看，End 返回最新局面。技能随棋子保留；点击棋子可查看技能。所有随机判定均公开记录。</footer></section><aside><section id="setup" class="panel"><select id="mode" aria-label="对手" style="width:100%;margin-bottom:14px"><option value="">双人同屏</option><option value="b1200">Maia 1200 · 我执白</option><option value="w1200">Maia 1200 · 我执黑</option><option value="b">Maia 1500 · 我执白</option><option value="w">Maia 1500 · 我执黑</option><option value="b1800">Maia 1800 · 我执白</option><option value="w1800">Maia 1800 · 我执黑</option></select><p id="help" hidden>人机对局请运行 server.py 并打开本地网址。</p><h2 id="setupTitle">白方选择技能</h2><div id="choices"></div><div class="toolbar"><button id="randomizeSkills" type="button">🎲 随机技能</button><button class="primary" id="confirm">确认白方配置</button></div><small>为当前阵营每种棋子随机选择一项技能，可重复随机或手动调整。</small></section><section class="panel"><h2 id="inspectTitle">局势</h2><div id="inspect">白方先配置，黑方后配置。完成后白方先行。</div><div id="loadouts"></div></section><section class="panel"><h2 class="logHead"><span id="logTitle">棋局记录</span> <small id="ply"></small><button id="editVoices" type="button" aria-haspopup="dialog">编辑对白</button></h2><div id="log" aria-live="polite"></div></section></aside></main><dialog id="rules"><h2>规则与判定</h2><div id="ruletext"></div><button id="closeRules">返回棋局</button></dialog>
+<div id="promoChoices"></div><button id="cancelPromo">取消走子</button></dialog><div class="toolbar"><button id="showResult" lang="en" hidden></button><button id="flip">翻转棋盘</button><button id="restart">重新开局</button><button id="export">导出棋谱</button></div><div id="notice" role="status"></div><footer>子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。后9、车5、象马3、兵1，王不计分。← → 回看，End 返回最新局面。技能随棋子保留；点击棋子可查看技能。所有随机判定均公开记录。</footer></section><aside><section id="setup" class="panel"><select id="mode" aria-label="对手" style="width:100%;margin-bottom:14px"><option value="" hidden disabled selected>双人同屏</option><option value="b1200">Maia 1200 · 我执白</option><option value="w1200">Maia 1200 · 我执黑</option><option value="b">Maia 1500 · 我执白</option><option value="w">Maia 1500 · 我执黑</option><option value="b1800">Maia 1800 · 我执白</option><option value="w1800">Maia 1800 · 我执黑</option></select><p id="help" hidden>人机对局请运行 server.py 并打开本地网址。</p><h2 id="setupTitle">白方选择技能</h2><div id="choices"></div><div class="toolbar"><button id="randomizeSkills" type="button">🎲 随机技能</button><button class="primary" id="confirm">确认白方配置</button></div><small>为当前阵营每种棋子随机选择一项技能，可重复随机或手动调整。</small></section><section class="panel"><h2 id="inspectTitle">局势</h2><div id="inspect">白方先配置，黑方后配置。完成后白方先行。</div><div id="loadouts"></div></section><section class="panel"><h2 class="logHead"><span id="logTitle">棋局记录</span> <small id="ply"></small><button id="editVoices" type="button" aria-haspopup="dialog">编辑对白</button></h2><div id="log" aria-live="polite"></div></section></aside></main><dialog id="rules"><h2>规则与判定</h2><div id="ruletext"></div><button id="closeRules">返回棋局</button></dialog>
 <script>
 'use strict';
 const locales={
@@ -1792,14 +1861,74 @@ function randomSkillLoadout(rng=()=>{const a=new Uint32Array(1);crypto.getRandom
 }
 const REPETITION_EVENT='三次重复局面，和局';
 
-// Losing a castling right matters even while a piece blocks the path.
-function castlingRights(g){
- let rights='';
- for(const [i,j,s] of [[60,63,'K'],[60,56,'Q'],[4,7,'k'],[4,0,'q']]){
-  const k=g.board[i],r=g.board[j];
-  if(k?.type==='k'&&k.color===(i===60?'w':'b')&&!k.moved&&r?.type==='r'&&!r.moved&&r.color===k.color)rights+=s;
+// Scharnagl numbering. 518 is the classic array.
+function backRank(index){
+ if(index==null)return 'rnbqkbnr';
+ if(!Number.isInteger(index)||index<0||index>=960)throw RangeError('Chess960');
+ const row=Array(8).fill('');
+ const empty=()=>row.flatMap((piece,file)=>piece?[]:[file]);
+ row[2*(index%4)+1]='b';
+ row[2*(Math.floor(index/4)%4)]='b';
+ row[empty()[Math.floor(index/16)%6]]='q';
+ const files=empty();
+ let pair=Math.floor(index/96);
+ for(let i=0;i<4;i++){
+  if(pair<4-i){
+   row[files[i]]=row[files[i+1+pair]]='n';
+   break;
+  }
+  pair-=4-i;
  }
- return rights||'-';
+ const [left,king,right]=empty();
+ row[left]=row[right]='r';
+ row[king]='k';
+ return row.join('');
+}
+function randomPosition(){
+ const value=new Uint16Array(1);
+ // Reject the incomplete block of 960 to give every layout equal odds.
+ do{crypto.getRandomValues(value)}while(value[0]>=65280);
+ return value[0]%960;
+}
+
+// Retain rights while the path is blocked. Use rook file letters for Shredder-FEN.
+function castleRightsFor(g,color){
+ const rank=backRank(g.chess960),base=color==='w'?56:0;
+ const from=base+rank.indexOf('k'),king=g.board[from];
+ if(king?.type!=='k'||king.color!==color||king.moved)return [];
+ const rights=[];
+ for(const short of [true,false]){
+  const file=short?rank.lastIndexOf('r'):rank.indexOf('r');
+  const rookFrom=base+file,rook=g.board[rookFrom];
+  if(rook?.type!=='r'||rook.color!==color||rook.moved)continue;
+  const symbol=g.chess960!=null?'ABCDEFGH'[file]:short?'K':'Q';
+  const kingTo=base+(short?6:2),rookTo=base+(short?5:3);
+  // UCI Chess960 addresses the rook so an adjacent king move is unambiguous.
+  const commandTo=g.chess960!=null?rookFrom:kingTo;
+  rights.push({from,commandTo,kingTo,rookFrom,rookTo,symbol:color==='w'?symbol:symbol.toLowerCase()});
+ }
+ return rights;
+}
+function castlingRights(g){
+ return ['w','b'].flatMap(c=>castleRightsFor(g,c)).map(x=>x.symbol).join('')||'-';
+}
+function safeCastle(g,{from,kingTo,rookFrom,rookTo}){
+ const enemy=other(g.board[from].color),rook=g.board[rookFrom];
+ const probe=Object.create(g);
+ probe.board=g.board.slice();
+ probe.board[from]=probe.board[rookFrom]=null;
+ const end=Math.max(from,kingTo,rookFrom,rookTo);
+ for(let i=Math.min(from,kingTo,rookFrom,rookTo);i<=end;i++)if(probe.board[i])return false;
+ probe.board[rookFrom]=rook;
+ if(probe.controllers(from,enemy).length)return false;
+ const step=Math.sign(kingTo-from);
+ for(let i=from+step;i!==kingTo;i+=step){
+  if(probe.controllers(i,enemy).length)return false;
+ }
+ // Moving the rook can uncover an attack, even on a stationary king.
+ probe.board[rookFrom]=null;
+ probe.board[rookTo]=rook;
+ return !probe.controllers(kingTo,enemy).length;
 }
 
 // A double push without a possible en passant capture changes no move rights.
@@ -1840,15 +1969,54 @@ function previousEp(f,prior){
 
 
 class Engine{
- constructor(rng=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}){this.rng=rng;this.board=Array(64).fill(null);this.turn='w';this.ply=0;this.events=[];this.pending=null;this.winner=null;this.ep=null;this.loadouts={w:{},b:{}};this.lastMove=null;this.action=null;this.commands=[];this.fx=[];this.positions=new Map();}
- start(loadouts){this.loadouts=structuredClone(loadouts);for(const c of ['b','w'])for(let f=0;f<8;f++){for(const [rank,t] of [[c==='b'?0:7,'rnbqkbnr'[f]],[c==='b'?1:6,'p']]){let i=rank*8+f;this.board[i]={id:c+t+f,type:t,color:c,home:i,moved:false,skill:loadouts[c][t],brutalUntil:-1};}}}
+ constructor(rng=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}){this.rng=rng;this.board=Array(64).fill(null);this.turn='w';this.ply=0;this.events=[];this.pending=null;this.winner=null;this.ep=null;this.loadouts={w:{},b:{}};this.lastMove=null;this.action=null;this.commands=[];this.fx=[];this.positions=new Map();this.chess960=null;}
+ start(loadouts,index=this.chess960){
+  const rankOrder=backRank(index);
+  this.chess960=index;
+  this.loadouts=structuredClone(loadouts);
+  for(const c of ['b','w'])for(let f=0;f<8;f++){for(const [rank,t] of [[c==='b'?0:7,rankOrder[f]],[c==='b'?1:6,'p']]){let i=rank*8+f;this.board[i]={id:c+t+f,type:t,color:c,home:i,moved:false,skill:loadouts[c][t],brutalUntil:-1};}}}
  controllers(i,c){return this.board.flatMap((p,j)=>p&&p.color===c&&this.attacks(j,i)?[j]:[])}
  attacks(a,b){if(a===b)return false;const p=this.board[a];if(!p)return false;const [x,y]=xy(a),[u,v]=xy(b),dx=u-x,dy=v-y;if(p.type==='p')return Math.abs(dx)===1&&dy===(p.color==='w'?-1:1);if(p.type==='n')return Math.abs(dx)*Math.abs(dy)===2;if(p.type==='k')return Math.max(Math.abs(dx),Math.abs(dy))===1;const line=dx===0||dy===0,diag=Math.abs(dx)===Math.abs(dy);if(!(p.type==='q'&&(line||diag)||p.type==='r'&&line||p.type==='b'&&diag))return false;let sx=Math.sign(dx),sy=Math.sign(dy);for(let k=1;k<Math.max(Math.abs(dx),Math.abs(dy));k++)if(this.board[(y+sy*k)*8+x+sx*k])return false;return true;}
  mark(k,i,p=this.board[i]){if(!this.fx.some(f=>f.k===k&&f.id===p.id))this.fx.push({k,i,id:p.id,name:side(p.color)+TYPES[p.type]})}
  protect(i,c,except=-1){let j=this.controllers(i,c).find(j=>j!==except&&this.board[j].skill==='inspire');if(j===undefined)return false;this.mark('inspire',j);return true}
  inspired(i,c,except=-1){return this.controllers(i,c).some(j=>j!==except&&this.board[j].skill==='inspire')}
- castle(a,b){let p=this.board[a];if(!p||p.type!=='k'||p.moved||a!==(p.color==='w'?60:4)||Math.abs(b-a)!==2)return false;let dir=Math.sign(b-a),r=dir===1?a+3:a-4,rook=this.board[r];if(!rook||rook.type!=='r'||rook.color!==p.color||rook.moved)return false;for(let j=a+dir;j!==r;j+=dir)if(this.board[j])return false;let enemy=other(p.color);if(this.controllers(a,enemy).length)return false;this.board[a]=null;let safe=true;for(let j=a+dir;j!==b+dir;j+=dir)if(this.controllers(j,enemy).length)safe=false;this.board[a]=p;return safe;}
- moves(a){let p=this.board[a];if(!p)return [];let out=[];for(let b=0;b<64;b++){let q=this.board[b];if(q?.color===p.color)continue;if(p.type==='p'){let [x,y]=xy(a),[u,v]=xy(b),d=p.color==='w'?-1:1;if(u===x&&!q&&(v-y===d||v-y===2*d&&!p.moved&&y===(p.color==='w'?6:1)&&!this.board[a+8*d]))out.push(b);else if(Math.abs(u-x)===1&&v-y===d&&(q||this.ep?.target===b&&this.ep.color!==p.color))out.push(b);}else if(this.attacks(a,b)||this.castle(a,b))out.push(b);}return out;}
+ castlePlan(a,b){
+  const king=this.board[a];
+  if(king?.type!=='k'||king.moved)return null;
+  const plan=castleRightsFor(this,king.color).find(r=>r.from===a&&r.commandTo===b);
+  return plan&&safeCastle(this,plan)?plan:null;
+ }
+ castle(a,b){return !!this.castlePlan(a,b)}
+ moves(a){
+  const p=this.board[a],out=[];
+  if(!p)return out;
+  for(let b=0;b<64;b++){
+   const q=this.board[b];
+   if(q?.color===p.color)continue;
+   if(p.type==='p'){
+    const [x,y]=xy(a),[u,v]=xy(b),d=p.color==='w'?-1:1;
+    const double=v-y===2*d&&!p.moved&&y===(p.color==='w'?6:1)&&!this.board[a+8*d];
+    if(u===x&&!q&&(v-y===d||double))out.push(b);
+    else if(Math.abs(u-x)===1&&v-y===d&&(q||this.ep?.target===b&&this.ep.color!==p.color))out.push(b);
+   }else if(this.attacks(a,b))out.push(b);
+  }
+  if(p.type==='k'&&!p.moved){
+   for(const plan of castleRightsFor(this,p.color)){
+    if(plan.from===a&&safeCastle(this,plan))out.push(plan.commandTo);
+   }
+  }
+  return out;
+ }
+ applyCastle({from,kingTo,rookFrom,rookTo}){
+  const king=this.board[from],rook=this.board[rookFrom];
+  this.board[from]=this.board[rookFrom]=null;
+  this.board[kingTo]=king;
+  this.board[rookTo]=rook;
+  king.moved=rook.moved=true;
+  this.ep=null;
+  this.lastMove={from,to:kingTo};
+  this.action={...this.lastMove,castle:{rookFrom,rookTo}};
+ }
  roll(label,n=1,forced=false){let hit=false;for(let k=0;k<n;k++){let d=1+Math.floor(this.rng()*6);this.events.push(label+' · 掷出 '+d+(forced?' → 因残暴必定怕死':d===1?' → 生效':' → 未生效'));if(d===1||forced)hit=true;}return hit;}
  countPosition(state){
   const key=repetitionKey(state);
@@ -1863,7 +2031,7 @@ class Engine{
    if(f.pending||f.ply===lastPly)continue;
    lastPly=f.ply;
    const ep=Object.hasOwn(f,'ep')?f.ep:previousEp(f,history[i-1]);
-   this.countPosition({...f,ep});
+   this.countPosition({...f,ep,chess960:this.chess960});
   }
  }
  finish(){
@@ -1882,6 +2050,13 @@ class Engine{
  if(!this.pending&&!this.positions.size)this.countPosition(this);
  this.commands.push({a,b,promotion,interrupt:!!this.pending});if(this.pending){this.resolveSwift(a,b,promotion);return true;}this.attempt(a,b,promotion,false);return true;}
  attempt(a,b,promotion,interrupt){
+ const plan=this.castlePlan(a,b);
+ if(plan){
+  this.events.push(side(this.turn)+TYPES.k+' 尝试 '+square(a)+' → '+square(plan.kingTo));
+  this.applyCastle(plan);
+  if(!interrupt)this.finish();
+  return;
+ }
  this.action={from:a,to:b};
  const p=this.board[a],enemy=other(p.color),victimIndex=this.board[b]?b:p.type==='p'&&this.ep?.target===b?this.ep.pawn:b,q=this.board[victimIndex];if(victimIndex!==b)this.action.victim=victimIndex;this.events.push(side(p.color)+TYPES[p.type]+' 尝试 '+square(a)+' → '+square(b));let fear=false,scare=false;
  const danger=this.controllers(b,enemy),terror=q?.skill==='terrifying';
@@ -1943,7 +2118,13 @@ class Engine{
  const p=this.board[a],q=this.board[victimIndex],captureSkill=p.skill;this.board[victimIndex]=null;this.move(a,b,promotion);this.events.push(TYPES[q.type]+'被吃');if(captureSkill==='brutal'){p.brutalUntil=this.ply+1;this.mark('brutal',a,p);}if(q.skill==='prophet'){const d=1+Math.floor(this.rng()*6);this.events.push('先知 · 掷出 '+d+(d<=2?' → 生效':' → 未生效'));if(d<=2){this.reborn(q);if(this.board[q.home]===q)this.mark('prophet',victimIndex,q);}}}
 
  reborn(q){this.action.home=q.home;if(!this.board[q.home]){this.board[q.home]=q;q.moved=true;this.events.push('先知回归 '+square(q.home));}else this.events.push('先知初始格被占，移除');}
- move(a,b,promotion){this.lastMove={from:a,to:b};let p=this.board[a],castle=p.type==='k'&&Math.abs(a-b)===2;this.board[a]=null;this.board[b]=p;if(castle){let r=b>a?a+3:a-4,to=b>a?a+1:a-1;this.board[to]=this.board[r];this.board[r]=null;this.board[to].moved=true;}this.ep=p.type==='p'&&Math.abs(a-b)===16?{target:(a+b)/2,pawn:b,color:p.color}:null;p.moved=true;if(p.type==='p'&&(b<8||b>=56)){p.type=promotion;p.skill=this.loadouts[p.color][promotion];this.events.push('升变为'+TYPES[promotion]+' · '+SKILLS[p.skill][0]);}}
+ move(a,b,promotion){
+ const plan=this.castlePlan(a,b);
+ if(plan){this.applyCastle(plan);return}
+ this.lastMove={from:a,to:b};
+ const p=this.board[a];
+ this.board[a]=null;this.board[b]=p;
+ this.ep=p.type==='p'&&Math.abs(a-b)===16?{target:(a+b)/2,pawn:b,color:p.color}:null;p.moved=true;if(p.type==='p'&&(b<8||b>=56)){p.type=promotion;p.skill=this.loadouts[p.color][promotion];this.events.push('升变为'+TYPES[promotion]+' · '+SKILLS[p.skill][0]);}}
  resolveSwift(a,b,promotion){let pending=this.pending;this.pending=null;this.attempt(a,b,promotion,true);this.turn=other(this.turn);if(!this.winner){let attacker=this.board[pending.a],target=this.board[pending.victimIndex];if(attacker?.id===pending.attackerId&&target?.id===pending.pieceId&&target.color!==attacker.color){this.events.push('原吃子继续结算（不重复怕死、劝降）');this.capture(pending.a,pending.b,pending.victimIndex,pending.promotion);}else this.events.push('原目标已逃离或进攻者离场，原吃子取消');this.checkWin();}this.finish();}
  skipSwift(){if(!this.pending)return;let s=this.pending;this.pending=null;this.turn=other(this.turn);this.capture(s.a,s.b,s.victimIndex,s.promotion);this.checkWin();this.finish();}
 }
@@ -8284,7 +8465,8 @@ function chronicle(events,history,last,seed=0,editions={}){
   let {actor,target,m,v,start,dest,spot}=context(a,b,victim);
   const original=()=>context(pending.a,pending.b,pending.victimIndex??pending.b);
   const moveRolls=rows.some(e=>/^(怕死|惊吓) · /.test(e));
-  const castle=p.type==='k'&&Math.abs(a-b)===2;
+  const castle=frame.action?.castle||(p.type==='k'&&Math.abs(a-b)===2);
+  if(frame.action?.castle)target=null;
   const prom=rows.find(e=>e.startsWith('升变为'));
   const king=board.findIndex(q=>q?.type==='k'&&q.color!==p.color);
   // Check attack geometry on a scratch board. A pawn facing a king
@@ -8321,7 +8503,12 @@ function chronicle(events,history,last,seed=0,editions={}){
   const fallback=rows.some(e=>e.startsWith('标准棋无可用建议'));
   if(pack&&fallback)add(L('fallback'),'note');
   else if(fallback)add(say('备用走法 · 依子力与安危选招','Backup move · material and safety'),'note');
-  if(pack){
+  if(frame.action?.castle&&frame.chess960!=null){
+   const leg=(a,b)=>a===b?a:a+' → '+b;
+   const notation=castle.rookTo%8===5?'O-O':'O-O-O';
+   const rook=name(board[castle.rookFrom]);
+   add([notation,m+' '+leg(start,dest),rook+' '+leg(square(castle.rookFrom),square(castle.rookTo))].join(' · '));
+  }else if(pack){
    if(!attempt)add([v,spot,L('skip')].join(' · '));
    else if(castle){
     const rook=b>a?'h':'a',file=b>a?'f':'d';
@@ -8534,6 +8721,74 @@ let game=new Engine(),draft={b:{},w:{}},setupSide='w',selected=null,flipped=fals
 let bot='',rating=1500,busy=null,failure='';
 const ratingOf=value=>[1200,1500,1800].includes(Number(value))?Number(value):1500;
 const maiaName=(level=rating)=>'Maia '+ratingOf(level);
+// Opponent and starting position are independent choices. Only the host
+// draws a position number. Rejoining clients get it in the match record.
+let choosingMode=true;
+const modeLabels={
+ en:['New game','Opponent','Starting position','Play vs bot','LAN game','Classic','Choose skills','Game modes','Castle by selecting the king, then its rook.','Open the desktop launcher for bot and LAN games.'],
+ zh:['新对局','对战方式','开局布局','人机对战','局域网对战','经典模式','选择技能','选择模式','王车易位时，先选王，再选要易位的车。','人机和局域网对战需要通过桌面启动器进入。'],
+ es:['Nueva partida','Rival','Posición inicial','Jugar contra la máquina','Partida en red local','Clásica','Elegir habilidades','Modos de juego','Para enrocar, selecciona el rey y luego la torre.','Abre la aplicación de escritorio para jugar contra la máquina o en red local.'],
+ fr:['Nouvelle partie','Adversaire','Position de départ','Contre l’ordinateur','Réseau local','Classique','Choisir les talents','Modes de jeu','Pour roquer, sélectionnez le roi puis la tour.','Ouvrez l’application de bureau pour jouer contre l’ordinateur ou en réseau local.'],
+ de:['Neue Partie','Gegner','Startstellung','Gegen den Computer','LAN-Partie','Klassisch','Fähigkeiten wählen','Spielmodi','Zur Rochade erst den König und dann den Turm auswählen.','Für Computer- und LAN-Partien bitte die Desktop-App öffnen.'],
+ ru:['Новая партия','Соперник','Начальная позиция','Против компьютера','По локальной сети','Классика','Выбрать навыки','Режимы игры','Для рокировки выберите короля, затем ладью.','Для игры с компьютером или по сети откройте настольное приложение.'],
+ ja:['新しい対局','対戦相手','初期配置','コンピューター対戦','LAN対戦','クラシック','スキルを選択','対局モード','キャスリングはキング、ルークの順に選択します。','コンピューター対戦とLAN対戦にはデスクトップアプリが必要です。'],
+ ko:['새 대국','상대','시작 배치','컴퓨터 대전','LAN 대전','클래식','기술 선택','게임 모드','캐슬링하려면 킹을 선택한 다음 룩을 선택하세요.','컴퓨터 및 LAN 대전은 데스크톱 앱에서 이용하세요.'],
+ hi:['नई बाज़ी','प्रतिद्वंद्वी','शुरुआती स्थिति','कंप्यूटर से खेलें','स्थानीय नेटवर्क','पारंपरिक','कौशल चुनें','खेल के प्रकार','कैसलिंग के लिए पहले राजा और फिर हाथी चुनें।','कंप्यूटर या स्थानीय नेटवर्क पर खेलने के लिए डेस्कटॉप ऐप खोलें।'],
+ tl:['Bagong laro','Kalaban','Panimulang puwesto','Laban sa computer','Laro sa LAN','Klasiko','Pumili ng kasanayan','Mga paraan ng paglalaro','Para mag-castling, piliin ang hari at saka ang tore.','Buksan ang desktop app para makipaglaro sa computer o sa LAN.'],
+ ar:['مباراة جديدة','الخصم','وضع البداية','ضد الحاسوب','عبر الشبكة المحلية','كلاسيكي','اختيار المهارات','أنماط اللعب','للتبييت، اختر الملك ثم الرخ.','افتح تطبيق سطح المكتب للعب ضد الحاسوب أو عبر الشبكة المحلية.'],
+ fa:['بازی تازه','حریف','چیدمان آغازین','بازی با رایانه','بازی در شبکهٔ محلی','کلاسیک','انتخاب مهارت‌ها','حالت‌های بازی','برای قلعه رفتن اول شاه و بعد رخ را انتخاب کنید.','برای بازی با رایانه یا در شبکهٔ محلی، برنامهٔ دسکتاپ را باز کنید.'],
+ sw:['Mchezo mpya','Mpinzani','Mpangilio wa kuanzia','Cheza dhidi ya kompyuta','Mchezo wa LAN','Kawaida','Chagua ujuzi','Aina za mchezo','Ili kufanya castling, chagua mfalme kisha ngome.','Fungua programu ya kompyuta ili kucheza dhidi ya kompyuta au kupitia LAN.']
+};
+function labelModes(){
+ const ids=['modeTitle','opponentTitle','variantTitle','botLabel','networkLabel','classicLabel','modeNext','backModes','castleHelp','modeHelp'];
+ ids.forEach((id,i)=>$(id).textContent=modeLabels[lang][i]);
+ $('localLabel').textContent=lang==='en'?'Local multiplayer':L('pvp');
+ $('randomLabel').textContent=lang==='zh'?'费舍尔随机棋 · Chess960':'Chess960';
+ $('botChoice').disabled=!hosted;
+ $('lanChoice').disabled=!lanLauncher();
+ $('modeHelp').hidden=hosted&&lanLauncher();
+}
+function modeView(playing){
+ const choosing=choosingMode&&!playing&&!lan&&!LAN_GUEST;
+ $('modeScreen').hidden=!choosing;
+ $('match').hidden=choosing;
+ $('mode').hidden=!bot||playing;
+ $('backModes').hidden=playing||!!lan||LAN_GUEST;
+ $('variantStatus').textContent=game.chess960==null?modeLabels[lang][5]:'Chess960 #'+game.chess960;
+ $('castleHelp').hidden=game.chess960==null;
+ $('restart').hidden=!playing||!!suspended||!!lan||LAN_GUEST;
+}
+function wireModes(){
+ for(const [id,index] of [['classicRank',null],['randomRank',137]]){
+  for(const type of backRank(index)){
+   const piece=document.createElement('i');
+   piece.textContent=glyph.b[type];
+   $(id).append(piece);
+  }
+ }
+ $('backModes').onclick=resetMatch;
+ $('modeNext').onclick=async()=>{
+  if(lanOpening||lan||!choosingMode)return;
+  $('modeMessage').textContent='';
+  game.chess960=$('randomChoice').checked?randomPosition():null;
+  if($('lanChoice').checked){
+   $('modeNext').disabled=true;
+   await hostLan();
+   $('modeNext').disabled=false;
+   if(!lan){
+    $('modeMessage').textContent=$('notice').textContent;
+    game.chess960=null;
+    return;
+   }
+  }else{
+   $('mode').value=$('botChoice').checked?($('mode').value||'b'):'';
+   configure();
+  }
+  choosingMode=false;
+  render();
+ };
+}
+
 function configure(){
  const mode=$('mode').value||'';
  bot=mode.charAt(0);
@@ -8568,8 +8823,10 @@ function emergencyMove(g,options){
   const sim=new Engine();
   sim.board=structuredClone(g.board);
   sim.loadouts=g.loadouts;
+  sim.chess960=g.chess960;
   const mover=sim.board[m.a],id=mover.id;
   let taken=sim.board[m.b];
+  if(taken?.color===us)taken=null;
   if(!taken&&mover.type==='p'&&g.ep?.target===m.b){
    taken=sim.board[g.ep.pawn];sim.board[g.ep.pawn]=null;
   }
@@ -8604,7 +8861,7 @@ async function playBot(){
  let pick=options.find(m=>g.board[m.b]?.type==='k');
  if(pick)source='直接吃王';
  else if(options.length){
- const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
+ const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,chess960:g.chess960!=null,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
  const result=await response.json();
  if(g!==game)return;
  if(!response.ok)throw Error(result.error||'Lc0 出错');
@@ -8664,7 +8921,8 @@ function soundCues(before,after){
  if(effects.has('eloquent'))cues.push('eloquent');
  if(effects.has('surrender'))cues.push('surrender');
  if(effects.has('swift'))cues.push('swift');
- if(moved){
+ if(after.action.castle)cues.push('castle');
+ else if(moved){
   if(target)cues.push(actor.skill==='brutal'?'brutal':'capture');
   else if(actor.type==='k'&&Math.abs(from-to)===2)cues.push('castle');
   else cues.push('move');
@@ -8819,10 +9077,10 @@ function render(){
  $('editVoices').hidden=network;
  $('editVoices').disabled=!!busy||!!queued||network;
  $('past').hidden=network;
- $('past').disabled=!!busy||!!queued||network;
+ $('past').disabled=!!busy||!!queued||network||lanOpening;
  $('confirm').disabled=lanOpening||lan?.role==='host'&&lan.revision<0;
  $('archiveBar').hidden=!suspended;
- $('restart').hidden=!!suspended||network;
+ modeView(playing);
  $('export').disabled=!playing||!!suspended;
  $('export').hidden=!!suspended;
  if(playing&&!suspended){
@@ -8833,14 +9091,18 @@ function render(){
  for(const f of fx){const dest=board.findIndex(p=>p?.id===f.id);f.at=dest<0?f.i:dest}
  if(cursor<0){showMarks=false;flash(fx)}
  if(frames.length)stampEdition(game,frames.length);
- frames.push(structuredClone({action:game.action,lastMove:game.lastMove,fx,key,board,turn,ply,pending,winner,ep,end:game.events.length}));
+ frames.push(structuredClone({chess960:game.chess960,action:game.action,lastMove:game.lastMove,fx,key,board,turn,ply,pending,winner,ep,end:game.events.length}));
  if(cursor<0)sounds.play(soundCues(frames.at(-2),frames.at(-1)));
  }
  }
  $('showResult').hidden=!!suspended||!game.winner;
  if(playing&&game.winner)finishScreen(game,frames.at(-1).fx.length>0);
  const review=cursor>=0;
- const view=review?{...frames[cursor],events:game.events.slice(0,frames[cursor].end)}:game;
+ let view=review?{...frames[cursor],events:game.events.slice(0,frames[cursor].end)}:game;
+ if(!playing&&!$('match').hidden){
+  view=new Engine();
+  view.start(draft,game.chess960);
+ }
  const index=review?cursor:frames.length-1;
  for(const id of ['upper','lower','navigation'])$(id).hidden=!playing;
  if(playing)drawMaterial(view);
@@ -8849,8 +9111,8 @@ function render(){
  $('step').textContent=index+' / '+(frames.length-1);
  const attempt=view.action||view.lastMove;
  const effects=new Set((frames[index]?.fx||[]).flatMap(f=>[f.i,f.at]));
- for(const i of [attempt?.home,attempt?.victim,attempt?.interrupted?.from,attempt?.interrupted?.to])if(Number.isInteger(i))effects.add(i);
- let legal=selected===null?[]:view.moves(selected);$('board').replaceChildren();for(let n=0;n<64;n++){let i=flipped?63-n:n,p=view.board[i],btn=document.createElement('button');btn.className='square '+((Math.floor(i/8)+i%8)%2?'dark ':'')+(attempt?.from===i||attempt?.to===i?'last ':'')+(effects.has(i)?'effectSquare ':'')+(selected===i?'selected ':'')+(legal.includes(i)?(p?'target capture':'target'):'');btn.setAttribute('aria-label',square(i)+(p?' '+pieceLabel(p.color,p.type)+' '+L(p.skill):''));if(p)btn.title=pieceInfo(p,i);btn.innerHTML='<span class="coord">'+square(i)+'</span>'+(p?'<span class="piece '+(p.color==='b'?'black':'')+'">'+glyph[p.color][p.type]+'</span><span class="badge">'+L(p.skill)+'</span>':'');if(playing&&(review||showMarks)){
+ for(const i of [attempt?.castle?.rookFrom,attempt?.castle?.rookTo,attempt?.home,attempt?.victim,attempt?.interrupted?.from,attempt?.interrupted?.to])if(Number.isInteger(i))effects.add(i);
+ let legal=selected===null?[]:view.moves(selected);$('board').replaceChildren();for(let n=0;n<64;n++){let i=flipped?63-n:n,p=view.board[i],btn=document.createElement('button');btn.className='square '+((Math.floor(i/8)+i%8)%2?'dark ':'')+(attempt?.from===i||attempt?.to===i?'last ':'')+(effects.has(i)?'effectSquare ':'')+(selected===i?'selected ':'')+(legal.includes(i)?(p?.color===view.turn?'target castleTarget':p?'target capture':'target'):'');btn.setAttribute('aria-label',square(i)+(p?' '+pieceLabel(p.color,p.type)+(playing?' '+L(p.skill):''):''));if(p&&playing)btn.title=pieceInfo(p,i);btn.innerHTML='<span class="coord">'+square(i)+'</span>'+(p?'<span class="piece '+(p.color==='b'?'black':'')+'">'+glyph[p.color][p.type]+'</span>'+(playing?'<span class="badge">'+L(p.skill)+'</span>':''):'');if(playing&&(review||showMarks)){
  const marks=frames[index].fx.filter(f=>f.at===i);
  if(marks.length){
  btn.innerHTML+='<span class="marks">'+marks.map(f=>icon(f.k)).join('')+'</span>';
@@ -8907,7 +9169,7 @@ function cancelPromotion(){
 }
 $('cancelPromo').onclick=cancelPromotion;
 $('promotion').oncancel=e=>{e.preventDefault();cancelPromotion()};
-$('flip').onclick=()=>{flipped=!flipped;render()};$('restart').onclick=()=>{if(confirm(L('reset')))resetMatch()};function resetMatch(){$('notice').textContent='';game=new Engine();frames=[];cursor=-1;showMarks=false;$('burst').replaceChildren();busy=null;failure='';draft={b:{},w:{}};$('mode').disabled=false;setupSide='w';selected=null;queued=null;if($('promotion').open)$('promotion').close();$('setup').hidden=false;configure()};let suspended=null;
+$('flip').onclick=()=>{flipped=!flipped;render()};$('restart').onclick=()=>{if(confirm(L('reset')))resetMatch()};function resetMatch(){choosingMode=true;flipped=false;$('mode').value='';$('modeMessage').textContent='';$('notice').textContent='';game=new Engine();frames=[];cursor=-1;showMarks=false;$('burst').replaceChildren();busy=null;failure='';draft={b:{},w:{}};$('mode').disabled=false;setupSide='w';selected=null;queued=null;if($('promotion').open)$('promotion').close();$('setup').hidden=false;configure()};let suspended=null;
 const LAN_GUEST=false;
 const LAN_PROTOCOL=1;
 let lan=null,lanOpening=false;
@@ -8931,9 +9193,6 @@ async function lanRequest(role,action,data={}){
 
 function showLan(){
  if(!LAN_GUEST&&!lan&&!lanOpening&&!lanLauncher())return;
- $('lanStart').hidden=LAN_GUEST||!!lan||$('setup').hidden||!!suspended;
- $('lanStart').disabled=lanOpening;
- $('lanStart').textContent=lanText('Host a LAN game','创建局域网对局');
  $('lanPanel').hidden=!LAN_GUEST&&!lan&&!lanOpening;
  $('lanLeave').hidden=!lan;
  $('lanLeave').disabled=!!lan?.leaving;
@@ -8989,13 +9248,15 @@ function lanSession(role,info){
 async function hostLan(){
  if(!lanLauncher()||lan||lanOpening||$('setup').hidden)return;
  lanOpening=true;
+ $('past').disabled=true;
  showLan();
  try{
   const info=await lanRequest('host','start');
-  if(lan||$('setup').hidden){
+  if(lan||$('setup').hidden||suspended){
    await lanRequest('host','close',{token:info.token});
    return;
   }
+  info.chess960=game.chess960;
   lanStore('fortuneLanHost',info);
   lan=lanSession('host',info);
   $('mode').value='';configure();$('mode').disabled=true;
@@ -9004,7 +9265,7 @@ async function hostLan(){
   $('notice').textContent=lanStatusMessage(e.message);
  }finally{
   lanOpening=false;
-  showLan();
+  render();
  }
 }
 
@@ -9017,7 +9278,7 @@ function loadLanState(state,session){
  const r=decode(state);
  const newTurn=session.loaded&&session.role==='guest'&&r.frames.length===frames.length+1;
  game=new Engine();
- for(const key of ['board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])
+ for(const key of ['chess960','board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])
   game[key]=r[key]??null;
  game.storySeed=r.storySeed;
  game.editions={};
@@ -9155,7 +9416,6 @@ async function leaveLan(){
 }
 
 function initLan(){
- $('lanStart').onclick=hostLan;
  $('lanLeave').onclick=leaveLan;
  if(LAN_GUEST){
   const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
@@ -9176,6 +9436,7 @@ function initLan(){
  }else if(lanLauncher()){
   const info=lanLoad('fortuneLanHost');
   if(info){
+   game.chess960=info.chess960??null;
    lan=lanSession('host',info);
    $('mode').value='';configure();$('mode').disabled=true;
    lanPoll(lan);
@@ -9186,18 +9447,18 @@ function initLan(){
 
 const hosted=location.protocol!=='file:'&&!LAN_GUEST;
 function record(){
- return {version:4,gameVersion:'1.1.10',savedAt:new Date().toISOString(),bot,rating,storySeed:game.storySeed??0,editions:game.editions??{},frames,
+ return {version:4,chess960:game.chess960,gameVersion:'1.1.10',savedAt:new Date().toISOString(),bot,rating,storySeed:game.storySeed??0,editions:game.editions??{},frames,
   ...Object.fromEntries(['action','lastMove','loadouts','commands','events','board','turn','ply','pending','winner','ep'].map(k=>[k,game[k]]))};
 }
 function snapshot(g){
- return structuredClone({board:g.board,turn:g.turn,ply:g.ply,pending:g.pending,winner:g.winner,action:g.action,lastMove:g.lastMove,ep:g.ep,fx:[],end:g.events.length,key:[g.commands.length,g.ply,!!g.pending].join('/')});
+ return structuredClone({chess960:g.chess960,board:g.board,turn:g.turn,ply:g.ply,pending:g.pending,winner:g.winner,action:g.action,lastMove:g.lastMove,ep:g.ep,fx:[],end:g.events.length,key:[g.commands.length,g.ply,!!g.pending].join('/')});
 }
 function legacy(r){
  const dice=r.events.flatMap(e=>{const m=e.match(/(?:掷出|🎲)\s*([1-6])/);return m?[Number(m[1])]:[]});
  let pos=0;
  const g=new Engine(()=>{if(pos===dice.length)throw Error();return (dice[pos++]-.5)/6});
  g.rebuilding=true; // Reproduce the original result of pre-repetition saves.
- g.start(r.loadouts);
+ g.start(r.loadouts,r.chess960??null);
  const history=[snapshot(g)];
  function add(){
   const f=snapshot(g);
@@ -9217,6 +9478,7 @@ function legacy(r){
 function decode(r){
  const bad=()=>{throw Error(L('bad'))};
  if(!r||![1,2,3,4].includes(r.version)||!Array.isArray(r.events)||!r.events.every(e=>typeof e==='string')||!Array.isArray(r.commands))bad();
+ if(r.chess960!=null&&(!Number.isInteger(r.chess960)||r.chess960<0||r.chess960>=960))bad();
  r.editions=readEditions(r.editions);
  const validSkill=k=>Object.hasOwn(SKILLS,k);
  for(const c of ['w','b'])for(const t of Object.keys(TYPES))if(!validSkill(r.loadouts?.[c]?.[t]))bad();
@@ -9233,6 +9495,7 @@ function decode(r){
  if(!Array.isArray(r.frames)||!r.frames.length)bad();
  for(const f of r.frames){
   check(f);
+  f.chess960=r.chess960??null;
   if(!Array.isArray(f.fx)||!Number.isInteger(f.end)||f.end<0||f.end>r.events.length)bad();
   for(const x of f.fx)if(!Object.hasOwn(RULES,x.k)||typeof x.name!=='string'||!Number.isInteger(x.at))bad();
  }
@@ -9275,7 +9538,7 @@ function openSaved(r){
  if(busy||queued)throw Error(L('wait'));
  if(!suspended)suspended={game,frames,cursor,bot,rating,draft,flipped,showMarks,failure,setup:$('setup').hidden,lang,info:$('inspect').textContent,skills:$('loadouts').textContent};
  game=new Engine();game.editions=r.editions;game.storySeed=Number.isInteger(r.storySeed)?r.storySeed>>>0:0;frames=r.frames;draft=r.loadouts;rating=ratingOf(r.rating);bot=['w','b'].includes(r.bot)?r.bot:'';
- for(const key of ['board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])game[key]=r[key]??null;
+ for(const key of ['chess960','board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])game[key]=r[key]??null;
  game.restorePositions(frames);
  game.localColor=bot?other(bot):null;game.resultSeen=!!game.winner;
  selected=null;failure='';flipped=bot==='w';showMarks=true;cursor=frames.length-1;
@@ -9352,6 +9615,7 @@ function applyLanguage(code){
  $('editVoices').hidden=false;
  $('editVoices').textContent=code==='zh'?'编辑对白':EPIC[code]?.edit??'Edit dialogue';
  lang=code;
+ labelModes();
  sounds.refresh();
  document.documentElement.lang=code==='zh'?'zh-CN':code;
  document.documentElement.dir=['fa','ar'].includes(code)?'rtl':'ltr';
@@ -9592,5 +9856,5 @@ function wireEditor(){
  dialog.onclose=()=>{if(!suspended&&aiTurn())render()};
 }
 
-if(document.documentElement){loadBook();wireEditor();sounds.wire();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
+if(document.documentElement){loadBook();wireEditor();sounds.wire();wireModes();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
 </script></html>
