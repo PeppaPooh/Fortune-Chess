@@ -13,7 +13,7 @@ LEELA = 'lc0-753723.pb.gz'
 ASSETS = {
     HUMAN: ('https://huggingface.co/bqrio/maia3-onnx/resolve/main/' + HUMAN,
             '02944645ab2454f628aa814887e5d4bdcd1b4f58b1aed6cfdbd1bbfbc55b7e4a'),
-    LEELA: ('https://training.lczero.org/get_network?sha=3e3444370b9fe413244fdc79671a490e19b93d3cca1669710ffeac890493d198',
+    LEELA: ('https://github.com/LeelaChessZero/lc0/releases/download/v0.31.2/lc0-v0.31.2-windows-cpu-openblas.zip',
             'ca9a751e614cc753cb38aee247972558cf4dc9d82c5d9e13f2f1f464e350ec23'),
 }
 
@@ -46,5 +46,19 @@ def maia3_move(board, moves, rating):
     return max(moves, key=lambda m: logits[0, policy_index(m, board.turn)])
 
 
+def network_bytes(url, data):
+    # The upstream CPU release includes network 753723. Read only that data
+    # member in memory. The executable and libraries are never extracted.
+    from io import BytesIO
+    from zipfile import ZipFile
+
+    if not url.endswith('.zip'):
+        return data
+    with ZipFile(BytesIO(data)) as archive:
+        weights, = [f for f in archive.infolist() if f.filename.endswith('.pb.gz') and f.file_size < 32*1024*1024]
+        print(f'Reading {weights.filename}')
+        return archive.read(weights)
+
+
 if __name__ == '__main__':
-    download(MODEL_DIR, ASSETS)
+    download(MODEL_DIR, ASSETS, network_bytes)
