@@ -28,7 +28,7 @@ Select **New Game** to play, **Game Archive** to revisit a saved match, or **Wor
 
 In a **LAN game**, share the invite link with a friend on the same network. White hosts and Black joins in a browser. Each player picks their own skills in Classic. Either player can offer a draw. The host can enable a 15–600 second hourglass per action. It starts at 60 seconds by default and warns you with 15 seconds left. Run out and you get bonked, losing that action. If you were responding with Swift, the original capture goes ahead.
 
-## New in v1.4.0
+## New in v1.5.0
 
 Your two rooks stand on opposite wings. One inspires the soldiers at its side. The other leaves no survivors.
 

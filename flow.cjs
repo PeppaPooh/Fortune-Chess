@@ -123,7 +123,7 @@ vm.runInContext(src+ `
   assert.equal(new Set(pawns.map(p=>p.skill)).size,7);
  }
  const dealt=structuredClone(record());
- assert.equal(dealt.gameVersion,'1.4.0');
+ assert.equal(dealt.gameVersion,'1.5.0');
  assert.throws(()=>decode({...dealt,fortune:'false'}));
  assert.equal(dealt.rating,'warlord');
  openSaved(decode({...structuredClone(dealt),rating:'lc0'}));
