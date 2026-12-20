@@ -7,19 +7,29 @@ let opens=0;
 const dialog=$('result');
 dialog.showModal=()=>{opens++;dialog.open=true};
 dialog.close=()=>{dialog.open=false};
-for(const [mode,titles] of [['',['White Wins','Black Wins','Draw']],['b',['Victory','Loss','Draw']],['w',['Loss','Victory','Draw']]]){
+for(lang of Object.keys(locales)){
+ labelResult();
+ for(const key of ['over','reviewGame','newGame','showResult'])assert.equal($(key).textContent,L(key));
+ if(lang==='zh'){
+  assert.equal(L('over'),'对局结束');
+  assert.equal(L('winW'),'白方获胜');
+  assert.equal(L('reviewGame'),'复盘');
+ }
+ for(const [mode,titles] of [['',['winW','winB','draw']],['b',['victory','loss','draw']],['w',['loss','victory','draw']]]){
  for(const [i,winner] of ['w','b','draw'].entries()){
  configure(mode);$('confirm').onclick();if(!mode)$('confirm').onclick();
  flipped=!flipped;
  if(winner!=='w')game.board[60]=null;
  if(winner!=='b')game.board[4]=null;
  game.checkWin();game.finish();render();
- assert(dialog.open);assert.equal($('resultTitle').textContent,titles[i]);
+ assert(dialog.open);assert.equal($('resultTitle').textContent,L(titles[i]));
  $('reviewGame').onclick();seek(0);seek(1);assert(!dialog.open);
  $('showResult').onclick();assert(dialog.open);
+ assert.equal($('resultTitle').textContent,L(titles[i]));
  $('newGame').onclick();assert(!dialog.open);assert.equal(game.winner,null);
  }
 }
-assert.equal(opens,18);
+}
+assert.equal(opens,18*Object.keys(locales).length);
 `,ctx);
-console.log('All nine result perspectives, review, reopen and reset passed');
+console.log('All result perspectives, review, reopen and reset passed in 13 languages');

@@ -36,7 +36,8 @@
 #result.loss h2{color:#ff9b82}
 #result.draw .wood{background-position:100% 62%}
 #result small{letter-spacing:.32em;color:#c9ae85;font-weight:600}
-#result h2{font:normal clamp(30px,7vw,48px)/1.1 Georgia,serif;margin:10px 0}
+#result:lang(ar) small,#result:lang(fa) small,#result:lang(hi) small{letter-spacing:normal}
+#result h2{overflow-wrap:anywhere;font:normal clamp(30px,7vw,48px)/1.1 Georgia,serif;margin:10px 0}
 #score{font:24px Georgia,serif;letter-spacing:.12em;color:#e6dbc7}
 #resultReason{color:#dfc892;margin-top:10px;font-size:17px}
 #result .toolbar{justify-content:center;margin:24px 0 0}
@@ -301,9 +302,9 @@ html[data-lan-wait] main{display:none}
 <small>saved_games · 最新保存的棋谱排在最前</small>
 <div class="toolbar"><button id="importGame">导入 JSON</button><input hidden id="jsonFile" type="file" accept=".json,application/json"><button id="refresh">刷新</button><button id="closeLibrary">关闭</button></div>
 <p id="archiveMsg" role="status"></p><div id="savedList"></div></dialog>
-<dialog id="result" lang="en" aria-labelledby="resultTitle" aria-describedby="score resultReason">
+<dialog id="result" aria-labelledby="resultTitle" aria-describedby="score resultReason">
 <small id="over"></small><i class="wood" aria-hidden="true"></i>
-<h2 id="resultTitle"></h2><div id="score"></div><div id="resultReason" hidden></div>
+<h2 id="resultTitle"></h2><div id="score" dir="ltr"></div><div id="resultReason" hidden></div>
 <div class="toolbar"><button id="reviewGame"></button><button id="newGame" class="primary"></button></div>
 </dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · v1.4.0</small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><div class="soundControl">
 <button id="mute" type="button" aria-label="音效">
@@ -365,7 +366,7 @@ html[data-lan-wait] main{display:none}
 <button id="next" title="下一步" aria-label="下一步">→</button>
 <button id="live" title="返回最新局面">最新 ⇥</button>
 </nav><dialog id="promotion" aria-labelledby="promoTitle"><h2 id="promoTitle">选择升变棋子</h2>
-<div id="promoChoices"></div><button id="cancelPromo">取消走子</button></dialog><div class="toolbar"><button id="showResult" lang="en" hidden></button><button id="flip">翻转棋盘</button><button id="restart">重新开局</button><button id="export">导出棋谱</button></div><div id="notice" role="status"></div><footer>子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。后9、车5、象马3、兵1，王不计分。← → 回看，End 返回最新局面。技能随棋子保留；点击棋子可查看技能。所有随机判定均公开记录。</footer></section><aside><section id="setup" class="panel"><p id="help" hidden>人机对局请运行 server.py 并打开本地网址。</p><h2 id="setupTitle">白方选择技能</h2><div id="choices"></div><div class="toolbar"><button id="randomizeSkills" type="button">🎲 随机技能</button><button class="primary" id="confirm">确认白方配置</button></div><small>为当前阵营每种棋子随机选择一项技能，可重复随机或手动调整。</small></section><section class="panel"><h2 id="inspectTitle">局势</h2><div id="inspect">白方先配置，黑方后配置。完成后白方先行。</div><div id="loadouts"></div></section><section class="panel"><h2 class="logHead"><span id="logTitle">棋局记录</span> <small id="ply"></small><button id="editVoices" type="button" aria-haspopup="dialog">编辑对白</button></h2><div id="log" aria-live="polite"></div></section></aside></main><dialog id="rules"><h2>规则与判定</h2><div id="ruletext"></div><button id="closeRules">返回棋局</button></dialog>
+<div id="promoChoices"></div><button id="cancelPromo">取消走子</button></dialog><div class="toolbar"><button id="showResult" hidden></button><button id="flip">翻转棋盘</button><button id="restart">重新开局</button><button id="export">导出棋谱</button></div><div id="notice" role="status"></div><footer>子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。后9、车5、象马3、兵1，王不计分。← → 回看，End 返回最新局面。技能随棋子保留；点击棋子可查看技能。所有随机判定均公开记录。</footer></section><aside><section id="setup" class="panel"><p id="help" hidden>人机对局请运行 server.py 并打开本地网址。</p><h2 id="setupTitle">白方选择技能</h2><div id="choices"></div><div class="toolbar"><button id="randomizeSkills" type="button">🎲 随机技能</button><button class="primary" id="confirm">确认白方配置</button></div><small>为当前阵营每种棋子随机选择一项技能，可重复随机或手动调整。</small></section><section class="panel"><h2 id="inspectTitle">局势</h2><div id="inspect">白方先配置，黑方后配置。完成后白方先行。</div><div id="loadouts"></div></section><section class="panel"><h2 class="logHead"><span id="logTitle">棋局记录</span> <small id="ply"></small><button id="editVoices" type="button" aria-haspopup="dialog">编辑对白</button></h2><div id="log" aria-live="polite"></div></section></aside></main><dialog id="rules"><h2>规则与判定</h2><div id="ruletext"></div><button id="closeRules">返回棋局</button></dialog>
 <script>
 'use strict';
 const locales={
@@ -438,18 +439,19 @@ const locales={
   "rebuilt": "已重建棋局",
   "download": "使用浏览器下载",
   "help": "请打开桌面版，即可与 Maia 对弈并使用存档目录。",
-  "over": "GAME OVER",
-  "victory": "Victory",
-  "loss": "Loss",
-  "draw": "Draw",
+  "over": "对局结束",
+  "victory": "胜利",
+  "loss": "败北",
+  "draw": "和棋",
   "repetition": "三次重复局面",
   "repeatRule": "同一局面第三次出现时自动判和，不必连续。须由同一方行动，棋子、技能、有效效果及可用走法均相同。开局计一次，迅捷应对结束后才结算。",
   "repeatLog": "战鼓第三次敲出相同的节拍。两军收兵，和局。",
-  "winW": "White Wins",
-  "winB": "Black Wins",
-  "reviewGame": "Review Game",
-  "newGame": "New Game",
-  "showResult": "View Result",
+  "winW": "白方获胜",
+  "winB": "黑方获胜",
+  "reviewGame": "复盘",
+  "newGame": "新对局",
+  "showResult": "查看结果",
+  "leaveLan": "离开局域网对局",
   "attempt": "尝试",
   "roll": "掷出",
   "yes": "生效",
@@ -553,6 +555,7 @@ const locales={
   "reviewGame": "Review Game",
   "newGame": "New Game",
   "showResult": "View Result",
+  "leaveLan": "Leave LAN game",
   "attempt": "Order",
   "roll": "Roll",
   "yes": "Success",
@@ -668,6 +671,7 @@ const locales={
   "reviewGame": "Revisar partida",
   "newGame": "Nueva partida",
   "showResult": "Ver resultado",
+  "leaveLan": "Salir de la partida en red",
   "attempt": "Orden",
   "roll": "Tirada",
   "yes": "Éxito",
@@ -783,6 +787,7 @@ const locales={
   "reviewGame": "Revoir la partie",
   "newGame": "Nouvelle partie",
   "showResult": "Voir le résultat",
+  "leaveLan": "Quitter la partie en réseau",
   "attempt": "Ordre",
   "roll": "Dé",
   "yes": "Réussite",
@@ -898,6 +903,7 @@ const locales={
   "reviewGame": "Partie ansehen",
   "newGame": "Neue Partie",
   "showResult": "Ergebnis",
+  "leaveLan": "LAN-Partie verlassen",
   "attempt": "Befehl",
   "roll": "Wurf",
   "yes": "Erfolg",
@@ -1013,6 +1019,7 @@ const locales={
   "reviewGame": "Просмотр партии",
   "newGame": "Новая партия",
   "showResult": "Результат",
+  "leaveLan": "Покинуть сетевую партию",
   "attempt": "Приказ",
   "roll": "Бросок",
   "yes": "Успех",
@@ -1128,6 +1135,7 @@ const locales={
   "reviewGame": "対局を振り返る",
   "newGame": "新しい対局",
   "showResult": "結果を見る",
+  "leaveLan": "LAN対局を退出",
   "attempt": "号令",
   "roll": "出目",
   "yes": "成功",
@@ -1243,6 +1251,7 @@ const locales={
   "reviewGame": "복기",
   "newGame": "새 대국",
   "showResult": "결과 보기",
+  "leaveLan": "LAN 대국 나가기",
   "attempt": "명령",
   "roll": "주사위",
   "yes": "성공",
@@ -1358,6 +1367,7 @@ const locales={
   "reviewGame": "खेल देखें",
   "newGame": "नया खेल",
   "showResult": "नतीजा देखें",
+  "leaveLan": "LAN खेल छोड़ें",
   "attempt": "आदेश",
   "roll": "पासा",
   "yes": "सफल",
@@ -1473,6 +1483,7 @@ const locales={
   "reviewGame": "Balikan ang laro",
   "newGame": "Bagong laro",
   "showResult": "Tingnan ang resulta",
+  "leaveLan": "Umalis sa laro sa LAN",
   "attempt": "Utos",
   "roll": "Dado",
   "yes": "Tagumpay",
@@ -1588,6 +1599,7 @@ const locales={
   "reviewGame": "مراجعة المباراة",
   "newGame": "مباراة جديدة",
   "showResult": "عرض النتيجة",
+  "leaveLan": "مغادرة مباراة الشبكة المحلية",
   "attempt": "أمر",
   "roll": "رمية",
   "yes": "نجاح",
@@ -1703,6 +1715,7 @@ const locales={
   "reviewGame": "مرور بازی",
   "newGame": "بازی جدید",
   "showResult": "نمایش نتیجه",
+  "leaveLan": "ترک بازی شبکهٔ محلی",
   "attempt": "فرمان",
   "roll": "تاس",
   "yes": "موفق",
@@ -1818,6 +1831,7 @@ const locales={
   "reviewGame": "Pitia mchezo",
   "newGame": "Mchezo mpya",
   "showResult": "Ona matokeo",
+  "leaveLan": "Ondoka kwenye mchezo wa LAN",
   "attempt": "Amri",
   "roll": "Kete",
   "yes": "Imefaulu",
@@ -9152,27 +9166,37 @@ function flash(fx){
  $('burst').append(group);
  setTimeout(()=>group.remove(),3000);
 }
-const resultText={over:'GAME OVER',victory:'Victory',loss:'Loss',draw:'Draw',white:'White Wins',black:'Black Wins',reviewGame:'Review Game',newGame:'New Game',showResult:'View Result'};
-for(const key of ['over','reviewGame','newGame','showResult'])$(key).textContent=resultText[key];
+function labelResult(){
+ for(const key of ['over','reviewGame','newGame','showResult'])$(key).textContent=L(key);
+ if($('result').open)updateResult();
+}
+labelResult();
 // Pass a fixed local color for any seated player, including a future online client.
 function resultKey(winner,localColor){
  if(winner==='draw')return 'draw';
  if(localColor)return winner===localColor?'victory':'loss';
  return winner==='w'?'white':'black';
 }
+function outcome(winner,localColor){
+ const key=resultKey(winner,localColor);
+ return L(key==='white'?'winW':key==='black'?'winB':key);
+}
 function drawReason(g){
  return g.winner==='draw'&&g.events?.at(-1)===REPETITION_EVENT?L('repetition'):'';
 }
 function resultLabel(g){
- return [resultText[resultKey(g.winner,g.localColor)],drawReason(g)].filter(Boolean).join(' · ');
+ return [outcome(g.winner,g.localColor),drawReason(g)].filter(Boolean).join(' · ');
 }
-function openResult(){
- if(!game.winner||$('result').open)return;
+function updateResult(){
  $('result').className=resultKey(game.winner,game.localColor);
- $('resultTitle').textContent=resultText[resultKey(game.winner,game.localColor)];
+ $('resultTitle').textContent=outcome(game.winner,game.localColor);
  $('resultReason').textContent=drawReason(game);
  $('resultReason').hidden=!drawReason(game);
  $('score').textContent={w:'1 – 0',b:'0 – 1',draw:'½ – ½'}[game.winner];
+}
+function openResult(){
+ if(!game.winner||$('result').open)return;
+ updateResult();
  $('result').showModal();
 }
 function finishScreen(g,delay){
@@ -9251,7 +9275,7 @@ function render(){
  }
  }
  btn.onclick=()=>click(i);btn.disabled=review||aiTurn()||!lanCanAct()||!playing||!!view.winner||!!queued;$('board').append(btn);}
- $('status').textContent=!playing?teamName(setupSide)+' · '+L('choose'):view.winner?resultText.over+' · '+resultLabel(game):teamName(view.turn)+' · '+(view.pending?L('swift')+' · '+L('extra'):L('turn'));$('hint').textContent=view.pending?descFor('swift'):L('hint');$('ply').textContent=' · '+view.ply;drawLog(view.events,index);let skip=$('skip');if(skip)skip.remove();if(!review&&view.pending&&!aiTurn()&&lanCanAct()){let b=document.createElement('button');b.id='skip';b.textContent=L('skip');b.onclick=()=>{playLanCommand({type:'skip'});selected=null;render()};$('status').append(' ',b);}
+ $('status').textContent=!playing?teamName(setupSide)+' · '+L('choose'):view.winner?L('over')+' · '+resultLabel(game):teamName(view.turn)+' · '+(view.pending?L('swift')+' · '+L('extra'):L('turn'));$('hint').textContent=view.pending?descFor('swift'):L('hint');$('ply').textContent=' · '+view.ply;drawLog(view.events,index);let skip=$('skip');if(skip)skip.remove();if(!review&&view.pending&&!aiTurn()&&lanCanAct()){let b=document.createElement('button');b.id='skip';b.textContent=L('skip');b.onclick=()=>{playLanCommand({type:'skip'});selected=null;render()};$('status').append(' ',b);}
  $('retry').textContent=L('retry')+' · '+botName();
  $('retry').hidden=review||!failure;
  if(playing&&(review||showMarks))$('inspect').textContent=frames[index].fx.map(f=>pieceText(f.name)+' · '+square(f.at)+' 【'+L(f.k)+'】').join(' / ')||L('noFx');
@@ -9335,7 +9359,7 @@ function showLan(){
  $('lanPanel').hidden=!LAN_GUEST&&!lan&&!lanOpening;
  $('lanLeave').hidden=!lan;
  $('lanLeave').disabled=!!lan?.leaving;
- $('lanLeave').textContent=lanText('Leave LAN game','离开局域网对局');
+ $('lanLeave').textContent=L('leaveLan');
  if(lan)$('newGame').textContent=$('lanLeave').textContent;
  $('lanInviteLabel').hidden=lan?.role!=='host';
  $('lanInviteLabel').textContent=lanText('Share an invite with your opponent on the same network','把邀请发给同一网络上的对手');
@@ -9557,7 +9581,7 @@ async function leaveLan(){
   lan=null;
   $('lanInvites').replaceChildren();
   if($('result').open)$('result').close();
-  $('newGame').textContent=resultText.newGame;
+  $('newGame').textContent=L('newGame');
   resetMatch();
  }
 }
@@ -9721,7 +9745,7 @@ async function browse(){
   if(!entries.length)$('archiveMsg').textContent=L('empty');
   for(const item of entries){
    const b=document.createElement('button'),detail=document.createElement('small');
-   b.textContent=new Date(item.time).toLocaleString(lang)+' · '+(item.bot?botName(item.rating):L('pvp'))+' · '+(item.winner?resultText[resultKey(item.winner,item.bot?other(item.bot):null)]:L('unfinished'))+' · '+item.ply;
+   b.textContent=new Date(item.time).toLocaleString(lang)+' · '+(item.bot?botName(item.rating):L('pvp'))+' · '+(item.winner?outcome(item.winner,item.bot?other(item.bot):null):L('unfinished'))+' · '+item.ply;
    detail.textContent=item.name;b.append(detail);
    b.onclick=async()=>{try{const r=decode(await gamesApi('/'+encodeURIComponent(item.name)));if($('library').open)openSaved(r)}catch(e){$('archiveMsg').textContent=L('bad')}};
    list.append(b);
@@ -9783,9 +9807,7 @@ function applyLanguage(code){
  document.title=title+' · v1.4.0';
  document.querySelector('h1').firstChild.data=title+' ';
  for(const key of ['past','rulesBtn','flip','restart','export','help','cancelPromo','importGame','refresh','returnGame','resume','inspectTitle','logTitle','language'])$(key).textContent=L(key);
- for(const key of ['over','reviewGame','newGame','showResult','draw','loss','victory','white','black'])resultText[key]=L(key==='white'?'winW':key==='black'?'winB':key);
- for(const key of ['over','reviewGame','newGame','showResult'])$(key).textContent=resultText[key];
- for(const id of ['result','showResult'])$(id).lang=lang==='zh'?'en':lang;
+ labelResult();
  $('pastTitle').textContent=L('past');
  $('languageTitle').textContent='◎ '+L('language');
  $('library').querySelector('small').textContent='saved_games · '+L('newest');

@@ -33,6 +33,16 @@ script = """
  check(bot==='b' && rating===2000 && game.chess960!=null,'bot setup');
  check(game.fortune && $('setup').hidden && document.querySelectorAll('#board .badge').length===32,'deal');
  check($('upper').textContent.includes('Champion'),'bot name');
+ game.winner='draw';
+ game.events.push(REPETITION_EVENT);
+ openResult();
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check($('result').open && $('resultTitle').textContent===L('draw'),code+' draw');
+  check($('resultReason').textContent===L('repetition'),code+' reason');
+  check($('result').matches(':lang('+code+')'),code+' language');
+  check($('showResult').textContent===L('showResult'),code+' result button');
+ }
  document.title='PASS';
 })().catch(e=>document.title='FAIL '+e.message);
 </script>
