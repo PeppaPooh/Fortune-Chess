@@ -238,6 +238,7 @@ html[data-lan-wait] main{display:none}
 .rankStrip i:nth-child(even){background:#788770}
 #gameGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,32px)}
 #gameGrid small{color:#c1cbbb;font:normal 15px/1.5 system-ui,sans-serif}
+#botModes{text-align:center;color:var(--muted);margin:-6px auto 16px}
 #botGrid{max-width:720px;margin:auto;grid-template-columns:4fr 5fr}
 #botGrid fieldset{gap:7px}
 #botGrid .modeCard{font-size:19px}
@@ -362,6 +363,7 @@ html[data-lan-wait] main{display:none}
 </section>
 <section id="modeScreen" aria-labelledby="modeTitle" hidden>
  <h2 id="modeTitle"></h2>
+ <p id="botModes" hidden></p>
  <div class="modeGrid" id="gameGrid">
   <fieldset>
    <legend id="opponentTitle"></legend>
@@ -8907,16 +8909,22 @@ const modeLabels={
  sw:['Mchezo mpya','Mpinzani','Mpangilio wa kuanzia','Cheza dhidi ya kompyuta','Mchezo wa LAN','Kawaida','Chagua ujuzi','Aina za mchezo','Ili kufanya castling, chagua mfalme kisha ngome.','Fungua programu ya kompyuta ili kucheza dhidi ya kompyuta au kupitia LAN.']
 };
 const stars=new Set();
+function starKey(level,color,is960,fortune){
+ return [level,color,is960?'chess960':'standard',fortune?'fortune':'classic'].join(':');
+}
 function updateStars(){
  const color=$('playBlack').checked?'b':'w';
+ const is960=$('randomChoice').checked,fortune=$('fortuneChoice').checked;
+ const modes=(is960?'Chess960':setupText[lang][0])+' · '+(fortune?setupText[lang][2]:modeLabels[lang][5]);
+ $('botModes').textContent=modes;
  for(const level of opponents){
   const rank=$('rank'+level);
   rank.textContent=botName(level);
-  if(!stars.has(level+':'+color))continue;
+  if(!stars.has(starKey(level,color,is960,fortune)))continue;
   const star=document.createElement('span');
   star.className='star';
   star.textContent=' ★';
-  star.title=L('victory')+' · '+teamName(color);
+  star.title=L('victory')+' · '+teamName(color)+' · '+modes;
   star.setAttribute('role','img');
   star.setAttribute('aria-label',star.title);
   rank.append(star);
@@ -8925,22 +8933,23 @@ function updateStars(){
 async function loadStars(){
  if(LAN_GUEST)return;
  try{
-  const keys=lanLauncher()?await (await fetch('/progress')).json():JSON.parse(localStorage.getItem('fortuneWins')||'[]');
+  const keys=lanLauncher()?await (await fetch('/progress')).json():JSON.parse(localStorage.getItem('fortuneModeWins')||'[]');
   for(const key of keys)stars.add(key);
   updateStars();
  }catch{}
 }
 function recordStar(){
  if(!bot||lan||LAN_GUEST||suspended||game.winner!==other(bot))return;
- const key=rating+':'+game.winner;
+ const chess960=game.chess960??null,fortune=!!game.fortune;
+ const key=starKey(rating,game.winner,chess960!==null,fortune);
  if(stars.has(key))return;
  stars.add(key);
  updateStars();
  if(lanLauncher()){
-  fetch('/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,bot,winner:game.winner}),keepalive:true})
+  fetch('/progress',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,bot,winner:game.winner,chess960,fortune}),keepalive:true})
    .then(response=>{if(!response.ok)throw Error('save')})
    .catch(()=>{$('notice').textContent='★ · '+L('bad')});
- }else try{localStorage.setItem('fortuneWins',JSON.stringify([...stars]))}catch{}
+ }else try{localStorage.setItem('fortuneModeWins',JSON.stringify([...stars]))}catch{}
 }
 function labelModes(){
  $('begin').textContent=lang==='en'?'New Game':modeLabels[lang][0];
@@ -8958,7 +8967,6 @@ function labelModes(){
  $('randomLabel').textContent=lang==='zh'?'费舍尔随机棋 · Chess960':'Chess960';
  $('whiteLabel').textContent=teamName('w');
  $('blackLabel').textContent=teamName('b');
- updateStars();
  $('modePrev').textContent='‹ '+modeLabels[lang][7];
  $('botChoice').disabled=!hosted;
  $('lanChoice').disabled=!lanLauncher();
@@ -8967,6 +8975,8 @@ function labelModes(){
 function updateModeStep(){
  $('gameGrid').hidden=choosingBot;
  $('botGrid').hidden=!choosingBot;
+ $('botModes').hidden=!choosingBot;
+ if(choosingBot)updateStars();
  $('modePrev').hidden=!choosingBot;
  $('homeBack').hidden=choosingBot;
  $('hourSettings').hidden=choosingBot||!$('lanChoice').checked;

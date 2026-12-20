@@ -24,7 +24,7 @@ for(lang of Object.keys(locales)){
  if(winner!=='w')game.board[60]=null;
  if(winner!=='b')game.board[4]=null;
  game.checkWin();game.finish();render();
- const earned=titles[i]==='victory'?[rating+':'+winner]:[];
+ const earned=titles[i]==='victory'?[rating+':'+winner+':standard:classic']:[];
  assert.deepEqual([...stars],earned);
  assert(dialog.open);assert.equal($('resultTitle').textContent,L(titles[i]));
  $('reviewGame').onclick();seek(0);seek(1);assert(!dialog.open);
@@ -54,5 +54,29 @@ for(const side of ['w','b']){
  assert.throws(()=>decode({...saved,resigned:side}));
  $('newGame').onclick();
 }
+// The active match, not the menu or board orientation, determines credit.
+const posted=[];
+location.hostname='127.0.0.1';
+globalThis.fetch=async(url,opts)=>{
+ if(url==='/progress')posted.push(JSON.parse(opts.body));
+ return {ok:true};
+};
+for(const [side,color] of [['w','b'],['b','w']]){
+ for(const [index,layout] of [[null,'standard'],[0,'chess960']]){
+  for(const [fortune,skills] of [[false,'classic'],[true,'fortune']]){
+   configure(side,600);
+   game.chess960=index;
+   game.fortune=fortune;
+   startMatch();
+   game.winner=color;
+   render();render();
+   assert(stars.has('600:'+color+':'+layout+':'+skills));
+   assert.deepEqual(posted.at(-1),{rating:600,bot:side,winner:color,chess960:index,fortune});
+   $('newGame').onclick();
+  }
+ }
+}
+assert.equal(stars.size,8);
+assert.equal(posted.length,8);
 `,ctx);
 console.log('All result perspectives, review, reopen and reset passed in 13 languages');

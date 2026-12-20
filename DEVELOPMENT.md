@@ -71,7 +71,7 @@ Launch the current source checkout or a desktop build containing LAN support. In
 
 A match reserves the Black seat for the joining browser tab. Refreshing that tab keeps the seat. Use **Leave LAN game** on the host to end the room and start a fresh match. Export the game to retain its replay.
 
-The local launcher stores bot victories by difficulty and human starting color in `fortune-wins.json`. On first use, it carries over entries from `fortune-stars.json` only when a saved game confirms the win. The old file stays intact. Only the local launcher serves `/progress`.
+The local launcher stores victory stars in `fortune-mode-wins.json` by difficulty, human color, starting position and skill mode (for example, `2000:w:chess960:fortune`). A null position is Standard. Every Chess960 index from 0 to 959 counts as Chess960. On first use, the launcher checks entries in `fortune-wins.json` and `fortune-stars.json` against archived victories to recover the modes. It leaves both old files intact and skips unverifiable entries. Once recorded, stars survive deletion of the corresponding saves. Only the local launcher serves `/progress`.
 
 ### Multiplayer protocol
 

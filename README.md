@@ -38,7 +38,7 @@ Choose **Standard** or **Chess960**, then decide how your army gets its skills.
 - **Classic** lets you choose one skill for each piece type.
 - **Fortune's Hand** deals each of the 32 pieces its own random skill. Even two pawns side by side can have different talents.
 
-In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Beat a bot to earn a ★ beside its name. Win as both White and Black to earn a star for each color.
+In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Beat a bot to earn a ★ beside its name. Each bot has eight stars to collect, one for each combination of starting position (Standard or Chess960), skills (Classic or Fortune's Hand), and color (White or Black). The difficulty list shows stars for your current choices. All Chess960 starting positions count together.
 
 ## On the board
 
