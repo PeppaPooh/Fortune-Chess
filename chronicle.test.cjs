@@ -164,11 +164,27 @@ blank();game.board[7]=null;put(4,'b','k').moved=false;put(7,'b','r').moved=false
 assert.equal(cue(),'castle');
 blank();put(0,'b','r','brutal');game.board[56].skill='brave';render();act(0,56);
 assert.equal(cue(),'brutal,victory');
-for(const key of 'move capture castle brutal fear scare surrender inspire swift brave eloquent prophet promotion victory draw'.split(' ')){
- const sound=synthesizeCue(key);
- assert(sound.length>2400&&sound.length<38400,key);
- assert(sound.every(x=>Number.isFinite(x)&&Math.abs(x)<.8),key);
- assert(sound.some(x=>Math.abs(x)>.09),key);
-}
+// Direct HTML playback tries real files, skips unavailable cues and
+// keeps the volume controls usable even when the folder is empty.
+const requests=[];
+globalThis.Audio=class {
+ sources=[];
+ append(source){this.sources.push(source)}
+ play(){requests.push(this.sources);return Promise.resolve()}
+ pause(){this.paused=true}
+};
+const player=gameAudio();
+player.wire();
+player.play(['brutal']);
+assert.equal(requests[0].map(s=>s.src).join(),'sounds/brutal.mp3,sounds/brutal.wav,sounds/brutal.ogg');
+requests[0].at(-1).onerror();
+player.play(['brutal']);
+assert.equal(requests.length,1);
+$('mute').onclick();
+player.play(['capture']);
+assert.equal(requests.length,1);
+$('mute').onclick();
+player.play(['move']);
+assert.equal(requests.at(-1)[0].src,'sounds/move.mp3');
 console.log('All language scenes, LAN deduplication and live sound cues passed.');
 `,ctx);

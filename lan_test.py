@@ -1,6 +1,8 @@
 """LAN transport integration on the loopback interface with real HTTP requests."""
 import json
+import tempfile
 import threading
+from pathlib import Path
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -78,6 +80,34 @@ class LanTests(unittest.TestCase):
         self.assertEqual(self.guest('sync', revision=2)['state']['turn'], 'w')
         self.assertIsNone(self.host('sync', revision=3)['pending'])
         self.assertEqual(self.host('close'), {'closed': True})
+
+    def test_sound_files(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(server, 'root', Path(tmp)):
+            page = Path(tmp) / 'fortune-chess.html'
+            page.write_bytes(b'const SOUND_FILES=null;')
+            folder = Path(tmp) / 'sounds'
+            with patch.object(self.service.server, 'html_path', page):
+                for url in (self.local, self.remote):
+                    with urlopen(url, timeout=5) as response:
+                        self.assertIn(b'const SOUND_FILES=[];', response.read())
+                folder.mkdir()
+                (folder / 'move.wav').write_bytes(b'RIFFdata')
+                (folder / 'private.wav').write_bytes(b'private')
+                for url in (self.local, self.remote):
+                    with urlopen(url, timeout=5) as response:
+                        self.assertIn(b'const SOUND_FILES=["move.wav"];', response.read())
+                    request = Request(url + '/sounds/move.wav', headers={'Range': 'bytes=0-1'})
+                    with urlopen(request, timeout=5) as response:
+                        self.assertEqual(response.status, 206)
+                        self.assertEqual(response.headers['Content-Range'], 'bytes 0-1/8')
+                        self.assertEqual(response.headers.get_content_type(), 'audio/wav')
+                        self.assertEqual(response.read(), b'RI')
+                    with urlopen(url + '/sounds/move.wav', timeout=5) as response:
+                        self.assertEqual(response.read(), b'RIFFdata')
+                    for name in ('capture.mp3', 'private.wav', '../fortune-chess.html'):
+                        with self.assertRaises(HTTPError) as error:
+                            urlopen(url + '/sounds/' + name, timeout=5)
+                        self.assertEqual(error.exception.code, 404)
 
     def test_private_endpoints_and_origin(self):
         for path in ('/games', '/dialogue', '/choose', '/lan/host/commit'):

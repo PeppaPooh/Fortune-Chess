@@ -8675,127 +8675,55 @@ function soundCues(before,after){
  return cues;
 }
 
-// Short mono samples made locally on first use. All frequencies are in Hz.
-// Keep the noise stream independent of dice, narration and network state.
-function synthesizeCue(key,rate=24000){
- const samples=new Float32Array(Math.ceil(rate*1.6)),tau=2*Math.PI;
- let seed=34291,end=0;
- const noise=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2147483648-1);
- function layer(start,duration,attack,release,sample){
-  const offset=Math.round(start*rate),n=Math.round(duration*rate);
-  end=Math.max(end,offset+n);
-  for(let i=0;i<n;i++){
-   const t=i/rate;
-   const env=Math.min(1,t/attack,(duration-t)/release);
-   samples[offset+i]+=env*sample(t,t/duration);
-  }
- }
- function note(start,hz,duration,level,style='pluck'){
-  const horn=style==='horn',bow=style==='bow';
-  layer(start,duration,bow ? .075 : horn ? .035 : .004,duration*.42,t=>{
-   const a=tau*hz*t+.11*Math.sin(t*33);
-   if(horn)return level*(Math.sin(a-.8*(1-Math.exp(-t*36)))+.55*Math.sin(2*a)+.35*Math.sin(3*a)+.14*Math.sin(4*a));
-   if(bow)return level*(Math.sin(a)+.34*Math.sin(a*2.002)+.16*Math.sin(a*3)+.16*Math.sin(a*.989));
-   return level*Math.exp(-3.6*t/duration)*(Math.sin(a)+.47*Math.sin(2.005*a)+.26*Math.sin(3.01*a));
-  });
- }
- function knock(start,pitch,level){
-  layer(start,.16,.0006,.035,t=>level*(
-   Math.exp(-39*t)*(Math.sin(tau*pitch*t)+.48*Math.sin(tau*pitch*1.68*t))+
-   Math.exp(-110*t)*(.8*noise()+.5*Math.sin(tau*pitch*3.7*t))));
- }
- // Band-limited breath under a rising or breaking vowel. Emphasize the
- // harmonics nearest the vowel resonances as the pitch changes.
- function voice(start,cry){
-  let phase=0,low=0,high=0;
-  const peak=x=>1/(1+x*x);
-  layer(start,cry ? .78 : .39,.025,cry ? .32 : .09,(t,u)=>{
-   const r=noise();
-   low+=.11*(r-low);high+=.64*(r-high);
-   const hz=cry?380+235*Math.sin(4.15*u)+18*Math.sin(55*t)+r*10:
-    215+180*Math.sin(2.7*u)+r*14;
-   phase+=tau*hz/rate;
-   let v=0;
-   for(let h=1;h<=8;h++){
-    const f=hz*h;
-    v+=Math.sin(phase*h)*(.22/h+.52*peak((f-810)/210)+.35*peak((f-1330)/210)+.2*peak((f-2750)/280));
-   }
-   return cry?(.32*v+.1*(high-low))*(.84+.16*Math.sin(182*t)):
-    .4*(high-low)*Math.sin(Math.PI*u)+.27*v*Math.exp(-u*5);
-  });
- }
- switch(key){
-  case 'move':knock(0,585,.5);knock(.016,302,.17);break;
-  case 'capture':knock(0,855,.49);knock(.078,322,.6);break;
-  case 'castle':knock(0,470,.54);knock(.145,640,.48);break;
-  case 'brutal':{
-   let last=0;
-   layer(0,.32,.004,.13,t=>{
-    const r=noise(),rip=(r-last)*.34;last=r;
-    return rip*(.6+.4*Math.sin(210*t+480*t*t))+.21*Math.sin(tau*(154-180*t)*t);
-   });
-   knock(.04,171,.48);voice(.095,true);break;
-  }
-  case 'fear':
-   note(0,110,.93,.21,'bow');note(0,466.16,.65,.16,'bow');
-   note(.075,440,.68,.14,'bow');note(.29,220,.71,.18,'bow');break;
-  case 'scare':voice(0,false);break;
-  case 'surrender':
-   note(0,196,1.18,.16,'bow');
-   [392,493.88,587.33,783.99].forEach((f,i)=>note(i*.116,f,.87,.23));break;
-  case 'inspire':
-   note(0,196,.25,.24,'horn');note(.19,293.66,.2,.24,'horn');
-   note(.34,392,.66,.24,'horn');note(.34,196,.66,.13,'horn');break;
-  case 'swift':
-   layer(0,.27,.11,.16,t=>.2*noise()+.12*Math.sin(tau*(990-1520*t)*t));break;
-  case 'brave':knock(0,268,.4);note(.018,1046,.39,.19);note(.02,1583,.29,.12);break;
-  case 'eloquent':note(0,659,.32,.23);note(.09,784,.29,.17);break;
-  case 'prophet':
-   note(0,329.63,1.2,.24);note(.12,659.26,1.19,.25);note(.3,987.77,1,.15);break;
-  case 'promotion':[293.66,440,587.33,880].forEach((f,i)=>note(.073*i,f,.65,.25));break;
-  case 'victory':[146.83,220,293.66,369.99].forEach((f,i)=>note(.13*i,f,1,.17,'horn'));break;
-  case 'draw':note(0,293.66,1,.25);note(.22,220,1,.25);break;
- }
- for(let i=0;i<end;i++)samples[i]=.76*Math.tanh(1.35*samples[i]);
- return samples.slice(0,end);
-}
-
+// The launcher lists installed clips. A standalone page tries the same
+// relative filenames directly, including when opened from the filesystem.
+const SOUND_FILES=null;
+const SOUND_FORMATS=['mp3','wav','ogg'];
 function gameAudio(){
- let ctx,master,volume=45,lastVolume=45;
- const buffers=new Map(),active=new Set();
+ let volume=45,lastVolume=45;
+ const clips=new Map();
+ const pending=new Set();
  try{
   const raw=localStorage.getItem('fortuneVolume');
   if(raw!==null&&/^([0-9]{1,2}|100)$/.test(raw))volume=Number(raw);
  }catch{}
- function unlock(){
-  if(!volume)return;
-  try{
-   if(!ctx){
-    const Audio=globalThis.AudioContext||globalThis.webkitAudioContext;
-    if(!Audio)return;
-    ctx=new Audio();master=ctx.createGain();
-    master.gain.value=volume/100;master.connect(ctx.destination);
-   }
-   if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{});
-  }catch{} // Audio may be disabled by the browser.
+ function clipFor(key){
+  if(clips.has(key))return clips.get(key);
+  const files=SOUND_FORMATS.map(ext=>key+'.'+ext)
+   .filter(name=>SOUND_FILES===null||SOUND_FILES.includes(name));
+  if(!files.length||typeof Audio==='undefined')return null;
+  const clip=new Audio();
+  // Let the browser try each format in order, including after decode errors.
+  for(const name of files){
+   const source=document.createElement('source');
+   source.src='sounds/'+name;
+   if(name===files.at(-1))source.onerror=()=>clips.set(key,null);
+   clip.append(source);
+  }
+  clips.set(key,clip);
+  return clip;
+ }
+ function start(clip){
+  clip.volume=volume/100;
+  if(clip.currentTime)clip.currentTime=0;
+  clip.play()?.catch(()=>{}); // Browsers can require a gesture on this device.
  }
  function play(cues){
-  if(!volume||!master||ctx.state!=='running'||!cues.length)return;
-  try{
-   let when=ctx.currentTime;
-   for(const key of cues){
-    if(!buffers.has(key)){
-     const samples=synthesizeCue(key);
-     const buffer=ctx.createBuffer(1,samples.length,24000);
-     buffer.getChannelData(0).set(samples);buffers.set(key,buffer);
-    }
-    const source=ctx.createBufferSource();
-    source.buffer=buffers.get(key);source.connect(master);
-    source.onended=()=>active.delete(source);
-    source.start(when);active.add(source);
-    when+=Math.min(source.buffer.duration*.62,.38);
+  if(!volume)return;
+  let delay=0;
+  for(const key of cues){
+   const clip=clipFor(key);
+   if(!clip)continue;
+   if(!delay)start(clip);
+   else{
+    const timer=setTimeout(()=>{
+     pending.delete(timer);
+     if(volume&&clips.get(key)===clip)start(clip);
+    },delay);
+    pending.add(timer);
    }
-  }catch{} // A failed cue must never interrupt a turn or LAN update.
+   delay+=220;
+  }
  }
  function refresh(){
   const mute=$('mute'),label=L('sound');
@@ -8807,16 +8735,19 @@ function gameAudio(){
  function setVolume(level){
   if(volume)lastVolume=volume;
   volume=level;
+  for(const clip of clips.values()){
+   if(!clip)continue;
+   clip.volume=volume/100;
+   if(!volume)clip.pause();
+  }
   if(!volume){
-   for(const source of active)source.stop();
-   active.clear();
-  }else unlock();
-  if(master)master.gain.setTargetAtTime(volume/100,ctx.currentTime,.012);
+   for(const timer of pending)clearTimeout(timer);
+   pending.clear();
+  }
   try{localStorage.setItem('fortuneVolume',String(volume))}catch{}
   refresh();
  }
  function wire(){
-  for(const event of ['pointerdown','keydown','touchend','click'])document.addEventListener(event,unlock,{capture:true,passive:true});
   $('mute').onclick=()=>setVolume(volume?0:lastVolume);
   $('volume').oninput=e=>setVolume(Number(e.target.value));
   $('volume').onchange=()=>play(['move']);

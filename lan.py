@@ -10,6 +10,7 @@ import socket
 import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
+from sound_files import serve_sound, with_sound_files
 
 VERSION = 1
 SNAPSHOT_LIMIT = 32 * 1024 * 1024
@@ -172,9 +173,13 @@ class GuestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             self._host()
+            sounds = self.server.html_path.parent / 'sounds'
+            if self.path.startswith('/sounds/'):
+                return serve_sound(self, sounds)
             if self.path != '/':
                 raise LanError('missing', 404)
-            reply(self, self.server.html_path.read_bytes().replace(b'const LAN_GUEST=false;', b'const LAN_GUEST=true;', 1),
+            html = with_sound_files(self.server.html_path.read_bytes(), sounds)
+            reply(self, html.replace(b'const LAN_GUEST=false;', b'const LAN_GUEST=true;', 1),
                   mime='text/html; charset=utf-8')
         except LanError as exc:
             reply(self, {'error': str(exc)}, exc.status)
