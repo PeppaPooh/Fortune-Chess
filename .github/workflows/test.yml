@@ -49,6 +49,9 @@ jobs:
           for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs results.cjs review.cjs v111.cjs; do
             node "$suite"
           done
+      - name: Exercise menus in Chrome at phone, tablet and desktop widths
+        if: runner.os == 'Linux'
+        run: python menu_test.py
       - name: Test local HTTP saves, replay and resumption
         run: python archive_test.py
       - name: Test LAN room transport

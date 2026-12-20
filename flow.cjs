@@ -11,7 +11,7 @@ vm.runInContext(src+ `
   return {ok:true,json:async()=>({move:'e2e4',source:'book'})};
  };
  Math.random=()=>0;
- $('mode').value='w';configure();$('confirm').onclick();
+ configure('w');$('confirm').onclick();
  assert.equal(game.bookUntil,3);
  assert.equal(openingLimit({...game,ply:5}),3);
  assert.equal(openingLimit({...game,ply:6}),0);
@@ -20,7 +20,7 @@ vm.runInContext(src+ `
  assert.equal(stale.ms,650);
  resetMatch();
  Math.random=()=>0.99999;
- $('mode').value='w';configure();$('confirm').onclick();
+ configure('w');$('confirm').onclick();
  assert.equal(game.bookUntil,7);
  const scheduled=timers.at(-1);
  assert.equal(scheduled.ms,2350);
@@ -51,8 +51,15 @@ vm.runInContext(src+ `
  $('randomChoice').checked=true;
  $('botChoice').checked=true;
  await $('modeNext').onclick();
+ assert(choosingBot&&!$('botGrid').hidden&&$('gameGrid').hidden);
+ $('modePrev').onclick();
+ assert(!choosingBot&&$('botGrid').hidden);
+ await $('modeNext').onclick();
+ $('level2000').checked=true;
+ await $('modeNext').onclick();
  assert.equal(bot,'b');
- assert(!$('mode').hidden&&$('modeScreen').hidden);
+ assert.equal(rating,2000);
+ assert($('modeScreen').hidden);
  assert(Number.isInteger(game.chess960));
  const preview=game.chess960;
  $('confirm').onclick();
@@ -64,7 +71,7 @@ vm.runInContext(src+ `
  $('randomChoice').checked=false;
  await $('modeNext').onclick();
  assert.equal(game.chess960,null);
- assert($('mode').hidden);
+ assert.equal(bot,'');
  $('backModes').onclick();
  assert(!$('modeScreen').hidden);
  $('randomChoice').checked=true;
@@ -85,4 +92,76 @@ vm.runInContext(src+ `
  const log=chronicle(game.events,frames,1).flat().map(row=>row.text).join(' ');
  assert(log.includes('O-O')&&log.includes('h1 → f1'));
  assert.equal(position(game).split(' ')[2],'hf');
+ resetMatch();
+ $('fortuneChoice').checked=true;
+ $('botChoice').checked=true;
+ $('playBlack').checked=true;
+ $('level2000').checked=false;
+ $('levellc0').checked=true;
+ await $('modeNext').onclick();
+ let draws=0;
+ game.rng=()=>((draws++)%7)/7;
+ await $('modeNext').onclick();
+ assert.equal(bot,'w');
+ assert.equal(rating,'lc0');
+ assert.equal(game.bookUntil,0);
+ assert.equal(draws,32);
+ assert($('setup').hidden&&game.fortune);
+ for(const c of ['w','b']){
+  const pawns=game.board.filter(p=>p?.color===c&&p.type==='p');
+  assert.equal(new Set(pawns.map(p=>p.skill)).size,7);
+ }
+ const dealt=structuredClone(record());
+ assert.equal(dealt.gameVersion,'1.4.0');
+ assert.throws(()=>decode({...dealt,fortune:'false'}));
+ openSaved(decode(structuredClone(dealt)));
+ assert.equal(rating,'lc0');
+ assert(game.fortune);
+ assert.equal(JSON.stringify(game.board),JSON.stringify(dealt.board));
+ $('returnGame').onclick();
+ const skill=game.board[48].skill;
+ game.move(48,0,'q');
+ assert.equal(game.board[0].skill,skill);
+ loadLanState({...dealt,bot:''},{role:'guest',loaded:false});
+ assert(game.fortune);
+ assert.equal(JSON.stringify(game.board),JSON.stringify(dealt.board));
+ resetMatch();
+ $('botChoice').checked=false;
+ $('randomChoice').checked=false;
+ await $('modeNext').onclick();
+ assert.equal(game.chess960,null);
+ assert(game.fortune&&$('setup').hidden);
+ assert.equal(frames.length,1);
+ for(const language of Object.keys(locales)){
+  lang=language;
+  labelModes();
+  assert.equal(new Set(opponents.map(id=>botName(id))).size,8);
+  assert($('fortuneHint').textContent);
+ }
+ lang='zh';labelModes();
+ assert.equal($('standardLabel').textContent,'标准');
+ assert.equal($('classicLabel').textContent,'经典模式');
+ assert.equal(botName(2000),'勇士');
+ resetMatch();
+ game.fortune=true;
+ game.chess960=518;
+ let deals=0;
+ game.rng=()=>{deals++;return 0.4};
+ $('lanInvites').children=[];
+ const host=lan=lanSession('host',{invites:[]});
+ lanRequest=async(role,action,payload)=>{
+  if(action==='commit'){
+   assert(payload.state.fortune);
+   assert.equal(payload.state.chess960,518);
+   assert.equal(payload.state.frames[0].board.filter(Boolean).length,32);
+   return {revision:1};
+  }
+  return {revision:Math.max(host.revision,0),joined:false};
+ };
+ await lanPoll(host);
+ assert(host.outgoing);
+ await lanPoll(host);
+ assert.equal(deals,32);
+ assert.equal(host.revision,1);
+ assert.equal(frames.length,1);
 })()`,ctx).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});

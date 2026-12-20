@@ -9,7 +9,7 @@ dialog.showModal=()=>{opens++;dialog.open=true};
 dialog.close=()=>{dialog.open=false};
 for(const [mode,titles] of [['',['White Wins','Black Wins','Draw']],['b',['Victory','Loss','Draw']],['w',['Loss','Victory','Draw']]]){
  for(const [i,winner] of ['w','b','draw'].entries()){
- $('mode').value=mode;configure();$('confirm').onclick();if(!mode)$('confirm').onclick();
+ configure(mode);$('confirm').onclick();if(!mode)$('confirm').onclick();
  flipped=!flipped;
  if(winner!=='w')game.board[60]=null;
  if(winner!=='b')game.board[4]=null;
