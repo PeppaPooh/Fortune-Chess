@@ -30,6 +30,9 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
+      - name: Stage pinned Rapid books for the opening smoke test
+        if: runner.os == 'Linux'
+        run: python opening_books.py
       - name: Check resources and server imports
         run: |
           python server.py --smoke-test
