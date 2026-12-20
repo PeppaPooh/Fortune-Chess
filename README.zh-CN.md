@@ -72,6 +72,6 @@ Mac 桌面版的存档和自定义对白保存在 `~/Library/Application Support
 
 </details>
 
-《时运棋局》采用 [GNU GPL v3 许可](LICENSE.txt)。桌面版包含 [Maia-3](https://github.com/CSSLab/maia3) 和 [Leela Chess Zero](https://lczero.org/)。
+《时运棋局》采用 [GNU GPL v3 许可](LICENSE.txt)。桌面版包含 [Maia-3](https://github.com/CSSLab/maia3) 和 [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19)。
 
 [开发者文档](DEVELOPMENT.md#简体中文)

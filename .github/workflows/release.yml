@@ -39,13 +39,13 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install build tools
-        run: python -m pip install -r requirements-bots.txt "pyinstaller==6.22.3" "meson==1.7.2" "ninja==1.11.1.4"
-      - name: Stage Maia-3 and Lc0 networks
+        run: python -m pip install -r requirements-bots.txt "pyinstaller==6.22.3"
+      - name: Stage Maia-3
         run: python bot_models.py
       - name: Fetch and verify offline opening books
         run: python opening_books.py
-      - name: Compile portable Lc0 with Eigen
-        run: python packaging/build_lc0.py
+      - name: Stage verified Stockfish 19
+        run: python packaging/stage_stockfish.py
       - name: Exercise all eight bots and converted positions
         run: |
           python models_test.py
@@ -57,8 +57,8 @@ jobs:
         run: |
           set -euo pipefail
           app="dist/Fortune Chess.app"
-          test -x "$app/Contents/Frameworks/engine/lc0"
-          LC0_PATH=/missing/lc0 PATH=/usr/bin:/bin "$app/Contents/MacOS/Fortune Chess" --smoke-test
+          test -x "$app/Contents/Frameworks/engine/stockfish"
+          STOCKFISH_PATH=/missing/stockfish PATH=/usr/bin:/bin "$app/Contents/MacOS/Fortune Chess" --smoke-test
           codesign --verify --deep --strict "$app"
           mkdir -p release
           ditto -c -k --keepParent "$app" "release/FortuneChess-$PLATFORM.zip"
@@ -66,8 +66,8 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $env:LC0_PATH = 'Z:\missing\lc0.exe'
-          if (!(Test-Path 'dist/Fortune Chess/_internal/engine/lc0.exe')) { throw 'Missing Lc0 executable' }
+          $env:STOCKFISH_PATH = 'Z:\missing\stockfish.exe'
+          if (!(Test-Path 'dist/Fortune Chess/_internal/engine/stockfish.exe')) { throw 'Missing Stockfish executable' }
           $result = Start-Process -FilePath 'dist/Fortune Chess/Fortune Chess.exe' -ArgumentList '--smoke-test' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Smoke test failed ($($result.ExitCode))" }
           New-Item -ItemType Directory -Path release

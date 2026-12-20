@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: '22'
           package-manager-cache: false
-      - name: Install CPU inference and verify both new networks
+      - name: Install CPU inference and verify Maia-3
         run: |
           python -m pip install -r requirements-bots.txt
           python bot_models.py
@@ -56,11 +56,9 @@ jobs:
         run: python archive_test.py
       - name: Test LAN room transport
         run: python lan_test.py
-      - name: Install Lc0 for the model tests
-        if: runner.os == 'macOS'
-        run: brew list --versions lc0 || brew install lc0
+      - name: Stage verified Stockfish 19
+        run: python packaging/stage_stockfish.py
       - name: Check all eight bots and converted positions
-        if: runner.os == 'macOS'
         run: |
           python models_test.py
           python conversion.py

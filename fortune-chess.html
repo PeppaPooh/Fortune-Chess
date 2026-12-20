@@ -351,7 +351,7 @@ html[data-lan-wait] main{display:none}
    <label class="modeCard"><input type="radio" name="difficulty" value="1800" id="level1800"><i aria-hidden="true">V</i><span id="rank1800"></span></label>
    <label class="modeCard"><input type="radio" name="difficulty" value="2000" id="level2000"><i aria-hidden="true">VI</i><span id="rank2000"></span></label>
    <label class="modeCard"><input type="radio" name="difficulty" value="2400" id="level2400"><i aria-hidden="true">VII</i><span id="rank2400"></span></label>
-   <label class="modeCard"><input type="radio" name="difficulty" value="lc0" id="levellc0"><i aria-hidden="true">VIII</i><span id="ranklc0"></span></label>
+   <label class="modeCard"><input type="radio" name="difficulty" value="warlord" id="levelwarlord"><i aria-hidden="true">VIII</i><span id="rankwarlord"></span></label>
   </fieldset>
  </div>
  <p id="modeHelp" hidden></p>
@@ -468,7 +468,7 @@ const locales={
   "fallback": "备用走法",
   "noMove": "无可用走法",
   "extra": "额外行动",
-  "hint": "吃王获胜 · 无将军限制 · 时势造英雄",
+  "hint": "吃王获胜 · 无将军限制",
   "colors": "金色表示上一步的起点和目标，蓝色边框表示效果涉及的格子。",
   "maiaInfo": "Maia 随机选择技能，根据当前棋盘按普通国际象棋规则选招。",
   "materialInfo": "子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。点击棋子可查看技能。",
@@ -572,7 +572,7 @@ const locales={
   "fallback": "Backup move",
   "noMove": "No move available",
   "extra": "Seize the initiative",
-  "hint": "Take the king to win. You may ignore check. · The hour makes the hero.",
+  "hint": "Take the king to win. You may ignore check.",
   "colors": "Gold shows the attempted move. Blue outlines mark squares affected by skills.",
   "intro": "A piece controls every square where it could capture an enemy. A white pawn on e4 controls d5 and f5. Resolve Dread of Death, then Panic, then Call to Yield. A roll of 1 succeeds on a six-sided die. A Prophet returns on 1 or 2.",
   "fearD": "Roll once for each enemy guarding the destination. A single 1 makes the piece refuse the order. It stays put and loses the move.",
@@ -688,7 +688,7 @@ const locales={
   "fallback": "Jugada alternativa",
   "noMove": "Sin jugadas",
   "extra": "Tomar la iniciativa",
-  "hint": "Captura al rey para vencer. Puedes ignorar el jaque. · La hora difícil forja al héroe.",
+  "hint": "Captura al rey para vencer. Puedes ignorar el jaque.",
   "colors": "El dorado indica el intento y el borde azul las casillas afectadas.",
   "intro": "Una pieza controla las casillas donde podría capturar. Un peón blanco en e4 controla d5 y f5. Se resuelven Temor a la muerte, Pánico y Intimación de rendición en ese orden. En un dado de seis caras gana el 1, o el 1 y el 2 para Profeta.",
   "fearD": "Cada enemigo que controla el destino da una oportunidad independiente de 1/6 de rechazar la jugada. Basta una para quedarse y perder el turno.",
@@ -804,7 +804,7 @@ const locales={
   "fallback": "Coup de secours",
   "noMove": "Aucun coup possible",
   "extra": "Prendre l’initiative",
-  "hint": "Prenez le roi pour vaincre. Vous pouvez ignorer l’échec. · L’heure fait le héros.",
+  "hint": "Prenez le roi pour vaincre. Vous pouvez ignorer l’échec.",
   "colors": "Le coup tenté apparaît en or. Le bleu encadre les cases affectées.",
   "intro": "Une pièce contrôle les cases où elle pourrait prendre. Un pion blanc en e4 contrôle d5 et f5. Ordre de résolution : Peur de mourir, Épouvante, Sommation. Sur un dé à six faces, le 1 réussit, ou 1 et 2 pour Prophète.",
   "fearD": "Chaque ennemi contrôlant la destination donne une chance indépendante sur six de refuser le coup. Un seul refus suffit pour rester sur place et perdre son tour.",
@@ -920,7 +920,7 @@ const locales={
   "fallback": "Ersatzzug",
   "noMove": "Kein Zug möglich",
   "extra": "Die Initiative ergreifen",
-  "hint": "Schlage den König zum Sieg. Du darfst ein Schachgebot übergehen. · Die Stunde macht den Helden.",
+  "hint": "Schlage den König zum Sieg. Du darfst ein Schachgebot übergehen.",
   "colors": "Gold zeigt den versuchten Zug. Blaue Rahmen markieren betroffene Felder.",
   "intro": "Eine Figur kontrolliert Felder, auf denen sie schlagen könnte. Ein weißer Bauer auf e4 kontrolliert d5 und f5. Zuerst Todesfurcht, dann Panik, dann Kapitulationsruf. Beim sechsseitigen Würfel zählt die 1, für den Propheten auch die 2.",
   "fearD": "Für jeden Gegner, der das Ziel kontrolliert, besteht unabhängig eine Chance von 1/6, dass die Figur stehen bleibt. Ein Treffer kostet den Zug.",
@@ -1036,7 +1036,7 @@ const locales={
   "fallback": "Запасной ход",
   "noMove": "Нет ходов",
   "extra": "Перехватить инициативу",
-  "hint": "Возьмите короля. На шах можно не отвечать. · Времена рождают героев.",
+  "hint": "Возьмите короля. На шах можно не отвечать.",
   "colors": "Золотом показана попытка хода, синей рамкой — поля действия навыков.",
   "intro": "Фигура контролирует поля, на которых могла бы взять противника. Белая пешка на e4 контролирует d5 и f5. Сначала проверяется Страх смерти, затем Паника и Призыв сдаться. На шестигранном кубике успех даёт 1, для «Пророка» также 2.",
   "fearD": "Каждый враг, контролирующий поле назначения, независимо даёт шанс 1/6 отказаться от хода. Достаточно одного успеха, чтобы остаться на месте и потратить ход.",
@@ -1152,7 +1152,7 @@ const locales={
   "fallback": "代替手",
   "noMove": "指せる手なし",
   "extra": "先手を奪う",
-  "hint": "キングを取れば勝利。チェックは無視できる。時勢が英雄を生む。",
+  "hint": "キングを取れば勝利。チェックは無視できる。",
   "colors": "金色は指そうとした手、青枠は効果が及んだマスです。",
   "intro": "駒が相手を取れるマスが利きです。白の e4 のポーンは d5 と f5 に利きます。死への恐れ、恐慌、投降勧告の順に処理します。六面のサイコロで 1 が出ると成功し、預言者は 2 でも成功します。",
   "fearD": "移動先に利く敵駒ごとに、独立して 1/6 の確率で移動を拒みます。一度でも拒めばその場に残り、手番を失います。",
@@ -1268,7 +1268,7 @@ const locales={
   "fallback": "대체 수",
   "noMove": "가능한 수 없음",
   "extra": "선수 잡기",
-  "hint": "킹을 잡으면 승리합니다. 체크는 무시해도 됩니다. 시대가 영웅을 만든다.",
+  "hint": "킹을 잡으면 승리합니다. 체크는 무시해도 됩니다.",
   "colors": "금색은 시도한 수, 파란 테두리는 효과가 미친 칸입니다.",
   "intro": "상대 기물을 잡을 수 있는 칸을 지배합니다. e4의 백 폰은 d5와 f5를 지배합니다. 죽음의 공포, 경악, 항복 권유 순으로 처리합니다. 육면체 주사위에서 1이 나오면 성공하며 예언자는 2도 성공입니다.",
   "fearD": "목적지를 지배하는 적 기물마다 독립적으로 1/6 확률로 이동을 거부합니다. 한 번만 거부해도 제자리에 남고 차례를 잃습니다.",
@@ -1384,7 +1384,7 @@ const locales={
   "fallback": "वैकल्पिक चाल",
   "noMove": "कोई चाल नहीं",
   "extra": "पहल करें",
-  "hint": "राजा को मात देने के लिए उसे पकड़ें। शह अनसुनी कर सकते हैं। समय ही वीरों को गढ़ता है।",
+  "hint": "राजा को मात देने के लिए उसे पकड़ें। शह अनसुनी कर सकते हैं।",
   "colors": "सुनहरा रंग चाल का प्रयास दिखाता है। नीली सीमा प्रभावित खाने दिखाती है।",
   "intro": "जहाँ कोई मोहरा विरोधी को मार सकता है, वहाँ उसका नियंत्रण है। e4 का सफ़ेद प्यादा d5 और f5 को नियंत्रित करता है। पहले मृत्युभय, फिर त्रास, फिर मनाने की जाँच होती है। छह मुख वाले पासे में 1 से सफलता मिलती है। भविष्यद्रष्टा में 2 भी चलता है।",
   "fearD": "गंतव्य पर नियंत्रण रखने वाले हर विरोधी के लिए चाल से इनकार की अलग 1/6 संभावना है। एक बार भी ऐसा हुआ तो मोहरा वहीं रहेगा और बारी जाएगी।",
@@ -1500,7 +1500,7 @@ const locales={
   "fallback": "Pamalit na tira",
   "noMove": "Walang tira",
   "extra": "Maunang tumira",
-  "hint": "Bihagin ang hari upang magwagi. Maaaring balewalain ang tseke. · Panahon ang humuhubog sa bayani.",
+  "hint": "Bihagin ang hari upang magwagi. Maaaring balewalain ang tseke.",
   "colors": "Ginto ang tangkang tira. Asul ang gilid ng mga apektadong kahon.",
   "intro": "Kontrolado ang mga parisukat na puwedeng kainán. Ang puting pawn sa e4 ay may kontrol sa d5 at f5. Suriin ang Takot sa Kamatayan, Hilakbot, saka Panawagang Sumuko. Sa anim na mukha ng dado, 1 ang tagumpay. Para sa Propeta, puwede rin ang 2.",
   "fearD": "Bawat kalabang kumokontrol sa pupuntahan ay may hiwalay na 1/6 na pagkakataong mapatigil ang piyesa. Kapag nagtagumpay kahit isa, hindi ito gagalaw at ubos na ang tira.",
@@ -1616,7 +1616,7 @@ const locales={
   "fallback": "نقلة بديلة",
   "noMove": "لا نقلة متاحة",
   "extra": "اغتنام المبادرة",
-  "hint": "خذ الملك لتنتصر. لك أن تتجاهل تهديد ملكك. الشدائد تصنع الأبطال.",
+  "hint": "خذ الملك لتنتصر. لك أن تتجاهل تهديد ملكك.",
   "colors": "الذهبي يبيّن النقلة التي جرت محاولتها والإطار الأزرق يحدّد الخانات المتأثرة.",
   "intro": "تسيطر القطعة على المربعات التي يمكنها الأخذ فيها. يسيطر البيدق الأبيض في e4 على d5 وf5. نتحقق من رهبة الموت ثم الفزع ثم دعوة إلى الاستسلام. ينجح رمي النرد السداسي عند ظهور 1، وتنجح قدرة «نبيّ» أيضًا عند ظهور 2.",
   "fearD": "لكل خصم يسيطر على الوجهة احتمال مستقل قدره 1/6 أن ترفض القطعة الحركة. يكفي نجاح واحد لتبقى في مكانها وينتهي الدور.",
@@ -1732,7 +1732,7 @@ const locales={
   "fallback": "حرکت جایگزین",
   "noMove": "حرکتی ممکن نیست",
   "extra": "پیش‌دستی",
-  "hint": "شاه را بگیر تا پیروز شوی. می‌توانی کیش را نادیده بگیری. روزگار قهرمان می‌پرورد.",
+  "hint": "شاه را بگیر تا پیروز شوی. می‌توانی کیش را نادیده بگیری.",
   "colors": "طلایی حرکت مورد نظر را نشان می‌دهد و کادر آبی خانه‌های تحت تأثیر را.",
   "intro": "مهره بر خانه‌هایی که می‌تواند در آن‌ها مهره بگیرد کنترل دارد. پیادهٔ سفید در e4 بر d5 و f5 کنترل دارد. اول بیم مرگ، سپس سراسیمگی و بعد دعوت به تسلیم بررسی می‌شود. روی تاس شش‌وجهی ۱ موفق است و برای پیامبر ۲ هم موفق است.",
   "fearD": "به ازای هر حریف که مقصد را کنترل می‌کند، احتمال مستقل ۱/۶ برای سرپیچی هست. با یک موفقیت، مهره در جای خود می‌ماند و نوبت می‌سوزد.",
@@ -1848,7 +1848,7 @@ const locales={
   "fallback": "Hatua mbadala",
   "noMove": "Hakuna hatua",
   "extra": "Chukua nafasi ya kutangulia",
-  "hint": "Mteke mfalme ili ushinde. Unaweza kupuuza shah. · Nyakati huzaa mashujaa.",
+  "hint": "Mteke mfalme ili ushinde. Unaweza kupuuza shah.",
   "colors": "Dhahabu huonyesha hatua iliyojaribiwa. Mpaka wa buluu huonyesha visanduku vilivyoathiriwa.",
   "intro": "Kete inadhibiti visanduku ambako inaweza kukamata. Pawni nyeupe kwenye e4 inadhibiti d5 na f5. Kagua Hofu ya Mauti, kisha Kihoro, kisha Wito wa Kujisalimisha. Kwa kete yenye nyuso sita, 1 hufaulu. Kwa Nabii hata 2 hufaulu.",
   "fearD": "Kila adui anayedhibiti unakoenda ana nafasi huru ya 1/6 ya kuzuia hatua. Mmoja akifaulu, kete hubaki pale na zamu huisha.",
@@ -8798,8 +8798,8 @@ function drawLog(events,index){
 
 let game=new Engine(),draft={b:{},w:{}},setupSide='w',selected=null,flipped=false,queued=null;const $=id=>document.getElementById(id);const glyph={w:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'},b:{k:'♚',q:'♛',r:'♜',b:'♝',n:'♞',p:'♟'}};
 let bot='',rating=1500,busy=null,failure='';
-const opponents=[600,1000,1200,1500,1800,2000,2400,'lc0'];
-const ratingOf=value=>value==='lc0'?'lc0':opponents.includes(Number(value))?Number(value):1500;
+const opponents=[600,1000,1200,1500,1800,2000,2400,'warlord'];
+const ratingOf=value=>value==='lc0'||value==='warlord'?'warlord':opponents.includes(Number(value))?Number(value):1500;
 // Standard layout, skills heading, chance mode, descriptions, colour, level,
 // next, and ranks in ascending order. Bot identifiers are language independent.
 const setupText={
@@ -9009,7 +9009,7 @@ async function playBot(){
  const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,bookUntil:openingLimit(g),chess960:g.chess960!=null,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
  const result=await response.json();
  if(g!==game)return;
- if(!response.ok)throw Error(result.error||'Lc0 出错');
+ if(!response.ok)throw Error(result.error||L('aiError').replace('Maia',botName()));
  if(result.source==='book')source='Opening book';
  if(result.fallback){
  pick=emergencyMove(g,options);source="备用走法";
@@ -9297,7 +9297,7 @@ function startMatch(){
  else if(bot==='b')draft.b=randomSkillLoadout();
  flipped=bot==='w'||(!bot&&flipped);
  game.localColor=lan?'w':bot?other(bot):null;
- game.bookUntil=bot&&rating!=='lc0'&&game.chess960==null?3+Math.floor(Math.random()*5):0;
+ game.bookUntil=bot&&rating!=='warlord'&&game.chess960==null?3+Math.floor(Math.random()*5):0;
  game.storySeed=Date.now()%65536;
  game.start(draft);
  refreshPanel();

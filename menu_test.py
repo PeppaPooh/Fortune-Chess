@@ -33,6 +33,14 @@ script = """
  check(bot==='b' && rating===2000 && game.chess960!=null,'bot setup');
  check(game.fortune && $('setup').hidden && document.querySelectorAll('#board .badge').length===32,'deal');
  check($('upper').textContent.includes('Champion'),'bot name');
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check($('hint').textContent===L('hint'),code+' hint');
+  check(!$('hint').textContent.includes(setupText[code][2]),code+' mode in hint');
+  check($('variantStatus').textContent.includes(setupText[code][2]),code+' missing mode');
+ }
+ applyLanguage('en');
+ check($('hint').textContent==='Take the king to win. You may ignore check.','English rules hint');
  game.winner='draw';
  game.events.push(REPETITION_EVENT);
  openResult();

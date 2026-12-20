@@ -15,11 +15,11 @@ windows = sys.platform == "win32"
 name = "Fortune Chess"
 game = project / "fortune-chess.html"
 version = re.search(r"Fortune Chess v(\d+\.\d+\.\d+)", game.read_text(encoding="utf-8")).group(1)
-staging = project / "build" / "lc0"
-engine = staging / ("lc0.exe" if windows else "lc0")
-for required in (engine, staging / "COPYING", staging / "COPYING.MPL2", staging / "NOTICE.txt"):
+staging = project / "build" / "stockfish"
+engine = staging / ("stockfish.exe" if windows else "stockfish")
+for required in (engine, staging / "Copying.txt", staging / "AUTHORS", staging / "stockfish-source.zip"):
     if not required.is_file():
-        raise SystemExit(f"Missing {required}. Run python packaging/build_lc0.py first.")
+        raise SystemExit(f"Missing {required}. Run python packaging/stage_stockfish.py first.")
 for filename, (_, digest) in ASSETS.items():
     if not verified(MODEL_DIR / filename, digest):
         raise SystemExit(f"Missing or invalid {filename}. Run python bot_models.py first.")
@@ -32,7 +32,7 @@ resources = [
     (str(assets / "MAIA3-LICENSE.txt"), "licenses/maia3"),
     (str(project / "DEVELOPMENT.md"), "."),
     (str(project / "README.zh-CN.md"), "."),
-    *[(str(f), "licenses/lc0") for f in staging.iterdir() if f.is_file() and f != engine],
+    *[(str(f), "licenses/stockfish") for f in staging.iterdir() if f.is_file() and f != engine],
     (str(game), "."),
     *[(str(path), "sounds") for path in available_files(project / "sounds")],
     (str(project / "dialogue-defaults.json"), "."),

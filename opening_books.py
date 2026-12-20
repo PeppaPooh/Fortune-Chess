@@ -26,7 +26,7 @@ def verified(path, digest):
     return path.is_file() and sha256(path.read_bytes()).hexdigest() == digest
 
 
-def download(directory, assets, unpack=None):
+def download(directory, assets, *, max_bytes=32 * 1024 * 1024):
     from tempfile import NamedTemporaryFile
     from time import sleep
     from urllib.request import urlopen
@@ -40,9 +40,7 @@ def download(directory, assets, unpack=None):
         for attempt in range(3):
             try:
                 with urlopen(url, timeout=90) as response:
-                    data = response.read(32 * 1024 * 1024)
-                if unpack:
-                    data = unpack(url, data)
+                    data = response.read(max_bytes + 1)
                 if sha256(data).hexdigest() != digest:
                     raise ValueError(f'Unexpected SHA-256 for {name}: {sha256(data).hexdigest()}')
                 break

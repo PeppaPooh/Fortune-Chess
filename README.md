@@ -72,6 +72,6 @@ The editor has 21 scenes, each with a preview, an opening line, optional narrati
 
 </details>
 
-Fortune Chess is licensed under the [GNU GPL v3](LICENSE.txt). The desktop game includes [Maia-3](https://github.com/CSSLab/maia3) and [Leela Chess Zero](https://lczero.org/).
+Fortune Chess is licensed under the [GNU GPL v3](LICENSE.txt). The desktop game includes [Maia-3](https://github.com/CSSLab/maia3) and [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19).
 
 [Developer documentation](DEVELOPMENT.md)

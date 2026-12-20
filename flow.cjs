@@ -108,13 +108,13 @@ vm.runInContext(src+ `
  $('botChoice').checked=true;
  $('playBlack').checked=true;
  $('level2000').checked=false;
- $('levellc0').checked=true;
+ $('levelwarlord').checked=true;
  await $('modeNext').onclick();
  let draws=0;
  game.rng=()=>((draws++)%7)/7;
  await $('modeNext').onclick();
  assert.equal(bot,'w');
- assert.equal(rating,'lc0');
+ assert.equal(rating,'warlord');
  assert.equal(game.bookUntil,0);
  assert.equal(draws,32);
  assert($('setup').hidden&&game.fortune);
@@ -125,8 +125,9 @@ vm.runInContext(src+ `
  const dealt=structuredClone(record());
  assert.equal(dealt.gameVersion,'1.4.0');
  assert.throws(()=>decode({...dealt,fortune:'false'}));
- openSaved(decode(structuredClone(dealt)));
- assert.equal(rating,'lc0');
+ assert.equal(dealt.rating,'warlord');
+ openSaved(decode({...structuredClone(dealt),rating:'lc0'}));
+ assert.equal(rating,'warlord');
  assert(game.fortune);
  assert.equal(JSON.stringify(game.board),JSON.stringify(dealt.board));
  $('returnGame').onclick();
@@ -150,6 +151,7 @@ vm.runInContext(src+ `
   assert($('fortuneHint').textContent);
  }
  lang='zh';labelModes();
+ assert.equal(L('hint'),'吃王获胜 · 无将军限制');
  assert.equal($('standardLabel').textContent,'标准');
  assert.equal($('classicLabel').textContent,'经典模式');
  assert.equal(botName(2000),'勇士');
