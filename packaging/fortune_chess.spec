@@ -39,7 +39,6 @@ resources = [
     (str(project / "LICENSE.txt"), "."),
     (str(project / "README.md"), "."),
     (str(project / "vendor/chess-1.11.2.dist-info/licenses/LICENSE.txt"), "licenses/python-chess"),
-    *[(str(project / f"maia-{rating}.pb.gz"), ".") for rating in (1200, 1500, 1800)],
 ]
 a = Analysis(
     [str(project / "server.py")],

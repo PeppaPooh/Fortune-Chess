@@ -6,7 +6,7 @@ import sys
 from opening_books import download
 
 MODEL_DIR = Path(__file__).resolve().parent / ('models' if getattr(sys, 'frozen', False) else 'build/models')
-MAIA3 = (600, 1000, 2000, 2400)
+MAIA3 = (600, 1000, 1200, 1500, 1800, 2000, 2400)
 WARLORD = 'lc0'
 HUMAN = 'maia3-5m.fp32.onnx'
 LEELA = 'lc0-791556.pb.gz'
