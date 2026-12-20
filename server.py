@@ -61,7 +61,7 @@ def choose(data):
     rating = data.get('rating', 1500)
     if type(rating) is not int or rating not in MODELS:
         raise ValueError('Unsupported Maia rating')
-    board=chess.Board(data['fen'])
+    board=chess.Board(data['fen'], chess960=data.get('chess960') is True)
     if not model_compatible(board): return dict(fallback=True, reason="position")
     allowed=set(data['moves'])
     moves=[m for m in board.legal_moves if m.uci() in allowed]

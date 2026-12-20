@@ -24,4 +24,54 @@ test('king capture decides victory after defenses',()=>{let g=empty();g.board[12
 test('inspiration suppresses fear',()=>{let g=empty(()=>0);g.board[56]=piece('r','w',56,'prophet');g.board[57]=piece('b','w',57,'inspire');g.board[0]=piece('r','b',0);g.command(56,48);assert.equal(g.board[48]?.color,'w');});
 test('brutal threat forces fear even when die misses',()=>{let g=empty(()=>.9);g.board[56]=piece('r','w',56,'brutal');g.board[48]=piece('p','b',48);g.board[9]=piece('r','b',9,'prophet');g.command(56,48);g.command(9,8);assert(g.board[9]);assert(!g.board[8]);});
 test('eloquent rolls twice per controller',()=>{let seq=[.9,0],g=empty(()=>seq.shift()??.9);g.board[56]=piece('r','w',56,'eloquent');g.board[48]=piece('p','b',48,'swift');g.command(56,48);assert.equal(g.board[48].color,'w');assert.equal(g.events.filter(s=>s.startsWith('劝降')).length,3);});
+test('all 960 arrays have mirrored armies and both castling sides work for both colors',()=>{
+ const seen=new Set();
+ const kit=skills();
+ for(let index=0;index<960;index++){
+  const game=new Engine();
+  game.start(kit,index);
+  const row=game.board.slice(0,8).map(p=>p.type).join('');
+  assert.equal(game.board.slice(56).map(p=>p.type).join(''),row);
+  assert.equal(row.split('').sort().join(''),'bbknnqrr');
+  assert.notEqual(row.indexOf('b')%2,row.lastIndexOf('b')%2);
+  assert(row.indexOf('r')<row.indexOf('k')&&row.indexOf('k')<row.lastIndexOf('r'));
+  if(index===518)assert.equal(row,'rnbqkbnr');
+  if(index===0)assert.equal(row,'bbqnnrkr');
+  seen.add(row);
+  for(const color of ['w','b'])for(const short of [true,false]){
+   const base=color==='w'?56:0;
+   const k=base+row.indexOf('k'),r=base+(short?row.lastIndexOf('r'):row.indexOf('r'));
+   const g=new Engine(()=>{throw Error('unexpected roll during castle')});
+   g.start(kit,index);
+   g.turn=color;
+   const king=g.board[k],rook=g.board[r];
+   g.board=g.board.map((piece,i)=>i===k||i===r||piece?.type==='k'?piece:null);
+   assert(g.command(k,r),index+' '+color+' '+short);
+   assert.equal(g.board[base+(short?6:2)],king);
+   assert.equal(g.board[base+(short?5:3)],rook);
+   assert.equal(g.board.filter(Boolean).length,3);
+   assert(king.moved&&rook.moved);
+   assert.equal(g.ply,1);
+  }
+ }
+ assert.equal(seen.size,960);
+});
+test('Chess960 excludes blocked landings, attacked paths and a discovered attack on a stationary king',()=>{
+ const g=new Engine();
+ g.start(skills(),0);
+ assert(!g.moves(62).includes(63)); // f1 occupied by the other rook
+ g.board[61]=null;
+ assert(g.moves(62).includes(63));
+ g.board[63].moved=true;
+ assert(!g.moves(62).includes(63));
+ g.start(skills(),518);
+ g.board[61]=g.board[62]=g.board[53]=null;
+ g.board[45]=piece('r','b',45);
+ assert(!g.moves(60).includes(63));
+ let index=0;
+ do{g.start(skills(),index++)}while(!['r','k'].every((type,i)=>g.board[i+57].type===type));
+ g.board[56]=piece('r','b',56);
+ g.board[59]=null;
+ assert(!g.moves(58).includes(57));
+});
 console.log(count+' engine tests passed');
