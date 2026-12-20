@@ -1,6 +1,6 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
 const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({hidden:false,close(){this.open=false},remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
+const els={},el=()=>({hidden:false,showModal(){this.open=true},close(){this.open=false},remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
 const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
 vm.runInContext(src+ `
 (async()=>{
