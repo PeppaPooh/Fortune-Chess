@@ -178,6 +178,36 @@ def list_games():
         except (OSError,ValueError,RecursionError):continue
     return sorted(games,key=lambda g:g['time'],reverse=True)
 
+# The launcher picks a new port each time, so browser storage alone is
+# insufficient. Keep one small, independent collection for both colors.
+progress_lock = threading.Lock()
+PROGRESS = DATA / 'fortune-stars.json'
+STAR_KEYS = {f'{level}:{side}' for level in (*MAIA3, WARLORD) for side in 'wb'}
+
+
+def stars():
+    try:
+        saved = json.loads(PROGRESS.read_text(encoding='utf-8'))
+        return sorted(STAR_KEYS.intersection(v for v in saved if isinstance(v, str)))
+    except (OSError, ValueError, TypeError):
+        return []
+
+
+def add_star(key):
+    if not isinstance(key, str) or key not in STAR_KEYS:
+        raise ValueError('Unknown opponent or color')
+    with progress_lock:
+        keys = sorted(set(stars()) | {key})
+        PROGRESS.parent.mkdir(parents=True, exist_ok=True)
+        temp = PROGRESS.with_suffix('.' + uuid4().hex + '.tmp')
+        try:
+            temp.write_text(json.dumps(keys), encoding='utf-8')
+            temp.replace(PROGRESS)
+        finally:
+            temp.unlink(missing_ok=True)
+        return keys
+
+
 DIALOGUE_FILE=DATA/'dialogue.json'
 DIALOGUE_LIMIT=4_000_000
 
@@ -236,10 +266,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith('/sounds/'):
             return serve_sound(self, root / 'sounds')
-        if self.path.startswith('/games'):
+        if self.path.startswith('/games') or self.path == '/progress':
             if self.headers.get('Host')!='127.0.0.1:'+str(self.server.server_port):return self.send_error(403)
             try:
-                if self.path=='/games':result=list_games()
+                if self.path=='/progress':result=stars()
+                elif self.path=='/games':result=list_games()
                 elif self.path.startswith('/games/'):result=read_game(unquote(self.path[7:]))
                 else:return self.send_error(404)
                 return self.reply(json.dumps(result).encode())
@@ -258,11 +289,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(json.dumps(body).encode())
             except LanError as exc:
                 return self.reply(json.dumps({'error': str(exc)}).encode(), exc.status)
-        if self.path not in ('/choose','/games','/dialogue') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
+        if self.path not in ('/choose','/games','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<=(LIMIT if self.path=='/games' else DIALOGUE_LIMIT if self.path=='/dialogue' else 16383):raise ValueError('Bad size')
-            self.reply(json.dumps((save_game if self.path=="/games" else save_dialogue if self.path=="/dialogue" else choose)(json.loads(self.rfile.read(n)))).encode())
+            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': add_star, '/choose': choose}
+            self.reply(json.dumps(handler[self.path](json.loads(self.rfile.read(n)))).encode())
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.
