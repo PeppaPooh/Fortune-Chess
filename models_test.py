@@ -22,7 +22,16 @@ with tempfile.TemporaryDirectory() as d:
             b.push_uci(choice['move'])
         print('Maia', rating, [m.uci() for m in b.move_stack])
         s.save_game(dict(version=4,bot='b',rating=rating,board=[None]*64,events=[],loadouts={}))
-    assert sorted(g['rating'] for g in s.list_games()) == sorted(hashes)
+    for rating in (*s.MAIA3, s.WARLORD):
+        b = s.chess.Board()
+        for _ in range(2):
+            moves = [m.uci() for m in b.legal_moves]
+            choice = s.choose(dict(fen=b.fen(), moves=moves, rating=rating))
+            assert choice['move'] in moves
+            b.push_uci(choice['move'])
+        print(rating, b.move_stack)
+        s.save_game(dict(version=4,bot='b',rating=rating,board=[None]*64,events=[],loadouts={}))
+    assert {g['rating'] for g in s.list_games()} == {*hashes, *s.MAIA3, s.WARLORD}
     try:
         s.choose(dict(rating=1600))
         raise AssertionError('Unexpected model')

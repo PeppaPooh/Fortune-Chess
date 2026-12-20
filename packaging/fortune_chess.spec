@@ -8,6 +8,7 @@ assets = Path(SPECPATH).resolve()
 project = assets.parent
 sys.path.insert(0, str(project))
 from sound_files import available_files
+from bot_models import MODEL_DIR, ASSETS
 from opening_books import BOOK_DIR, BOOKS, verified
 mac = sys.platform == "darwin"
 windows = sys.platform == "win32"
@@ -19,11 +20,17 @@ engine = staging / ("lc0.exe" if windows else "lc0")
 for required in (engine, staging / "COPYING", staging / "COPYING.MPL2", staging / "NOTICE.txt"):
     if not required.is_file():
         raise SystemExit(f"Missing {required}. Run python packaging/build_lc0.py first.")
-for filename, digest in BOOKS.values():
+for filename, (_, digest) in ASSETS.items():
+    if not verified(MODEL_DIR / filename, digest):
+        raise SystemExit(f"Missing or invalid {filename}. Run python bot_models.py first.")
+for filename, digest in set(BOOKS.values()):
     if not verified(BOOK_DIR / filename, digest):
         raise SystemExit(f"Missing or invalid {filename}. Run python opening_books.py first.")
 resources = [
-    *[(str(BOOK_DIR / filename), "books") for filename, _ in BOOKS.values()],
+    *[(str(BOOK_DIR / filename), "books") for filename, _ in set(BOOKS.values())],
+    *[(str(MODEL_DIR / filename), "models") for filename in ASSETS],
+    (str(assets / "MAIA3-LICENSE.txt"), "licenses/maia3"),
+    (str(project / "DEVELOPMENT.md"), "."),
     (str(project / "README.zh-CN.md"), "."),
     *[(str(f), "licenses/lc0") for f in staging.iterdir() if f.is_file() and f != engine],
     (str(game), "."),
