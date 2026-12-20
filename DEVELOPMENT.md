@@ -8,6 +8,10 @@ From the repository root, use Python 3.10 or newer. Run `python3 server.py` on m
 
 The source checkout does not contain compiled binaries. For Maia, either build the engine below or install Lc0 with Eigen support (on macOS, `brew install lc0`). The source launcher checks `LC0_PATH`, the local `build/lc0/` directory, the system PATH and common Homebrew locations, in that order. Packaged apps always use their bundled executable.
 
+For varied Classic openings, run `python3 opening_books.py` once (`py -3 opening_books.py` on Windows). It verifies and caches three [May 2026 Lichess Rapid books](https://github.com/Dash1971/chess-opening-book-builder/releases/tag/books-2026-05-v1) from Dash1971 (CC0) in `build/books/`. Desktop builds include these files. Gameplay never downloads books.
+
+Maia 1200, 1500 and 1800 sample moves by frequency from the 1100, 1400 and 1900 pools respectively. Each game saves a random last book move from 3 through 7, inclusive for both colours. Missing entries, unavailable books, Swift follow-ups and Chess960 go straight to Maia. All bot games add a random 0.65–2.35 second pause before move selection.
+
 Run commands from the repository root. The workflows use Python 3.12 and Node.js 22. Game tests use Node’s built-in modules. The HTTP archive test also needs Node on PATH.
 
 ```bash
@@ -28,6 +32,7 @@ Use Python with Tk, Git and a C++17 toolchain on the target platform. Install Xc
 
 ```bash
 python -m pip install pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python opening_books.py
 python packaging/build_lc0.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 ```
@@ -70,6 +75,10 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 - 源码版如需对战 Maia，请按下方说明构建引擎，或安装支持 Eigen 的 Lc0。可通过环境变量 `LC0_PATH` 指定可执行文件的完整路径。Mac 上也可使用 `brew install lc0`。
 - 保持终端开启。按 Ctrl+C 停止服务器。
 
+- 经典模式下，如需让 Maia 变换开局，请先运行一次 `python3 opening_books.py`（Windows 用 `py -3 opening_books.py`）。脚本会下载并校验 Dash1971 发布的 [2026 年 5 月 Lichess 快棋开局库](https://github.com/Dash1971/chess-opening-book-builder/releases/tag/books-2026-05-v1)（CC0），保存到 `build/books/`。桌面版已内置开局库，对局时无需联网。
+
+Maia 1200、1500、1800 分别参考 1100、1400、1900 分段的实战走法，按出现频率随机选择。每局随机选定第 3 至 7 回合中的一个作为使用开局库的最后一回合，黑白双方均计入，存档时保留此设置。缺少开局库、查不到可用走法、技能触发追加行动或对弈 Chess960 时，由 Maia 直接选招。所有人机对局中，电脑选招前会随机停顿 0.65 至 2.35 秒。
+
 ### 测试
 
 自动测试使用 Python 3.12 和 Node.js 22。下列命令适用于 Bash。棋谱测试也需要 Node.js。
@@ -92,6 +101,7 @@ python3 archive_test.py
 
 ```bash
 python -m pip install pyinstaller==6.22.3 meson==1.7.2 ninja==1.11.1.4
+python opening_books.py
 python packaging/build_lc0.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 ```

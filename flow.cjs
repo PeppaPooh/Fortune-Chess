@@ -1,16 +1,47 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
 const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({hidden:false,remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
+const els={},el=()=>({hidden:false,close(){this.open=false},remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
 const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
 vm.runInContext(src+ `
 (async()=>{
+ const timers=[],requests=[],random=Math.random;
+ setTimeout=(fn,ms)=>timers.push({fn,ms});
+ fetch=async(path,opts)=>{
+  requests.push(JSON.parse(opts.body));
+  return {ok:true,json:async()=>({move:'e2e4',source:'book'})};
+ };
+ Math.random=()=>0;
  $('mode').value='w';configure();$('confirm').onclick();
+ assert.equal(game.bookUntil,3);
+ assert.equal(openingLimit({...game,ply:5}),3);
+ assert.equal(openingLimit({...game,ply:6}),0);
+ assert.equal(openingLimit({...game,pending:{}}),0);
+ const stale=timers.at(-1);
+ assert.equal(stale.ms,650);
+ resetMatch();
+ Math.random=()=>0.99999;
+ $('mode').value='w';configure();$('confirm').onclick();
+ assert.equal(game.bookUntil,7);
+ const scheduled=timers.at(-1);
+ assert.equal(scheduled.ms,2350);
+ Math.random=random;
+ render();render();
+ assert.equal(timers.at(-1),scheduled);
+ await stale.fn();
+ assert.equal(requests.length,0);
+ const savedStart=decode(structuredClone(record()));
+ openSaved(savedStart);
+ assert.equal(game.bookUntil,7);
+ $('returnGame').onclick();
  assert.equal(Object.keys(game.loadouts.w).length,6);
  game.board[52].skill='swift'; game.board[19]=game.board[11];game.board[11]=null;
  game.board[27]=game.board[19];game.board[19]=null;
  game.rng=()=>0;
  let before=position(game);
- await playBot();
+ await scheduled.fn();
+ assert.equal(requests.length,1);
+ assert.equal(requests[0].bookUntil,7);
+ assert(game.events.includes('Opening book · e2e4'));
  assert.equal(game.turn,'b');assert(game.board[52]);assert(!game.board[36]);assert.equal(position(game).split(' ')[0],before.split(' ')[0]);
  assert(game.events.some(x=>x.includes('拒绝')));
  resetMatch();
@@ -27,6 +58,7 @@ vm.runInContext(src+ `
  $('confirm').onclick();
  assert.equal(game.board.slice(0,8).map(p=>p.type).join(''),backRank(preview));
  assert.equal(game.chess960,preview);
+ assert.equal(game.bookUntil,0);
  resetMatch();
  $('botChoice').checked=false;
  $('randomChoice').checked=false;

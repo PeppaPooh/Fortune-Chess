@@ -3,7 +3,8 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'vendor'))
-import chess,chess.engine
+import chess,chess.engine,chess.polyglot
+from opening_books import BOOK_DIR, BOOKS
 import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
@@ -66,6 +67,17 @@ def choose(data):
     allowed=set(data['moves'])
     moves=[m for m in board.legal_moves if m.uci() in allowed]
     if not moves:return dict(fallback=True)
+    # Full moves are inclusive for either colour. Older clients opt out.
+    until = data.get('bookUntil')
+    if not board.chess960 and type(until) is int and 3 <= until <= 7 and board.fullmove_number <= until:
+        try:
+            with chess.polyglot.open_reader(BOOK_DIR / BOOKS[rating][0]) as book:
+                blocked = set(board.legal_moves).difference(moves)
+                entry = book.weighted_choice(board, exclude_moves=blocked)
+                return dict(move=entry.move.uci(), source='book')
+        except (IndexError, OSError, ValueError):
+            # No eligible line, or an absent/unreadable book. Ask Maia as usual.
+            pass
     # Use relative weight names in the bundle, including under non-ASCII Windows profiles.
     weights = MODELS[rating].name if FROZEN else str(MODELS[rating])
     command = [lc0_command(), '--config=', '--backend=eigen', '--weights='+weights]
@@ -233,6 +245,16 @@ def smoke_test():
         raise RuntimeError('Chess engine import failed')
     if FROZEN and DATA == root:
         raise RuntimeError('Unsafe data directory')
+    if FROZEN or BOOK_DIR.is_dir():
+        board = chess.Board()
+        legal = [m.uci() for m in board.legal_moves]
+        for rating in MODELS:
+            with chess.polyglot.open_reader(BOOK_DIR / BOOKS[rating][0]) as book:
+                if len({entry.move for entry in book.find_all(board)}) < 2:
+                    raise RuntimeError(f'No opening variety for Maia {rating}')
+            result = choose(dict(fen=board.fen(), moves=legal, rating=rating, bookUntil=7))
+            if result.get('source') != 'book' or result.get('move') not in legal:
+                raise RuntimeError(f'Opening book failed for Maia {rating}')
     if FROZEN:
         # Test the same subprocess and model paths used by live games.
         board = chess.Board()

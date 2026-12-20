@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'packaging/**', '.github/workflows/release.yml']
+    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'opening_books.py', 'server.py', 'packaging/**', '.github/workflows/release.yml']
     tags: ['v*.*.*']
 
 permissions:
@@ -40,6 +40,8 @@ jobs:
           python-version: '3.12'
       - name: Install build tools
         run: python -m pip install "pyinstaller==6.22.3" "meson==1.7.2" "ninja==1.11.1.4"
+      - name: Fetch and verify offline opening books
+        run: python opening_books.py
       - name: Compile portable Lc0 with Eigen
         run: python packaging/build_lc0.py
       - name: Exercise all three Maia levels and converted positions

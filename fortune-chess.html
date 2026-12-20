@@ -8559,7 +8559,7 @@ function chronicle(events,history,last,seed=0,editions={}){
    if(fx.k==='inspire'&&attempt&&board[fx.i]?.color===actor.color)add(say(`「鼓舞」· ${square(fx.i)} 的${name(board[fx.i])}擂鼓助阵，${m}无惧伏兵。`,`${L('inspire')} · From ${square(fx.i)} the ${name(board[fx.i])} beats the advance. The ${m} takes heart.`),'note');
   }
   for(const e of rows){
-   if(e===attempt?.[0]||/^(Maia \d+|直接吃王|备用走法) · [a-h][1-8][a-h][1-8][qrbn]?$/.test(e)||e.startsWith('标准棋无可用建议'))continue;
+   if(e===attempt?.[0]||/^(Maia \d+|Opening book|直接吃王|备用走法) · [a-h][1-8][a-h][1-8][qrbn]?$/.test(e)||e.startsWith('标准棋无可用建议'))continue;
    const roll=e.match(/^(怕死|惊吓|劝降|迅捷|先知)(?: · ([a-h][1-8]))? · 掷出 ([1-6]) → (生效|未生效|因残暴必定怕死)$/);
    if(roll){
     const [,skill,loc,d,outcome]=roll,hit=outcome!=='未生效',forced=outcome.startsWith('因');
@@ -8852,6 +8852,22 @@ function emergencyMove(g,options){
  return ties[Math.floor(Math.random()*ties.length)].m;
 }
 
+// Redrawing the board must not shorten a turn or let a previous game move.
+let scheduledBot=null;
+function scheduleBot(){
+ const frame=frames.at(-1);
+ if(scheduledBot?.game===game&&scheduledBot.frame===frame)return;
+ const ticket={game,frame};
+ scheduledBot=ticket;
+ setTimeout(()=>{
+  if(scheduledBot!==ticket)return;
+  scheduledBot=null;
+  if(game===ticket.game&&frames.at(-1)===frame)return playBot();
+ },650+Math.floor(Math.random()*1701));
+}
+function openingLimit(g){
+ return g.chess960==null&&!g.pending&&g.ply<2*g.bookUntil?g.bookUntil:0;
+}
 async function playBot(){
  if($('library').open||$('editor').open||$('languageDialog').open||cursor>=0||!aiTurn()||busy||failure)return;
  const g=game,options=candidates(g);
@@ -8861,10 +8877,11 @@ async function playBot(){
  let pick=options.find(m=>g.board[m.b]?.type==='k');
  if(pick)source='直接吃王';
  else if(options.length){
- const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,chess960:g.chess960!=null,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
+ const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,bookUntil:openingLimit(g),chess960:g.chess960!=null,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
  const result=await response.json();
  if(g!==game)return;
  if(!response.ok)throw Error(result.error||'Lc0 出错');
+ if(result.source==='book')source='Opening book';
  if(result.fallback){
  pick=emergencyMove(g,options);source="备用走法";
  g.events.push('标准棋无可用建议，按吃子价值和安全性选择');
@@ -9130,7 +9147,7 @@ function render(){
  }
  if(aiTurn()){
  $('status').textContent=failure?(lang==='zh'?failure:L('aiError')):maiaName()+' · '+L('thinking');
- if(!busy&&!failure)setTimeout(playBot,300);
+ if(!busy&&!failure)scheduleBot();
  }
 }
 function click(i){if(!lanCanAct())return;showMarks=false;let p=game.board[i];if(selected!==null&&game.moves(selected).includes(i)){let mover=game.board[selected];if(mover.type==='p'&&(i<8||i>=56)){choosePromotion(selected,i);return;}playLanCommand({type:'move',from:selected,to:i,promotion:'q'});selected=null;}else if(p?.color===game.turn&&(!game.pending||p.id===game.pending.pieceId)){selected=i;$('inspect').textContent=pieceInfo(p,i);}else selected=null;render();}
@@ -9142,6 +9159,7 @@ $('confirm').onclick=()=>{
  }else{
   $('setup').hidden=true;if(bot==='b')draft.b=randomSkillLoadout();
   flipped=bot==='w'||(!bot&&flipped);game.localColor=lan?'w':bot?other(bot):null;
+  game.bookUntil=bot&&game.chess960==null?3+Math.floor(Math.random()*5):0;
   game.storySeed=Date.now()%65536;game.start(draft);refreshPanel();
  }
  render();
@@ -9447,7 +9465,7 @@ function initLan(){
 
 const hosted=location.protocol!=='file:'&&!LAN_GUEST;
 function record(){
- return {version:4,chess960:game.chess960,gameVersion:'1.1.10',savedAt:new Date().toISOString(),bot,rating,storySeed:game.storySeed??0,editions:game.editions??{},frames,
+ return {version:4,chess960:game.chess960,gameVersion:'1.1.10',savedAt:new Date().toISOString(),bot,rating,bookUntil:game.bookUntil??0,storySeed:game.storySeed??0,editions:game.editions??{},frames,
   ...Object.fromEntries(['action','lastMove','loadouts','commands','events','board','turn','ply','pending','winner','ep'].map(k=>[k,game[k]]))};
 }
 function snapshot(g){
@@ -9539,6 +9557,7 @@ function openSaved(r){
  if(!suspended)suspended={game,frames,cursor,bot,rating,draft,flipped,showMarks,failure,setup:$('setup').hidden,lang,info:$('inspect').textContent,skills:$('loadouts').textContent};
  game=new Engine();game.editions=r.editions;game.storySeed=Number.isInteger(r.storySeed)?r.storySeed>>>0:0;frames=r.frames;draft=r.loadouts;rating=ratingOf(r.rating);bot=['w','b'].includes(r.bot)?r.bot:'';
  for(const key of ['chess960','board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])game[key]=r[key]??null;
+ game.bookUntil=Number.isInteger(r.bookUntil)&&r.bookUntil>=3&&r.bookUntil<=7?r.bookUntil:0;
  game.restorePositions(frames);
  game.localColor=bot?other(bot):null;game.resultSeen=!!game.winner;
  selected=null;failure='';flipped=bot==='w';showMarks=true;cursor=frames.length-1;
