@@ -54,14 +54,16 @@ python packaging/stage_stockfish.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 ```
 
-On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. [Stockfish staging](packaging/stage_stockfish.py) verifies the official SF 19 archive against its SHA-256 digest. Intel Mac builds recompile the included source with the release's embedded network so the Intel executable remains self-contained when packaged. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that all eight opponents play a legal move offline.
+On macOS, distribute `dist/Fortune Chess.app`. On Windows and Linux, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. [Stockfish staging](packaging/stage_stockfish.py) verifies the official SF 19 archive against its SHA-256 digest. Intel Mac builds recompile the included source with the release's embedded network so the Intel executable remains self-contained when packaged. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that all eight opponents play a legal move offline.
 
 ### GitHub Actions
 
-- [Test](.github/workflows/test.yml) checks Linux, Windows and macOS on branch pushes and pull requests. Each runner exercises all seven Maia-3 levels and Warlord.
-- [Build and release](.github/workflows/release.yml) runs the tests first. Changes to the game HTML or packaging on main trigger a build. You can also use **Run workflow** to build ZIP artifacts for macOS Apple silicon, macOS Intel and Windows x64.
-- Pushing a version tag such as `v1.5.0` also creates a **draft** GitHub release with the three archives and SHA-256 checksums. Review the artifacts and release notes before publishing. These workflows do not use publisher certificates or Apple notarisation.
-- To reuse a successful build, copy the numeric run ID from its Actions URL. Open **Actions → Publish existing build artifacts → Run workflow** and enter the build run ID and release tag. The workflow attaches the three ZIPs and `SHA256SUMS.txt` to a matching release or creates a draft at the build commit. Use a run whose artifacts are still available. [Workflow](.github/workflows/publish-artifacts.yml)
+Change only `GAME_VERSION` at the beginning of the script in [fortune-chess.html](fortune-chess.html) to set the release version. Use three numbers separated by dots. The HTML works offline on its own. Run `python3 game_version.py` to print the value used by desktop packaging and CI. The save format and LAN protocol have independent version numbers.
+
+- [Test](.github/workflows/test.yml) runs on Linux for development pushes and pull requests. The suite includes Chrome, LAN, archive and bot tests.
+- [Build and release](.github/workflows/release.yml) runs the suite on Linux, Windows and macOS before packaging. Changes to game or packaging files on main and manual runs produce Mac ZIPs for Apple silicon and Intel, a Windows x64 ZIP and a Linux x64 tar.gz archive. The Linux archive preserves executable permissions and symlinks.
+- Push the matching tag to prepare a **draft** release with the four archives and SHA-256 checksums. In Bash, `git tag "v$(python3 game_version.py)"` tags the current commit. Verify the version change is committed first. The workflow rejects mismatched tags. Review the draft before publishing. Builds are neither notarised nor publisher-signed.
+- To [reuse existing builds](.github/workflows/publish-artifacts.yml), open **Actions → Publish existing build artifacts → Run workflow** and enter the successful build run ID. The workflow reads the version from that build’s commit and checks for the archives it produced. Older three-ZIP builds remain supported.
 
 ## LAN multiplayer
 
@@ -131,14 +133,16 @@ python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
 
 [引擎准备脚本](packaging/stage_stockfish.py) 会校验 Stockfish 19 官方发布包的 SHA-256 摘要。Intel Mac 版会用随附源码及网络重新编译，以确保打包后仍可独立运行。[打包配置](packaging/fortune_chess.spec) 会将引擎、模型、游戏资源、中英文说明和许可文件一起打包。
 
-macOS 分发 `dist/Fortune Chess.app`，Windows 分发完整的 `dist/Fortune Chess/` 目录。对打包后的程序运行 `--smoke-test` 会让八位对手各走一步，任何一个失败都会使检查失败。
+macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/Fortune Chess/` 目录。对打包后的程序运行 `--smoke-test` 会让八位对手各走一步，任何一个失败都会使检查失败。
 
 ### GitHub Actions
 
-- [测试工作流](.github/workflows/test.yml) 在 Linux、Windows 和 macOS 上检查游戏、存档和复盘。
-- [构建工作流](.github/workflows/release.yml) 在 main 分支的游戏网页或打包文件更新后运行，也可通过 **Run workflow** 手动触发。三个平台的构建产物分别为 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 压缩包。
-- 推送形如 `v1.5.0` 的版本标签还会生成包含压缩包及 SHA-256 校验值的发布草稿。发布前请核对内容。当前工作流未使用发行者证书或 Apple 公证服务。
-- 如需复用已有的构建产物，请从成功构建的 Actions 链接中复制数字运行 ID，再打开 **Actions → Publish existing build artifacts → Run workflow**，填入运行 ID 和发布标签。工作流会把三个 ZIP 包和 `SHA256SUMS.txt` 添加到对应的发布，或在该构建的提交上新建发布草稿。请选用产物尚未过期的构建。 [工作流](.github/workflows/publish-artifacts.yml)
+升级版本时，只需修改 [fortune-chess.html](fortune-chess.html) 脚本开头的 `GAME_VERSION`，使用三段以点分隔的数字。网页版仍可单文件离线运行。执行 `python3 game_version.py` 可查看桌面打包和自动化工作流读取的版本号。存档格式和局域网协议单独编号。
+
+- [测试工作流](.github/workflows/test.yml) 在开发分支推送和拉取请求时仅使用 Linux，涵盖浏览器、局域网、存档和电脑对手测试。
+- [构建与发布](.github/workflows/release.yml) 会先在 Linux、Windows 和 macOS 上测试。主分支的游戏或打包文件更新时自动构建，也可手动运行。产物包括 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 包，以及保留执行权限和符号链接的 Linux x64 tar.gz 包。
+- 确认版本变更已提交后，可在 Bash 中运行 `git tag "v$(python3 game_version.py)"`。推送该标签后将生成包含四个压缩包和 SHA-256 校验值的发布草稿。若标签与游戏版本不符，工作流会停止。发布前请核对草稿。当前构建未使用发行者证书或 Apple 公证服务。
+- [复用已有构建产物](.github/workflows/publish-artifacts.yml)时，在 **Actions → Publish existing build artifacts → Run workflow** 中输入成功构建的运行 ID。工作流从构建对应的提交读取版本号，检查并上传产物，也兼容旧版的三个 ZIP 包。
 
 ### 局域网联机
 

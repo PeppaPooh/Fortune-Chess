@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'opening_books.py', 'bot_models.py', 'requirements-bots.txt', 'server.py', 'packaging/**', '.github/workflows/release.yml']
+    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'opening_books.py', 'bot_models.py', 'requirements-bots.txt', 'server.py', 'game_version.py', 'lan.py', 'packaging/**', '.github/workflows/release.yml']
     tags: ['v*.*.*']
 
 permissions:
@@ -13,16 +13,20 @@ permissions:
 jobs:
   checks:
     uses: ./.github/workflows/test.yml
+    with:
+      desktop: true
 
   build:
     needs: checks
-    name: Package / ${{ matrix.platform }}
+    name: Package v${{ needs.checks.outputs.version }} / ${{ matrix.platform }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         include:
+          - os: ubuntu-24.04
+            platform: Linux-x64
           - os: macos-15
             platform: macOS-arm64
           - os: macos-15-intel
@@ -31,6 +35,7 @@ jobs:
             platform: Windows-x64
     env:
       PLATFORM: ${{ matrix.platform }}
+      GAME_VERSION: ${{ needs.checks.outputs.version }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -52,12 +57,26 @@ jobs:
           python conversion.py
       - name: Build Fortune Chess
         run: python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
+      - name: Archive Linux app and test the extracted package
+        if: runner.os == 'Linux'
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          archive="release/FortuneChess-$PLATFORM.tar.gz"
+          tar -czf "$archive" -C dist "Fortune Chess"
+          stage=$(mktemp -d)
+          tar -xzf "$archive" -C "$stage"
+          app="$stage/Fortune Chess/Fortune Chess"
+          test -x "$stage/Fortune Chess/_internal/engine/stockfish"
+          test "$("$app" --version)" = "$GAME_VERSION"
+          STOCKFISH_PATH=/missing/stockfish "$app" --smoke-test
       - name: Check and archive macOS app
         if: runner.os == 'macOS'
         run: |
           set -euo pipefail
           app="dist/Fortune Chess.app"
           test -x "$app/Contents/Frameworks/engine/stockfish"
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$GAME_VERSION"
           STOCKFISH_PATH=/missing/stockfish PATH=/usr/bin:/bin "$app/Contents/MacOS/Fortune Chess" --smoke-test
           codesign --verify --deep --strict "$app"
           mkdir -p release
@@ -68,6 +87,8 @@ jobs:
         run: |
           $env:STOCKFISH_PATH = 'Z:\missing\stockfish.exe'
           if (!(Test-Path 'dist/Fortune Chess/_internal/engine/stockfish.exe')) { throw 'Missing Stockfish executable' }
+          $version = (Get-Item 'dist/Fortune Chess/Fortune Chess.exe').VersionInfo.ProductVersion
+          if ($version -ne $env:GAME_VERSION) { throw "Unexpected product version $version" }
           $result = Start-Process -FilePath 'dist/Fortune Chess/Fortune Chess.exe' -ArgumentList '--smoke-test' -Wait -PassThru
           if ($result.ExitCode -ne 0) { throw "Smoke test failed ($($result.ExitCode))" }
           New-Item -ItemType Directory -Path release
@@ -75,14 +96,14 @@ jobs:
       - uses: actions/upload-artifact@v6
         with:
           name: FortuneChess-${{ matrix.platform }}
-          path: release/*.zip
+          path: release/*
           if-no-files-found: error
           compression-level: 0
 
   draft:
     name: Prepare draft release
     if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
-    needs: build
+    needs: [checks, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -98,13 +119,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          TAG: ${{ github.ref_name }}
+          TAG: v${{ needs.checks.outputs.version }}
         run: |
           set -euo pipefail
           for platform in macOS-arm64 macOS-x64 Windows-x64; do
             unzip -tq "FortuneChess-$platform.zip"
           done
-          sha256sum FortuneChess-*.zip > SHA256SUMS.txt
+          tar -tzf FortuneChess-Linux-x64.tar.gz > /dev/null
+          sha256sum FortuneChess-*.zip FortuneChess-Linux-x64.tar.gz > SHA256SUMS.txt
           gh release create "$TAG" --verify-tag --draft --title "Fortune Chess $TAG" \
-            --generate-notes --notes "Extract the full ZIP before launching. Play locally or challenge eight offline opponents from Recruit to Warlord. Try Fortune's Hand for individually randomized skills. These builds are not notarized or publisher-signed." \
-            FortuneChess-*.zip SHA256SUMS.txt
+            --generate-notes --notes "Extract the full archive before launching. Play locally or challenge eight offline opponents from Recruit to Warlord. Try Fortune's Hand for individually randomized skills. These builds are not notarized or publisher-signed." \
+            FortuneChess-*.zip FortuneChess-Linux-x64.tar.gz SHA256SUMS.txt
