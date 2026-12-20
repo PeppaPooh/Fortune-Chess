@@ -1,5 +1,6 @@
 """LAN transport integration on the loopback interface with real HTTP requests."""
 import json
+import subprocess
 import tempfile
 import threading
 from pathlib import Path
@@ -91,6 +92,18 @@ class LanTests(unittest.TestCase):
             self.assertTrue(result['state']['agreed'])
             self.assertEqual(result['state']['frames'][-1]['winner'], 'draw')
             self.assertIsNone(result['remaining'])
+
+    def test_two_clients(self):
+        room = self.service.server.room
+        room.seconds = 60
+
+        def clock():
+            return 70 if room.state and room.state['ply'] >= 2 else 10
+
+        info = dict(local=self.local, remote=self.remote, host=self.host_key, invite=self.invite)
+        with patch.object(lan, 'monotonic', side_effect=clock):
+            subprocess.run(['node', str(server.root / 'lan_flow.cjs')], check=True,
+                           input=json.dumps(info), text=True, timeout=45)
 
     def test_clock(self):
         for invalid in (True, -1, 14, 601, '60'):

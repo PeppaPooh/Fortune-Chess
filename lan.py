@@ -146,7 +146,7 @@ class Room:
         # It must not buy extra time or cancel an outstanding draw offer.
         advanced = not self.state or any(self.state.get(k) != state.get(k) for k in ('turn', 'ply', 'pending'))
         if advanced or state['winner']:
-            if self.state and self.offer != self.state['turn'] or state['winner']:
+            if (self.state and self.offer != self.state['turn']) or state['winner']:
                 self.offer = None
             self.deadline = now + self.seconds if self.seconds and not state['winner'] else None
         self.state = state

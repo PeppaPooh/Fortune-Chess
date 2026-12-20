@@ -177,8 +177,8 @@ html:lang(en) #log .speech strong{display:block;margin-bottom:2px}
 body:has(#home:not([hidden])){background:#0d0c0a}
 body:has(#home:not([hidden])) header{border-color:#6b4c30;background:#12110f}
 body:has(#home:not([hidden])) header h1{display:none}
-#home{display:grid;grid-template-columns:43% 57%;align-items:center;max-width:1400px;margin:auto;min-height:calc(100svh - 110px);padding:2vh 3vw}
-#cover{grid-area:1/2;width:100%;max-height:84svh;object-fit:contain;mask-image:radial-gradient(ellipse closest-side,#000 79%,transparent 104%)}
+#home{display:grid;grid-template-columns:minmax(0,43%) minmax(0,57%);align-items:center;max-width:1400px;margin:auto;min-height:calc(100svh - 110px);padding:2vh 3vw}
+#cover{grid-area:1/2;width:100%;max-height:84svh;object-fit:contain;mask-image:radial-gradient(ellipse closest-side,#000 93%,transparent 119%)}
 #home nav{grid-area:1/1;z-index:1;text-align:center;padding:1rem 0}
 #homeTitle{font:normal clamp(50px,7.7vw,112px)/.92 Georgia,serif;letter-spacing:-.045em;text-transform:uppercase;color:#f8e7c3;text-shadow:0 4px #542015;margin-bottom:clamp(24px,6vh,62px)}
 #homeTitle span{display:block;color:#e8b469;font-size:.78em;letter-spacing:.19em;text-indent:.19em;margin-top:.1em}
@@ -198,9 +198,11 @@ body:has(#home:not([hidden])) header h1{display:none}
 #lanActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-block:8px}
 #clock{color:var(--gold);font-size:19px;font-variant-numeric:tabular-nums}
 #clock.urgent{color:#ff9f81;font-weight:700}
+#lanPanel:has(#clock.urgent:not([hidden])){position:sticky;top:0;z-index:5;background:#101d19f5;border-bottom:1px solid #bb774f}
+#lanPanel:has(#clock.urgent:not([hidden])) #lanStatus{margin:0;padding-top:6px}
 .star{color:#ffc355;text-shadow:0 1px 3px #000}
 #bonk{position:fixed;z-index:50;inset:0;margin:auto;width:min(90vw,345px);height:fit-content;background:#1c1712;color:#ffdc9f;text-align:center;border:2px solid #a57a49;border-radius:10px;box-shadow:0 10px 70px #000d;font:bold 21px Georgia,serif;padding:12px;pointer-events:none}
-#bonk img{display:block;width:100%;height:min(48vw,180px);object-fit:cover;margin-bottom:10px}
+#bonk img{display:block;width:100%;height:auto;margin-bottom:10px}
 #lanPanel{margin:16px auto;padding:0 20px;max-width:1200px}
 #lanInvites input{display:block;width:min(100%,680px);margin:6px 0;padding:7px;color:inherit;background:#14251c;border:1px solid #506757;border-radius:5px}
 html[data-lan-wait] main{display:none}
@@ -9480,7 +9482,7 @@ async function lanRequest(role,action,data={}){
 function updateLanActions(){
  const active=lan?.loaded&&!game.winner;
  $('lanActions').hidden=!active;
- if(!active)return;
+ if(!active){$('clock').hidden=true;return}
  const mine=lan.role==='host'?'w':'b',reply=lan.offer&&lan.offer!==mine;
  $('offerDraw').hidden=!!lan.offer;
  $('acceptDraw').hidden=$('declineDraw').hidden=!reply;
@@ -9513,9 +9515,9 @@ function showLan(){
  $('lanLeave').disabled=!!lan?.leaving;
  $('lanLeave').textContent=L('leaveLan');
  if(lan)$('newGame').textContent=$('lanLeave').textContent;
- $('lanInviteLabel').hidden=lan?.role!=='host';
+ $('lanInviteLabel').hidden=lan?.role!=='host'||lan.joined;
  $('lanInviteLabel').textContent=lanText('Share an invite with your opponent on the same network','把邀请发给同一网络上的对手');
- $('lanInvites').hidden=lan?.role!=='host';
+ $('lanInvites').hidden=lan?.role!=='host'||lan.joined;
  if(lan?.role==='host'&&!$('lanInvites').children.length){
   for(const address of lan.invites){
    const input=document.createElement('input');
@@ -9718,7 +9720,7 @@ async function lanPoll(session){
    }
    session.setup=sync.setup;
   }
-  if(session.revision>=0||sync.pending)showBonk(session,sync.bonk);
+  if(session.revision>=0||sync.pending&&sync.bonk?.id===sync.revision)showBonk(session,sync.bonk);
   else session.lastBonk=sync.bonk?.id;
   updateLanActions();
   if(sync.revision!==session.revision){
