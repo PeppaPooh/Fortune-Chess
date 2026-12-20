@@ -15,6 +15,11 @@ async function client(origin, guest) {
     replaceChildren(...nodes){this.children=nodes},
     showModal(){this.open=true}, close(){this.open=false}
   });
+  // Mirror the initially hidden elements from each served page.
+  for (const id of ['bonk', 'lanActions', 'acceptDraw']) {
+    elements[id] = element();
+    elements[id].hidden = html.match(new RegExp('<[^>]+id="'+id+'"[^>]*>'))[0].includes('hidden');
+  }
   const ctx = vm.createContext({
     document: {
       documentElement:{toggleAttribute(){}},
@@ -66,6 +71,7 @@ async function client(origin, guest) {
     await poll(white);
     await poll(black);
   }
+  assert(white("$('bonk').hidden") && black("$('bonk').hidden"));
   await move(white,52,36);
   await move(black,12,28);
   // The test clock crosses White's deadline after the second ply.
