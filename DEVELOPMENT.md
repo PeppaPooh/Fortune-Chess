@@ -69,7 +69,7 @@ Launch the current source checkout or a desktop build containing LAN support. In
 
 A match reserves the Black seat for the joining browser tab. Refreshing that tab keeps the seat. Use **Leave LAN game** on the host to end the room and start a fresh match. Export the game to retain its replay.
 
-Bot completion stars live in `fortune-stars.json` in the player directory. Keys pair a difficulty with the human player's starting color. Only the local launcher serves `/progress`.
+The local launcher stores bot victories by difficulty and human starting color in `fortune-wins.json`. On first use, it carries over entries from `fortune-stars.json` only when a saved game confirms the win. The old file stays intact. Only the local launcher serves `/progress`.
 
 ### Multiplayer protocol
 

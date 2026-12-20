@@ -181,31 +181,51 @@ def list_games():
 # The launcher picks a new port each time, so browser storage alone is
 # insufficient. Keep one small, independent collection for both colors.
 progress_lock = threading.Lock()
-PROGRESS = DATA / 'fortune-stars.json'
+PROGRESS = DATA / 'fortune-wins.json'
 STAR_KEYS = {f'{level}:{side}' for level in (*MAIA3, WARLORD) for side in 'wb'}
 
 
-def stars():
+def win_key(result):
+    if not isinstance(result, dict):
+        return None
+    bot, winner = result.get('bot'), result.get('winner')
+    if (bot, winner) not in (('b', 'w'), ('w', 'b')):
+        return None
+    key = f"{result.get('rating')}:{winner}"
+    return key if key in STAR_KEYS else None
+
+
+def read_stars(path):
     try:
-        saved = json.loads(PROGRESS.read_text(encoding='utf-8'))
-        return sorted(STAR_KEYS.intersection(v for v in saved if isinstance(v, str)))
+        saved = json.loads(path.read_text(encoding='utf-8'))
+        return STAR_KEYS.intersection(v for v in saved if isinstance(v, str))
     except (OSError, ValueError, TypeError):
-        return []
+        return set()
 
 
-def add_star(key):
-    if not isinstance(key, str) or key not in STAR_KEYS:
-        raise ValueError('Unknown opponent or color')
+def stars(result=None):
     with progress_lock:
-        keys = sorted(set(stars()) | {key})
+        # Old keys only establish completion. Recover a star when the archive
+        # confirms a win against that opponent with the same starting color.
+        old = PROGRESS.with_name('fortune-stars.json')
+        migrate = not PROGRESS.exists() and old.is_file()
+        if migrate:
+            keys = read_stars(old).intersection(win_key(game) for game in list_games())
+        else:
+            keys = read_stars(PROGRESS)
+        key = win_key(result)
+        if not migrate and (not key or key in keys):
+            return sorted(keys)
+        if key:
+            keys.add(key)
         PROGRESS.parent.mkdir(parents=True, exist_ok=True)
         temp = PROGRESS.with_suffix('.' + uuid4().hex + '.tmp')
         try:
-            temp.write_text(json.dumps(keys), encoding='utf-8')
+            temp.write_text(json.dumps(sorted(keys)), encoding='utf-8')
             temp.replace(PROGRESS)
         finally:
             temp.unlink(missing_ok=True)
-        return keys
+        return sorted(keys)
 
 
 DIALOGUE_FILE=DATA/'dialogue.json'
@@ -293,7 +313,7 @@ class Handler(BaseHTTPRequestHandler):
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<=(LIMIT if self.path=='/games' else DIALOGUE_LIMIT if self.path=='/dialogue' else 16383):raise ValueError('Bad size')
-            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': add_star, '/choose': choose}
+            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': stars, '/choose': choose}
             self.reply(json.dumps(handler[self.path](json.loads(self.rfile.read(n)))).encode())
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():

@@ -12,6 +12,7 @@ script = """
  check($('homeTitle').textContent==='Fortune Chess','title');
  check($('rulesBtn').offsetWidth&&$('languages').offsetWidth,'header controls');
  check(document.documentElement.scrollWidth<=innerWidth,'home overflow');
+ check(!document.getElementById('editVoices'),'editor shortcut in chronicle');
  $('workshop').click();
  check($('editor').open,'workshop');
  $('editor').close();
@@ -60,10 +61,7 @@ script = """
  game.winner='draw';
  game.events.push(REPETITION_EVENT);
  render();
- check(stars.has('2000:w')&&!stars.has('2000:b'),'completion by player color');
- check($('rank2000').querySelector('.star'),'visible star');
- $('playBlack').click();
- check(!$('rank2000').querySelector('.star'),'separate star');
+ check(!stars.size&&!$('rank2000').querySelector('.star'),'draw earned a star');
  openResult();
  for(const code of Object.keys(locales)){
   applyLanguage(code);
@@ -72,6 +70,16 @@ script = """
   check($('result').matches(':lang('+code+')'),code+' language');
   check($('showResult').textContent===L('showResult'),code+' result button');
  }
+ $('newGame').click();
+ configure('b',2000);
+ $('confirm').click();
+ game.winner='w';
+ render();
+ check(stars.has('2000:w')&&!stars.has('2000:b'),'win by player color');
+ const star=$('rank2000').querySelector('.star');
+ check(star&&star.title.includes(L('victory')),'visible victory star');
+ $('playBlack').click();
+ check(!$('rank2000').querySelector('.star'),'separate star');
  document.title='PASS';
 })().catch(e=>document.title='FAIL '+e.message);
 </script>
@@ -83,7 +91,7 @@ with TemporaryDirectory() as tmp:
     test.write_text(html.replace('</html>', script + '</html>'), encoding='utf-8')
     for width in (390, 820, 1280):
         result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run',
-                                 '--user-data-dir=' + tmp + '/profile', f'--window-size={width},940',
+                                 '--user-data-dir=' + tmp + '/profile-' + str(width), f'--window-size={width},940',
                                  '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
         title = result.stdout.split('<title>')[-1].split('</title>')[0]
         assert title == 'PASS', (width, title[:150])

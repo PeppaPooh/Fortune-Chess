@@ -210,4 +210,18 @@ vm.runInContext(src+ `
  const restored=decode(structuredClone(record()));
  assert.equal(restored.frames.length,2);
  assert.equal(restored.turn,'b');
+ // A search already in progress must not change the board after resignation.
+ resetMatch();configure('w');$('confirm').onclick();
+ let resolveMove;
+ fetch=()=>new Promise(resolve=>{resolveMove=resolve});
+ const thinking=playBot();
+ assert(busy);
+ globalThis.confirm=()=>true;
+ $('resign').onclick();
+ resolveMove({ok:true,json:async()=>({move:'e2e4'})});
+ await thinking;
+ assert.equal(game.winner,'w');
+ assert.equal(game.ply,0);
+ assert.equal(game.commands.length,0);
+ assert.equal(failure,'');
 })()`,ctx).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});
