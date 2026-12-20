@@ -40,11 +40,11 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          args=()
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
-            args+=(--check-tag "$GITHUB_REF_NAME")
+            version=$(python game_version.py --check-tag "$GITHUB_REF_NAME")
+          else
+            version=$(python game_version.py)
           fi
-          version=$(python game_version.py "${args[@]}")
           echo "version=$version" >> "$GITHUB_OUTPUT"
           echo "Testing Fortune Chess v$version"
       - uses: actions/setup-node@v6
