@@ -2,31 +2,42 @@
 
 [简体中文](README.zh-CN.md)
 
-**Your have mate in one. Your queen has other plans.**
+**You have mate in one. Your queen has other plans.**
 
 You love gambits, but what if your pieces want to live? Fortune Chess gives pieces individual personalities and skills. Think twice about sacrificing that rook to attack your opponent's king, because your rook might refuse your orders or even turn traitor. The battle chronicle tells the story through the pieces’ own words.
 
-**[Download for Mac or Windows](https://github.com/PeppaPooh/Fortune-Chess/releases/tag/v1.1.10)** · **[Download the browser edition](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
+**[Download for Mac or Windows](https://github.com/PeppaPooh/Fortune-Chess/releases/latest)** · **[Download the browser edition](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
 
 ![A Fortune Chess match showing the board, piece skills, dice rolls, and two pieces speaking in the battle chronicle](docs/images/fortune-chess-en.webp)
 
 ## Play
 
-Choose a desktop ZIP to play a friend on the same screen or challenge **Maia 1200, 1500, or 1800** offline. Everything you need to play is included.
+Play on one screen, invite a friend over LAN, or challenge an offline opponent. The desktop ZIP includes everything you need.
 
 | Your computer | Desktop download |
 | --- | --- |
-| Mac with Apple silicon (M-series) | [FortuneChess-macOS-arm64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/download/v1.1.10/FortuneChess-macOS-arm64.zip) |
-| Mac with an Intel processor | [FortuneChess-macOS-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/download/v1.1.10/FortuneChess-macOS-x64.zip) |
-| Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/download/v1.1.10/FortuneChess-Windows-x64.zip) |
+| Mac with Apple silicon (M-series) | [FortuneChess-macOS-arm64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-arm64.zip) |
+| Mac with an Intel processor | [FortuneChess-macOS-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-x64.zip) |
+| Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Windows-x64.zip) |
 
-Extract the entire ZIP. Open **Fortune Chess.app** on Mac or run **Fortune Chess.exe** from the extracted folder on Windows. The game opens in your browser. Keep the launcher open while you play. These v1.1.10 downloads are marked as a prerelease. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
+Extract the entire ZIP. Open **Fortune Chess.app** on Mac or run **Fortune Chess.exe** from the extracted folder on Windows. The game opens in your browser. Keep the launcher open while you play. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
 For **two players on one device**, you can also save the browser edition and open the HTML file directly.
 
+## New in v1.4.0
+
+Your two rooks stand on opposite wings. One inspires the soldiers at its side. The other leaves no survivors.
+
+Choose **Standard** or **Chess960**, then decide how your army gets its skills.
+
+- **Classic** lets you choose one skill for each piece type.
+- **Fortune's Hand** deals each of the 32 pieces its own random skill. Even two pawns side by side can have different talents.
+
+In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord.
+
 ## On the board
 
-- **Give each piece type a skill.** Build your army yourself or randomise the lineup. White moves first.
+- **White moves first.** Select a piece to see what its skill does.
 - **Take the enemy king.** You can move through danger, but pieces may refuse orders or defect. All rolls are visible in the chronicle.
 - **Use familiar chess moves.** Castling, en passant and promotion are available. Three occurrences of the same position automatically end in a draw. Open **Rules** in-game for the full details.
 
@@ -39,7 +50,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 
 - A pawn can capture **en passant** immediately after an adjacent enemy pawn advances two squares. The opportunity expires when the turn is spent.
 - **Castling** works on both sides. The king and rook must be unmoved, the path clear, and the king's starting, transit and destination squares safe.
-- Promote a pawn to a **queen, rook, bishop or knight**. It takes the skill assigned to that type.
+- Promote a pawn to a **queen, rook, bishop or knight**. In Classic, it takes the skill assigned to that type. In Fortune's Hand, it keeps its original skill.
 - Both kings being absent also scores a draw. Stalemate, dead positions, insufficient material, draw offers and the 50- and 75-move rules are not implemented. Even two lone kings can fight here. There is no separate fivefold threshold because the third occurrence ends the game.
 
 </details>
@@ -61,6 +72,6 @@ The editor has 21 scenes, each with a preview, an opening line, optional narrati
 
 </details>
 
-Fortune Chess is licensed under the [GNU GPL v3](LICENSE.txt). The desktop game includes models from [Maia Chess](https://github.com/CSSLab/maia-chess).
+Fortune Chess is licensed under the [GNU GPL v3](LICENSE.txt). The desktop game includes [Maia-3](https://github.com/CSSLab/maia3) and [Leela Chess Zero](https://lczero.org/).
 
 [Developer documentation](DEVELOPMENT.md)

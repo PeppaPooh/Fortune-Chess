@@ -6,27 +6,38 @@
 
 《时运棋局》是一款国际象棋变体。每枚棋子都有技能，也有自己的主意。一个骰点就能让进攻者临阵退缩，让敌军倒戈，甚至让阵亡的棋子死而复生。战场上发生了什么，棋子会在棋局记录里亲口告诉你。
 
-**[下载 Mac 或 Windows 版](https://github.com/PeppaPooh/Fortune-Chess/releases/tag/v1.1.10)** · **[下载网页版](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
+**[下载 Mac 或 Windows 版](https://github.com/PeppaPooh/Fortune-Chess/releases/latest)** · **[下载网页版](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
 
 ![《时运棋局》实机画面，展示棋盘、棋子技能，以及棋局记录中的骰点和对白](docs/images/fortune-chess-zh-CN.webp)
 
 ## 开始游戏
 
-下载桌面版，即可与朋友同屏对弈，或离线挑战 **Maia 1200、1500 或 1800**。解压即可玩。
+下载桌面版，即可与朋友同屏对弈、在局域网联机，或离线挑战电脑对手。
 
 | 你的电脑 | 桌面版下载 |
 | --- | --- |
-| 搭载 Apple 芯片的 Mac（M 系列） | [FortuneChess-macOS-arm64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/download/v1.1.10/FortuneChess-macOS-arm64.zip) |
-| 搭载 Intel 处理器的 Mac | [FortuneChess-macOS-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/download/v1.1.10/FortuneChess-macOS-x64.zip) |
-| Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/download/v1.1.10/FortuneChess-Windows-x64.zip) |
+| 搭载 Apple 芯片的 Mac（M 系列） | [FortuneChess-macOS-arm64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-arm64.zip) |
+| 搭载 Intel 处理器的 Mac | [FortuneChess-macOS-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-x64.zip) |
+| Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Windows-x64.zip) |
 
-完整解压 ZIP。Mac 打开 **Fortune Chess.app**，Windows 在解压后的文件夹内运行 **Fortune Chess.exe**。游戏会在浏览器中打开，对局期间请保持启动器开启。此处提供的是 v1.1.10 预发行版。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
+完整解压 ZIP。Mac 打开 **Fortune Chess.app**，Windows 在解压后的文件夹内运行 **Fortune Chess.exe**。游戏会在浏览器中打开，对局期间请保持启动器开启。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
 如果只想**在同一台设备上双人对弈**，也可以保存网页版，直接用浏览器打开 HTML 文件。
 
+## v1.4.0 新玩法
+
+同是你麾下的车，一辆在左翼鼓舞士气，另一辆却在右翼大开杀戒。
+
+选择**标准**布局或**费舍尔随机棋（Chess960）**，再决定棋子如何获得技能。
+
+- **经典模式**　为每个兵种选择一项技能。
+- **时势造英雄**　双方 32 枚棋子各自随机获得一项技能。即便是肩并肩的两个兵，也可能有截然不同的本领。
+
+选择**人机对战**后，可分别选择执子颜色与对手。八档难度依次为新兵、民兵、侍从、重装步兵、骑士、勇士、指挥官和霸主。
+
 ## 棋盘上的变数
 
-- **给每种棋子选一项技能。** 自己布置阵容，也可以随机分配。白方先走。
+- **白方先走。** 点击棋子即可查看它的技能。
 - **吃掉对方的王。** 王可以走进敌棋控制的格子。棋子可能拒绝行动，也可能改换阵营。每次掷骰都会记入棋局记录。
 - **熟悉的走法依然可用。** 王车易位、吃过路兵和升变均可使用。同一局面出现三次后自动判和。详细说明见游戏内的 **规则与判定**。
 
@@ -39,7 +50,7 @@
 
 - **吃过路兵**　对方的兵从初始格走两格，落在己方兵的相邻列、同一横排时，己方兵可立即斜进到它经过的格子并吃掉它。错过这一回合便不能再吃。
 - **王车易位**　长易位和短易位均可。王和车都不能移动过，中间不能有棋子。王的起点、经过的格子和终点均不能受敌方控制。
-- **升变**　兵可以升为后、车、象或马，并获得本方为该兵种选择的技能。
+- **升变**　兵可以升为后、车、象或马。经典模式下，升变后获得本方为新兵种选择的技能。时势造英雄模式下，升变后保留原技能。
 - 双方的王都离开棋盘时也判和。游戏没有引入逼和、死局、子力不足、提和、五十回合或七十五回合规则。即使只剩两王，仍可互相吃王。第三次重复时棋局已结束，因此没有单独的五次重复判定。
 
 </details>
@@ -61,6 +72,6 @@ Mac 桌面版的存档和自定义对白保存在 `~/Library/Application Support
 
 </details>
 
-《时运棋局》采用 [GNU GPL v3 许可](LICENSE.txt)。桌面版包含 [Maia Chess](https://github.com/CSSLab/maia-chess) 的模型。
+《时运棋局》采用 [GNU GPL v3 许可](LICENSE.txt)。桌面版包含 [Maia-3](https://github.com/CSSLab/maia3) 和 [Leela Chess Zero](https://lczero.org/)。
 
 [开发者文档](DEVELOPMENT.md#简体中文)

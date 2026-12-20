@@ -30,6 +30,17 @@ vm.runInContext(src+ `
  await stale.fn();
  assert.equal(requests.length,0);
  const savedStart=decode(structuredClone(record()));
+ for(const level of [1200,1500,1800]){
+  const classic=structuredClone(savedStart);
+  delete classic.fortune;
+  classic.gameVersion='1.3.0';
+  classic.rating=level;
+  openSaved(decode(classic));
+  assert.equal(game.fortune,false);
+  assert.equal(rating,level);
+  assert.equal(game.bookUntil,7);
+  $('returnGame').onclick();
+ }
  openSaved(savedStart);
  assert.equal(game.bookUntil,7);
  $('returnGame').onclick();

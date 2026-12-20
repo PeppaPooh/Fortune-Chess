@@ -1,4 +1,5 @@
 import tempfile
+from time import monotonic
 import logging
 from pathlib import Path
 import server as s
@@ -8,12 +9,13 @@ with tempfile.TemporaryDirectory() as d:
     s.SAVES = Path(d)
     for rating in (*s.MAIA3, s.WARLORD):
         b = s.chess.Board()
+        start = monotonic()
         for _ in range(2):
             moves = [m.uci() for m in b.legal_moves]
             choice = s.choose(dict(fen=b.fen(), moves=moves, rating=rating))
             assert choice['move'] in moves
             b.push_uci(choice['move'])
-        print(rating, b.move_stack)
+        print(rating, b.move_stack, f'{(monotonic() - start) / 2:.3f} s/move including startup')
         s.save_game(dict(version=4,bot='b',rating=rating,board=[None]*64,events=[],loadouts={}))
     mate = s.chess.Board('7k/5Q2/6K1/8/8/8/8/8 w - - 0 1')
     answer = s.choose(dict(fen=mate.fen(), moves=[m.uci() for m in mate.legal_moves], rating=s.WARLORD))
