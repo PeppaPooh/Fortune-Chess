@@ -1,5 +1,8 @@
 """Exercise the actual Maia-3 graph on every supported host."""
 import unittest
+from unittest.mock import patch
+
+import numpy as np
 
 import bot_models as models
 import server as s
@@ -13,6 +16,26 @@ class ModelTest(unittest.TestCase):
             for uci in ('b7a8', 'b2a1'):
                 m = s.chess.Move.from_uci(uci + piece)
                 self.assertEqual(models.policy_index(m, uci == 'b7a8'), 4096 + 32 + i)
+
+    def test_temperature(self):
+        board = s.chess.Board()
+        moves = [s.chess.Move.from_uci(m) for m in ('e2e4', 'd2d4')]
+        # Higher scores outside the eligible set must never enter the draw.
+        logits = np.full((1, 4352), 2000.0)
+        for move, score in zip(moves, (1000, 999)):
+            logits[0, models.policy_index(move, True)] = score
+        with patch.object(models, 'session') as session, patch.object(models.random, 'choices') as draw:
+            session.return_value.run.return_value = (logits,)
+            draw.return_value = [moves[1]]
+            self.assertEqual(models.maia3_move(board, moves, 600), moves[1])
+            self.assertEqual(draw.call_args.args[0], moves)
+            np.testing.assert_allclose(draw.call_args.kwargs['weights'], [1, np.exp(-1)])
+            models.maia3_move(board, moves, 600, temperature=2)
+            np.testing.assert_allclose(draw.call_args.kwargs['weights'], [1, np.exp(-0.5)])
+            self.assertEqual(models.maia3_move(board, moves, 600, temperature=0), moves[0])
+            for invalid in (-1, float('nan'), float('inf')):
+                with self.assertRaises(ValueError):
+                    models.maia3_move(board, moves, 600, temperature=invalid)
 
     def test_rated_network(self):
         for level in models.MAIA3:

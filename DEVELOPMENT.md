@@ -12,7 +12,7 @@ Run `python packaging/stage_stockfish.py` to place the verified Stockfish 19 rel
 
 For varied Standard openings, run `python3 opening_books.py` once (`py -3 opening_books.py` on Windows). It verifies and caches five [May 2026 Lichess Rapid books](https://github.com/Dash1971/chess-opening-book-builder/releases/tag/books-2026-05-v1) from Dash1971 (CC0) in `build/books/`. Desktop builds include these files. Gameplay never downloads books.
 
-The seven Maia-3 levels pass their rating to both Elo inputs. These are human move prediction settings, with no measured Fortune Chess Elo. Both skill modes support the same opening pools.
+The seven Maia-3 levels pass their rating to both Elo inputs. These are human move prediction settings, with no measured Fortune Chess Elo. Both skill modes support the same opening pools. Outside the book, Maia samples eligible moves using softmax over the policy logits. Set `MAIA_TEMPERATURE` in `bot_models.py` to tune all seven levels. The default of 1.0 preserves the model distribution, lower values favor top moves, higher values increase variety, and 0 selects the highest score.
 
 | Opponent | Maia-3 input | Rapid pool |
 | --- | ---: | ---: |
@@ -99,7 +99,7 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 
 - 标准布局下，如需让 Maia 变换开局，请先运行一次 `python3 opening_books.py`（Windows 用 `py -3 opening_books.py`）。脚本会下载并校验 Dash1971 发布的 [2026 年 5 月 Lichess 快棋开局库](https://github.com/Dash1971/chess-opening-book-builder/releases/tag/books-2026-05-v1)（CC0），保存到 `build/books/`。桌面版已内置开局库，对局时无需联网。
 
-新兵、民兵、侍从、重装步兵、骑士、勇士和指挥官的 Maia-3 输入分数依次为 600、1000、1200、1500、1800、2000 和 2400，具体开局库分段见上表。这些分数用于预测人类走法，未在时运棋局中实测定级。每局随机选择第 3 至 7 回合之一作为使用开局库的最后一回合，存档保留该设置。查不到可用走法、技能触发追加行动或使用 Chess960 布局时，由 Maia-3 直接选招。
+新兵、民兵、侍从、重装步兵、骑士、勇士和指挥官的 Maia-3 输入分数依次为 600、1000、1200、1500、1800、2000 和 2400，具体开局库分段见上表。这些分数用于预测人类走法，未在时运棋局中实测定级。每局随机选择第 3 至 7 回合之一作为使用开局库的最后一回合，存档保留该设置。查不到可用走法、技能触发追加行动或使用 Chess960 布局时，由 Maia-3 根据候选走法的预测概率随机选招。可在 `bot_models.py` 中调整七档共用的 `MAIA_TEMPERATURE`。默认值 1.0 保留模型的概率分布，调低后更偏向高分走法，调高后走法更多样，设为 0 则始终选择得分最高的走法。
 
 霸主从第一步就使用 Stockfish 19，跳过开局库。引擎使用单线程、64 MiB 置换表，每次用 1 秒同时分析最多三条主线。从前三个候选着法中，等概率抽取与最佳着法相差不超过 30 厘兵的走法。若有强制将杀，优先最快取胜或尽量延缓落败，仅在步数相同时随机选择。若倒戈造成的子力分布超出引擎支持范围，游戏会按子力和安全性选招。所有电脑对手选招前会随机停顿 0.65 至 2.35 秒。
 

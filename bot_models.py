@@ -1,6 +1,8 @@
 """Pinned Maia-3 policy. Only the staging command accesses the network."""
 from functools import lru_cache
 from pathlib import Path
+import math
+import random
 import sys
 
 from opening_books import download
@@ -33,14 +35,25 @@ def policy_index(move, white):
     return (move.from_square ^ flip) * 64 + (move.to_square ^ flip)
 
 
-def maia3_move(board, moves, rating):
+MAIA_TEMPERATURE = 1.0
+
+
+def maia3_move(board, moves, rating, temperature=MAIA_TEMPERATURE):
+    if not math.isfinite(temperature) or temperature < 0:
+        raise ValueError('Maia temperature must be finite and nonnegative')
     import numpy as np
     tokens = np.zeros((1, 64, 12), dtype=np.float32)
     for square, piece in (board if board.turn else board.mirror()).piece_map().items():
         tokens[0, square, piece.piece_type - 1 + (0 if piece.color else 6)] = 1
     elo = np.array([rating], dtype=np.float32)
     logits, = session().run(['logits_move'], {'tokens': tokens, 'elo_self': elo, 'elo_oppo': elo})
-    return max(moves, key=lambda m: logits[0, policy_index(m, board.turn)])
+    scores = [float(logits[0, policy_index(m, board.turn)]) for m in moves]
+    best = max(scores)
+    if temperature == 0:
+        return moves[scores.index(best)]
+    # Subtract the peak before exponentiation to keep softmax stable.
+    weights = [math.exp((score - best) / temperature) for score in scores]
+    return random.choices(moves, weights=weights, k=1)[0]
 
 
 if __name__ == '__main__':
