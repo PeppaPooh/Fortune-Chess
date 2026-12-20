@@ -8,6 +8,8 @@ import sys
 from zipfile import ZipFile, ZIP_DEFLATED
 
 PROJECT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(PROJECT))
+from bot_models import MODEL_DIR, LEELA
 BUILD = PROJECT / 'build'
 SRC = BUILD / 'lc0-source'
 OBJ = BUILD / 'lc0-objects'
@@ -42,7 +44,7 @@ def stage(binary, copying, eigen, *, source=None):
         shutil.copyfile(license_file, OUT / license_file.name)
     # Check the exact runtime switches against a real network before freezing.
     result = subprocess.run(
-        [str(OUT / PROGRAM), '--config=', '--backend=eigen', '--weights=maia-1500.pb.gz'],
+        [str(OUT / PROGRAM), '--config=', '--backend=eigen', '--weights=' + str((MODEL_DIR / LEELA).relative_to(PROJECT))],
         cwd=PROJECT, input='uci\nquit\n', capture_output=True, text=True, check=True, timeout=30,
     )
     if 'option name Backend type combo default eigen' not in result.stdout:
@@ -61,7 +63,7 @@ def stage(binary, copying, eigen, *, source=None):
     info = ('Leela Chess Zero v0.31.2, GPL-3.0-or-later\n'
             f'https://github.com/LeelaChessZero/lc0/tree/{LC0_REV}\n'
             'Eigen 3.4.0 https://gitlab.com/libeigen/eigen/-/tree/3.4.0\n'
-            'Fortune Chess passes --backend=eigen to run Maia on the CPU.\n'
+            'Fortune Chess passes --backend=eigen to run Warlord on the CPU.\n'
             'SHA256  ' + hashlib.sha256(binary.read_bytes()).hexdigest() + '  (before signing)\n')
     if source:
         info += 'Source and build definitions in lc0-source.zip. See packaging/build_lc0.py.\n'

@@ -48,14 +48,13 @@ class OpeningTests(unittest.TestCase):
 
     def test_maia_takes_over(self):
         self.board.fullmove_number = 4
-        with patch.object(server.chess.engine.SimpleEngine, 'popen_uci') as spawn:
-            engine = spawn.return_value.__enter__.return_value
+        with patch.object(server, 'maia3_move') as maia:
             for changes in (dict(bookUntil=0), dict(bookUntil=8), dict(bookUntil=3.0),
                             dict(chess960=True), dict(fen=self.board.fen()), dict(moves=['g1f3']),
                             dict(rating=1200)):
                 pos = dict(self.pos, **changes)
                 move = pos['moves'][0]
-                engine.play.return_value.move = server.chess.Move.from_uci(move)
+                maia.return_value = server.chess.Move.from_uci(move)
                 self.assertEqual(server.choose(pos), {'move': move})
             self.path.write_bytes(b'broken')
             self.assertEqual(server.choose(self.pos), {'move': 'e2e4'})
@@ -85,20 +84,33 @@ class EngineTests(unittest.TestCase):
             staged.touch()
             self.assertEqual(server.lc0_command(), str(staged))
 
-    def test_model_paths_and_backend(self):
+    def test_all_human_opponents_use_maia3(self):
+        with patch.object(server, 'maia3_move', return_value=server.chess.Move.from_uci('d2d4')) as maia, \
+                patch.object(server, 'lc0_command') as lc0:
+            for rating in (600, 1000, 1200, 1500, 1800, 2000, 2400):
+                pos = dict(fen=server.chess.STARTING_FEN, moves=['d2d4'], rating=rating)
+                self.assertEqual(server.choose(pos), {'move': 'd2d4'})
+                self.assertEqual(maia.call_args.args[2], rating)
+            self.assertEqual(maia.call_count, 7)
+            lc0.assert_not_called()
+
+    def test_warlord_cpu_limits_and_path(self):
         with patch.object(server, 'FROZEN', True), patch.object(server, 'lc0_command', return_value='bundled'), \
+                patch.object(server, 'MODEL_DIR', server.root / 'models'), \
                 patch.object(server.chess.engine.SimpleEngine, 'popen_uci') as spawn:
             engine = spawn.return_value.__enter__.return_value
-            engine.options['Backend'].default = 'eigen'
+            engine.options = {'Threads': None, 'MinibatchSize': None, 'Backend': unittest.mock.Mock(default='eigen')}
             engine.play.return_value.move = server.chess.Move.from_uci('e2e4')
-            for rating in (1200, 1500, 1800):
-                pos = dict(fen=server.chess.STARTING_FEN, moves=['e2e4'], rating=rating)
-                self.assertEqual(server.choose(pos), {'move': 'e2e4'})
-                command = spawn.call_args.args[0]
-                self.assertEqual(command[0], 'bundled')
-                self.assertIn('--backend=eigen', command)
-                self.assertIn(f'--weights=maia-{rating}.pb.gz', command)
-                self.assertEqual(spawn.call_args.kwargs['cwd'], str(server.root))
+            pos = dict(fen=server.chess.STARTING_FEN, moves=['e2e4'], rating='lc0', bookUntil=7)
+            self.assertEqual(server.choose(pos), {'move': 'e2e4'})
+            command = spawn.call_args.args[0]
+            self.assertEqual(command[0], 'bundled')
+            self.assertIn('--backend=eigen', command)
+            self.assertIn('--weights=' + str(Path('models') / server.LEELA), command)
+            self.assertEqual(spawn.call_args.kwargs['cwd'], str(server.root))
+            engine.configure.assert_called_once_with({'Threads': 1, 'MinibatchSize': 1})
+            limit = engine.play.call_args.args[1]
+            self.assertEqual((limit.time, limit.nodes), (1.5, 512))
             engine.options['Backend'].default = 'other'
             with self.assertRaises(RuntimeError):
                 server.choose(pos)

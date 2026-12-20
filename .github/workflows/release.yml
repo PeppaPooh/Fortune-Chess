@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'opening_books.py', 'server.py', 'packaging/**', '.github/workflows/release.yml']
+    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'opening_books.py', 'bot_models.py', 'requirements-bots.txt', 'server.py', 'packaging/**', '.github/workflows/release.yml']
     tags: ['v*.*.*']
 
 permissions:
@@ -39,12 +39,14 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install build tools
-        run: python -m pip install "pyinstaller==6.22.3" "meson==1.7.2" "ninja==1.11.1.4"
+        run: python -m pip install -r requirements-bots.txt "pyinstaller==6.22.3" "meson==1.7.2" "ninja==1.11.1.4"
+      - name: Stage Maia-3 and Lc0 networks
+        run: python bot_models.py
       - name: Fetch and verify offline opening books
         run: python opening_books.py
       - name: Compile portable Lc0 with Eigen
         run: python packaging/build_lc0.py
-      - name: Exercise all three Maia levels and converted positions
+      - name: Exercise all eight bots and converted positions
         run: |
           python models_test.py
           python conversion.py
@@ -104,5 +106,5 @@ jobs:
           done
           sha256sum FortuneChess-*.zip > SHA256SUMS.txt
           gh release create "$TAG" --verify-tag --draft --title "Fortune Chess $TAG" \
-            --generate-notes --notes "Extract the full ZIP before launching. Play locally or challenge Maia 1200, 1500 or 1800 offline. Lc0 and all three networks are included and run on the CPU with Eigen. These builds are not notarized or publisher-signed." \
+            --generate-notes --notes "Extract the full ZIP before launching. Play locally or challenge eight offline opponents from Recruit to Warlord. Try Fortune's Hand for individually randomized skills. These builds are not notarized or publisher-signed." \
             FortuneChess-*.zip SHA256SUMS.txt

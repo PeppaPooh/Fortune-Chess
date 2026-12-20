@@ -5,6 +5,7 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'vendor'))
 import chess,chess.engine,chess.polyglot
 from opening_books import BOOK_DIR, BOOKS
+from bot_models import MAIA3, WARLORD, MODEL_DIR, LEELA, maia3_move
 import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
@@ -56,12 +57,10 @@ COUNT_FLAGS = (chess.STATUS_TOO_MANY_WHITE_PIECES | chess.STATUS_TOO_MANY_BLACK_
 def model_compatible(board):
     return len(board.piece_map()) <= 32 and not (int(board.status()) & ~int(COUNT_FLAGS))
 
-MODELS = {level: root / f'maia-{level}.pb.gz' for level in (1200, 1500, 1800)}
-
 def choose(data):
     rating = data.get('rating', 1500)
-    if type(rating) is not int or rating not in MODELS:
-        raise ValueError('Unsupported Maia rating')
+    if rating != WARLORD and (type(rating) is not int or rating not in MAIA3):
+        raise ValueError('Unsupported bot')
     board=chess.Board(data['fen'], chess960=data.get('chess960') is True)
     if not model_compatible(board): return dict(fallback=True, reason="position")
     allowed=set(data['moves'])
@@ -69,7 +68,7 @@ def choose(data):
     if not moves:return dict(fallback=True)
     # Full moves are inclusive for either colour. Older clients opt out.
     until = data.get('bookUntil')
-    if not board.chess960 and type(until) is int and 3 <= until <= 7 and board.fullmove_number <= until:
+    if rating != WARLORD and not board.chess960 and type(until) is int and 3 <= until <= 7 and board.fullmove_number <= until:
         try:
             with chess.polyglot.open_reader(BOOK_DIR / BOOKS[rating][0]) as book:
                 blocked = set(board.legal_moves).difference(moves)
@@ -78,9 +77,14 @@ def choose(data):
         except (IndexError, OSError, ValueError):
             # No eligible line, or an absent/unreadable book. Ask Maia as usual.
             pass
-    # Use relative weight names in the bundle, including under non-ASCII Windows profiles.
-    weights = MODELS[rating].name if FROZEN else str(MODELS[rating])
+    if rating in MAIA3:
+        with lock:
+            return dict(move=maia3_move(board, moves, rating).uci())
+    # Keep the bundled engine's filename relative for non-ASCII Windows profiles.
+    model = MODEL_DIR / LEELA
+    weights = str(model.relative_to(root) if FROZEN else model)
     command = [lc0_command(), '--config=', '--backend=eigen', '--weights='+weights]
+    command.extend(['--nncache=8192', '--move-overhead=0'])
     launch = {'cwd': str(root)} if FROZEN else {}
     if sys.platform == 'win32':
         launch['creationflags'] = subprocess.CREATE_NO_WINDOW
@@ -88,8 +92,9 @@ def choose(data):
         if FROZEN and engine.options['Backend'].default != 'eigen':
             raise RuntimeError('The bundled engine did not start in Eigen CPU mode')
         engine.configure({k:1 for k in ('Threads','MinibatchSize') if k in engine.options})
-        move=engine.play(board,chess.engine.Limit(nodes=1),root_moves=moves).move
-        if move not in moves:raise RuntimeError('Invalid Maia suggestion')
+        limit = chess.engine.Limit(time=1.5, nodes=512)
+        move=engine.play(board,limit,root_moves=moves).move
+        if move not in moves:raise RuntimeError('Invalid bot suggestion')
         return dict(move=move.uci())
 from datetime import datetime,timezone
 from uuid import uuid4
@@ -230,17 +235,14 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.
-    import gzip
     if FROZEN:
         import tkinter.ttk
     if b'Fortune Chess' not in (root / 'fortune-chess.html').read_bytes():
         raise RuntimeError('Game HTML missing')
     if not json.loads((root / 'dialogue-defaults.json').read_text(encoding='utf-8'))['scenes']:
         raise RuntimeError('Empty dialogue collection')
-    for model in MODELS.values():
-        with gzip.open(model, 'rb') as f:
-            if not f.read():
-                raise RuntimeError('Empty Maia model')
+    if set(BOOKS) != set(MAIA3):
+        raise RuntimeError('Missing opening pool for a Maia-3 opponent')
     if len(list(chess.Board().legal_moves)) != 20:
         raise RuntimeError('Chess engine import failed')
     if FROZEN and DATA == root:
@@ -248,7 +250,7 @@ def smoke_test():
     if FROZEN or BOOK_DIR.is_dir():
         board = chess.Board()
         legal = [m.uci() for m in board.legal_moves]
-        for rating in MODELS:
+        for rating in BOOKS:
             with chess.polyglot.open_reader(BOOK_DIR / BOOKS[rating][0]) as book:
                 if len({entry.move for entry in book.find_all(board)}) < 2:
                     raise RuntimeError(f'No opening variety for Maia {rating}')
@@ -259,10 +261,10 @@ def smoke_test():
         # Test the same subprocess and model paths used by live games.
         board = chess.Board()
         legal = [m.uci() for m in board.legal_moves]
-        for rating in MODELS:
+        for rating in (*MAIA3, WARLORD):
             result = choose(dict(fen=board.fen(), moves=legal, rating=rating))
             if result.get('move') not in legal:
-                raise RuntimeError(f'Bundled Maia {rating} failed to play a legal move')
+                raise RuntimeError(f'Bundled opponent {rating} failed to play a legal move')
 
 def desktop():
     import tkinter as tk
