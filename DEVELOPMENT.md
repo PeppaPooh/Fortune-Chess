@@ -65,13 +65,15 @@ On macOS, distribute `dist/Fortune Chess.app`. On Windows, keep the entire `dist
 
 ## LAN multiplayer
 
-Launch the current source checkout or a desktop build containing LAN support. In the game, choose **LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host plays White. In Classic the host chooses both armies' skills. In Fortune's Hand the host deals all 32 skills once and shares the board in the first snapshot. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
+Launch the current source checkout or a desktop build containing LAN support. In the game, choose **LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host plays White. In Classic each seat locks in its own six skills privately. The host receives both choices once both seats have confirmed. In Fortune's Hand the host deals all 32 skills once and shares the board in the first snapshot. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
 
 A match reserves the Black seat for the joining browser tab. Refreshing that tab keeps the seat. Use **Leave LAN game** on the host to end the room and start a fresh match. Export the game to retain its replay.
 
+Bot completion stars live in `fortune-stars.json` in the player directory. Keys pair a difficulty with the human player's starting color. Only the local launcher serves `/progress`.
+
 ### Multiplayer protocol
 
-`lan.py` defines protocol version 1. It uses same-origin HTTP polling, a private invitation, separate seat credentials, and monotonically increasing revisions. The host runs the shared JavaScript rules engine and publishes snapshots after applying move, promotion, or Swift-pass intents. Guests submit commands against the last confirmed revision and wait for the host's snapshot before changing their boards. The guest listener serves the game and its room endpoints, while the launcher keeps the engines, saved games, and dialogue files on loopback.
+`lan.py` defines protocol version 1. It uses same-origin HTTP polling, a private invitation, separate seat credentials, and monotonically increasing revisions. The host runs the shared JavaScript rules engine and publishes snapshots after applying move, promotion, or Swift-pass intents. Both seats submit commands against the last confirmed revision. The room timestamps receipt with a monotonic clock and queues at most one intent, including timeout passes. A draw by agreement ends the current revision immediately. The optional per-action clock starts with the first committed position and resets only after an action advances play. The guest listener serves the game and its room endpoints, while the launcher keeps the engines, saved games, and dialogue files on loopback.
 
 For internet play, the same command and snapshot contract can be served by a dedicated rules authority running the shared game engine. That deployment will need HTTPS, authenticated room access, and its own reconnect policy. The LAN listener uses plain HTTP on private IPv4 networks.
 

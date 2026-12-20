@@ -24,6 +24,10 @@ Extract the entire ZIP. Open **Fortune Chess.app** on Mac or run **Fortune Chess
 
 For **two players on one device**, you can also save the browser edition and open the HTML file directly.
 
+Select **New Game** to play, **Game Archive** to revisit a saved match, or **Workshop** to write new dialogue for your pieces.
+
+In a **LAN game**, share the invite link with a friend on the same network. White hosts and Black joins in a browser. Each player picks their own skills in Classic. Either player can offer a draw. The host can enable a 15–600 second hourglass per action. It starts at 60 seconds by default and warns you with 15 seconds left. Run out and you get bonked, losing that action. If you were responding with Swift, the original capture goes ahead.
+
 ## New in v1.4.0
 
 Your two rooks stand on opposite wings. One inspires the soldiers at its side. The other leaves no survivors.
@@ -33,7 +37,7 @@ Choose **Standard** or **Chess960**, then decide how your army gets its skills.
 - **Classic** lets you choose one skill for each piece type.
 - **Fortune's Hand** deals each of the 32 pieces its own random skill. Even two pawns side by side can have different talents.
 
-In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord.
+In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Finish a game to earn a ★ beside that opponent. White and Black have separate stars. Wins, draws and losses all count.
 
 ## On the board
 

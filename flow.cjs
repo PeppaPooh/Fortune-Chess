@@ -169,7 +169,7 @@ vm.runInContext(src+ `
    assert.equal(payload.state.frames[0].board.filter(Boolean).length,32);
    return {revision:1};
   }
-  return {revision:Math.max(host.revision,0),joined:false};
+  return {revision:Math.max(host.revision,0),joined:true,setup:{fortune:true,chess960:518}};
  };
  await lanPoll(host);
  assert(host.outgoing);
@@ -177,4 +177,37 @@ vm.runInContext(src+ `
  assert.equal(deals,32);
  assert.equal(host.revision,1);
  assert.equal(frames.length,1);
+ // A guest's form only submits the six Black choices. A reconnect
+ // restores its locked choices without sending the host's private set.
+ lan=null;resetMatch();
+ let payload;
+ const guest=lan=lanSession('guest',{token:'test'});
+ const setupState={own:null,chess960:518,fortune:false};
+ lanRequest=async(role,action,data)=>{
+  if(action==='skills'){payload=data;return {ready:true}}
+  return {revision:0,joined:true,setup:structuredClone(setupState)};
+ };
+ await lanPoll(guest);
+ assert.equal(setupSide,'b');
+ assert.equal(game.chess960,518);
+ draft.b.r='swift';
+ await $('confirm').onclick();
+ assert.equal(payload.skills.r,'swift');
+ assert.equal(Object.keys(payload.skills).length,6);
+ assert($('confirm').disabled);
+ setupState.own=structuredClone(payload.skills);
+ const again=lan=lanSession('guest',{});
+ draft.b={};
+ await lanPoll(again);
+ assert.equal(draft.b.r,'swift');
+ assert($('confirm').disabled);
+ lan=null;resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ game.ep={};applyLanCommand({type:'timeout'});render();
+ assert.equal(game.turn,'b');
+ assert.equal(game.ply,1);
+ assert.equal(game.ep,null);
+ assert.equal(game.events.at(-1),'BONK:w');
+ const restored=decode(structuredClone(record()));
+ assert.equal(restored.frames.length,2);
+ assert.equal(restored.turn,'b');
 })()`,ctx).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});

@@ -8,6 +8,7 @@ import json
 import secrets
 import socket
 import threading
+from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
 from sound_files import serve_sound, with_sound_files
@@ -69,8 +70,22 @@ def command_from(value):
     return value
 
 
+SKILLS = {'brave', 'inspire', 'brutal', 'terrifying', 'prophet', 'swift', 'eloquent'}
+
+
 class Room:
-    def __init__(self):
+    def __init__(self, *, seconds=0, fortune=False, chess960=None):
+        if (type(seconds) is not int or (seconds != 0 and not 15 <= seconds <= 600)
+                or type(fortune) is not bool
+                or (chess960 is not None and (type(chess960) is not int or not 0 <= chess960 < 960))):
+            raise LanError('invalid')
+        self.seconds = seconds
+        self.fortune = fortune
+        self.chess960 = chess960
+        self.loadouts = {}
+        self.offer = None
+        self.deadline = None
+        self.bonk = None
         self.host = secrets.token_urlsafe(24)
         self.invite = secrets.token_urlsafe(24)
         self.guest = None
@@ -78,6 +93,66 @@ class Room:
         self.pending = None
         self.revision = 0
         self.lock = threading.Lock()
+
+    def _setup(self, color):
+        result = dict(fortune=self.fortune, chess960=self.chess960, own=self.loadouts.get(color))
+        # The host needs both sets to deal the board, but only after locking in.
+        if color == 'w' and len(self.loadouts) == 2:
+            result['loadouts'] = self.loadouts
+        return result
+
+    def _choose(self, color, skills):
+        if self.state or self.fortune:
+            raise LanError('turn', 409)
+        if (not isinstance(skills, dict) or set(skills) != set('kqrbnp')
+                or not all(isinstance(v, str) and v in SKILLS for v in skills.values())):
+            raise LanError('invalid')
+        if color in self.loadouts and self.loadouts[color] != skills:
+            raise LanError('locked', 409)
+        self.loadouts[color] = skills.copy()
+        return {'ready': True}
+
+    def _draw(self, color, decision):
+        if not self.state or self.state['winner'] or self.pending:
+            raise LanError('turn', 409)
+        if decision == 'offer' and not self.offer:
+            self.offer = color
+        elif decision in ('accept', 'decline') and self.offer and color != self.offer:
+            self.offer = None
+            if decision == 'accept':
+                self.state['winner'] = 'draw'
+                self.state['agreed'] = True
+                if self.state.get('frames'):
+                    self.state['frames'][-1]['winner'] = 'draw'
+                self.revision += 1
+                self.deadline = None
+        else:
+            raise LanError('stale', 409)
+        return {'offer': self.offer}
+
+    def _commit(self, state, now):
+        if (not isinstance(state, dict) or state.get('version') != 4 or state.get('bot')
+                or state.get('turn') not in ('w', 'b') or 'winner' not in state
+                or state['winner'] not in (None, 'w', 'b', 'draw')):
+            raise LanError('invalid')
+        if self.state is None:
+            if (not self.guest or state.get('fortune', False) != self.fortune
+                    or state.get('chess960') != self.chess960 or not self.fortune and
+                    (len(self.loadouts) != 2 or state.get('loadouts') != self.loadouts)):
+                raise LanError('setup', 409)
+        elif self.state['winner'] or not self.pending:
+            raise LanError('turn', 409)
+        # An illegal intent is acknowledged with the unchanged position.
+        # It must not buy extra time or cancel an outstanding draw offer.
+        advanced = not self.state or any(self.state.get(k) != state.get(k) for k in ('turn', 'ply', 'pending'))
+        if advanced or state['winner']:
+            if (self.state and self.offer != self.state['turn']) or state['winner']:
+                self.offer = None
+            self.deadline = now + self.seconds if self.seconds and not state['winner'] else None
+        self.state = state
+        self.pending = None
+        self.revision += 1
+        return {'revision': self.revision}
 
     def request(self, seat, action, data):
         with self.lock:
@@ -100,8 +175,19 @@ class Room:
         secret = self.host if seat == 'host' else self.guest
         if not secret or not token_matches(data.get('token'), secret):
             raise LanError('seat', 403)
+        now = monotonic()
+        color = 'w' if seat == 'host' else 'b'
+        # The room serializes expiry and move receipt. An intent received in
+        # time stays valid while the host resolves dice rolls or reconnects.
+        if self.deadline is not None and now >= self.deadline and not self.pending:
+            self.pending = {'type': 'timeout'}
+            self.bonk = {'id': self.revision, 'color': self.state['turn']}
         if action == 'sync':
             result = {'protocol': VERSION, 'revision': self.revision, 'joined': self.guest is not None}
+            result.update(seconds=self.seconds, offer=self.offer, bonk=self.bonk,
+                          remaining=max(0, self.deadline - now) if self.deadline is not None else None)
+            if self.state is None:
+                result['setup'] = self._setup(color)
             if data.get('revision') != self.revision:
                 result['state'] = self.state
             result['pending'] = self.pending if seat == 'host' else self.pending is not None
@@ -111,24 +197,20 @@ class Room:
 
         if type(data.get('revision')) is not int or data['revision'] != self.revision:
             raise LanError('stale', 409)
-        if seat == 'guest' and action == 'action':
+        if action == 'skills':
+            return self._choose(color, data.get('skills'))
+        if action == 'draw':
+            return self._draw(color, data.get('decision'))
+        if action == 'action':
             command = command_from(data.get('command'))
-            if self.state is None or self.state['turn'] != 'b' or self.state['winner']:
+            if self.state is None or self.state['turn'] != color or self.state['winner']:
                 raise LanError('turn', 409)
             if self.pending is not None and self.pending != command:
                 raise LanError('pending', 409)
             self.pending = command
             return {'queued': True}
         if seat == 'host' and action == 'commit':
-            state = data.get('state')
-            if (not isinstance(state, dict) or state.get('version') != 4 or state.get('bot')
-                    or state.get('turn') not in ('w', 'b') or 'winner' not in state
-                    or state['winner'] not in (None, 'w', 'b', 'draw')):
-                raise LanError('invalid')
-            self.state = state
-            self.pending = None
-            self.revision += 1
-            return {'revision': self.revision}
+            return self._commit(data.get('state'), now)
         raise LanError('missing', 404)
 
 
@@ -189,7 +271,7 @@ class GuestHandler(BaseHTTPRequestHandler):
             host = self._host()
             if self.headers.get('Origin') != 'http://' + host:
                 raise LanError('origin', 403)
-            if self.path not in ('/lan/join', '/lan/sync', '/lan/action'):
+            if self.path not in ('/lan/join', '/lan/sync', '/lan/action', '/lan/skills', '/lan/draw'):
                 raise LanError('missing', 404)
             data = lan_json(self, COMMAND_LIMIT)
             reply(self, self.server.room.request('guest', self.path.rsplit('/', 1)[1], data))
@@ -222,6 +304,8 @@ class LanService:
                     raise LanError('protocol', 409)
                 if self.server:
                     raise LanError('active', 409)
+                room = Room(seconds=data.get('seconds', 0), fortune=data.get('fortune', False),
+                            chess960=data.get('chess960'))
                 addresses = host_addresses()
                 if not addresses:
                     raise LanError('network', 409)
@@ -230,7 +314,7 @@ class LanService:
                 except OSError as exc:
                     raise LanError('network', 409) from exc
                 server.html_path = self.html_path
-                server.room = Room()
+                server.room = room
                 threading.Thread(target=server.serve_forever, daemon=True).start()
                 self.server = server
                 invites = [f'http://{ip}:{server.server_port}/#invite={server.room.invite}' for ip in addresses]
