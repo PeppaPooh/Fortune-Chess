@@ -1,20 +1,37 @@
 # -*- mode: python ; coding: utf-8 -*-
 """Run from the project root with pyinstaller packaging/fortune_chess.spec."""
 from pathlib import Path
-import re
 import sys
 
 assets = Path(SPECPATH).resolve()
 project = assets.parent
 sys.path.insert(0, str(project))
 from sound_files import available_files
+from game_version import game_version
 from bot_models import MODEL_DIR, ASSETS
 from opening_books import BOOK_DIR, BOOKS, verified
 mac = sys.platform == "darwin"
 windows = sys.platform == "win32"
 name = "Fortune Chess"
 game = project / "fortune-chess.html"
-version = re.search(r"Fortune Chess v(\d+\.\d+\.\d+)", game.read_text(encoding="utf-8")).group(1)
+version = game_version(game)
+windows_version = None
+if windows:
+    from PyInstaller.utils.win32 import versioninfo as vi
+
+    parts = tuple(map(int, version.split("."))) + (0,)
+    windows_version = vi.VSVersionInfo(
+        ffi=vi.FixedFileInfo(filevers=parts, prodvers=parts),
+        kids=[
+            vi.StringFileInfo([vi.StringTable("040904B0", [
+                vi.StringStruct("ProductName", name),
+                vi.StringStruct("FileDescription", name),
+                vi.StringStruct("FileVersion", version),
+                vi.StringStruct("ProductVersion", version),
+            ])]),
+            vi.VarFileInfo([vi.VarStruct("Translation", [1033, 1200])]),
+        ],
+    )
 staging = project / "build" / "stockfish"
 engine = staging / ("stockfish.exe" if windows else "stockfish")
 for required in (engine, staging / "Copying.txt", staging / "AUTHORS", staging / "stockfish-source.zip"):
@@ -53,6 +70,7 @@ exe = EXE(
     exclude_binaries=True,
     name=name,
     icon=str(assets / "icon.ico") if windows else None,
+    version=windows_version,
     console=False,
     upx=False,
 )

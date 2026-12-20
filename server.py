@@ -11,6 +11,7 @@ import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
 from sound_files import serve_sound, with_sound_files
+from game_version import game_version
 
 FROZEN = getattr(sys, 'frozen', False)
 
@@ -174,15 +175,18 @@ def list_games():
         try:
             data=read_game(path.name)
             games.append(dict(name=path.name,time=path.stat().st_mtime*1000,
-                              bot=data.get('bot'),rating=data.get('rating',1500),winner=data.get('winner'),ply=data.get('ply',0)))
+                              bot=data.get('bot'),rating=data.get('rating',1500),winner=data.get('winner'),
+                              chess960=data.get('chess960'),fortune=data.get('fortune',False),ply=data.get('ply',0)))
         except (OSError,ValueError,RecursionError):continue
     return sorted(games,key=lambda g:g['time'],reverse=True)
 
 # The launcher picks a new port each time, so browser storage alone is
-# insufficient. Keep one small, independent collection for both colors.
+# insufficient. Each difficulty has eight stars, independent of the save files.
 progress_lock = threading.Lock()
-PROGRESS = DATA / 'fortune-wins.json'
-STAR_KEYS = {f'{level}:{side}' for level in (*MAIA3, WARLORD) for side in 'wb'}
+PROGRESS = DATA / 'fortune-mode-wins.json'
+LEGACY_KEYS = {f'{level}:{side}' for level in (*MAIA3, WARLORD) for side in 'wb'}
+STAR_KEYS = {f'{base}:{layout}:{skills}' for base in LEGACY_KEYS
+             for layout in ('standard', 'chess960') for skills in ('classic', 'fortune')}
 
 
 def win_key(result):
@@ -191,26 +195,35 @@ def win_key(result):
     bot, winner = result.get('bot'), result.get('winner')
     if (bot, winner) not in (('b', 'w'), ('w', 'b')):
         return None
-    key = f"{result.get('rating')}:{winner}"
+    if 'chess960' not in result or type(result.get('fortune')) is not bool:
+        return None
+    index = result['chess960']
+    if index is not None and (type(index) is not int or not 0 <= index < 960):
+        return None
+    layout = 'standard' if index is None else 'chess960'
+    skills = 'fortune' if result['fortune'] else 'classic'
+    key = f"{result.get('rating')}:{winner}:{layout}:{skills}"
     return key if key in STAR_KEYS else None
 
 
-def read_stars(path):
+def read_stars(path, allowed=STAR_KEYS):
     try:
         saved = json.loads(path.read_text(encoding='utf-8'))
-        return STAR_KEYS.intersection(v for v in saved if isinstance(v, str))
+        return allowed.intersection(v for v in saved if isinstance(v, str))
     except (OSError, ValueError, TypeError):
         return set()
 
 
 def stars(result=None):
     with progress_lock:
-        # Old keys only establish completion. Recover a star when the archive
-        # confirms a win against that opponent with the same starting color.
-        old = PROGRESS.with_name('fortune-stars.json')
-        migrate = not PROGRESS.exists() and old.is_file()
+        # Neither older format identifies the modes. Only a saved win can
+        # establish which combinations a player actually beat.
+        legacy = [PROGRESS.with_name(name) for name in ('fortune-wins.json', 'fortune-stars.json')]
+        migrate = not PROGRESS.exists() and any(path.is_file() for path in legacy)
         if migrate:
-            keys = read_stars(old).intersection(win_key(game) for game in list_games())
+            old = set().union(*(read_stars(path, LEGACY_KEYS) for path in legacy))
+            keys = {key for game in list_games()
+                    if (key := win_key(game)) and key.rsplit(':', 2)[0] in old}
         else:
             keys = read_stars(PROGRESS)
         key = win_key(result)
@@ -320,8 +333,7 @@ def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.
     if FROZEN:
         import tkinter.ttk
-    if b'Fortune Chess' not in (root / 'fortune-chess.html').read_bytes():
-        raise RuntimeError('Game HTML missing')
+    game_version()
     if not json.loads((root / 'dialogue-defaults.json').read_text(encoding='utf-8'))['scenes']:
         raise RuntimeError('Empty dialogue collection')
     if set(BOOKS) != set(MAIA3):
@@ -353,7 +365,7 @@ def desktop():
     import tkinter as tk
     from tkinter import ttk, messagebox
     window = tk.Tk()
-    window.title('Fortune Chess')
+    window.title('Fortune Chess v' + game_version())
     window.resizable(False, False)
     try:
         directory()
@@ -391,6 +403,9 @@ if __name__=='__main__':
             sys.stderr = open(os.devnull, 'w')
         if sys.stdout is None:
             sys.stdout = open(os.devnull, 'w')
+    if '--version' in sys.argv:
+        print(game_version())
+        sys.exit(0)
     if '--smoke-test' in sys.argv:
         smoke_test()
         sys.exit(0)

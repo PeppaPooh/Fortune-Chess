@@ -26,6 +26,7 @@ script = """
  check(!$('timed').checked&&$('seconds').value==='60','hourglass default');
  for(const code of Object.keys(locales)){
   applyLanguage(code);
+  check($('gameVersion').textContent==='v'+GAME_VERSION && document.title.endsWith('v'+GAME_VERSION),code+' version');
   check($('gameGrid').offsetWidth && $('botGrid').hidden,'mode screen');
   check(document.documentElement.scrollWidth<=innerWidth,code+' mode overflow');
   check($('fortuneLabel').textContent && $('classicLabel').textContent,code);
@@ -71,15 +72,32 @@ script = """
   check($('showResult').textContent===L('showResult'),code+' result button');
  }
  $('newGame').click();
- configure('b',2000);
- $('confirm').click();
+ applyLanguage('en');
+ $('botChoice').disabled=false;
+ $('botChoice').click();
+ $('modeNext').click();
+ await $('modeNext').onclick();
  game.winner='w';
  render();
- check(stars.has('2000:w')&&!stars.has('2000:b'),'win by player color');
- const star=$('rank2000').querySelector('.star');
- check(star&&star.title.includes(L('victory')),'visible victory star');
- $('playBlack').click();
- check(!$('rank2000').querySelector('.star'),'separate star');
+ check(stars.size===1&&stars.has('2000:w:chess960:fortune'),'win by player color and modes');
+ $('newGame').click();
+ const pick=(group,value)=>document.querySelector('input[name="'+group+'"][value="'+value+'"]').click();
+ for(const variant of ['standard','chess960'])for(const skills of ['classic','fortune']){
+  pick('variant',variant);
+  pick('skills',skills);
+  $('modeNext').click();
+  const modes=(variant==='standard'?'Standard':'Chess960')+' · '+(skills==='classic'?'Classic':"Fortune's Hand");
+  check(!$('botModes').hidden&&$('botModes').textContent===modes,'bot setup subtitle '+modes);
+  for(const color of ['w','b']){
+   pick('humanColor',color);
+   const star=$('rank2000').querySelector('.star');
+   const earned=variant==='chess960'&&skills==='fortune'&&color==='w';
+   check(!!star===earned,modes+' as '+color);
+   if(star)check(star.title.includes(L('victory'))&&star.title.includes(modes),'victory tooltip');
+  }
+  $('modePrev').click();
+  check($('botModes').hidden,'subtitle outside bot step');
+ }
  document.title='PASS';
 })().catch(e=>document.title='FAIL '+e.message);
 </script>
