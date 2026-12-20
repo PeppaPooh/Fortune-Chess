@@ -6,7 +6,7 @@
 
 《时运棋局》是一款国际象棋变体。每枚棋子都有技能，也有自己的主意。一个骰点就能让进攻者临阵退缩，让敌军倒戈，甚至让阵亡的棋子死而复生。战场上发生了什么，棋子会在棋局记录里亲口告诉你。
 
-**[下载 Mac 或 Windows 版](https://github.com/PeppaPooh/Fortune-Chess/releases/latest)** · **[下载网页版](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
+**[下载 Mac、Windows 或 Linux 版](https://github.com/PeppaPooh/Fortune-Chess/releases/latest)** · **[下载网页版](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
 
 ![《时运棋局》实机画面，展示棋盘、棋子技能，以及棋局记录中的骰点和对白](docs/images/fortune-chess-zh-CN.webp)
 
@@ -19,8 +19,9 @@
 | 搭载 Apple 芯片的 Mac（M 系列） | [FortuneChess-macOS-arm64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-arm64.zip) |
 | 搭载 Intel 处理器的 Mac | [FortuneChess-macOS-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-x64.zip) |
 | Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Windows-x64.zip) |
+| Linux x64 | [FortuneChess-Linux-x64.tar.gz](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Linux-x64.tar.gz) |
 
-完整解压 ZIP。Mac 打开 **Fortune Chess.app**，Windows 在解压后的文件夹内运行 **Fortune Chess.exe**。游戏会在浏览器中打开，对局期间请保持启动器开启。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
+请先完整解压。Mac 打开 **Fortune Chess.app**，Windows 运行 **Fortune Chess.exe**，Linux 运行解压目录中的 **Fortune Chess**。游戏会在浏览器中打开，对局期间请保持启动器开启。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
 如果只想**在同一台设备上双人对弈**，也可以保存网页版，直接用浏览器打开 HTML 文件。
 
@@ -28,7 +29,7 @@
 
 **局域网对战**中，房主执白，好友在同一网络下用浏览器打开邀请链接执黑。经典模式下，双方在各自的设备上选择技能。任一方均可提和。房主可开启沙漏，每次行动限时 15 至 600 秒，默认 60 秒，剩余 15 秒时提醒。超时就得挨一棒，失去本次行动机会。若在「迅捷」应对时超时，原来的吃子会继续结算。
 
-## v1.5.0 新玩法
+## 选择玩法
 
 同是你麾下的车，一辆在左翼鼓舞士气，另一辆却在右翼大开杀戒。
 
@@ -71,7 +72,7 @@
 
 复盘时可以用方向键逐步查看棋谱，按 Home 回到开局，按 End 跳到最新一步。
 
-Mac 桌面版的存档和自定义对白保存在 `~/Library/Application Support/Fortune Chess/`，Windows 下保存在 `%LOCALAPPDATA%\Fortune Chess\`。换设备时可以导出棋谱和对白，再导入 JSON。网页版将棋谱下载到本机，自定义对白保存在当前浏览器中。
+Mac 桌面版的存档和自定义对白保存在 `~/Library/Application Support/Fortune Chess/`，Windows 下保存在 `%LOCALAPPDATA%\Fortune Chess\`，Linux 下默认保存在 `~/.local/share/Fortune Chess/`。换设备时可以导出棋谱和对白，再导入 JSON。网页版将棋谱下载到本机，自定义对白保存在当前浏览器中。
 
 编辑器共有 21 个场景，每个场景都可以预览，并修改开场台词、中间旁白和回应。用 `{first}`、`{second}` 代入双方棋子名，用 `{from}`、`{to}` 代入起止格。把某个版本的权重设为 0 即可停用，保存后的修改从下一次行动起生效。[原始对白](dialogue-defaults.json)
 

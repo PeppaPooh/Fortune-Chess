@@ -6,21 +6,22 @@
 
 You love gambits, but what if your pieces want to live? Fortune Chess gives pieces individual personalities and skills. Think twice about sacrificing that rook to attack your opponent's king, because your rook might refuse your orders or even turn traitor. The battle chronicle tells the story through the pieces’ own words.
 
-**[Download for Mac or Windows](https://github.com/PeppaPooh/Fortune-Chess/releases/latest)** · **[Download the browser edition](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
+**[Download for Mac, Windows, or Linux](https://github.com/PeppaPooh/Fortune-Chess/releases/latest)** · **[Download the browser edition](https://github.com/PeppaPooh/Fortune-Chess/raw/refs/heads/main/fortune-chess.html)**
 
 ![A Fortune Chess match showing the board, piece skills, dice rolls, and two pieces speaking in the battle chronicle](docs/images/fortune-chess-en.webp)
 
 ## Play
 
-Play on one screen, invite a friend over LAN, or challenge an offline opponent. The desktop ZIP includes everything you need.
+Play on one screen, invite a friend over LAN, or challenge an offline opponent. The desktop download includes all eight opponents.
 
 | Your computer | Desktop download |
 | --- | --- |
 | Mac with Apple silicon (M-series) | [FortuneChess-macOS-arm64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-arm64.zip) |
 | Mac with an Intel processor | [FortuneChess-macOS-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-macOS-x64.zip) |
 | Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Windows-x64.zip) |
+| Linux x64 | [FortuneChess-Linux-x64.tar.gz](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Linux-x64.tar.gz) |
 
-Extract the entire ZIP. Open **Fortune Chess.app** on Mac or run **Fortune Chess.exe** from the extracted folder on Windows. The game opens in your browser. Keep the launcher open while you play. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
+Extract the entire archive. Open **Fortune Chess.app** on Mac, **Fortune Chess.exe** on Windows, or **Fortune Chess** inside the extracted folder on Linux. The game opens in your browser. Keep the launcher open while you play. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
 For **two players on one device**, you can also save the browser edition and open the HTML file directly.
 
@@ -28,7 +29,7 @@ Select **New Game** to play, **Game Archive** to revisit a saved match, or **Wor
 
 In a **LAN game**, share the invite link with a friend on the same network. White hosts and Black joins in a browser. Each player picks their own skills in Classic. Either player can offer a draw. The host can enable a 15–600 second hourglass per action. It starts at 60 seconds by default and warns you with 15 seconds left. Run out and you get bonked, losing that action. If you were responding with Swift, the original capture goes ahead.
 
-## New in v1.5.0
+## Choose your battle
 
 Your two rooks stand on opposite wings. One inspires the soldiers at its side. The other leaves no survivors.
 
@@ -71,7 +72,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 
 Use the arrow keys to step through a replay, **Home** for the opening and **End** for the latest action.
 
-Desktop matches and dialogue edits live in `~/Library/Application Support/Fortune Chess/` on Mac and `%LOCALAPPDATA%\Fortune Chess\` on Windows. Export your matches and dialogue as JSON to take them with you. The browser edition downloads matches and stores edited lines in the browser.
+Desktop matches and dialogue edits live in `~/Library/Application Support/Fortune Chess/` on Mac, `%LOCALAPPDATA%\Fortune Chess\` on Windows, or `~/.local/share/Fortune Chess/` on Linux by default. Export your matches and dialogue as JSON to take them with you. The browser edition downloads matches and stores edited lines in the browser.
 
 The editor has 21 scenes, each with a preview, an opening line, optional narration and a reply. Use `{first}`, `{second}`, `{from}` and `{to}` for the pieces and squares in the scene. Setting a line’s weight to zero mutes it. Edited lines take effect from the next action. [Original dialogue](dialogue-defaults.json)
 
