@@ -172,4 +172,14 @@ test('Swift countercapture, conversion and promotion settle only once',()=>{
  assert.equal(h.board[56].type,'n');assert.equal(h.board[56].brutalUntil,-1);
  assert.equal(h.ply,1);assert.equal(h.turn,'b');
 });
+test('restarting an engine clears match state while preserving mode, layout and dice',()=>{
+ const rng=()=>0,g=new Engine(rng);g.fortune=true;g.start(skills(),0);
+ assert(g.command(52,36));g.winner='b';g.pending={};g.fx.push({});g.resigned='w';
+ g.start(skills());
+ assert.equal(g.rng,rng);assert.equal(g.chess960,0);assert(g.fortune);
+ assert.equal(g.board.filter(Boolean).length,32);assert(!g.board[36]);
+ assert.equal(g.ply,0);assert.equal(g.turn,'w');assert.equal(g.positions.size,0);
+ for(const key of ['events','commands','fx'])assert.equal(g[key].length,0);
+ for(const key of ['action','lastMove','ep','pending','winner','resigned'])assert(!g[key]);
+});
 console.log(count+' engine tests passed');

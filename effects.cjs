@@ -23,7 +23,7 @@ function trial(skill,target,dice,expected,blocked=false){
  game.board[27]=game.board[11];game.board[11]=null;
  game.board[36].skill=skill;game.board[27].skill=target;
  if(blocked)game.board[11]=game.board[1];
- render();
+ beginHistory();render();
  let live='';
  $('burst').append=group=>live+=group.innerHTML;
  game.command(36,27);render();

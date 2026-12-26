@@ -8,11 +8,11 @@ function blank(){
  game=new Engine(()=>.95);game.start(draft);frames=[];cursor=-1;flipped=false;
  game.board.forEach((p,i)=>{if(p?.type!=='k')game.board[i]=null});
 }
-blank();put(56,'w','r','prophet');put(0,'b','r','brave');render();
+blank();put(56,'w','r','prophet');put(0,'b','r','brave');beginHistory();render();
 game.rng=()=>0;game.command(56,48);render();assert.equal(hi(),'48,56');assert(game.board[56]);
 const legacy4=JSON.parse(JSON.stringify(record()));delete legacy4.action;for(const f of legacy4.frames)delete f.action;
 assert.equal(decode(legacy4).frames[1].action.to,48);
-blank();put(56,'w','r','brutal');put(48,'b','r','prophet').home=8;render();
+blank();put(56,'w','r','brutal');put(48,'b','r','prophet').home=8;beginHistory();render();
 game.rng=()=>0;game.command(56,48);render();
 assert.equal(hi(),'48,56');assert(game.board[8]);assert($('board').children[8].className.includes('effectSquare'));
 seek(0);assert.equal(hi(),'');seek(1);$('flip').onclick();
@@ -21,20 +21,20 @@ function put(i,color,type,skill){return game.board[i]={id:color+type+i,type,colo
 function hi(){return $('board').children.flatMap((btn,i)=>btn.className.split(' ').includes('last')?[flipped?63-i:i]:[]).sort((a,b)=>a-b).join()}
 for(const c of ['w','b'])for(const [n,t] of [...'qrbn'].entries()){
  blank();game.turn=c;const a=c==='w'?8:48,b=c==='w'?0:56;
- put(a,c,'p','brave');render();click(a);click(b);
+ put(a,c,'p','brave');beginHistory();render();click(a);click(b);
  assert($('promotion').open);$('cancelPromo').onclick();assert(!queued);assert(game.board[a]);
  click(a);click(b);$('promoChoices').children[n].onclick();
  assert.equal(game.board[b].type,t);assert.equal(game.turn,other(c));assert(!queued);assert(!$('promotion').open);
  assert.equal(hi(),[a,b].sort((a,b)=>a-b).join());$('flip').onclick();assert.equal(hi(),[a,b].sort((a,b)=>a-b).join());
  seek(0);assert.equal(hi(),'');seek(1);assert(hi());
 }
-blank();put(8,'w','p','eloquent');put(1,'b','r','swift');render();
+blank();put(8,'w','p','eloquent');put(1,'b','r','swift');beginHistory();render();
 let seq=[.9,.9,0];game.rng=()=>seq.shift()??.9;
 click(8);click(1);$('promoChoices').children[3].onclick();assert(game.pending);assert.equal(hi(),'1,8');
 game.skipSwift();render();assert.equal(game.board[1].type,'n');assert.equal(hi(),'1,8');
 blank();
 const victim=put(27,'b','p','eloquent');put(36,'w','p','eloquent');put(18,'b','p','eloquent');
-render();
+beginHistory();render();
 for(const a of [36,18,36]){
  seq=[.9,.9,0];game.rng=()=>seq.shift()??.9;
  const before=game.events.length;
