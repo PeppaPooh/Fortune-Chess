@@ -60,6 +60,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 - **Prophet** returns the same piece to its original square if the roll succeeds and that square is empty. It keeps its current side, type and skill, including any promotion. A returning king survives the capture.
 - **Swift** allows one response. After a skip or refusal, the capture proceeds without repeating the original rolls. It is cancelled if the game has ended, either original piece has left its square, or they are now on the same side.
 - **Brutal** uses the attacker's skill before promotion. A successful capture forces fear on controlled squares for the opponent's next turn. Fear immunity still applies.
+- If a side has no available moves on an ordinary turn, the game displays an internal error. **Report by email** opens a draft with the version, mode, turn, position and skills. You decide whether to send it. No automatic result is awarded. A Swift response can still be skipped.
 - **LAN draws** require both players to agree. Declining an offer lets play continue. Both kings being absent also scores a draw in every mode. Stalemate, dead positions, insufficient material and the 50- and 75-move rules are not implemented. Even two lone kings can fight here. There is no separate fivefold threshold because the third occurrence ends the game.
 
 </details>

@@ -244,6 +244,35 @@ vm.runInContext(src+ `
  assert(!queued);assert(!$('promotion').open);
  assert(applyLanCommand({type:'timeout'}));late();
  assert(!game.board[56]);assert.equal(game.ply,4);
+ // Distinguish a genuinely blocked position from an engine outage. No automatic result.
+ for(const opponent of ['','w']){
+  resetMatch();configure(opponent);$('confirm').onclick();if(!opponent)$('confirm').onclick();
+  game.board.fill(null);
+  for(const i of [0,1,8,9,63]){
+   const color=i===63?'b':'w',type=i===0||i===63?'k':'p';
+   game.board[i]={id:color+type+i,color,type,skill:'brave',moved:true,home:i,brutalUntil:-1};
+  }
+  game.events.push('PRIVATE EVENT');game.editions={0:'PRIVATE DIALOGUE'};
+  beginHistory();render();
+  const sent=requests.length;
+  assert.equal(candidates(game).length,0);
+  await playBot();assert.equal(requests.length,sent);assert(!failure);assert(!game.winner);
+  assert.equal(game.ply,0);assert($('retry').hidden);
+  for(lang of Object.keys(locales)){
+   render();assert(L('noMoves'));assert(!$('moveError').hidden);
+   assert.equal($('moveProblem').textContent,L('noMoves'));
+   assert(L('reportError'));assert.equal($('reportError').textContent,L('reportError'));
+   const url=decodeURIComponent($('reportError').href);
+   assert(url.startsWith('mailto:tfan0715@gmail.com?subject='));
+   assert(url.includes(GAME_VERSION)&&url.includes(position(game))&&!url.includes('PRIVATE'));
+  }
+  lang='zh';
+ }
+ // An immobilized Swift target can still pass.
+ game.board[0].type='r';game.board[0].color='b';
+ game.board[1].skill='swift';
+ game.pending={a:0,b:1,pieceId:game.board[1].id,victimIndex:1,attackerId:game.board[0].id,promotion:'q'};
+ assert.equal(candidates(game).length,0);await playBot();assert(!game.pending);assert.equal(game.ply,1);assert($('moveError').hidden);
  // A search already in progress must not change the board after resignation.
  resetMatch();configure('w');$('confirm').onclick();
  let resolveMove;
