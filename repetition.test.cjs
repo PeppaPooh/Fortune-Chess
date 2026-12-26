@@ -115,6 +115,14 @@ for(const promo of 'qrbn'){
  g.positions.set(repetitionKey(end),2);
  play(g,[[12,4]]);assert.equal(g.winner,'w');
 }
+// Keep the current cross-save identity rule, including non-Prophet pawns.
+for(const fortune of [true,false])for(const prophet of [true,false]){
+ const g=fresh();g.fortune=fortune;
+ if(prophet)g.board[48].skill=g.board[49].skill='prophet';
+ const original=repetitionKey(g);
+ [g.board[48],g.board[49]]=[g.board[49],g.board[48]];
+ assert.notEqual(repetitionKey(g),original);
+}
 // Save/load integrity, including old v4 snapshots that predate frame.ep.
 {
  const g=fresh(),history=[snapshot(g)];
