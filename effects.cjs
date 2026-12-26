@@ -1,8 +1,5 @@
-const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({hidden:false,remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
-vm.runInContext(src+`
+const {runGame}=require('./game-test.cjs');
+runGame(`
 $('confirm').onclick();$('confirm').onclick();
 assert.equal(($('ruletext').innerHTML.match(/class="wood"/g)||[]).length,10);
 game.board[52].skill='swift';
@@ -23,7 +20,7 @@ function trial(skill,target,dice,expected,blocked=false){
  game.board[27]=game.board[11];game.board[11]=null;
  game.board[36].skill=skill;game.board[27].skill=target;
  if(blocked)game.board[11]=game.board[1];
- render();
+ beginHistory();render();
  let live='';
  $('burst').append=group=>live+=group.innerHTML;
  game.command(36,27);render();
@@ -45,5 +42,5 @@ trial('swift','prophet',[.9,0],'prophet');
 trial('brutal','swift',[0],'swift');
 trial('brutal','brave',[],'brutal');
 
-`,ctx);
+`);
 console.log('Rules, simultaneous terror, removed piece and history passed')

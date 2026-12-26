@@ -1,7 +1,5 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync(__dirname+'/fortune-chess.html','utf8');
-const source=html.split('<script>')[1].split('let game=new Engine()')[0];
-const {Engine}=vm.runInNewContext(source+';({Engine})',{structuredClone,crypto:require('node:crypto').webcrypto});
+const assert=require('node:assert/strict');
+const {Engine}=require('./game-test.cjs').runGame('({Engine})');
 const skills=(s='brave')=>Object.fromEntries(['w','b'].map(c=>[c,Object.fromEntries('kqrbnp'.split('').map(t=>[t,s]))]));
 function empty(rng=()=>.9){const g=new Engine(rng);g.loadouts=skills();g.board[60]=piece('k','w',60);g.board[4]=piece('k','b',4);return g;}
 function piece(type,color,home,skill='brave'){return {id:color+type+home,type,color,home,skill,moved:false,brutalUntil:-1};}
@@ -73,5 +71,113 @@ test('Chess960 excludes blocked landings, attacked paths and a discovered attack
  g.board[56]=piece('r','b',56);
  g.board[59]=null;
  assert(!g.moves(58).includes(57));
+});
+test('converted Prophet keeps its identity, home and current army through promotion and two returns',()=>{
+ for(const fortune of [false,true]){
+  const g=empty(()=>0);g.fortune=fortune;
+  g.loadouts.b.n='prophet';g.loadouts.w.n='brave';
+  const pawn=g.board[49]=piece('p','w',50,'prophet');
+  g.board[48]=piece('r','b',48);g.turn='b';
+  assert(g.command(48,49));assert.equal(pawn.color,'b');assert(pawn.moved);
+  assert.equal(g.board[49],pawn);assert.equal(pawn.skill,'prophet');
+  assert(g.command(60,61));assert(g.command(49,57,'n'));
+  assert.equal(pawn.type,'n');assert.equal(pawn.skill,'prophet');
+  g.board[58]=piece('r','w',58,'brutal');
+  assert(g.command(58,57));assert.equal(g.board[50],pawn);
+  assert.equal(pawn.id,'wp50');assert.equal(pawn.color,'b');assert.equal(pawn.type,'n');
+  g.rng=()=>.99;assert(g.command(50,35));
+  g.board[34]=piece('r','w',34,'brutal');g.rng=()=>0;
+  assert(g.command(34,35));assert.equal(g.board[50],pawn);
+  assert.equal(g.board.filter(p=>p?.id===pawn.id).length,1);
+ }
+});
+test('a Prophet king survives capture only if its return square is free',()=>{
+ for(const blocked of [true,false]){
+  const g=empty(()=>0),king=g.board[4];king.skill='prophet';
+  g.board[5]=king;g.board[4]=blocked?piece('n','b',4):null;
+  g.board[13]=piece('r','w',13,'brutal');
+  assert(g.command(13,5));assert.equal(g.winner,blocked?'w':null);
+  assert.equal(g.board[4]===king,!blocked);
+ }
+});
+test('castling stays lost after conversion, promotion or resurrection on the rook square',()=>{
+ for(const index of [null,0]){
+  const g=new Engine(()=>0);g.start(skills(),index);
+  const k=index===null?60:62,to=index===null?62:63;
+  g.board=g.board.map((p,i)=>i===63||p?.type==='k'?p:null);
+  assert(g.castle(k,to));
+  const rook=g.board[63];rook.color='b';rook.skill='prophet';
+  g.board[55]=piece('r','w',55);
+  assert(g.persuade(55,63));assert(!g.castle(k,to));
+  g.board[63]=null;g.action={};g.reborn(rook);assert(!g.castle(k,to));
+  g.board[63]=null;g.board[55]=piece('p','b',15);
+  g.move(55,63,'r');assert.equal(g.board[63].type,'r');assert(g.board[63].moved);
+  assert(!g.castle(k,to));
+ }
+});
+test('fear checks each controller, inspire follows allegiance, terror can remove a king',()=>{
+ const g=empty(()=>0);g.board[60].skill='prophet';
+ g.board[52]=piece('p','b',52,'terrifying');
+ for(const i of [48,55])g.board[i]=piece('r','b',i);
+ assert(g.command(60,52));assert.equal(g.winner,'b');assert(!g.board[60]);
+ assert.equal(g.events.filter(e=>e.startsWith('怕死 ·')).length,2);
+ const h=empty(()=>0);
+ for(const i of [48,55])h.board[i]=piece('r','w',i,'inspire');
+ assert(h.inspired(52,'w'));h.board[48].color='b';assert(h.inspired(52,'w'));
+ h.board[55].color='b';assert(!h.inspired(52,'w'));assert(h.inspired(52,'b'));
+});
+test('Eloquent rolls twice for each controller even after the first success',()=>{
+ const g=empty(()=>0);
+ g.board[48]=piece('r','w',48,'eloquent');g.board[55]=piece('r','w',55);
+ g.board[50]=piece('p','b',50,'prophet');
+ assert(g.command(48,50));assert.equal(g.board[50].color,'w');
+ assert.equal(g.events.filter(e=>e.startsWith('劝降 ·')).length,4);
+});
+test('en passant uses the victim square for persuasion and Prophet resurrection',()=>{
+ for(const skill of ['brave','brutal']){
+  const g=empty(()=>0);g.turn='b';g.board[28]=piece('p','w',52,skill);
+  const pawn=g.board[11]=piece('p','b',11,'prophet');
+  assert(g.command(11,27));g.board[26]=piece('r','w',26);
+  assert(g.command(28,19));assert.equal(g.ep,null);assert.equal(g.action.victim,27);
+  if(skill==='brave'){
+   assert.equal(g.board[27],pawn);assert.equal(pawn.color,'w');assert(g.board[28]);
+  }else{
+   assert.equal(g.board[11],pawn);assert.equal(pawn.color,'b');assert(g.board[19]);
+  }
+ }
+});
+test('Brutal uses the capturing skill before promotion and expires after the opposing turn',()=>{
+ for(const brutal of [true,false]){
+  const g=empty();g.loadouts.w.q=brutal?'brave':'brutal';
+  const pawn=g.board[9]=piece('p','w',49,brutal?'brutal':'brave');
+  g.board[0]=piece('r','b',0);assert(g.command(9,0,'q'));
+  assert.equal(pawn.brutalUntil,brutal?g.ply:-1);
+  assert(g.command(4,5));assert(pawn.brutalUntil<g.ply);
+ }
+});
+test('Swift countercapture, conversion and promotion settle only once',()=>{
+ for(const convert of [true,false]){
+  const dice=[.99,0,convert?0:.99],g=empty(()=>dice.shift()??.99);
+  g.board[56]=piece('r','w',56,'prophet');g.board[48]=piece('r','b',48,'swift');
+  assert(g.command(56,48));assert(g.pending);
+  assert(g.command(48,56));assert(!g.pending);assert.equal(g.ply,1);assert.equal(g.turn,'b');
+  assert.equal(g.board[56].color,'b');assert.equal(!!g.board[48],convert);
+  assert(!g.events.some(e=>e.includes('继续结算')));
+ }
+ const h=empty(()=>0);h.board[40]=piece('r','w',40,'brutal');
+ h.board[48]=piece('p','b',48,'swift');h.loadouts.b.n='brutal';
+ assert(h.command(40,48));assert(h.pending);assert(h.command(48,56,'n'));
+ assert.equal(h.board[56].type,'n');assert.equal(h.board[56].brutalUntil,-1);
+ assert.equal(h.ply,1);assert.equal(h.turn,'b');
+});
+test('restarting an engine clears match state while preserving mode, layout and dice',()=>{
+ const rng=()=>0,g=new Engine(rng);g.fortune=true;g.start(skills(),0);
+ assert(g.command(52,36));g.winner='b';g.pending={};g.fx.push({});g.resigned='w';
+ g.start(skills());
+ assert.equal(g.rng,rng);assert.equal(g.chess960,0);assert(g.fortune);
+ assert.equal(g.board.filter(Boolean).length,32);assert(!g.board[36]);
+ assert.equal(g.ply,0);assert.equal(g.turn,'w');assert.equal(g.positions.size,0);
+ for(const key of ['events','commands','fx'])assert.equal(g[key].length,0);
+ for(const key of ['action','lastMove','ep','pending','winner','resigned'])assert(!g[key]);
 });
 console.log(count+' engine tests passed');

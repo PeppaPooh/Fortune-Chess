@@ -40,6 +40,10 @@ done
 python3 archive_test.py
 ```
 
+Run `python3 menu_test.py` with Google Chrome on PATH to exercise setup, focus, flipping, promotion, replay and Swift resumption at three viewport widths. The Node suites share `game-test.cjs`, which loads the inline offline game in a fresh VM for each suite.
+
+Run `node --expose-gc profile.cjs` for a repeatable 32-piece game through 1,000 plies. It checks restored repetition counts, review and LAN snapshots at 100, 500 and 1,000 plies. Timings and heap changes are diagnostics, not pass criteria. The selection benchmark counts allocations in a mock DOM and excludes browser layout and paint.
+
 After staging Maia-3, run `python3 bot_test.py` to check all seven Maia-3 levels. With Stockfish 19 staged, run `python3 models_test.py` and `python3 conversion.py` to check all opponents and positions with converted pieces.
 
 ### Build a desktop launcher
@@ -116,6 +120,10 @@ for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.tes
 done
 python3 archive_test.py
 ```
+
+将 Google Chrome 加入 PATH 后，运行 `python3 menu_test.py`，在三种窗口宽度下测试开局、焦点、翻转、升变、复盘及“迅捷”存档续弈。Node 测试共用 `game-test.cjs`，每套测试均在独立的虚拟机上下文中加载离线版内嵌脚本。
+
+运行 `node --expose-gc profile.cjs`，以固定序列保留 32 枚棋子，走到第 1,000 个半回合。脚本在第 100、500、1,000 个半回合检查重复局面计数恢复、复盘和局域网快照。耗时与堆内存变化仅供参考。选子测试统计模拟 DOM 中创建的按钮数，不包含浏览器布局与绘制。
 
 下载模型后，运行 `python3 bot_test.py` 检查全部七档 Maia-3。准备好 Stockfish 19 后，再运行 `python3 models_test.py` 和 `python3 conversion.py`，检查八位对手及棋子倒戈后的特殊局面。
 

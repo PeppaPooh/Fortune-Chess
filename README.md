@@ -50,14 +50,18 @@ In **Play vs bot**, choose your color and your opponent separately. The ranks ru
 <details>
 <summary>Rules for draws and special moves</summary>
 
-**Threefold repetition automatically ends the game in a draw.** The opening counts. The same position must occur three times with the same side to move, even if the moves between occurrences differ. Castling rights, available en passant captures, pawn double steps, skills, active Brutal effects and relevant return squares must match. A refusal spends a turn. A Swift response and the interrupted attack count together once settled. Saving and resuming preserves the count.
+**Threefold repetition automatically ends the game in a draw.** The opening counts. The same position must occur three times with the same side to move, even if the moves between occurrences differ. Castling rights, available en passant captures, pawn double steps, skills, active Brutal effects and return squares must match. The game tracks the original square of every pawn and every Prophet in both skill modes. Other pieces of the same type, side and skill can trade places without changing the repetition count if all other rights and effects match. A refusal spends a turn. A Swift response and the interrupted attack count together once settled. Saving and resuming preserves the count.
 
 For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The opening position has now appeared three times.
 
-- A pawn can capture **en passant** immediately after an adjacent enemy pawn advances two squares. The opportunity expires when the turn is spent.
-- **Castling** works on both sides. The king and rook must be unmoved, the path clear, and the king's starting, transit and destination squares safe.
-- Promote a pawn to a **queen, rook, bishop or knight**. In Classic, it takes the skill assigned to that type. In Fortune's Hand, it keeps its original skill.
-- Both kings being absent also scores a draw. Stalemate, dead positions, insufficient material, draw offers and the 50- and 75-move rules are not implemented. Even two lone kings can fight here. There is no separate fivefold threshold because the third occurrence ends the game.
+- A pawn can capture **en passant** immediately after an adjacent enemy pawn advances two squares. The opportunity expires when the turn is spent. Fear checks the landing square. Persuasion, Swift and Prophet use the pawn on its actual square.
+- **Castling** works on both sides. The king and rook must be unmoved, the path clear, and the king's starting, transit and destination squares safe. This safety check applies only to castling. A converted, promoted or resurrected rook cannot restore castling rights.
+- Promote a pawn to a **queen, rook, bishop or knight**. In Classic, it takes the skill assigned to that type by its **current** side, even after a defection. In Fortune's Hand, it keeps its original skill.
+- **Prophet** returns the same piece to its original square if the roll succeeds and that square is empty. It keeps its current side, type and skill, including any promotion. A returning king survives the capture.
+- **Swift** allows one response. After a skip or refusal, the capture proceeds without repeating the original rolls. It is cancelled if the game has ended, either original piece has left its square, or they are now on the same side.
+- **Brutal** uses the attacker's skill before promotion. A successful capture forces fear on controlled squares for the opponent's next turn. Fear immunity still applies.
+- If a side has no available moves on an ordinary turn, the game displays an internal error. **Report by email** opens a draft with the version, mode, turn, position and skills. You decide whether to send it. No automatic result is awarded. A Swift response can still be skipped.
+- **LAN draws** require both players to agree. Declining an offer lets play continue. Both kings being absent also scores a draw in every mode. Stalemate, dead positions, insufficient material and the 50- and 75-move rules are not implemented. Even two lone kings can fight here. There is no separate fivefold threshold because the third occurrence ends the game.
 
 </details>
 

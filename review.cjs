@@ -1,12 +1,17 @@
-const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({hidden:false,remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
-vm.runInContext(src+`
+const {runGame}=require('./game-test.cjs');
+runGame(`
 $('confirm').onclick();$('confirm').onclick();
 assert.equal(frames.length,1);
+const pawnButton=$('board').children[52],label=pawnButton.getAttribute('aria-label');
+pawnButton.onclick();assert.equal($('board').children[52],pawnButton);
+assert(pawnButton.className.includes('selected'));
+$('flip').onclick();assert.equal($('board').children[11],pawnButton);
+assert.equal(pawnButton.getAttribute('aria-label'),label);
+$('flip').onclick();click(32);assert.equal(selected,null);
 for(const i of [52,36,11,27,36,27])click(i);
 assert.equal(frames.length,4);
+assert.equal(pawnButton.title,'');assert.equal(pawnButton.getAttribute('aria-label'),'e2');
+assert.equal($('board').children.length,64);
 assert($('lower').innerHTML.includes('+1'));
 const original=JSON.stringify(game);
 $('prev').onclick();
@@ -19,5 +24,5 @@ assert.equal(JSON.stringify(game),original);
 $('flip').onclick();assert($('upper').innerHTML.includes('+1'));
 game.board[27].color='b';render();assert($('lower').innerHTML.includes('+1'));
 game.board[27].type='q';render();assert($('lower').innerHTML.includes('+9'));
-`,ctx);
+`);
 console.log('Review, live state, material and orientation passed');

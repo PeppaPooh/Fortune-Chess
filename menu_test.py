@@ -1,4 +1,4 @@
-"""Check responsive menus, radio groups and a complete setup in real Chrome."""
+"""Check menus, gameplay, keyboard focus and saved Swift responses in real Chrome."""
 from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
@@ -98,6 +98,50 @@ script = """
   $('modePrev').click();
   check($('botModes').hidden,'subtitle outside bot step');
  }
+ // Exercise real dialog, focus, keyboard and pointer handlers in the offline game.
+ pick('variant','standard');pick('skills','classic');pick('opponent','local');
+ await $('modeNext').onclick();
+ $('confirm').click();$('confirm').click();
+ check(!bot&&!game.fortune&&game.chess960==null,'local setup');
+ const at=i=>$('board').children[flipped?63-i:i];
+ const pawn=at(52);
+ pawn.focus();pawn.click();
+ check(document.activeElement===pawn&&pawn.classList.contains('selected'),'selection focus');
+ $('flip').click();
+ check(at(52)===pawn&&pawn.getAttribute('aria-label').startsWith('e2'),'flipped pawn');
+ at(36).dispatchEvent(new PointerEvent('click',{pointerType:'touch',bubbles:true}));
+ check(game.board[36]?.id==='wp4'&&!pawn.title,'touch click and empty tooltip');
+ document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}));
+ check(cursor===0&&at(52).disabled&&at(52).querySelector('.piece'),'keyboard review');
+ document.dispatchEvent(new KeyboardEvent('keydown',{key:'End'}));
+ check(cursor===-1&&!at(52).disabled,'return to live play');
+ // Arrange a promotion capture interrupted by Swift.
+ resetMatch();configure();choosingMode=false;
+ $('confirm').click();$('confirm').click();
+ const mover=game.board[49],target=game.board[0];
+ game.board=game.board.map(p=>p?.type==='k'?p:null);
+ game.board[9]=mover;mover.moved=true;mover.skill='brutal';
+ game.board[0]=target;target.skill='swift';game.rng=()=>0;
+ beginHistory();render();
+ at(9).click();at(0).click();
+ check($('promotion').open&&$('promoChoices').children.length===4,'promotion choices');
+ $('cancelPromo').click();
+ check(!queued&&!$('promotion').open&&frames.length===1,'cancel promotion');
+ at(9).click();at(0).click();$('promoChoices').children[3].click();
+ check(game.pending&&$('skip')&&!$('promotion').open,'Swift response');
+ const pendingSave=JSON.parse(JSON.stringify(record()));
+ openSaved(decode(pendingSave));
+ check(cursor===1&&at(9).disabled,'saved review');
+ window.confirm=()=>true;
+ $('resume').click();$('skip').click();
+ check(game.board[0].id===mover.id&&game.board[0].type==='n'&&!game.pending,'resumed promotion');
+ check(frames.length===3&&game.ply===1,'settled Swift');
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check(at(0).querySelector('.badge').textContent===L(game.board[0].skill),code+' promotion label');
+  check(at(0).title.includes(L(game.board[0].skill)),code+' promotion tooltip');
+  check($('log').textContent&&!/undefined|NaN/.test($('log').textContent),code+' chronicle');
+ }
  document.title='PASS';
 })().catch(e=>document.title='FAIL '+e.message);
 </script>
@@ -113,4 +157,4 @@ with TemporaryDirectory() as tmp:
                                  '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
         title = result.stdout.split('<title>')[-1].split('</title>')[0]
         assert title == 'PASS', (width, title[:150])
-        print('Menu passed at', width)
+        print('Menus and gameplay passed at', width)

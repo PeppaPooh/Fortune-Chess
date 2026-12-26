@@ -1,18 +1,15 @@
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({children:[],hidden:false,remove(){},append(...n){this.children.push(...n)},add(){},replaceChildren(){this.children=[]},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,assert,console,confirm:()=>true});
-vm.runInContext(src+ `
+const {runGame}=require('./game-test.cjs');
+runGame(`
 $('confirm').onclick();$('confirm').onclick();
 function blank(dice=[]){
  game=new Engine(()=>dice.shift()??.99);game.start(draft);game.board.fill(null);
- frames=[];cursor=-1;flipped=false;
+ frames=[];cursor=-1;flipped=false;showMarks=false;
  put(56,'w','k');put(7,'b','k');game.turn='b';
 }
 function put(i,color,type,skill='prophet'){return game.board[i]={id:color+type+i,type,color,skill,moved:true,home:i,brutalUntil:-1}}
-function act(a,b){assert(game.command(a,b));render()}
+function act(a,b){if(!frames.length)beginHistory();assert(game.command(a,b));render()}
 function log(){return $('log').children.flatMap(el=>el.children.map(p=>p.textContent??p.children.map(x=>x.textContent??x).join(''))).join('\\n')}
-blank([0,0]);put(1,'b','q');put(42,'b','k');game.board[7]=null;render();
+blank([0,0]);put(1,'b','q');put(42,'b','k');game.board[7]=null;beginHistory();render();
 game.events.push('Maia 1800 · b8b2');
 act(1,49);
 const first=log();
@@ -187,4 +184,4 @@ $('mute').onclick();
 player.play(['move']);
 assert.equal(requests.at(-1)[0].src,'sounds/move.mp3');
 console.log('All language scenes, LAN deduplication and live sound cues passed.');
-`,ctx);
+`);

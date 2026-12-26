@@ -1,8 +1,5 @@
-const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({hidden:false,showModal(){this.open=true},close(){this.open=false},remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
-vm.runInContext(src+ `
+const {runGame}=require('./game-test.cjs');
+runGame(`
 (async()=>{
  const timers=[],requests=[],random=Math.random;
  setTimeout=(fn,ms)=>timers.push({fn,ms});
@@ -90,7 +87,7 @@ vm.runInContext(src+ `
  game.chess960=0;
  $('confirm').onclick();$('confirm').onclick();
  assert.equal(position(game).split(' ')[2],'HFhf');
- game.board[61]=null;frames=[];render();
+ game.board[61]=null;beginHistory();render();
  const saved=JSON.parse(JSON.stringify(lanRecord()));
  assert.throws(()=>decode({...saved,chess960:960}));
  loadLanState(saved,{role:'host',loaded:false});
@@ -210,6 +207,69 @@ vm.runInContext(src+ `
  const restored=decode(structuredClone(record()));
  assert.equal(restored.frames.length,2);
  assert.equal(restored.turn,'b');
+ // Multiple transitions before a paint must remain individually resumable.
+ resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ game.rng=()=>.99;
+ for(const [a,b] of [[52,36],[11,27],[36,27]])assert(game.command(a,b));
+ const unpainted=decode(structuredClone(record()));
+ assert.equal(unpainted.frames.length,4);assert.equal(unpainted.frames[2].ep.target,19);
+ render();render();assert.equal(frames.length,4);
+ const previous=game;
+ resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ assert.notEqual(game,previous);assert.equal(frames.length,1);
+ assert.equal(game.ply,0);assert.equal(game.positions.size,0);assert(!game.ep);
+ assert.equal(game.board.filter(Boolean).length,32);
+ // A timed-out Swift response continues the capture. Restore its active Brutal effect.
+ game.board[52].skill='brutal';game.board[11].skill='swift';game.rng=()=>.99;
+ beginHistory();
+ assert(game.command(52,36));assert(game.command(11,27));
+ let dice=[.99,0];game.rng=()=>dice.shift()??.99; // Pass fear, trigger Swift.
+ assert(game.command(36,27));assert(game.pending);
+ assert.equal(decode(structuredClone(record())).frames.length,4);
+ assert(applyLanCommand({type:'timeout'}));
+ const captured=decode(structuredClone(lanRecord()));
+ assert.equal(captured.frames.length,5);assert.equal(captured.ply,3);
+ assert.equal(captured.board[27].brutalUntil,3);assert(!captured.pending);
+ loadLanState(captured,{role:'guest',loaded:false});
+ assert.equal(game.positions.get(repetitionKey(game)),1);
+ assert(game.board[27].brutalUntil===game.ply);
+ // A late promotion click cannot submit the expired move.
+ game.board[48]=game.board[8];game.board[8]=null;game.board[56]=null;
+ choosePromotion(48,56);
+ const late=$('promoChoices').children[0].onclick;
+ showBonk({role:'guest'},{id:7,color:'b'});
+ assert(!queued);assert(!$('promotion').open);
+ assert(applyLanCommand({type:'timeout'}));late();
+ assert(!game.board[56]);assert.equal(game.ply,4);
+ // Distinguish a genuinely blocked position from an engine outage. No automatic result.
+ for(const opponent of ['','w']){
+  resetMatch();configure(opponent);$('confirm').onclick();if(!opponent)$('confirm').onclick();
+  game.board.fill(null);
+  for(const i of [0,1,8,9,63]){
+   const color=i===63?'b':'w',type=i===0||i===63?'k':'p';
+   game.board[i]={id:color+type+i,color,type,skill:'brave',moved:true,home:i,brutalUntil:-1};
+  }
+  game.events.push('PRIVATE EVENT');game.editions={0:'PRIVATE DIALOGUE'};
+  beginHistory();render();
+  const sent=requests.length;
+  assert.equal(candidates(game).length,0);
+  await playBot();assert.equal(requests.length,sent);assert(!failure);assert(!game.winner);
+  assert.equal(game.ply,0);assert($('retry').hidden);
+  for(lang of Object.keys(locales)){
+   render();assert(L('noMoves'));assert(!$('moveError').hidden);
+   assert.equal($('moveProblem').textContent,L('noMoves'));
+   assert(L('reportError'));assert.equal($('reportError').textContent,L('reportError'));
+   const url=decodeURIComponent($('reportError').href);
+   assert(url.startsWith('mailto:tfan0715@gmail.com?subject='));
+   assert(url.includes(GAME_VERSION)&&url.includes(position(game))&&!url.includes('PRIVATE'));
+  }
+  lang='zh';
+ }
+ // An immobilized Swift target can still pass.
+ game.board[0].type='r';game.board[0].color='b';
+ game.board[1].skill='swift';
+ game.pending={a:0,b:1,pieceId:game.board[1].id,victimIndex:1,attackerId:game.board[0].id,promotion:'q'};
+ assert.equal(candidates(game).length,0);await playBot();assert(!game.pending);assert.equal(game.ply,1);assert($('moveError').hidden);
  // A search already in progress must not change the board after resignation.
  resetMatch();configure('w');$('confirm').onclick();
  let resolveMove;
@@ -224,4 +284,4 @@ vm.runInContext(src+ `
  assert.equal(game.ply,0);
  assert.equal(game.commands.length,0);
  assert.equal(failure,'');
-})()`,ctx).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});
+})()`).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});
