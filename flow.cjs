@@ -1,7 +1,7 @@
 const vm=require('vm'),fs=require('fs'),assert=require('assert/strict');
 const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({hidden:false,showModal(){this.open=true},close(){this.open=false},remove(){},append(){},add(){},replaceChildren(){},setAttribute(){}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
+const els={},el=()=>({hidden:false,children:[],showModal(){this.open=true},close(){this.open=false},remove(){},append(...nodes){this.children.push(...nodes)},add(){},replaceChildren(){},setAttribute(){}});
+const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},clearTimeout(){},structuredClone,crypto:require('crypto').webcrypto,AbortSignal,assert,fetch:async()=>({ok:true,json:async()=>({move:'e2e4'})})});
 vm.runInContext(src+ `
 (async()=>{
  const timers=[],requests=[],random=Math.random;
@@ -90,7 +90,7 @@ vm.runInContext(src+ `
  game.chess960=0;
  $('confirm').onclick();$('confirm').onclick();
  assert.equal(position(game).split(' ')[2],'HFhf');
- game.board[61]=null;frames=[];render();
+ game.board[61]=null;beginHistory();render();
  const saved=JSON.parse(JSON.stringify(lanRecord()));
  assert.throws(()=>decode({...saved,chess960:960}));
  loadLanState(saved,{role:'host',loaded:false});
@@ -210,6 +210,40 @@ vm.runInContext(src+ `
  const restored=decode(structuredClone(record()));
  assert.equal(restored.frames.length,2);
  assert.equal(restored.turn,'b');
+ // Multiple transitions before a paint must remain individually resumable.
+ resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ game.rng=()=>.99;
+ for(const [a,b] of [[52,36],[11,27],[36,27]])assert(game.command(a,b));
+ const unpainted=decode(structuredClone(record()));
+ assert.equal(unpainted.frames.length,4);assert.equal(unpainted.frames[2].ep.target,19);
+ render();render();assert.equal(frames.length,4);
+ const previous=game;
+ resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ assert.notEqual(game,previous);assert.equal(frames.length,1);
+ assert.equal(game.ply,0);assert.equal(game.positions.size,0);assert(!game.ep);
+ assert.equal(game.board.filter(Boolean).length,32);
+ // A timed-out Swift response continues the capture. Restore its active Brutal effect.
+ game.board[52].skill='brutal';game.board[11].skill='swift';game.rng=()=>.99;
+ beginHistory();
+ assert(game.command(52,36));assert(game.command(11,27));
+ let dice=[.99,0];game.rng=()=>dice.shift()??.99; // Pass fear, trigger Swift.
+ assert(game.command(36,27));assert(game.pending);
+ assert.equal(decode(structuredClone(record())).frames.length,4);
+ assert(applyLanCommand({type:'timeout'}));
+ const captured=decode(structuredClone(lanRecord()));
+ assert.equal(captured.frames.length,5);assert.equal(captured.ply,3);
+ assert.equal(captured.board[27].brutalUntil,3);assert(!captured.pending);
+ loadLanState(captured,{role:'guest',loaded:false});
+ assert.equal(game.positions.get(repetitionKey(game)),1);
+ assert(game.board[27].brutalUntil===game.ply);
+ // A late promotion click cannot submit the expired move.
+ game.board[48]=game.board[8];game.board[8]=null;game.board[56]=null;
+ choosePromotion(48,56);
+ const late=$('promoChoices').children[0].onclick;
+ showBonk({role:'guest'},{id:7,color:'b'});
+ assert(!queued);assert(!$('promotion').open);
+ assert(applyLanCommand({type:'timeout'}));late();
+ assert(!game.board[56]);assert.equal(game.ply,4);
  // A search already in progress must not change the board after resignation.
  resetMatch();configure('w');$('confirm').onclick();
  let resolveMove;

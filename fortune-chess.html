@@ -2103,9 +2103,18 @@ function previousEp(f,prior){
 
 
 class Engine{
- constructor(rng=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}){this.rng=rng;this.board=Array(64).fill(null);this.turn='w';this.ply=0;this.events=[];this.pending=null;this.winner=null;this.ep=null;this.loadouts={w:{},b:{}};this.lastMove=null;this.action=null;this.commands=[];this.fx=[];this.positions=new Map();this.chess960=null;this.fortune=false;}
+ constructor(rng=()=>{const a=new Uint32Array(1);crypto.getRandomValues(a);return a[0]/4294967296}){this.rng=rng;this.chess960=null;this.fortune=false;this.resetPosition()}
+ resetPosition(){
+  this.board=Array(64).fill(null);this.turn='w';this.ply=0;
+  this.events=[];this.commands=[];this.fx=[];this.positions=new Map();
+  this.pending=this.winner=this.ep=this.lastMove=this.action=null;
+  this.loadouts={w:{},b:{}};
+  this.agreed=this.resultSeen=false;this.resigned=undefined;
+  this.editions={};this.onFrame=null;
+ }
  start(loadouts,index=this.chess960){
   const rankOrder=backRank(index);
+  this.resetPosition();
   this.chess960=index;
   this.loadouts=structuredClone(loadouts);
   const skills=Object.keys(SKILLS);
@@ -2185,6 +2194,7 @@ class Engine{
    this.winner='draw';
    this.events.push(REPETITION_EVENT);
   }
+  this.onFrame?.();
  }
  checkWin(){let colors=['w','b'].filter(c=>this.board.some(p=>p?.type==='k'&&p.color===c));if(colors.length<2){this.winner=colors.length===1?colors[0]:'draw';this.events.push(this.winner==='draw'?'双方王均离场，和局':side(this.winner)+'获胜');}}
  command(a,b,promotion='q'){if(this.winner||!isSquare(a)||!isSquare(b)||!this.board[a]||this.board[a].color!==this.turn||!this.moves(a).includes(b))return false;if(this.pending&&this.pending.pieceId!==this.board[a].id)return false;if(!isPromotion(promotion))return false;
@@ -2221,7 +2231,7 @@ class Engine{
  if(this.persuade(a,victimIndex)){
    this.ep=null;this.checkWin();if(!interrupt)this.finish();return;
  }
- if(q.skill==='swift'&&!interrupt&&this.roll('迅捷')){this.mark('swift',victimIndex);this.pending={a,b,promotion,pieceId:q.id,victimIndex,attackerId:p.id};this.turn=q.color;this.events.push('迅捷：目标可抢先行动一次；也可以放弃');return;}
+ if(q.skill==='swift'&&!interrupt&&this.roll('迅捷')){this.mark('swift',victimIndex);this.pending={a,b,promotion,pieceId:q.id,victimIndex,attackerId:p.id};this.turn=q.color;this.events.push('迅捷：目标可抢先行动一次；也可以放弃');this.onFrame?.();return;}
  this.capture(a,b,victimIndex,promotion);
  }else this.move(a,b,promotion);
  this.checkWin();if(!interrupt)this.finish();}
@@ -2268,7 +2278,7 @@ class Engine{
  this.board[a]=null;this.board[b]=p;
  this.ep=p.type==='p'&&Math.abs(a-b)===16?{target:(a+b)/2,pawn:b,color:p.color}:null;p.moved=true;if(p.type==='p'&&(b<8||b>=56)){p.type=promotion;if(!this.fortune)p.skill=this.loadouts[p.color][promotion];this.events.push('升变为'+TYPES[promotion]+' · '+SKILLS[p.skill][0]);}}
  resolveSwift(a,b,promotion){let pending=this.pending;this.pending=null;this.attempt(a,b,promotion,true);this.turn=other(this.turn);if(!this.winner){let attacker=this.board[pending.a],target=this.board[pending.victimIndex];if(attacker?.id===pending.attackerId&&target?.id===pending.pieceId&&target.color!==attacker.color){this.events.push('原吃子继续结算（不重复怕死、劝降）');this.capture(pending.a,pending.b,pending.victimIndex,pending.promotion);}else this.events.push('原目标已逃离或进攻者离场，原吃子取消');this.checkWin();}this.finish();}
- skipSwift(){if(!this.pending)return;let s=this.pending;this.pending=null;this.turn=other(this.turn);this.capture(s.a,s.b,s.victimIndex,s.promotion);this.checkWin();this.finish();}
+ skipSwift(){if(this.winner||!this.pending)return;let s=this.pending;this.pending=null;this.turn=other(this.turn);this.capture(s.a,s.b,s.victimIndex,s.promotion);this.checkWin();this.finish();}
 }
 const SCENES={
  "royal": {
@@ -9175,7 +9185,23 @@ if(location.protocol==='file:'){
 }
 
 function setup(){ $('choices').replaceChildren();for(const [t,name] of Object.entries(TYPES)){let row=document.createElement('div');row.className='skillrow';let label=document.createElement('label');label.textContent=pieceName(t);label.htmlFor='skill-'+t;let select=document.createElement('select');select.id='skill-'+t;for(const [s,[n,desc]]of Object.entries(SKILLS)){let option=new Option(L(s),s);option.title=descFor(s);select.add(option);}select.value=draft[setupSide][t]||'brave';draft[setupSide][t]=select.value;select.onchange=()=>{draft[setupSide][t]=select.value;$('inspect').textContent=descFor(select.value)};row.append(label,select);$('choices').append(row);}}
-let frames=[],cursor=-1;
+let frames=[],cursor=-1,liveFrame=null;
+
+// Only live matches record transitions. Simulations and legacy rebuilds
+// use the engine without a listener. Repainting never creates history.
+function trackHistory(g,history){
+ g.onFrame=()=>{
+  stampEdition(g,history.length);
+  const frame=takeFrame(g);
+  history.push(frame);
+  if(g===game&&cursor<0)liveFrame=frame;
+ };
+}
+function beginHistory(){
+ frames=[snapshot(game)];
+ trackHistory(game,frames);
+ liveFrame=null;
+}
 const points={q:9,r:5,b:3,n:3,p:1};
 function material(board,c){
  let total=0,extra='',description=[];
@@ -9412,17 +9438,13 @@ function render(){
  modeView(playing);
  $('export').disabled=!playing||!!suspended;
  $('export').hidden=!!suspended;
- if(playing&&!suspended){
- const key=[game.commands.length,game.ply,!!game.pending].join('/');
- if(frames.at(-1)?.key!==key){
- const {board,turn,ply,pending,winner,ep}=game;
- const fx=game.fx.splice(0);
- for(const f of fx){const dest=board.findIndex(p=>p?.id===f.id);f.at=dest<0?f.i:dest}
- if(cursor<0){showMarks=false;flash(fx)}
- if(frames.length)stampEdition(game,frames.length);
- frames.push(structuredClone({chess960:game.chess960,action:game.action,lastMove:game.lastMove,fx,key,board,turn,ply,pending,winner,ep,end:game.events.length}));
- if(cursor<0)sounds.play(soundCues(frames.at(-2),frames.at(-1)));
- }
+ if(liveFrame&&liveFrame===frames.at(-1)){
+  const frame=liveFrame;
+  liveFrame=null;
+  if(cursor<0){
+   showMarks=false;flash(frame.fx);
+   sounds.play(soundCues(frames.at(-2),frame));
+  }
  }
  $('resign').hidden=!playing||!!suspended||cursor>=0||!!game.winner||(!bot&&!lan?.loaded);
  $('resign').disabled=!!queued||!!lan&&(!lan.connected||lan.sending||lan.waiting||!!lan.outgoing||!!lan.leaving);
@@ -9476,6 +9498,7 @@ function startMatch(){
  game.bookUntil=bot&&rating!=='warlord'&&game.chess960==null?3+Math.floor(Math.random()*5):0;
  game.storySeed=Date.now()%65536;
  game.start(draft);
+ beginHistory();
  refreshPanel();
 }
 $('confirm').onclick=()=>{
@@ -9510,7 +9533,7 @@ function cancelPromotion(){
 }
 $('cancelPromo').onclick=cancelPromotion;
 $('promotion').oncancel=e=>{e.preventDefault();cancelPromotion()};
-$('flip').onclick=()=>{flipped=!flipped;render()};$('restart').onclick=()=>{if(confirm(L('reset')))resetMatch()};function resetMatch(){atHome=false;choosingMode=true;choosingBot=false;updateModeStep();flipped=false;$('modeMessage').textContent='';$('notice').textContent='';game=new Engine();frames=[];cursor=-1;showMarks=false;$('burst').replaceChildren();busy=null;failure='';draft={b:{},w:{}};setupSide='w';selected=null;queued=null;if($('promotion').open)$('promotion').close();$('setup').hidden=false;configure()};let suspended=null;
+$('flip').onclick=()=>{flipped=!flipped;render()};$('restart').onclick=()=>{if(confirm(L('reset')))resetMatch()};function resetMatch(){atHome=false;choosingMode=true;choosingBot=false;updateModeStep();flipped=false;$('modeMessage').textContent='';$('notice').textContent='';game=new Engine();frames=[];cursor=-1;liveFrame=scheduledBot=null;showMarks=false;$('burst').replaceChildren();busy=null;failure='';draft={b:{},w:{}};setupSide='w';selected=null;queued=null;if($('promotion').open)$('promotion').close();$('setup').hidden=false;configure()};let suspended=null;
 const LAN_GUEST=false;
 const LAN_PROTOCOL=1;
 let lan=null,lanOpening=false;
@@ -9659,7 +9682,7 @@ function loadLanState(state,session){
  game.localColor=session.role==='host'?'w':'b';
  // Preserve the result dialog's dismissal across reconnects to the same revision.
  game.resultSeen=!!session.seenResult;
- frames=r.frames;game.restorePositions(frames);
+ frames=r.frames;game.restorePositions(frames);trackHistory(game,frames);
  draft=r.loadouts;bot='';selected=null;
  if(!session.loaded)flipped=session.role==='guest';
  session.loaded=true;
@@ -9877,6 +9900,15 @@ function record(){
 function snapshot(g){
  return structuredClone({chess960:g.chess960,board:g.board,turn:g.turn,ply:g.ply,pending:g.pending,winner:g.winner,action:g.action,lastMove:g.lastMove,ep:g.ep,fx:[],end:g.events.length,key:[g.commands.length,g.ply,!!g.pending].join('/')});
 }
+function takeFrame(g){
+ const frame=snapshot(g);
+ frame.fx=g.fx.splice(0);
+ for(const m of frame.fx){
+  const at=g.board.findIndex(p=>p?.id===m.id);
+  m.at=at<0?m.i:at;
+ }
+ return frame;
+}
 function legacy(r){
  const dice=r.events.flatMap(e=>{const m=e.match(/(?:掷出|🎲)\s*([1-6])/);return m?[Number(m[1])]:[]});
  let pos=0;
@@ -9884,12 +9916,7 @@ function legacy(r){
  g.rebuilding=true; // Reproduce the original result of pre-repetition saves.
  g.start(r.loadouts,r.chess960??null);
  const history=[snapshot(g)];
- function add(){
-  const f=snapshot(g);
-  f.fx=g.fx.splice(0);
-  for(const m of f.fx){const at=g.board.findIndex(p=>p?.id===m.id);m.at=at<0?m.i:at}
-  history.push(f);
- }
+ function add(){history.push(takeFrame(g))}
  for(const c of r.commands){
   if(g.pending&&!c.interrupt){g.skipSwift();add()}
   if(!g.command(c.a,c.b,c.promotion))throw Error();
@@ -10037,7 +10064,7 @@ function openSaved(r){
  game.agreed=r.agreed===true;
  game.resigned=r.resigned;
  game.bookUntil=Number.isInteger(r.bookUntil)&&r.bookUntil>=3&&r.bookUntil<=7?r.bookUntil:0;
- game.restorePositions(frames);
+ game.restorePositions(frames);trackHistory(game,frames);
  game.localColor=bot?other(bot):null;game.resultSeen=!!game.winner;
  selected=null;failure='';flipped=bot==='w';showMarks=true;cursor=frames.length-1;
  $('setup').hidden=true;$('burst').replaceChildren();$('library').close();
