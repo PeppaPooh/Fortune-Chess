@@ -14,6 +14,12 @@ console.log('buttons created',count);
 time('starting move lists',1000,()=>candidates(game));
 time('starting controller queries',10000,i=>game.controllers(i%64,'w'));
 time('fallback decisions',20,()=>emergencyMove(game,candidates(game)));
+const open=new Engine();
+open.start(game.loadouts);
+open.board=open.board.map(p=>p?.type==='k'?p:null);
+for(const i of [9,14,19,29,33,43,54])open.board[i]={...game.board[59],id:'q'+i,moved:true};
+const mobile=candidates(open);
+time('fallback, '+mobile.length+' candidates',10,()=>emergencyMove(open,mobile));
 // Keep 32 pieces so the long-game sample stresses full-board snapshots.
 // Only make quiet moves, selecting from a reproducible stream.
 let seed=17;
@@ -27,6 +33,9 @@ for(let ply=1;ply<=1000;ply++){
  assert(m&&game.command(m.a,m.b,m.promo||'q')&&!game.winner, 'ply '+ply);
  if(![100,500,1000].includes(ply))continue;
  console.log(ply+' plies, heap change',heap()-startHeap);
+ const options=candidates(game);
+ time('fallback at '+ply+' plies, '+options.length+' candidates',10,()=>emergencyMove(game,options));
+ time('recent moves at '+ply+' plies',10000,()=>recentMoves(frames));
  let json,save;
  time('serialize',1,()=>{json=JSON.stringify(record())});
  console.log('save bytes',Buffer.byteLength(json),'LAN bytes',Buffer.byteLength(JSON.stringify(lanRecord())));

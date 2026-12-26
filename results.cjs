@@ -75,5 +75,27 @@ for(const [side,color] of [['w','b'],['b','w']]){
 }
 assert.equal(stars.size,8);
 assert.equal(posted.length,8);
+// A delayed result should survive a modal or review, even after its timer fires.
+for(const id of ['rules','library','editor','languageDialog','replay']){
+ stars.clear();posted.length=0;
+ const timers=[];
+ setTimeout=(fn,ms)=>timers.push({fn,ms});
+ configure('b',600);$('confirm').onclick();
+ game.winner='w';game.finish();
+ frames.at(-1).fx=[{i:1,at:1,k:'brave',name:'wp'}];
+ liveFrame=null;
+ render();render();
+ assert.equal(posted.length,1);assert(!dialog.open);
+ if(id==='replay')seek(0);else $(id).showModal();
+ const waits=timers.filter(t=>t.ms===3000);
+ assert.equal(waits.length,1);waits[0].fn();
+ assert(!dialog.open&&!game.resultSeen);
+ if(id==='replay')seek(1);else{$(id).close();$(id).onclose()}
+ assert(dialog.open&&game.resultSeen);
+ $('reviewGame').onclick();render();assert(!dialog.open);
+ $('showResult').onclick();assert(dialog.open);
+ assert.equal(posted.length,1);
+ $('newGame').onclick();
+}
 `);
 console.log('All result perspectives, review, reopen and reset passed in 13 languages');
