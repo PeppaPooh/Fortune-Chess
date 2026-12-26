@@ -115,6 +115,57 @@ for(const promo of 'qrbn'){
  g.positions.set(repetitionKey(end),2);
  play(g,[[12,4]]);assert.equal(g.winner,'w');
 }
+// Save/load integrity, including old v4 snapshots that predate frame.ep.
+{
+ const g=fresh(),history=[snapshot(g)];
+ function step(a,b){assert(g.command(a,b));history.push(snapshot(g))}
+ function save(){
+  return JSON.parse(JSON.stringify({version:4,...g,frames:history}));
+ }
+ function reject(change){
+  const r=save();change(r);assert.throws(()=>decode(r),Error,String(change));
+ }
+ step(52,36);step(8,16);step(36,28);step(11,27);
+ for(const change of [
+  r=>r.board[0].id=r.board[1].id, r=>r.frames[1].board[0].id='',
+  r=>r.frames[0].board[0].moved=0, r=>r.frames[1].board[0].brutalUntil=2,
+  r=>r.frames[2].board[0].brutalUntil=0.5, r=>r.frames[0].ply=-1,
+  r=>r.frames[2].ply=4, r=>r.frames[1].action.from=-1,
+  r=>r.action.interrupted={from:4,to:64}, r=>r.frames[2].action.castle={rookFrom:1},
+  r=>r.frames[1].lastMove.to='36', r=>r.commands[0].a='52', r=>r.commands[0].b=64,
+  r=>r.commands[0].promotion='k',r=>r.commands[1].interrupt=0,r=>r.commands[0]=null,
+  r=>r.turn='b', r=>r.ply++, r=>r.winner='w', r=>r.ep=null,
+  r=>r.frames.at(-1).ep=null,r=>r.frames[1].ep.pawn=28,r=>r.frames[1].ep.target=45,
+  r=>r.frames[1].ep.color='b',r=>r.frames[1].board[36].type='n',
+  r=>r.frames[1].board[36].moved=false,r=>r.frames.at(-1).end--,
+  r=>r.frames[1].fx=[{k:'swift',i:1,at:64,name:'x'}],
+ ])reject(change);
+ for(const change of [
+  h=>h.board[27]=null,h=>h.board[27].type='n',h=>h.board[27].color='w',
+  h=>h.ep.pawn=26,h=>h.ep.color='w',h=>h.ep.pawn='27',h=>h.ep.target=18,
+ ]){
+  const h=Object.assign(new Engine(),save());change(h);
+  assert.equal(enPassantRight(h),null);
+  assert(!h.moves(28).includes(19));assert(!h.command(28,19));
+ }
+ const wrongRank=bare();
+ wrongRank.board[36]=piece('p','w',52);wrongRank.board[35]=piece('p','b',11);
+ wrongRank.ep={pawn:35,target:27,color:'b'};
+ assert(!wrongRank.moves(36).includes(27));assert.equal(enPassantRight(wrongRank),null);
+ const old=save();for(const f of old.frames)delete f.ep;delete old.ep;
+ assert.equal(decode(old).ep.pawn,27);
+ g.board[27].skill='swift';g.rng=()=>0;step(28,19);
+ assert(g.pending);assert.equal(decode(save()).pending.victimIndex,27);
+ for(const change of [
+  r=>r.pending=null,r=>r.pending.pieceId='other',r=>r.pending.attackerId='other',
+  r=>r.pending.a=27,r=>r.pending.b=20,r=>r.pending.victimIndex=19,r=>r.pending.promotion='k',
+  r=>r.frames.at(-1).board[27].skill='brave',r=>r.frames.at(-1).board[28].color='b',
+  r=>r.frames.at(-1).pending.promotion='n',
+ ])reject(change);
+ const pending=save();for(const f of pending.frames)delete f.ep;
+ const h=Object.assign(new Engine(),decode(pending));h.positions=new Map();h.restorePositions(h.frames);
+ h.skipSwift();assert.equal(h.turn,'b');assert(!h.board[27]);assert.equal(h.board[19].id,'wp4');
+}
 console.log('Position rights, special moves, refusals and Swift passed');
 $('confirm').onclick();$('confirm').onclick();
 game.rng=()=>.99;

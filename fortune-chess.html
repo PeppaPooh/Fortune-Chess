@@ -2055,18 +2055,26 @@ function safeCastle(g,{from,kingTo,rookFrom,rookTo}){
  return !probe.controllers(kingTo,enemy).length;
 }
 
-// A double push without a possible en passant capture changes no move rights.
-// This variant allows a move even when it exposes the king.
+const isSquare=i=>Number.isInteger(i)&&i>=0&&i<64;
+const isPromotion=t=>['q','r','b','n'].includes(t);
+
+// A double push may be recorded even when no enemy pawn can capture.
+// During Swift the responder, not the original attacker, is on turn.
+function validDoublePush({ep,board}){
+ if(!ep||!isSquare(ep.pawn)||!isSquare(ep.target)||board[ep.target])return false;
+ const p=board[ep.pawn],white=ep.color==='w';
+ return (white||ep.color==='b')&&p?.type==='p'&&p.color===ep.color&&p.moved===true&&
+  (ep.pawn>>3)===(white?4:3)&&ep.target===ep.pawn+(white?8:-8);
+}
+function enPassantVictim(g,from,to){
+ if(g.ep?.target!==to||!validDoublePush(g))return null;
+ const p=g.board[from],{pawn,color}=g.ep;
+ return p?.type==='p'&&p.color===other(color)&&(from>>3)===(pawn>>3)&&Math.abs(pawn-from)===1?pawn:null;
+}
 function enPassantRight(g){
- const ep=g.ep;
- if(!ep||ep.color===g.turn||g.board[ep.target])return null;
- const victim=g.board[ep.pawn];
- if(victim?.type!=='p'||victim.color!==ep.color||ep.target!==ep.pawn+(g.turn==='w'?-8:8))return null;
- for(const i of [ep.pawn-1,ep.pawn+1]){
-  const p=g.board[i];
-  if((i>>3)===(ep.pawn>>3)&&p?.type==='p'&&p.color===g.turn)return ep.target;
- }
- return null;
+ if(!g.ep||g.ep.color!==other(g.turn))return null;
+ const {pawn,target}=g.ep;
+ return [pawn-1,pawn+1].some(i=>enPassantVictim(g,i,target)!==null)?target:null;
 }
 
 function repetitionKey(g){
@@ -2084,7 +2092,9 @@ function repetitionKey(g){
 // Old v4 snapshots omitted ep. A refusal keeps the previous lastMove, so
 // require the pawn to have actually crossed two squares in this frame.
 function previousEp(f,prior){
- if(!prior||!f.lastMove)return null;
+ if(!prior)return null;
+ if(f.pending)return prior.ep??null;
+ if(!f.lastMove)return null;
  const {from,to}=f.lastMove,p=f.board[to];
  if(Math.abs(from-to)===16&&p?.type==='p'&&prior.board[from]?.id===p.id)
   return {target:(from+to)/2,pawn:to,color:p.color};
@@ -2129,7 +2139,7 @@ class Engine{
     const [x,y]=xy(a),[u,v]=xy(b),d=p.color==='w'?-1:1;
     const double=v-y===2*d&&!p.moved&&y===(p.color==='w'?6:1)&&!this.board[a+8*d];
     if(u===x&&!q&&(v-y===d||double))out.push(b);
-    else if(Math.abs(u-x)===1&&v-y===d&&(q||this.ep?.target===b&&this.ep.color!==p.color))out.push(b);
+    else if(Math.abs(u-x)===1&&v-y===d&&(q||enPassantVictim(this,a,b)!==null))out.push(b);
    }else if(this.attacks(a,b))out.push(b);
   }
   if(p.type==='k'&&!p.moved){
@@ -2177,7 +2187,7 @@ class Engine{
   }
  }
  checkWin(){let colors=['w','b'].filter(c=>this.board.some(p=>p?.type==='k'&&p.color===c));if(colors.length<2){this.winner=colors.length===1?colors[0]:'draw';this.events.push(this.winner==='draw'?'双方王均离场，和局':side(this.winner)+'获胜');}}
- command(a,b,promotion='q'){if(this.winner||!this.board[a]||this.board[a].color!==this.turn||!this.moves(a).includes(b))return false;if(this.pending&&this.pending.pieceId!==this.board[a].id)return false;if(!['q','r','b','n'].includes(promotion))return false;
+ command(a,b,promotion='q'){if(this.winner||!isSquare(a)||!isSquare(b)||!this.board[a]||this.board[a].color!==this.turn||!this.moves(a).includes(b))return false;if(this.pending&&this.pending.pieceId!==this.board[a].id)return false;if(!isPromotion(promotion))return false;
  // Seed on the first valid command, before the board or the turn changes.
  if(!this.pending&&!this.positions.size)this.countPosition(this);
  this.commands.push({a,b,promotion,interrupt:!!this.pending});if(this.pending){this.resolveSwift(a,b,promotion);return true;}this.attempt(a,b,promotion,false);return true;}
@@ -2190,7 +2200,7 @@ class Engine{
   return;
  }
  this.action={from:a,to:b};
- const p=this.board[a],enemy=other(p.color),victimIndex=this.board[b]?b:p.type==='p'&&this.ep?.target===b?this.ep.pawn:b,q=this.board[victimIndex];if(victimIndex!==b)this.action.victim=victimIndex;this.events.push(side(p.color)+TYPES[p.type]+' 尝试 '+square(a)+' → '+square(b));let fear=false,scare=false;
+ const p=this.board[a],enemy=other(p.color),victimIndex=enPassantVictim(this,a,b)??b,q=this.board[victimIndex];if(victimIndex!==b)this.action.victim=victimIndex;this.events.push(side(p.color)+TYPES[p.type]+' 尝试 '+square(a)+' → '+square(b));let fear=false,scare=false;
  const danger=this.controllers(b,enemy),terror=q?.skill==='terrifying';
  if(p.skill==='brave'){
    if(danger.length||terror)this.mark('brave',a);
@@ -8428,13 +8438,15 @@ function matingThreat(projected,king,from,to){
  const ownKing=pos.board.findIndex(q=>q?.color===enemy&&q.type==='k');
  if(ownKing<0||pos.controllers(ownKing,side).length)return false;
  pos.ep=attacker.type==='p'&&Math.abs(from-to)===16?{target:(from+to)/2,pawn:to,color:enemy}:null;
+ if(pos.ep)pos.board[to]={...attacker,moved:true};
  const response=Object.create(Engine.prototype);
  for(let j=0;j<64;j++){
   const defender=pos.board[j];
   if(defender?.color!==side)continue;
   for(const k of pos.moves(j)){
    response.board=pos.board.slice();
-   if(defender.type==='p'&&pos.ep?.target===k)response.board[to]=null;
+   const victim=enPassantVictim(pos,j,k);
+   if(victim!==null)response.board[victim]=null;
    response.board[j]=null;response.board[k]=defender;
    if(!response.controllers(j===king?k:king,enemy).length)return false;
   }
@@ -9062,7 +9074,7 @@ function aiTurn(){return !!bot&&$('setup').hidden&&!game.winner&&game.turn===bot
 function position(g){
  const rows=[];
  for(let y=0;y<8;y++)rows.push(g.board.slice(8*y,8*y+8).map(p=>!p?'1':p.color==='w'?p.type.toUpperCase():p.type).join('').replace(/1+/g,m=>m.length));
- return [rows.join('/'),g.turn,castlingRights(g),g.ep?square(g.ep.target):'-',0,1+Math.floor(g.ply/2)].join(' ');
+ return [rows.join('/'),g.turn,castlingRights(g),validDoublePush(g)&&g.ep.color!==g.turn?square(g.ep.target):'-',0,1+Math.floor(g.ply/2)].join(' ');
 }
 function candidates(g){
  let list=[];
@@ -9088,8 +9100,9 @@ function emergencyMove(g,options){
   const mover=sim.board[m.a],id=mover.id;
   let taken=sim.board[m.b];
   if(taken?.color===us)taken=null;
-  if(!taken&&mover.type==='p'&&g.ep?.target===m.b){
-   taken=sim.board[g.ep.pawn];sim.board[g.ep.pawn]=null;
+  const victim=enPassantVictim(g,m.a,m.b);
+  if(victim!==null){
+   taken=sim.board[victim];sim.board[victim]=null;
   }
   sim.move(m.a,m.b,m.promo);
   let loss=0;
@@ -9886,48 +9899,115 @@ function legacy(r){
  if(pos!==dice.length||JSON.stringify(g.board)!==JSON.stringify(r.board)||g.turn!==r.turn||g.ply!==r.ply||g.winner!==r.winner)throw Error();
  return {...r,frames:history,events:g.events,ep:g.ep,action:g.action,lastMove:g.lastMove};
 }
+function validAction(a,nested=false){
+ if(a==null)return true;
+ if(!isSquare(a.from)||!isSquare(a.to))return false;
+ if(a.castle!=null&&(!isSquare(a.castle.rookFrom)||!isSquare(a.castle.rookTo)))return false;
+ if(a.home!=null&&!isSquare(a.home)||a.victim!=null&&!isSquare(a.victim))return false;
+ return a.interrupted==null||!nested&&validAction(a.interrupted,true);
+}
+function validSwift(f){
+ const s=f.pending;
+ if(s==null)return true;
+ if(!isSquare(s.a)||!isSquare(s.b)||!isSquare(s.victimIndex)||!isPromotion(s.promotion))return false;
+ const attacker=f.board[s.a],target=f.board[s.victimIndex];
+ if(!attacker||attacker.id!==s.attackerId||attacker.color!==other(f.turn)||
+    target?.skill!=='swift'||target.id!==s.pieceId||target.color!==f.turn)return false;
+ if(s.b!==s.victimIndex)return enPassantVictim(f,s.a,s.b)===s.victimIndex;
+ // An ordinary attack must still reach the victim. Castling never triggers Swift.
+ return Engine.prototype.attacks.call(f,s.a,s.b);
+}
+function sameFields(a,b,keys){
+ if(a==null||b==null)return a==null&&b==null;
+ return keys.every(k=>a[k]===b[k]);
+}
 function decode(r){
  const bad=()=>{throw Error(L('bad'))};
  if(!r||![1,2,3,4].includes(r.version)||!Array.isArray(r.events)||!r.events.every(e=>typeof e==='string')||!Array.isArray(r.commands))bad();
+ if(r.agreed!=null&&(typeof r.agreed!=='boolean'||r.agreed&&(r.winner!=='draw'||r.resigned!=null)))bad();
  if(r.resigned!=null&&(!['w','b'].includes(r.resigned)||r.winner!==other(r.resigned)))bad();
  if(r.chess960!=null&&(!Number.isInteger(r.chess960)||r.chess960<0||r.chess960>=960))bad();
+ delete r.partial; // Only a failed legacy reconstruction may produce a review-only record.
  r.editions=readEditions(r.editions);
- const validSkill=k=>Object.hasOwn(SKILLS,k);
+ const validSkill=k=>typeof k==='string'&&Object.hasOwn(SKILLS,k);
  if(r.fortune!=null&&typeof r.fortune!=='boolean')bad();
  r.fortune=r.fortune===true;
  if(r.fortune&&(r.version<4||!r.loadouts?.w||!r.loadouts?.b))bad();
  if(!r.fortune)for(const c of ['w','b'])for(const t of Object.keys(TYPES))if(!validSkill(r.loadouts?.[c]?.[t]))bad();
+ for(const c of r.commands){
+  if(!isSquare(c?.a)||!isSquare(c.b)||c.a===c.b)bad();
+  if(r.version<4){c.promotion??='q';c.interrupt??=false}
+  if(!isPromotion(c.promotion)||typeof c.interrupt!=='boolean')bad();
+ }
  const check=f=>{
-  if(!Array.isArray(f?.board)||f.board.length!==64||!['w','b'].includes(f.turn)||![null,'w','b','draw'].includes(f.winner)||!Number.isSafeInteger(f.ply))bad();
-  for(const p of f.board)if(p!==null&&(!validSkill(p.skill)||!Object.hasOwn(TYPES,p.type)||!['w','b'].includes(p.color)||typeof p.id!=='string'||!Number.isInteger(p.home)||p.home<0||p.home>63))bad();
+  if(!Array.isArray(f?.board)||f.board.length!==64||!['w','b'].includes(f.turn)||
+     ![null,'w','b','draw'].includes(f.winner)||!Number.isSafeInteger(f.ply)||f.ply<0)bad();
+  const ids=new Set();
+  for(const [i,p] of f.board.entries()){
+   if(p===null)continue;
+   if(!p||!validSkill(p.skill)||typeof p.type!=='string'||!Object.hasOwn(TYPES,p.type)||
+      !['w','b'].includes(p.color)||typeof p.id!=='string'||!p.id.trim()||ids.has(p.id)||!isSquare(p.home))bad();
+   ids.add(p.id);
+   if(r.version<4&&!Object.hasOwn(p,'brutalUntil'))p.brutalUntil=-1;
+   if(typeof p.moved!=='boolean'||!Number.isSafeInteger(p.brutalUntil)||p.brutalUntil< -1||p.brutalUntil>f.ply)bad();
+   if(!p.moved&&(p.type==='r'||p.type==='k')&&p.home!==i)bad();
+  }
+  if(!validAction(f.lastMove)||!validAction(f.action)||!validSwift(f))bad();
+  if(f.ep!=null&&(!validDoublePush(f)||
+     f.lastMove?.to!==f.ep.pawn||f.lastMove.from!==2*f.ep.target-f.ep.pawn))bad();
  };
- check(r);
  if(r.version<4){
+  check(r);
   try{r=legacy(r)}catch{
-   r={...r,frames:[{...snapshot({...r,ep:null}),end:r.events.length}],partial:true};
+   r={...r,frames:[snapshot(r)],partial:true};
   }
  }
  if(!Array.isArray(r.frames)||!r.frames.length)bad();
- for(const f of r.frames){
-  check(f);
-  f.chess960=r.chess960??null;
-  if(!Array.isArray(f.fx)||!Number.isInteger(f.end)||f.end<0||f.end>r.events.length)bad();
-  for(const x of f.fx)if(!Object.hasOwn(RULES,x.k)||typeof x.name!=='string'||!Number.isInteger(x.at))bad();
- }
  // Older records only stored successful moves. Recover each attempted move from its log.
- let end=0,prior=null;
+ let end=0,prior=null,commandCount=0;
  for(const f of r.frames){
-  if(f.end<end)bad();
+  if(!f||!Array.isArray(f.fx)||!Number.isInteger(f.end)||f.end<end||f.end>r.events.length)bad();
+  for(const x of f.fx)if(!x||typeof x.k!=='string'||!Object.hasOwn(RULES,x.k)||
+    typeof x.name!=='string'||!isSquare(x.at)||!isSquare(x.i))bad();
+  if(f.chess960!=null&&f.chess960!==r.chess960)bad();
+  f.chess960=r.chess960??null;
+  if(!Array.isArray(f.board))bad();
+  if(!Object.hasOwn(f,'ep'))f.ep=previousEp(f,prior);
+  check(f);
+  if(prior){
+   if(prior.winner||f.ply!==prior.ply+(f.pending?0:1)||f.pending&&prior.pending)bad();
+   if(f.ep&&!sameFields(f.ep,previousEp(f,prior),['pawn','target','color']))bad();
+  }
   if(!f.action){
    const attempted=r.events.slice(end,f.end).reverse().find(e=>e.includes(' 尝试 '));
    const pair=attempted?.match(/([a-h][1-8]) → ([a-h][1-8])/);
    const index=s=>(8-Number(s[1]))*8+s.charCodeAt(0)-97;
    f.action=pair?{from:index(pair[1]),to:index(pair[2])}:prior?.pending?{from:prior.pending.a,to:prior.pending.b}:f.lastMove;
   }
+  // Swift passes and timeouts advance history without adding a command.
+  if(!r.partial){
+   const timeout=r.events[end]==='BONK:'+prior?.turn;
+   const skip=prior?.pending&&!r.commands[commandCount]?.interrupt;
+   if(prior&&!timeout&&!skip){
+    const c=r.commands[commandCount++];
+    if(!c||c.interrupt!==!!prior.pending)bad();
+    if(f.pending&&!sameFields(c,f.pending,['a','b','promotion']))bad();
+   }
+   const key=[commandCount,f.ply,!!f.pending].join('/');
+   if(f.key!=null&&f.key!==key)bad();
+   f.key=key;
+  }
   prior=f;end=f.end;
  }
+ if(!Object.hasOwn(r,'ep'))r.ep=prior.ep;
+ check(r);
+ if(!r.partial&&commandCount!==r.commands.length)bad();
+ if(end!==r.events.length||!sameFields(prior,r,['turn','ply','winner'])||
+    !sameFields(prior.ep,r.ep,['pawn','target','color'])||
+    !sameFields(prior.pending,r.pending,['a','b','victimIndex','attackerId','pieceId','promotion'])||
+    !sameFields(prior.lastMove,r.lastMove,['from','to'])||
+    !prior.board.every((p,i)=>sameFields(p,r.board[i],['id','home','color','type','skill','moved','brutalUntil'])))bad();
  r.action=prior.action;
- if(JSON.stringify(r.frames.at(-1).board)!==JSON.stringify(r.board))bad();
  return r;
 }
 async function gamesApi(path,body){
