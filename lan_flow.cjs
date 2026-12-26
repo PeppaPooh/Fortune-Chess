@@ -2,31 +2,24 @@
 // Step the polling loop explicitly so no real-time sleeps are required.
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const {webcrypto} = require('node:crypto');
+const {gameScript, context, element} = require('./game-test.cjs');
 const room = JSON.parse(require('node:fs').readFileSync(0, 'utf8'));
 
 async function client(origin, guest) {
   const html = await (await fetch(origin)).text();
-  const script = html.split('<script>')[1].split('</script>')[0];
+  const script = gameScript(html);
   const elements = {};
-  const element = () => ({
-    children: [], hidden: false, setAttribute(){}, add(){}, remove(){},
-    append(...nodes){this.children.push(...nodes)},
-    replaceChildren(...nodes){this.children=nodes},
-    showModal(){this.open=true}, close(){this.open=false}
-  });
   // Mirror the initially hidden elements from each served page.
   for (const id of ['bonk', 'lanActions', 'acceptDraw']) {
     elements[id] = element();
     elements[id].hidden = html.match(new RegExp('<[^>]+id="'+id+'"[^>]*>'))[0].includes('hidden');
   }
-  const ctx = vm.createContext({
+  const ctx = context({
     document: {
       documentElement:{toggleAttribute(){}},
       getElementById:id=>elements[id]??=element(), createElement:element
     },
-    location:new URL(origin), Option:class{}, crypto:webcrypto, structuredClone,
-    setTimeout(){}, clearTimeout(){}, confirm:()=>true, AbortSignal,
+    location:new URL(origin),
     fetch:(url,options)=>fetch(origin+url,{
       ...options, headers:{...options.headers,Origin:origin}
     })

@@ -9451,6 +9451,7 @@ document.onkeydown=e=>{
  const id={ArrowLeft:'prev',ArrowRight:'next',Home:'first',End:'live'}[e.key];
  if(id){e.preventDefault();if(!$(id).disabled)$(id).onclick()}
 };
+const squares=[];
 // Do not send anything in the background. The player reviews the draft
 // in their own mail application. Use only bounded, mechanical fields.
 function showMoveError(blocked){
@@ -9510,14 +9511,39 @@ function render(){
  const attempt=view.action||view.lastMove;
  const effects=new Set((frames[index]?.fx||[]).flatMap(f=>[f.i,f.at]));
  for(const i of [attempt?.castle?.rookFrom,attempt?.castle?.rookTo,attempt?.home,attempt?.victim,attempt?.interrupted?.from,attempt?.interrupted?.to])if(Number.isInteger(i))effects.add(i);
- let legal=selected===null?[]:view.moves(selected);$('board').replaceChildren();for(let n=0;n<64;n++){let i=flipped?63-n:n,p=view.board[i],btn=document.createElement('button');btn.className='square '+((Math.floor(i/8)+i%8)%2?'dark ':'')+(attempt?.from===i||attempt?.to===i?'last ':'')+(effects.has(i)?'effectSquare ':'')+(selected===i?'selected ':'')+(legal.includes(i)?(p?.color===view.turn?'target castleTarget':p?'target capture':'target'):'');btn.setAttribute('aria-label',square(i)+(p?' '+pieceLabel(p.color,p.type)+(playing?' '+L(p.skill):''):''));if(p&&playing)btn.title=pieceInfo(p,i);btn.innerHTML='<span class="coord">'+square(i)+'</span>'+(p?'<span class="piece '+(p.color==='b'?'black':'')+'">'+glyph[p.color][p.type]+'</span>'+(playing?'<span class="badge">'+L(p.skill)+'</span>':''):'');if(playing&&(review||showMarks)){
- const marks=frames[index].fx.filter(f=>f.at===i);
- if(marks.length){
- btn.innerHTML+='<span class="marks">'+marks.map(f=>icon(f.k)).join('')+'</span>';
- btn.title=marks.map(f=>pieceText(f.name)+' · '+L(f.k)).join(' / ');
+ const legal=selected===null?[]:view.moves(selected);
+ const disabled=review||aiTurn()||!lanCanAct()||!playing||!!view.winner||!!queued;
+ const board=$('board');
+ if(!squares.length){
+  for(let i=0;i<64;i++){
+   const button=document.createElement('button');
+   button.onclick=()=>click(i);
+   squares.push(button);
+  }
  }
+ // Reorder only when the orientation changes. Keep focus on the logical square.
+ if(board.children[0]!==squares[flipped?63:0]){
+  const focused=document.activeElement;
+  board.replaceChildren(...(flipped?squares.slice().reverse():squares));
+  if(squares.includes(focused))focused.focus({preventScroll:true});
  }
- btn.onclick=()=>click(i);btn.disabled=review||aiTurn()||!lanCanAct()||!playing||!!view.winner||!!queued;$('board').append(btn);}
+ for(const [i,btn] of squares.entries()){
+  const p=view.board[i],coord=square(i);
+  btn.disabled=disabled;
+  btn.className='square '+((Math.floor(i/8)+i%8)%2?'dark ':'')+
+   (attempt?.from===i||attempt?.to===i?'last ':'')+(effects.has(i)?'effectSquare ':'')+
+   (selected===i?'selected ':'')+(legal.includes(i)?(p?.color===view.turn?'target castleTarget':p?'target capture':'target'):'');
+  const marks=playing&&(review||showMarks)?frames[index].fx.filter(f=>f.at===i):[];
+  const label=coord+(p?' '+pieceLabel(p.color,p.type)+(playing?' '+L(p.skill):''):'');
+  const title=marks.length?marks.map(f=>pieceText(f.name)+' · '+L(f.k)).join(' / '):p&&playing?pieceInfo(p,i):'';
+  let html='<span class="coord">'+coord+'</span>';
+  if(p)html+='<span class="piece '+(p.color==='b'?'black':'')+'">'+glyph[p.color][p.type]+'</span>'+
+    (playing?'<span class="badge">'+L(p.skill)+'</span>':'');
+  if(marks.length)html+='<span class="marks">'+marks.map(f=>icon(f.k)).join('')+'</span>';
+  if(btn.title!==title)btn.title=title;
+  if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
+  if(btn.innerHTML!==html)btn.innerHTML=html;
+ }
  $('status').textContent=!playing?teamName(setupSide)+' · '+L('choose'):view.winner?L('over')+' · '+resultLabel(game):teamName(view.turn)+' · '+(view.pending?L('swift')+' · '+L('extra'):L('turn'));$('hint').textContent=view.pending?descFor('swift'):L('hint');$('ply').textContent=' · '+view.ply;drawLog(view.events,index);let skip=$('skip');if(skip)skip.remove();if(!review&&!view.winner&&view.pending&&!aiTurn()&&lanCanAct()){let b=document.createElement('button');b.id='skip';b.textContent=L('skip');b.onclick=()=>{playLanCommand({type:'skip'});selected=null;render()};$('status').append(' ',b);}
  $('retry').textContent=L('retry')+' · '+botName();
  $('retry').hidden=review||!failure;

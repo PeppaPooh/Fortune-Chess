@@ -1,13 +1,5 @@
-const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
-const source=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const elements={};
-const el=()=>({children:[],hidden:false,add(){},setAttribute(){},remove(){},
- append(...items){this.children.push(...items)},replaceChildren(){this.children=[]},
- showModal(){this.open=true},close(){this.open=false}});
-const context=vm.createContext({document:{getElementById:id=>elements[id]??=el(),createElement:el},
- location:{protocol:'http:'},Option:class{},structuredClone,setTimeout(){},confirm:()=>true,
- crypto:require('node:crypto').webcrypto,assert,console});
-vm.runInContext(source+`
+const {runGame}=require('./game-test.cjs');
+runGame(`
 const armies=()=>Object.fromEntries(['w','b'].map(c=>[c,Object.fromEntries(Object.keys(TYPES).map(t=>[t,'brave']))]));
 const piece=(type,color,home,skill='brave')=>({id:color+type+home,type,color,home,skill,moved:false,brutalUntil:-1});
 function fresh(){
@@ -200,5 +192,5 @@ for(lang of Object.keys(locales)){
 $('returnGame').onclick();resetMatch();
 assert.equal(game.winner,null);assert.equal(game.positions.size,0);
 console.log('Cross-save threefold repetition, review, result and 13 languages passed');
-`,context);
+`);
 

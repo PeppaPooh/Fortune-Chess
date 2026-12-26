@@ -1,7 +1,5 @@
-const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-const html=fs.readFileSync(__dirname+'/fortune-chess.html','utf8');
-const source=html.split('<script>')[1].split('let game=new Engine()')[0];
-const {Engine}=vm.runInNewContext(source+';({Engine})',{structuredClone,crypto:require('node:crypto').webcrypto});
+const assert=require('node:assert/strict');
+const {Engine}=require('./game-test.cjs').runGame('({Engine})');
 const skills=(s='brave')=>Object.fromEntries(['w','b'].map(c=>[c,Object.fromEntries('kqrbnp'.split('').map(t=>[t,s]))]));
 function empty(rng=()=>.9){const g=new Engine(rng);g.loadouts=skills();g.board[60]=piece('k','w',60);g.board[4]=piece('k','b',4);return g;}
 function piece(type,color,home,skill='brave'){return {id:color+type+home,type,color,home,skill,moved:false,brutalUntil:-1};}

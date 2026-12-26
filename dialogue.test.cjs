@@ -1,6 +1,5 @@
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const source=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('let game=new Engine()')[0];
-const t=vm.runInNewContext(source+';({DIALOGUE,SCENES,locales,validateBook,parseCollection,fillLines,readEditions})',{structuredClone});
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const t=require('./game-test.cjs').runGame('({DIALOGUE,SCENES,locales,validateBook,parseCollection,fillLines,readEditions})');
 const file=fs.readFileSync(__dirname+'/dialogue-defaults.json','utf8');
 assert.equal(JSON.stringify(t.parseCollection(file)),JSON.stringify(t.DIALOGUE));
 assert.equal(Object.keys(t.SCENES).length,24);

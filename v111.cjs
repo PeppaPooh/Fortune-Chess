@@ -1,8 +1,5 @@
-const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({children:[],hidden:false,remove(){},append(...nodes){this.children.push(...nodes)},add(){},replaceChildren(){this.children=[]},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,assert});
-vm.runInContext(src+`
+const {runGame}=require('./game-test.cjs');
+runGame(`
 $('confirm').onclick();$('confirm').onclick();
 function blank(){
  game=new Engine(()=>.95);game.start(draft);frames=[];cursor=-1;flipped=false;
@@ -56,5 +53,5 @@ game.rng=()=>0;game.command(36,27);
 seq=[.9,.9,.9,0];game.rng=()=>seq.shift()??.9;
 game.command(18,27);assert.equal(game.pending.pieceId,old.id);game.skipSwift();
 assert.equal(game.board[27].id,'bp18');assert.equal(game.turn,'w');
-`,ctx);
+`);
 console.log('Passed promotion, Swift, highlights, replay and repeat conversion');

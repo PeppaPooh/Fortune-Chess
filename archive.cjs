@@ -1,8 +1,5 @@
-const vm=require('vm'),fs=require('fs'),assert=require('node:assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({children:[],hidden:false,remove(){},append(...nodes){this.children.push(...nodes)},add(){},replaceChildren(){this.children=[]},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},confirm:()=>true,fetch:(path,opts)=>fetch(process.argv[2]+path,opts),location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,assert});
-vm.runInContext(src+`
+const {runGame}=require('./game-test.cjs');
+runGame(`
 (async()=>{
 $('confirm').onclick();$('confirm').onclick();
 for(const i of [52,36,11,27,36,27])click(i);
@@ -23,4 +20,4 @@ game.board[36].skill='brutal';game.board[27].skill='swift';game.board[3]=null;
 game.rng=()=>0;game.command(36,27);render();assert(game.pending);
 openSaved(decode(JSON.parse(JSON.stringify(record()))));$('resume').onclick();assert(game.pending);
 game.skipSwift();render();assert.equal(game.board[27].color,'w');
-})()`,ctx).then(()=>console.log('Archive tests passed')).catch(e=>{console.error(e);process.exitCode=1});
+})()`,{fetch:(path,opts)=>fetch(process.argv[2]+path,opts)}).then(()=>console.log('Archive tests passed')).catch(e=>{console.error(e);process.exitCode=1});

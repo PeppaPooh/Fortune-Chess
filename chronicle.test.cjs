@@ -1,8 +1,5 @@
-const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
-const src=fs.readFileSync(__dirname+'/fortune-chess.html','utf8').split('<script>')[1].split('</script>')[0];
-const els={},el=()=>({children:[],hidden:false,remove(){},append(...n){this.children.push(...n)},add(){},replaceChildren(){this.children=[]},setAttribute(){},showModal(){this.open=true},close(){this.open=false}});
-const ctx=vm.createContext({document:{getElementById:id=>els[id]??=el(),createElement:el},Option:class{},location:{protocol:'http:'},setTimeout(){},structuredClone,crypto:require('crypto').webcrypto,assert,console,confirm:()=>true});
-vm.runInContext(src+ `
+const {runGame}=require('./game-test.cjs');
+runGame(`
 $('confirm').onclick();$('confirm').onclick();
 function blank(dice=[]){
  game=new Engine(()=>dice.shift()??.99);game.start(draft);game.board.fill(null);
@@ -187,4 +184,4 @@ $('mute').onclick();
 player.play(['move']);
 assert.equal(requests.at(-1)[0].src,'sounds/move.mp3');
 console.log('All language scenes, LAN deduplication and live sound cues passed.');
-`,ctx);
+`);
