@@ -2136,7 +2136,7 @@ class Engine{
   this.events=[];this.commands=[];this.fx=[];this.positions=new Map();
   this.pending=this.winner=this.ep=this.lastMove=this.action=null;
   this.loadouts={w:{},b:{}};
-  this.agreed=this.resultSeen=false;this.resigned=undefined;
+  this.agreed=this.resultSeen=false;this.resultPending=null;this.resigned=undefined;
   this.editions={};this.onFrame=null;
  }
  start(loadouts,index=this.chess960){
@@ -9122,26 +9122,42 @@ function candidates(g){
  }
  });return list;
 }
+// A refusal or conversion can retain lastMove. Verify that the same piece
+// actually crossed those squares in one of the last nine transitions.
+function recentMoves(history){
+ const moves=[];
+ for(let i=Math.max(1,history.length-9);i<history.length;i++){
+  const {lastMove:move,board}=history[i];
+  if(!move)continue;
+  const id=history[i-1].board[move.from]?.id;
+  if(id&&board[move.to]?.id===id)moves.push({...move,id});
+ }
+ return moves;
+}
+function simulateSuccess(g,m){
+ const us=g.turn;
+ // Evaluate a hypothetical successful move without consuming dice or modifying play.
+ const sim=new Engine();
+ sim.board=structuredClone(g.board);
+ sim.loadouts=g.loadouts;
+ sim.fortune=g.fortune;
+ sim.chess960=g.chess960;
+ let taken=sim.board[m.b];
+ if(taken?.color===us)taken=null;
+ const victim=enPassantVictim(g,m.a,m.b);
+ if(victim!==null){
+  taken=sim.board[victim];sim.board[victim]=null;
+ }
+ sim.move(m.a,m.b,m.promo);
+ return {sim,taken};
+}
 // Only used when standard chess cannot represent the position or action.
 function emergencyMove(g,options){
  const value={p:1,n:3,b:3,r:5,q:9,k:1000};
  const us=g.turn,them=other(us);
- const previous=frames.slice(-9).map(f=>f.lastMove).filter(Boolean);
+ const previous=recentMoves(frames);
  const ranked=options.map(m=>{
-  // Evaluate a hypothetical successful move without consuming dice or modifying play.
-  const sim=new Engine();
-  sim.board=structuredClone(g.board);
-  sim.loadouts=g.loadouts;
-  sim.fortune=g.fortune;
-  sim.chess960=g.chess960;
-  const mover=sim.board[m.a],id=mover.id;
-  let taken=sim.board[m.b];
-  if(taken?.color===us)taken=null;
-  const victim=enPassantVictim(g,m.a,m.b);
-  if(victim!==null){
-   taken=sim.board[victim];sim.board[victim]=null;
-  }
-  sim.move(m.a,m.b,m.promo);
+  const {sim,taken}=simulateSuccess(g,m);
   let loss=0;
   sim.board.forEach((p,i)=>{
    if(p?.color!==us)return;
@@ -9153,7 +9169,7 @@ function emergencyMove(g,options){
   });
   const king=sim.board.findIndex(p=>p?.color===them&&p.type==='k');
   const check=king>=0&&sim.controllers(king,us).length;
-  const repeat=previous.some(x=>x.from===m.b&&x.to===m.a)&&frames.some(f=>f.board[m.b]?.id===id);
+  const repeat=previous.some(x=>x.from===m.b&&x.to===m.a&&x.id===g.board[m.a].id);
   const center=7-Math.abs(m.b%8-3.5)-Math.abs(Math.floor(m.b/8)-3.5);
   const score=(taken?value[taken.type]:0)+(m.promo?value[m.promo]-1:0)-loss+(check ? .35 : 0)-(repeat ? .6 : 0)+center*.025;
   return {m,score};
@@ -9163,6 +9179,16 @@ function emergencyMove(g,options){
  return ties[Math.floor(Math.random()*ties.length)].m;
 }
 
+// Replay, archived games and modal dialogs pause both scheduling and commits.
+// One ticket owns the current frame. Keep a completed reply while paused so
+// returning to live play cannot reroll the bot or issue a second request.
+const pauseDialogs=['library','editor','languageDialog','rules'];
+function paused(){
+ return suspended||cursor>=0||queued||pauseDialogs.some(id=>$(id).open);
+}
+for(const id of pauseDialogs)$(id).onclose=()=>{
+ if(!paused()&&(aiTurn()||game.winner))render();
+};
 // Redrawing the board must not shorten a turn or let a previous game move.
 let scheduledBot=null;
 function scheduleBot(){
@@ -9180,30 +9206,43 @@ function openingLimit(g){
  return g.chess960==null&&!g.pending&&g.ply<2*g.bookUntil?g.bookUntil:0;
 }
 async function playBot(){
- if($('library').open||$('editor').open||$('languageDialog').open||cursor>=0||!aiTurn()||busy||failure)return;
+ if(paused()||!aiTurn()||busy||failure)return;
  const g=game,options=candidates(g);
  if(!options.length&&!g.pending)return;
- busy=g;$('past').disabled=true;
+ const capture=options.find(m=>g.board[m.b]?.type==='k');
+ const ticket=busy={g,frame:frames.at(-1),options,capture};
+ $('past').disabled=true;
  try{
- let source='Bot';
- let pick=options.find(m=>g.board[m.b]?.type==='k');
- if(pick)source='直接吃王';
- else if(options.length){
- const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,bookUntil:openingLimit(g),chess960:g.chess960!=null,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
- const result=await response.json();
- if(g!==game||g.winner)return;
- if(!response.ok)throw Error(result.error||L('aiError').replace('Maia',botName()));
- if(result.source==='book')source='Opening book';
- if(result.fallback){
- pick=emergencyMove(g,options);source="备用走法";
- g.events.push('标准棋无可用建议，按吃子价值和安全性选择');
- }else pick=options.find(m=>m.uci===result.move);
- if(!pick)throw Error('无法匹配电脑走法');
- }
- if(pick){g.events.push(source+' · '+pick.uci);if(!g.command(pick.a,pick.b,pick.promo||'q'))throw Error('走法已失效')}
- else if(g.pending)g.skipSwift();
- }catch(e){if(g===game&&!g.winner)failure=e.message}
- finally{if(g===game){busy=null;selected=null;render()}}
+  if(!capture&&options.length){
+   const response=await fetch('/choose',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rating,bookUntil:openingLimit(g),chess960:g.chess960!=null,fen:position(g),moves:options.map(m=>m.uci)}),signal:AbortSignal.timeout(45000)});
+   const result=await response.json();
+   if(!response.ok)throw Error(L('aiError').replace('Maia',botName()));
+   ticket.result=result;
+  }
+ }catch(e){ticket.error=e}
+ ticket.ready=true;
+ commitBot(ticket);
+}
+function commitBot(ticket){
+ if(ticket!==busy||!ticket.ready||paused())return;
+ const {g,frame,options,capture,result,error}=ticket;
+ busy=null;
+ if(g!==game||frame!==frames.at(-1)||!aiTurn()){render();return}
+ try{
+  if(error)throw error;
+  let pick=capture,source=capture?'直接吃王':'Bot';
+  if(!capture&&options.length){
+   if(result.source==='book')source='Opening book';
+   if(result.fallback){
+    pick=emergencyMove(g,options);source="备用走法";
+    g.events.push('标准棋无可用建议，按吃子价值和安全性选择');
+   }else pick=options.find(m=>m.uci===result.move);
+   if(!pick)throw Error('无法匹配电脑走法');
+  }
+  if(pick){g.events.push(source+' · '+pick.uci);if(!g.command(pick.a,pick.b,pick.promo||'q'))throw Error('走法已失效')}
+  else if(g.pending)g.skipSwift();
+ }catch(e){failure=e.message}
+ selected=null;render();
 }
 $('retry').onclick=()=>{failure='';render()};
 if(location.protocol==='file:'){
@@ -9405,21 +9444,30 @@ function resultLabel(g){
 function updateResult(){
  $('result').className=resultKey(game.winner,game.localColor);
  $('resultTitle').textContent=outcome(game.winner,game.localColor);
- $('resultReason').textContent=endReason(game);
- $('resultReason').hidden=!endReason(game);
+ const reason=endReason(game);
+ $('resultReason').textContent=reason;
+ $('resultReason').hidden=!reason;
  $('score').textContent={w:'1 – 0',b:'0 – 1',draw:'½ – ½'}[game.winner];
 }
 function openResult(){
  if(!game.winner||$('result').open)return;
  updateResult();
  $('result').showModal();
+ game.resultSeen=true;
+ if(lan)lan.seenResult=true;
 }
 function finishScreen(g,delay){
- if(g!==game||!g.winner||cursor>=0||g.resultSeen)return;
- g.resultSeen=true;
- recordStar();
- const show=()=>{if(game===g&&!$('library').open&&cursor<0&&!showMarks&&!$('rules').open&&!$('languageDialog').open&&!$('editor').open)openResult()};
- if(delay)setTimeout(show,3000);else show();
+ if(g!==game||!g.winner||suspended||g.resultSeen)return;
+ // Process completion once, even if review or a dialog delays presentation.
+ if(!g.resultPending){
+  g.resultPending=delay?'waiting':'ready';
+  recordStar();
+  if(delay)setTimeout(()=>{
+   g.resultPending='ready';
+   if(game===g)finishScreen(g,false);
+  },3000);
+ }
+ if(g.resultPending==='ready'&&!paused())openResult();
 }
 $('resign').onclick=()=>{
  if($('resign').hidden||$('resign').disabled||!confirm(resignation[lang][1]))return;
@@ -9562,7 +9610,8 @@ function render(){
  }
  if(aiTurn()){
  $('status').textContent=failure?(lang==='zh'?failure:L('aiError').replace('Maia',botName())):botName()+' · '+L('thinking');
- if(!busy&&!failure)scheduleBot();
+ if(busy)commitBot(busy);
+ else if(!failure&&!paused())scheduleBot();
  }
 }
 function click(i){if(!lanCanAct())return;showMarks=false;let p=game.board[i];if(selected!==null&&game.moves(selected).includes(i)){let mover=game.board[selected];if(mover.type==='p'&&(i<8||i>=56)){choosePromotion(selected,i);return;}playLanCommand({type:'move',from:selected,to:i,promotion:'q'});selected=null;}else if(p?.color===game.turn&&(!game.pending||p.id===game.pending.pieceId)){selected=i;$('inspect').textContent=pieceInfo(p,i);}else selected=null;render();}
@@ -10180,7 +10229,6 @@ async function browse(){
  }catch(e){$('archiveMsg').textContent=L('bad')}
 }
 $('past').onclick=browse;$('refresh').onclick=browse;
-$('library').onclose=()=>{if(!suspended&&aiTurn())render()};
 $('closeLibrary').onclick=()=>$('library').close();
 $('importGame').onclick=()=>$('jsonFile').click();
 $('jsonFile').onchange=async e=>{
@@ -10271,7 +10319,6 @@ function drawRules(){
  else $('ruletext').innerHTML='<h3>'+setupText[lang][2]+'</h3><p>'+setupText[lang][4]+'</p><h3>'+modeLabels[lang][5]+' · '+L('order')+'</h3><p>'+L('hint')+'</p><p>'+L('intro')+'</p>'+['fear','scare','surrender'].map(entry).join('')+'<h3>'+L('choose')+'</h3>'+Object.keys(SKILLS).map(entry).join('')+'<p>'+L('special')+'</p><p>'+L('maiaInfo').replace('Maia',botName())+'</p>';
  $('ruletext').innerHTML+='<h3>'+L('repetition')+'</h3><p>'+L('repeatRule')+'</p><p>'+L('colors')+'</p>';
 }
-$('languageDialog').onclose=()=>{if(aiTurn()&&!suspended)render()};
 $('languages').onclick=()=>$('languageDialog').showModal();
 $('closeLanguages').onclick=()=>$('languageDialog').close();
 $('rulesBtn').onclick=()=>$('rules').showModal();$('closeRules').onclick=()=>$('rules').close();
@@ -10460,7 +10507,6 @@ function wireEditor(){
  };
  const close=()=>{if(!saving&&(!dirty||confirm(tr('Discard unsaved changes?','放弃未保存的修改？'))))dialog.close()};
  ed('Close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
- dialog.onclose=()=>{if(!suspended&&aiTurn())render()};
 }
 
 if(document.documentElement){loadBook();wireEditor();sounds.wire();wireModes();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}

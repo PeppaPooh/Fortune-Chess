@@ -270,6 +270,36 @@ runGame(`
  game.board[1].skill='swift';
  game.pending={a:0,b:1,pieceId:game.board[1].id,victimIndex:1,attackerId:game.board[0].id,promotion:'q'};
  assert.equal(candidates(game).length,0);await playBot();assert(!game.pending);assert.equal(game.ply,1);assert($('moveError').hidden);
+ // A paused turn can start at most one search and consume its reply once.
+ for(const id of ['rules','library','editor','languageDialog','replay']){
+  resetMatch();configure('b');$('confirm').onclick();
+  game.rng=()=>.99;
+  assert(game.command(52,36));render();
+  let calls=0,resolve;
+  fetch=()=>{calls++;return new Promise(done=>resolve=done)};
+  const pause=()=>id==='replay'?seek(0):$(id).showModal();
+  const resume=()=>{
+   if(id==='replay')seek(frames.length-1);
+   else{$(id).close();$(id).onclose()}
+  };
+  pause();await timers.at(-1).fn();assert.equal(calls,0);
+  resume();const search=timers.at(-1).fn();
+  pause();render();assert.equal(calls,1);
+  const before=JSON.stringify([game,frames]);
+  resolve({ok:true,json:async()=>({move:'e7e5'})});
+  await search;
+  assert.equal(JSON.stringify([game,frames]),before);
+  resume();render();render();
+  assert.equal(game.ply,2);assert.equal(game.commands.length,2);
+  assert(!busy&&!failure);assert.equal(calls,1);
+ }
+ resetMatch();configure('w');$('confirm').onclick();
+ let rejectOld;
+ fetch=()=>new Promise((_,reject)=>rejectOld=reject);
+ const oldSearch=playBot();
+ resetMatch();configure('w');$('confirm').onclick();
+ rejectOld(Error('stale'));await oldSearch;
+ assert(!busy&&!failure);assert.equal(game.ply,0);
  // A search already in progress must not change the board after resignation.
  resetMatch();configure('w');$('confirm').onclick();
  let resolveMove;
@@ -285,3 +315,52 @@ runGame(`
  assert.equal(game.commands.length,0);
  assert.equal(failure,'');
 })()`).then(()=>console.log('AI loadout and fear refusal passed')).catch(e=>{console.error(e);process.exitCode=1});
+
+runGame(`
+$('confirm').onclick();$('confirm').onclick();
+const original=game.board[57],otherKnight=game.board[62];
+function frame(piece,i,lastMove){
+ const board=Array(64).fill(null);board[i]=piece;
+ return {board,lastMove};
+}
+const step={from:57,to:42};
+const start=frame(original,57),end=frame(original,42,step);
+assert.equal(recentMoves([start,end])[0].id,original.id);
+for(const change of [{color:'b'},{type:'q'}]){
+ const moved=frame({...original,...change},42,step);
+ assert.equal(recentMoves([start,moved])[0].id,original.id);
+ assert.equal(recentMoves([end,moved]).length,0); // Retained coordinates.
+}
+assert.equal(recentMoves([frame(otherKnight,57),end]).length,0);
+assert.equal(recentMoves([start,frame(original,57,step)]).length,0); // Returned home.
+const old=Array(10000).fill(null);
+assert.equal(recentMoves([...old,start,end,...Array(8).fill(end)]).length,1);
+assert.equal(recentMoves([start,...Array(10).fill(end)]).length,0);
+// Two equally central knight moves. Only a reversal by this knight breaks the tie.
+game.board=end.board;
+const choices=[57,48].map(b=>({a:42,b,promo:''}));
+Math.random=()=>0;
+frames=[start,frame(otherKnight,57),frame(otherKnight,42,step),end];
+assert.equal(emergencyMove(game,choices).b,57);
+frames=[start,end];assert.equal(emergencyMove(game,choices).b,48);
+function simulate(uci){
+ const before=JSON.stringify(game);
+ const option=candidates(game).find(m=>m.uci===uci);assert(option,uci);
+ const result=simulateSuccess(game,option);
+ assert.equal(JSON.stringify(game),before);
+ return result;
+}
+game.start(draft,0);game.board[61]=null;
+const castle=simulate('g1h1');
+assert(!castle.taken);assert.equal(castle.sim.board[61].type,'r');
+assert.equal(castle.sim.board[62].type,'k');
+game.start(draft,null);
+for(const [a,b] of [[52,36],[8,16],[36,28],[11,27]])game.move(a,b,'q');
+const ep=simulate('e5d6');
+assert.equal(ep.taken.id,game.board[27].id);assert(!ep.sim.board[27]);
+assert.equal(ep.sim.board[19].id,game.board[28].id);
+game.board[9]=game.board[48];game.board[48]=null;
+const promotion=simulate('b7a8n');
+assert.equal(promotion.taken.type,'r');assert.equal(promotion.sim.board[0].type,'n');
+assert.equal(promotion.sim.board[0].id,game.board[9].id);
+`);

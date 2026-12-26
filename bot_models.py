@@ -17,13 +17,20 @@ ASSETS = {
 }
 
 
+class InferenceError(RuntimeError):
+    """The model could not produce a usable policy."""
+
+
 @lru_cache(maxsize=1)
 def session():
     import onnxruntime as ort
     config = ort.SessionOptions()
     config.intra_op_num_threads = 1
     config.inter_op_num_threads = 1
-    return ort.InferenceSession(str(MODEL_DIR / HUMAN), config, providers=['CPUExecutionProvider'])
+    try:
+        return ort.InferenceSession(str(MODEL_DIR / HUMAN), config, providers=['CPUExecutionProvider'])
+    except Exception as exc:
+        raise InferenceError('Cannot load Maia model') from exc
 
 
 def policy_index(move, white):
@@ -41,13 +48,21 @@ MAIA_TEMPERATURE = 1.0
 def maia3_move(board, moves, rating, temperature=MAIA_TEMPERATURE):
     if not math.isfinite(temperature) or temperature < 0:
         raise ValueError('Maia temperature must be finite and nonnegative')
+    if not moves:
+        raise ValueError('Maia requires at least one candidate')
     import numpy as np
     tokens = np.zeros((1, 64, 12), dtype=np.float32)
     for square, piece in (board if board.turn else board.mirror()).piece_map().items():
         tokens[0, square, piece.piece_type - 1 + (0 if piece.color else 6)] = 1
     elo = np.array([rating], dtype=np.float32)
-    logits, = session().run(['logits_move'], {'tokens': tokens, 'elo_self': elo, 'elo_oppo': elo})
-    scores = [float(logits[0, policy_index(m, board.turn)]) for m in moves]
+    model = session()
+    try:
+        logits, = model.run(['logits_move'], {'tokens': tokens, 'elo_self': elo, 'elo_oppo': elo})
+        scores = [float(logits[0, policy_index(m, board.turn)]) for m in moves]
+    except Exception as exc:
+        raise InferenceError('Invalid Maia inference') from exc
+    if not all(map(math.isfinite, scores)):
+        raise InferenceError('Non-finite Maia policy score')
     best = max(scores)
     if temperature == 0:
         return moves[scores.index(best)]
