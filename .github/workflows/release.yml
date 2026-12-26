@@ -2,10 +2,6 @@ name: Build and release
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths: ['fortune-chess.html', 'sounds/*.mp3', 'sounds/*.wav', 'sounds/*.ogg', 'sound_files.py', 'opening_books.py', 'bot_models.py', 'requirements-bots.txt', 'server.py', 'game_version.py', 'lan.py', 'packaging/**', '.github/workflows/release.yml', '.github/workflows/test.yml']
-    tags: ['v*.*.*']
 
 permissions:
   contents: read
@@ -102,7 +98,7 @@ jobs:
 
   draft:
     name: Prepare draft release
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v')
     needs: [checks, build]
     runs-on: ubuntu-latest
     timeout-minutes: 10

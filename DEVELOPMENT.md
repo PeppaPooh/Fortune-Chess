@@ -65,8 +65,8 @@ On macOS, distribute `dist/Fortune Chess.app`. On Windows and Linux, keep the en
 Change only `GAME_VERSION` at the beginning of the script in [fortune-chess.html](fortune-chess.html) to set the release version. Use three numbers separated by dots. The HTML works offline on its own. Run `python3 game_version.py` to print the value used by desktop packaging and CI. The save format and LAN protocol have independent version numbers.
 
 - [Test](.github/workflows/test.yml) runs on Linux for development pushes and pull requests. The suite includes Chrome, LAN, archive and bot tests.
-- [Build and release](.github/workflows/release.yml) runs the suite on Linux, Windows and macOS before packaging. Changes to game or packaging files on main and manual runs produce Mac ZIPs for Apple silicon and Intel, a Windows x64 ZIP and a Linux x64 tar.gz archive. The Linux archive preserves executable permissions and symlinks.
-- Push the matching tag to prepare a **draft** release with the four archives and SHA-256 checksums. In Bash, `git tag "v$(python3 game_version.py)"` tags the current commit. Verify the version change is committed first. The workflow rejects mismatched tags. Review the draft before publishing. Builds are neither notarised nor publisher-signed.
+- [Build and release](.github/workflows/release.yml) runs manually. Branch pushes, merges and version tags do not start desktop builds. Open **Actions → Build and release → Run workflow** and select a branch, usually `main`. The workflow tests on Linux, Windows and macOS, then creates ZIPs for Apple silicon Mac, Intel Mac and Windows x64, plus a Linux x64 tar.gz archive that preserves executable permissions and symlinks.
+- To build and prepare a **draft release** in one run, commit the version change, create and push the matching version tag, then run `gh workflow run release.yml --ref "v$(python3 game_version.py)"` from that checkout. The workflow rejects mismatched tags and attaches all four archives and SHA-256 checksums to the draft. Review the draft before publishing. Builds are neither notarised nor publisher-signed.
 - To [reuse existing builds](.github/workflows/publish-artifacts.yml), open **Actions → Publish existing build artifacts → Run workflow** and enter the successful build run ID. The workflow reads the version from that build’s commit and checks for the archives it produced. Older three-ZIP builds remain supported.
 
 ## LAN multiplayer
@@ -148,8 +148,8 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/
 升级版本时，只需修改 [fortune-chess.html](fortune-chess.html) 脚本开头的 `GAME_VERSION`，使用三段以点分隔的数字。网页版仍可单文件离线运行。执行 `python3 game_version.py` 可查看桌面打包和自动化工作流读取的版本号。存档格式和局域网协议单独编号。
 
 - [测试工作流](.github/workflows/test.yml) 在开发分支推送和拉取请求时仅使用 Linux，涵盖浏览器、局域网、存档和电脑对手测试。
-- [构建与发布](.github/workflows/release.yml) 会先在 Linux、Windows 和 macOS 上测试。主分支的游戏或打包文件更新时自动构建，也可手动运行。产物包括 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 包，以及保留执行权限和符号链接的 Linux x64 tar.gz 包。
-- 确认版本变更已提交后，可在 Bash 中运行 `git tag "v$(python3 game_version.py)"`。推送该标签后将生成包含四个压缩包和 SHA-256 校验值的发布草稿。若标签与游戏版本不符，工作流会停止。发布前请核对草稿。当前构建未使用发行者证书或 Apple 公证服务。
+- [构建与发布](.github/workflows/release.yml) 仅手动运行。推送分支、合并代码或推送版本标签都不会自动打包。打开 **Actions → Build and release → Run workflow**，选择要构建的分支（通常是 `main`）。工作流先在 Linux、Windows 和 macOS 上测试，再生成 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 包，以及保留执行权限和符号链接的 Linux x64 tar.gz 包。
+- 如需在一次构建中同时创建**发布草稿**，请提交版本变更，创建并推送对应的版本标签，再从该版本的工作目录运行 `gh workflow run release.yml --ref "v$(python3 game_version.py)"`。若标签与游戏版本不符，工作流会停止。草稿包含四个压缩包和 SHA-256 校验值。发布前请核对草稿。当前构建未使用发行者证书或 Apple 公证服务。
 - [复用已有构建产物](.github/workflows/publish-artifacts.yml)时，在 **Actions → Publish existing build artifacts → Run workflow** 中输入成功构建的运行 ID。工作流从构建对应的提交读取版本号，检查并上传产物，也兼容旧版的三个 ZIP 包。
 
 ### 局域网联机
