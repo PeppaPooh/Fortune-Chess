@@ -28,6 +28,14 @@ Warlord skips the opening book. Stockfish 19 uses one thread, a 64 MiB hash tabl
 
 Each Standard game against Maia saves a random last book move from 3 through 7, inclusive for both colours. Missing entries, unavailable books, Swift follow-ups and Chess960 go straight to Maia. All bot games add a random 0.65–2.35 second pause before move selection.
 
+### Bot turns and results
+
+Only the live board may request or apply a move. Review and the Rules, Library, Workshop and language dialogs pause play. A reply belongs to one game and its latest history frame. Returning to live play consumes a held reply once. Restart and resignation invalidate it. A finished game records its victory once and can wait for effects or a dialog to clear before showing the result. Viewing a saved game never earns a star.
+
+`/choose` checks the request format separately from chess compatibility. A valid variant position may still require local fallback. At most one model or engine runs with two waiting requests. Waiting is limited to 5 seconds and execution to 35 seconds within the client's 45-second budget. A timed-out native call retains its slot until it exits. Invalid input returns 400, overload 429, unavailable bots or failed inference 503, timeouts 504 and unexpected failures 500. Detailed exceptions stay on the server.
+
+Warlord starts Stockfish on demand and closes it after 60 idle seconds or on exit. Each search sends `ucinewgame` to clear prior analysis. After an engine failure the next request starts a new process.
+
 Run commands from the repository root. The workflows use Python 3.12 and Node.js 22. Game tests use Node’s built-in modules. The HTTP archive test also needs Node on PATH.
 
 ```bash
@@ -43,6 +51,10 @@ python3 archive_test.py
 Run `python3 menu_test.py` with Google Chrome on PATH to exercise setup, focus, flipping, promotion, replay and Swift resumption at three viewport widths. The Node suites share `game-test.cjs`, which loads the inline offline game in a fresh VM for each suite.
 
 Run `node --expose-gc profile.cjs` for a repeatable 32-piece game through 1,000 plies. It checks restored repetition counts, review and LAN snapshots at 100, 500 and 1,000 plies. Timings and heap changes are diagnostics, not pass criteria. The selection benchmark counts allocations in a mock DOM and excludes browser layout and paint.
+
+With assets staged, run `python bot_profile.py` to compare startup and warmed searches, book readers and opening samples across temperatures. Run `python tournament.py --levels 600 1000 1200 --pairs 2 --limit 100` for adjacent levels with colors swapped. Add more levels up to `warlord`, change `--seed` or set `--temperature` to vary the experiment. These tools never download assets or change game settings.
+
+Each JSON line describes one game. Trials reuse a seed for the layout, skills, dice and sampling in each color pair. Both skill modes run with and without books in Standard and without books in Chess960. Time-based Stockfish searches may vary. Counts cover backend requests by side, excluding direct king captures and skips. Exclusions count candidate moves on compatible boards. Fallback counts include incompatible boards. A ply limit or a blocked turn is unfinished. Report these separately from draws, and use multiple independent seeds before comparing strength.
 
 After staging Maia-3, run `python3 bot_test.py` to check all seven Maia-3 levels. With Stockfish 19 staged, run `python3 models_test.py` and `python3 conversion.py` to check all opponents and positions with converted pieces.
 
@@ -107,6 +119,14 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 
 霸主从第一步就使用 Stockfish 19，跳过开局库。引擎使用单线程、64 MiB 置换表，每次用 1 秒同时分析最多三条主线。从前三个候选着法中，等概率抽取与最佳着法相差不超过 30 厘兵的走法。若有强制将杀，优先最快取胜或尽量延缓落败，仅在步数相同时随机选择。若倒戈造成的子力分布超出引擎支持范围，游戏会按子力和安全性选招。所有电脑对手选招前会随机停顿 0.65 至 2.35 秒。
 
+### 电脑回合与结算
+
+复盘或打开规则、棋谱库、工坊、语言窗口时，暂停请求和执行电脑走法。返回实时对局后，只执行一次仍属于当前对局和最新棋局快照的回复。重新开始或认输后，旧回复失效。胜利星只记一次，结算窗口会等特效结束、弹窗关闭并返回实时对局后再显示。查看存档不会获得星星。
+
+`/choose` 分别检查请求格式和引擎兼容性。合法的变体局面仍可能需要备用走法。最多同时执行一个推理或搜索任务，另有两个等待名额。排队上限 5 秒，执行上限 35 秒，浏览器超时为 45 秒。超时后仍在运行的原生调用会占用名额直到退出。请求错误、过载、引擎不可用或推理失败、超时、内部错误分别返回 400、429、503、504、500。详细异常只在服务端记录。
+
+霸主按需启动 Stockfish，空闲 60 秒或退出程序时关闭。每次搜索前发送 `ucinewgame` 清除之前的分析。引擎出错后，下次请求会重新启动进程。
+
 ### 测试
 
 自动测试使用 Python 3.12 和 Node.js 22。下列命令适用于 Bash。棋谱测试也需要 Node.js。
@@ -124,6 +144,10 @@ python3 archive_test.py
 将 Google Chrome 加入 PATH 后，运行 `python3 menu_test.py`，在三种窗口宽度下测试开局、焦点、翻转、升变、复盘及“迅捷”存档续弈。Node 测试共用 `game-test.cjs`，每套测试均在独立的虚拟机上下文中加载离线版内嵌脚本。
 
 运行 `node --expose-gc profile.cjs`，以固定序列保留 32 枚棋子，走到第 1,000 个半回合。脚本在第 100、500、1,000 个半回合检查重复局面计数恢复、复盘和局域网快照。耗时与堆内存变化仅供参考。选子测试统计模拟 DOM 中创建的按钮数，不包含浏览器布局与绘制。
+
+准备好资源后，可运行 `python bot_profile.py` 比较引擎启动和复用、开局库读取，以及不同温度下的首着分布。运行 `python tournament.py --levels 600 1000 1200 --pairs 2 --limit 100` 可让相邻档位交换先后手对局。可添加至 `warlord` 的更多档位，或用 `--seed` 和 `--temperature` 调整实验。工具不会下载资源或修改游戏设置。
+
+每行 JSON 记录一局。每对对局共用布局、技能、骰子及采样种子。两种技能模式都测试标准布局开关开局库及 Chess960 无开局库。Stockfish 限时搜索的结果可能有差异。按方统计的后端请求不含直接吃王和跳过。被排除的候选着法仅统计兼容局面，备用走法统计包含不兼容局面。达到步数上限或无棋可走均记为未完成，需与和棋分开报告。比较棋力前应使用多个独立种子。
 
 下载模型后，运行 `python3 bot_test.py` 检查全部七档 Maia-3。准备好 Stockfish 19 后，再运行 `python3 models_test.py` 和 `python3 conversion.py`，检查八位对手及棋子倒戈后的特殊局面。
 
