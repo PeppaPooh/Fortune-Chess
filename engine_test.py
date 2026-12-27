@@ -66,6 +66,19 @@ class OpeningTests(unittest.TestCase):
             self.assertEqual(server.choose(self.pos), {'move': 'e2e4'})
             self.assertEqual(len(warnings.records), 2)
 
+    def test_invalid_book_is_never_mapped(self):
+        # Hold warning records throughout deletion, as test_maia_takes_over does.
+        move = server.chess.Move.from_uci('e2e4')
+        with patch.object(server, 'maia3_move', return_value=move), \
+                patch.object(server.chess.polyglot, 'open_reader') as reader, \
+                self.assertLogs(server.log, 'WARNING') as warnings:
+            for data in (b'broken', b'', b'x' * 17):
+                self.path.write_bytes(data)
+                self.assertEqual(server.choose(self.pos), {'move': 'e2e4'})
+                self.path.unlink()
+            reader.assert_not_called()
+            self.assertEqual(len(warnings.records), 1)
+
 
 class ChoiceTests(unittest.TestCase):
     pos = dict(fen=server.chess.STARTING_FEN, moves=['e2e4'])

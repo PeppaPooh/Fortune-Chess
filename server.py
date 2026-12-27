@@ -177,6 +177,16 @@ def warn_book(path):
     log.warning('Cannot read opening book %s. Using Maia.', path, exc_info=True)
 
 
+def open_book(path):
+    # python-chess maps the file before checking record alignment. If its
+    # constructor raises, a retained traceback can keep that mapping locked
+    # on Windows without ever entering the reader's context manager.
+    size = path.stat().st_size
+    if not size or size % chess.polyglot.ENTRY_STRUCT.size:
+        raise ValueError('Invalid Polyglot book length')
+    return chess.polyglot.open_reader(path)
+
+
 def choose(data):
     board, allowed, rating, until = parse_choice(data)
     if not model_compatible(board):
@@ -188,7 +198,7 @@ def choose(data):
     if rating != WARLORD and not board.chess960 and until and board.fullmove_number <= until:
         path = BOOK_DIR / BOOKS[rating][0]
         try:
-            with chess.polyglot.open_reader(path) as book:
+            with open_book(path) as book:
                 if not len(book):
                     raise ValueError('Empty book')
                 blocked = set(legal).difference(moves)
@@ -505,7 +515,7 @@ def smoke_test():
         board = chess.Board()
         legal = [m.uci() for m in board.legal_moves]
         for rating in BOOKS:
-            with chess.polyglot.open_reader(BOOK_DIR / BOOKS[rating][0]) as book:
+            with open_book(BOOK_DIR / BOOKS[rating][0]) as book:
                 if len({entry.move for entry in book.find_all(board)}) < 2:
                     raise RuntimeError(f'No opening variety for Maia {rating}')
             result = choose(dict(fen=board.fen(), moves=legal, rating=rating, bookUntil=7))
