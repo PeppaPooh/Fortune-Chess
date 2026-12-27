@@ -9,6 +9,9 @@ for(lang of Object.keys(locales)){
  assert.equal(medalText[lang].categories.length,9);
  for(const id of Object.keys(medals))assert(medalText[lang][id].every(v=>v.trim()));
  for(const name of careerKeys)assert(careerLabel(name));
+ assert(medalText[lang][medalId(57)][1].includes(L('scare')));
+ assert(medalText[lang][medalId(60)][1].includes(L('swift')));
+ assert(medalText[lang][medalId(122)][1].includes(botName(600)));
 }
 for(const s of ["yes i'm sure","YeS, I’m Sure!","YES IM SURE"])assert(validReset(s));
 for(const s of ['yes','no','yes i am sure','not yes im sure','yes im sure1'])assert(!validReset(s));
@@ -41,7 +44,10 @@ for(const c of ['w','b'])for(const m of ['classic','fortune'])
  state=applyChange(state,result('600:'+c+':chess960:'+m,'w',Object.keys(SKILLS)));
 has({found:state.awards},114,121);
 const lost=result('600:w:standard:classic','l');
-for(const r of ['l','l','d','l','l'])state=applyChange(state,{...lost,result:r});
+for(const r of ['l','l','w','l','l','d','l','l'])state=applyChange(state,{...lost,result:r});
+assert.equal(state.streak,2);
+for(const outcome of 'wdl')state=applyChange(state,result(key,outcome));
+assert.equal(state.streak,2);
 lacks({found:state.awards},122);
 state=applyChange(state,lost);has({found:state.awards},122);
 const cleared=applyChange(state,{clear:'awards'});
@@ -104,7 +110,51 @@ has(swift,59,62);lacks(swift,60);
 const double=match();
 turn(double,1,[capture(queen,enemy)]);
 turn(double,2,[capture(pawn,blackQueen,true)]);
+lacks(double,60); // A regular capture before the bonus doesn't count.
+turn(double,3,[capture(queen,blackQueen)]);
 has(double,60);
+const delayed=match();
+turn(delayed,2,[capture(queen,enemy,true)]);
+turn(delayed,3);turn(delayed,4);turn(delayed,5,[capture(queen,blackQueen)]);
+lacks(delayed,60);
+
+// Exercise actual Panic and Fleet rolls rather than relying only on synthetic facts.
+function positionForAwards(){
+ const g=new Engine(()=>0);
+ g.start(fixture.loadouts);
+ g.board=g.board.map(p=>p?.type==='k'?p:null);
+ g.facts=[];
+ return g;
+}
+function observeTurn(t,g){
+ const frame=takeFrame(g);
+ t.step({...frame,facts:g.facts.splice(0)});
+}
+const panic=positionForAwards(),startled=match();
+panic.board[56]=piece('wr0');
+panic.board[48]=piece('bp0',{skill:'terrifying'});
+assert(panic.command(56,48));
+assert(panic.board[56]&&panic.board[48]);
+observeTurn(startled,panic);
+has(startled,57);
+const guarded=match(),target=piece('bp1',{skill:'terrifying'});
+turn(guarded,1,[{kind:'refusal',p:pawn,q:target,sources:[target],dread:false,guarded:true}]);
+lacks(guarded,57);
+
+const fleet=positionForAwards(),pair=match();
+fleet.turn='b';fleet.ply=1;
+fleet.board[56]=piece('wr0',{skill:'swift'});
+fleet.board[0]=piece('br0',{skill:'brutal'});
+fleet.board[3]=piece('bq3',{skill:'brutal'});
+assert(fleet.command(0,56)&&fleet.pending);
+observeTurn(pair,fleet);
+fleet.rng=()=>.99;
+assert(fleet.command(56,0)&&!fleet.pending&&fleet.turn==='w');
+observeTurn(pair,fleet);
+has(pair,59);lacks(pair,60);
+assert(fleet.command(0,3));
+observeTurn(pair,fleet);
+has(pair,60);
 const different=match();
 turn(different,1,[capture(queen,enemy)]);
 turn(different,4,[capture(pawn,blackQueen,true)]);
@@ -133,10 +183,25 @@ turn(homecoming,3,[capture(queen,traitor),revive(queen,traitor)]);
 has(homecoming,33,35,68);
 const major=match();
 turn(major,2,[capture(enemy,queen)]);
-turn(major,4,[defect(enemy,piece('wr0'))]);
+turn(major,4,[defect(enemy,piece('wn1'))]);
 lacks(major,99);
-turn(major,5,[refusal(piece('wr7'),enemy,blackKing,'flight')]);
+turn(major,5,[refusal(piece('wb2'),enemy,blackKing,'flight')]);
 has(major,99);
+const minorLoss=match();
+turn(minorLoss,2,[capture(enemy,pawn),defect(enemy,queen)]);
+turn(minorLoss,3,[refusal(piece('wr7'),enemy,blackKing,'flight')]);
+lacks(minorLoss,99);
+const war=match();
+const originals=c=>opening.filter(p=>p?.color===c&&p.type!=='k').slice(0,12);
+const whiteLosses=originals('w'),blackLosses=originals('b');
+for(let i=0;i<12;i++){
+ turn(war,2*i+1,[capture(king,blackLosses[i])]);
+ const victim=whiteLosses[Math.min(i,10)];
+ turn(war,2*i+2,[capture(blackKing,victim),revive(blackKing,victim)]);
+}
+lacks(war,98); // Capturing a returned piece twice counts only once.
+turn(war,25,[refusal(whiteLosses[11],enemy,blackKing,'flight')]);
+has(war,98);
 const material=match();
 const lead=[king,queen,piece('wr0'),piece('wr7'),pawn,blackKing];
 turn(material,10,[],lead);

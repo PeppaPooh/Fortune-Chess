@@ -89,9 +89,9 @@ On first use, each key in `fortune-mode-wins.json` supplies one star and a maste
 
 The standalone script keeps the catalogue in `medals` and the 13 translations in `medalText`, indexed by stable FC-A IDs. Only ordinary bot games attach a `MatchAwards` tracker. Structured facts capture identity, allegiance and skill at the time of the event. Version 4 saves may include a match ID and frame facts. Resuming rebuilds the tracker silently. Older saves cannot establish conditions such as zero prior captures. A first unlock stores the match ID, combination, time, ply and event type. Resets leave completed-match IDs and statistics intact.
 
-- One player-turn window includes the intervening enemy action. FC-A060 includes a normal capture followed by a Fleet capture in that window. A pending Fleet response delays material and terminal checks.
-- FC-A049 requires a completed attack where Gallant bypassed a fear check. FC-A058 requires an actual refused capture targeting the king. FC-A057 retains the catalogue condition but is currently unreachable because Dread of Death requires a controller of the destination.
-- FC-A098 counts distinct original pieces captured or driven off the board, including pieces that later return. FC-A099 counts capture, defection and flight of rooks or queens in one match. FC-A122 resets on any completed bot result other than a loss to Recruit.
+- One player-turn window includes the intervening enemy action. FC-A060 requires a Fleet capture followed by a second capture on the player's immediately following regular turn. A pending Fleet response delays material and terminal checks.
+- FC-A049 requires a completed attack where Gallant bypassed a fear check. FC-A058 requires an actual refused capture targeting the king. FC-A057 requires a Panic refusal against an unguarded Fearsome target.
+- FC-A098 counts distinct original pieces captured or driven off the board, including pieces that later return. FC-A099 counts capture, defection and flight of knights, bishops, rooks or queens in one match. Only a win or draw against Recruit resets FC-A122.
 - FC-A115 and FC-A120 use the original five ranks from Militia through Champion. FC-A120 needs 20 combinations and accepts either layout.
 
 Run `node achievements.cjs`, `node results.cjs`, `python archive_test.py` and `python menu_test.py` for unlocks, replay, persistence and translated menus.
@@ -201,7 +201,7 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/
 
 启动器将进度保存在玩家目录的 `fortune-career.json`。每个对手按执子颜色、开局布局和技能模式分别统计胜负和棋，每种组合最多三颗星。已有的星标按每种已完成组合一颗星迁移。旧版没有完整胜负记录，因此不补算统计数据。清除星标和重置成就相互独立，两者均保留统计数据和棋谱。
 
-只有正式人机对战会记录成就。复盘不会重复解锁，继续存档时根据棋谱中的事件恢复追踪。成就以 FC-A 编号为准，独立于显示语言。FC-A057 要求无人保护时因怕死拒绝吃子，目前规则下无法达成。
+只有正式人机对战会记录成就。复盘不会重复解锁，继续存档时根据棋谱中的事件恢复追踪。成就以 FC-A 编号为准，独立于显示语言。FC-A057 要求目标格无人保护时因惊吓拒绝吃子。FC-A060 要求在迅捷额外行动中吃子，紧接着在己方正常回合再次吃子。
 
 ### 局域网联机
 
