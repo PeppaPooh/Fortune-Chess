@@ -38,6 +38,42 @@ with tempfile.TemporaryDirectory() as tmp:
   earned.append('warlord:w:standard:classic')
   assert star(dict(win,rating='warlord'))==earned
   with urlopen(url+'/progress') as resp:assert json.load(resp)==earned
+  # The first read migrates the old star set without fabricating W/L/D totals.
+  def profile(update=None, status=200, origin=url):
+   body=None if update is None else json.dumps(update).encode()
+   req=Request(url+'/career',body,{'Content-Type':'application/json','Origin':origin})
+   try:
+    with urlopen(req) as response:
+     assert response.status==status
+     return json.load(response)
+   except HTTPError as e:
+    assert e.code==status,e
+    return json.load(e) if status==409 else None
+  start=profile()
+  assert start['stars']==dict.fromkeys(earned,1) and not start['stats']
+  key='600:w:standard:classic'
+  uid='f'*32
+  award=dict(id=uid,key=key,ply=7,time=1,event='capture')
+  next_profile=dict(start,revision=1,stars={**start['stars'],key:2},stats={key:[1,0,0]},
+                    awards={'FC-A001':award},skills=['brutal'])
+  update=dict(match=uid,finished=True,profile=next_profile)
+  profile(update,403,origin='http://invalid.example')
+  for invalid in [dict(stars={key:4}),dict(stats={key:[True,0,0]}),dict(streak=-1),
+                  dict(awards={'FC-A123':award}),dict(awards={'FC-A001':dict(award,event='other')}),
+                  dict(wins=['missing']),dict(skills=['unknown'])]:
+   profile(dict(update,profile=dict(next_profile,**invalid)),400)
+  assert profile()==start
+  assert profile(update)==next_profile
+  # Duplicate, stale and concurrent tab submissions cannot clobber an accepted result.
+  assert profile(update)==next_profile
+  assert profile(dict(update,match='e'*32),409)==next_profile
+  cleared=dict(next_profile,revision=2,stars={})
+  assert profile(dict(match=None,finished=False,profile=cleared))==cleared
+  assert profile(update)==cleared
+  reset=dict(cleared,revision=3,awards={},wins=[],skills=[])
+  assert profile(dict(match=None,finished=False,profile=reset))==reset
+  assert profile()==reset and reset['stats'][key]==[1,0,0]
+  assert not list(Path(tmp).glob('*.tmp'))
   subprocess.run(['node',str(s.root/'archive.cjs'),url],check=True)
   assert len(list(s.SAVES.glob('*.json')))==2
   for path in ['/games/..%2Fserver.py','/games/%2E%2E%2Fbad.json']:

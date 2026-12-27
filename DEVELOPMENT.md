@@ -81,6 +81,21 @@ Change only `GAME_VERSION` at the beginning of the script in [fortune-chess.html
 - To build and prepare a **draft release** in one run, commit the version change, create and push the matching version tag, then run `gh workflow run release.yml --ref "v$(python3 game_version.py)"` from that checkout. The workflow rejects mismatched tags and attaches all four archives and SHA-256 checksums to the draft. Review the draft before publishing. Builds are neither notarised nor publisher-signed.
 - To [reuse existing builds](.github/workflows/publish-artifacts.yml), open **Actions → Publish existing build artifacts → Run workflow** and enter the successful build run ID. The workflow reads the version from that build’s commit and checks for the archives it produced. Older three-ZIP builds remain supported.
 
+## Bot progress and achievements
+
+The launcher saves `fortune-career.json` in the player directory. `/career` is loopback-only. Updates require the launcher origin, a valid profile and the next revision. The client queues writes and reapplies pending changes after conflicts. The server replaces the file atomically and keeps completed match IDs to suppress repeated finishes. This is local player data, with no online leaderboard or competitive verification.
+
+On first use, each key in `fortune-mode-wins.json` supplies one star and a mastery combination. The older `fortune-wins.json` and `fortune-stars.json` migration still needs an archived win to infer its layout and rules. No historical match totals or unlock dates are inferred. The earlier files remain untouched by resets. Each result key combines rank, human color, layout and rules, e.g. `2000:w:chess960:fortune`. W/L/D counters, up to three stars and achievement mastery use separate fields.
+
+The standalone script keeps the catalogue in `medals` and the 13 translations in `medalText`, indexed by stable FC-A IDs. Only ordinary bot games attach a `MatchAwards` tracker. Structured facts capture identity, allegiance and skill at the time of the event. Version 4 saves may include a match ID and frame facts. Resuming rebuilds the tracker silently. Older saves cannot establish conditions such as zero prior captures. A first unlock stores the match ID, combination, time, ply and event type. Resets leave completed-match IDs and statistics intact.
+
+- One player-turn window includes the intervening enemy action. FC-A060 requires a Fleet capture followed by a second capture on the player's immediately following regular turn. A pending Fleet response delays material and terminal checks.
+- FC-A049 requires a completed attack where Gallant bypassed a fear check. FC-A058 requires an actual refused capture targeting the king. FC-A057 requires a Panic refusal against an unguarded Fearsome target.
+- FC-A098 counts distinct original pieces captured or driven off the board, including pieces that later return. FC-A099 counts capture, defection and flight of knights, bishops, rooks or queens in one match. Only a win or draw against Recruit resets FC-A122.
+- FC-A115 and FC-A120 use the original five ranks from Militia through Champion. FC-A120 needs 20 combinations and accepts either layout.
+
+Run `node achievements.cjs`, `node results.cjs`, `python archive_test.py` and `python menu_test.py` for unlocks, replay, persistence and translated menus.
+
 ## LAN multiplayer
 
 Launch the current source checkout or a desktop build containing LAN support. In the game, choose **LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host plays White. In Classic each seat locks in its own six skills privately. The host receives both choices once both seats have confirmed. In Fortune's Hand the host deals all 32 skills once and shares the board in the first snapshot. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
@@ -88,8 +103,6 @@ Launch the current source checkout or a desktop build containing LAN support. In
 Black keeps the seat from the first successful join until the room closes. The guest can leave, return in the same tab or refresh, including during setup. Each tab keeps its credentials in `sessionStorage`. Closing the tab or clearing that storage may lose access. If a duplicate-tab warning appears, keep one controller open for that seat. Use **Leave LAN game** on the host to close the room. Export the game first to keep its replay.
 
 Use a trusted host and a trusted private IPv4 network. Anyone able to intercept HTTP traffic could read or change it, including seat credentials. The host controls the rules and dice. If an adapter is missing, check the default route and hostname resolution. IPv6-only networks are unsupported.
-
-The local launcher stores victory stars in `fortune-mode-wins.json` by difficulty, human color, starting position and skill mode (for example, `2000:w:chess960:fortune`). A null position is Standard. Every Chess960 index from 0 to 959 counts as Chess960. On first use, the launcher checks entries in `fortune-wins.json` and `fortune-stars.json` against archived victories to recover the modes. It leaves both old files intact and skips unverifiable entries. Once recorded, stars survive deletion of the corresponding saves. Only the local launcher serves `/progress`.
 
 ### Multiplayer protocol
 
@@ -183,6 +196,12 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/
 - [构建与发布](.github/workflows/release.yml) 仅手动运行。推送分支、合并代码或推送版本标签都不会自动打包。打开 **Actions → Build and release → Run workflow**，选择要构建的分支（通常是 `main`）。工作流先在 Linux、Windows 和 macOS 上测试，再生成 Apple 芯片 Mac、Intel Mac 和 Windows x64 的 ZIP 包，以及保留执行权限和符号链接的 Linux x64 tar.gz 包。
 - 如需在一次构建中同时创建**发布草稿**，请提交版本变更，创建并推送对应的版本标签，再从该版本的工作目录运行 `gh workflow run release.yml --ref "v$(python3 game_version.py)"`。若标签与游戏版本不符，工作流会停止。草稿包含四个压缩包和 SHA-256 校验值。发布前请核对草稿。当前构建未使用发行者证书或 Apple 公证服务。
 - [复用已有构建产物](.github/workflows/publish-artifacts.yml)时，在 **Actions → Publish existing build artifacts → Run workflow** 中输入成功构建的运行 ID。工作流从构建对应的提交读取版本号，检查并上传产物，也兼容旧版的三个 ZIP 包。
+
+### 人机对战进度与成就
+
+启动器将进度保存在玩家目录的 `fortune-career.json`。每个对手按执子颜色、开局布局和技能模式分别统计胜负和棋，每种组合最多三颗星。已有的星标按每种已完成组合一颗星迁移。旧版没有完整胜负记录，因此不补算统计数据。清除星标和重置成就相互独立，两者均保留统计数据和棋谱。
+
+只有正式人机对战会记录成就。复盘不会重复解锁，继续存档时根据棋谱中的事件恢复追踪。成就以 FC-A 编号为准，独立于显示语言。FC-A057 要求目标格无人保护时因惊吓拒绝吃子。FC-A060 要求在迅捷额外行动中吃子，紧接着在己方正常回合再次吃子。
 
 ### 局域网联机
 

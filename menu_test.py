@@ -98,6 +98,63 @@ script = """
   $('modePrev').click();
   check($('botModes').hidden,'subtitle outside bot step');
  }
+ pick('humanColor','w');
+ const modeKey='2000:w:chess960:fortune';
+ const firstUnlock=profile.awards[medalId(2)].time;
+ check(profile.stats[modeKey].join()==='1,0,1','W/L/D');
+ for(let n=0;n<3;n++){
+  $('modeNext').click();await $('modeNext').onclick();
+  game.winner='w';render();render();$('newGame').click();
+ }
+ check(profile.awards[medalId(2)].time===firstUnlock,'first unlock overwritten');
+ $('modeNext').click();
+ check($('rank2000').querySelector('.star').textContent.trim()==='★★★','three stars');
+ $('statsTab').click();
+ check(!$('statistics').hidden&&$('modeNext').hidden&&$('botGrid').hidden,'stats tab');
+ const total=id=>[...$(id).querySelectorAll('tfoot td')].map(e=>e.textContent).join();
+ check(total('byRank')==='4,0,1'&&total('byMode')==='4,0,1','distinct games beyond star cap');
+ for(const [id,value] of [['layoutPick','standard'],['rulesPick','classic'],['sidePick','b'],['rankPick','600']]){
+  $(id).value=value;$(id).onchange();
+  check(total(id==='rankPick'?'byMode':'byRank')==='0,0,0',id+' stats filter');
+  $(id).value='';$(id).onchange();
+ }
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check(!$('statistics').hidden&&document.documentElement.scrollWidth<=innerWidth,code+' stats overflow');
+  check($('byRank').textContent.includes(botName(2000))&&total('byMode')==='4,0,1',code+' stats labels');
+ }
+ applyLanguage('en');
+ $('playTab').click();
+ $('clearProgress').click();
+ check($('confirmReset').open&&$('applyReset').disabled,'confirm clear');
+ const type=s=>{$('phrase').value=s;$('phrase').dispatchEvent(new Event('input'))};
+ type('yes');$('applyReset').click();
+ check(stars.size===1&&$('confirmReset').open,'incomplete phrase');
+ type("YES, I'm sure!");$('cancelReset').click();
+ check(stars.size===1,'cancel');
+ $('clearProgress').click();
+ check(!$('phrase').value&&$('applyReset').disabled,'prompt resets');
+ type('YeS I’m SuRe.');$('applyReset').click();
+ check(!stars.size&&!$('rank2000').querySelector('.star')&&profile.awards[medalId(2)],'clear stars only');
+ $('modePrev').click();$('homeBack').click();$('achievements').click();
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check($('collection').open&&$('cards').querySelectorAll('article').length===122,code+' catalogue');
+  check($('collection').scrollWidth<=$('collection').clientWidth+1,code+' catalogue overflow');
+  check(!$('cards').textContent.includes(medalText[code][medalId(122)][0]),code+' hidden achievement');
+  check($('cards').textContent.includes(medalText[code][medalId(2)][0]),code+' localized award');
+ }
+ applyLanguage('en');
+ $('onlyEarned').click();
+ check($('cards').querySelectorAll('article').length===Object.keys(profile.awards).length,'earned filter');
+ $('onlyEarned').click();
+ $('category').value='1';$('category').onchange();
+ check($('cards').querySelectorAll('article').length===6,'category filter');
+ $('resetAchievements').click();type("no i'm sure");$('applyReset').click();
+ check($('confirmReset').open&&profile.wins.length,'wrong confirmation');
+ type('YES IM SURE');$('applyReset').click();
+ check(!profile.wins.length&&!Object.keys(profile.awards).length&&profile.stats[modeKey].join()==='4,0,1','reset achievements only');
+ $('exitCollection').click();$('begin').click();
  // Exercise real dialog, focus, keyboard and pointer handlers in the offline game.
  pick('variant','standard');pick('skills','classic');pick('opponent','local');
  await $('modeNext').onclick();

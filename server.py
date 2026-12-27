@@ -321,8 +321,8 @@ def list_games():
     return sorted(games,key=lambda g:g['time'],reverse=True)
 
 # The launcher picks a new port each time, so browser storage alone is
-# insufficient. Each difficulty has eight stars, independent of the save files.
-progress_lock = threading.Lock()
+# insufficient. Legacy saves record one star per mode and color.
+progress_lock = threading.RLock()
 PROGRESS = DATA / 'fortune-mode-wins.json'
 LEGACY_KEYS = {f'{level}:{side}' for level in (*MAIA3, WARLORD) for side in 'wb'}
 STAR_KEYS = {f'{base}:{layout}:{skills}' for base in LEGACY_KEYS
@@ -422,6 +422,90 @@ def game_html():
     literal=json.dumps(raw,ensure_ascii=True).replace('<',r'\u003c').encode()
     return html.replace(b'const INITIAL_EDITS=null;',b'const INITIAL_EDITS='+literal+b';',1)
 
+
+# Profiles live beside the old star file because the launcher port changes.
+# A revision check prevents two open games overwriting each other's results.
+AWARD_IDS = {f'FC-A{i:03d}' for i in range(1, 123)}
+SKILL_IDS = {'brave', 'swift', 'eloquent', 'brutal', 'terrifying', 'prophet', 'inspire'}
+AWARD_EVENTS = {'result', 'position', 'move', 'capture', 'defect', 'revival', 'promotion',
+                'flight', 'refusal', 'brave'}
+
+
+def match_id(value):
+    return isinstance(value, str) and re.fullmatch('[0-9a-f]{32}', value) is not None
+
+
+def valid_profile(data):
+    def number(value, limit=2**53-1):
+        return type(value) is int and 0 <= value <= limit
+
+    def subset(values, allowed):
+        return (isinstance(values, list) and len(values) <= len(allowed)
+                and all(isinstance(v, str) and v in allowed for v in values)
+                and len(set(values)) == len(values))
+
+    if (not isinstance(data, dict)
+            or data.keys() != {'revision', 'stars', 'stats', 'awards', 'wins', 'skills', 'streak'}
+            or not number(data['revision']) or not number(data['streak'], 3)
+            or not subset(data['wins'], STAR_KEYS) or not subset(data['skills'], SKILL_IDS)):
+        return False
+    for field in ('stars', 'stats', 'awards'):
+        values = data[field]
+        if not isinstance(values, dict) or not values.keys() <= (AWARD_IDS if field == 'awards' else STAR_KEYS):
+            return False
+    if not all(number(v, 3) and v for v in data['stars'].values()):
+        return False
+    if not all(isinstance(row, list) and len(row) == 3 and all(map(number, row))
+               for row in data['stats'].values()):
+        return False
+    for item in data['awards'].values():
+        if (not isinstance(item, dict) or item.keys() != {'id', 'key', 'ply', 'time', 'event'}
+                or not match_id(item['id']) or not number(item['ply'])
+                or not number(item['time'], 8640000000000000)
+                or not isinstance(item['key'], str) or item['key'] not in STAR_KEYS
+                or not isinstance(item['event'], str) or item['event'] not in AWARD_EVENTS):
+            return False
+    return True
+
+
+def career(update=None):
+    with progress_lock:
+        path = PROGRESS.with_name('fortune-career.json')
+        if path.exists():
+            saved = json.loads(path.read_text(encoding='utf-8'))
+            current, completed = saved['profile'], saved['completed']
+            if not valid_profile(current) or not isinstance(completed, list) or not all(map(match_id, completed)):
+                raise ValueError('Invalid progress data')
+        else:
+            prior = stars()
+            current = dict(revision=0, stars=dict.fromkeys(prior, 1), stats={}, awards={},
+                           wins=prior, skills=[], streak=0)
+            completed = []
+        if update is None:
+            return current, 200
+        if (not isinstance(update, dict) or update.keys() != {'profile', 'match', 'finished'}
+                or type(update['finished']) is not bool or not valid_profile(update['profile'])
+                or (update['finished'] or update['match'] is not None) and not match_id(update['match'])):
+            raise ValueError('Invalid progress update')
+        # A lost response or a second finish from the same save must not count twice.
+        if update['match'] in completed:
+            return current, 200
+        new = update['profile']
+        if new['revision'] != current['revision'] + 1:
+            return current, 409
+        if update['finished']:
+            completed.append(update['match'])
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_suffix('.' + uuid4().hex + '.tmp')
+        try:
+            with tmp.open('x', encoding='utf-8') as stream:
+                json.dump(dict(profile=new, completed=completed), stream, separators=(',', ':'))
+            tmp.replace(path)
+        finally:
+            tmp.unlink(missing_ok=True)
+        return new, 200
+
+
 class Handler(BaseHTTPRequestHandler):
     timeout = 10
     lan = LanService(root / "fortune-chess.html")
@@ -440,10 +524,11 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path.startswith('/sounds/'):
             return serve_sound(self, root / 'sounds')
-        if self.path.startswith('/games') or self.path == '/progress':
+        if self.path.startswith('/games') or self.path in ('/progress', '/career'):
             if self.headers.get('Host')!='127.0.0.1:'+str(self.server.server_port):return self.send_error(403)
             try:
-                if self.path=='/progress':result=stars()
+                if self.path=='/career':result=career()[0]
+                elif self.path=='/progress':result=stars()
                 elif self.path=='/games':result=list_games()
                 elif self.path.startswith('/games/'):result=read_game(unquote(self.path[7:]))
                 else:return self.send_error(404)
@@ -489,6 +574,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(json.dumps(body, ensure_ascii=False, separators=(',', ':')).encode())
             except LanError as exc:
                 return self.reply(json.dumps({'error': str(exc)}).encode(), exc.status)
+        if self.path == '/career':
+            if self.headers.get('Host') != host or self.headers.get('Origin') != 'http://' + host:
+                return self.send_error(403)
+            try:
+                profile, status = career(lan_json(self, 65536))
+                return self.reply(json.dumps(profile).encode(), status)
+            except LanError as exc:
+                return self.reply(b'{}', exc.status)
+            except (ValueError, RecursionError, TypeError, KeyError):
+                return self.reply(b'{}', 400)
+            except OSError:
+                return self.reply(b'{}', 503)
         if self.path not in ('/choose','/games','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
         if self.path == '/choose':
             return self.choose_reply()
