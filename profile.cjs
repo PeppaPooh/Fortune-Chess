@@ -27,11 +27,19 @@ function pick(n){seed=(Math.imul(1664525,seed)+1013904223)>>>0;return Math.floor
 game.rng=()=>.99;
 const heap=()=>{gc?.();return process.memoryUsage().heapUsed};
 const startHeap=heap();
+let fullBytes=0,appendBytes=0;
+let base=lanLengths();
 for(let ply=1;ply<=1000;ply++){
  const moves=candidates(game).filter(m=>!game.board[m.b]&&enPassantVictim(game,m.a,m.b)===null);
  const m=moves[pick(moves.length)];
  assert(m&&game.command(m.a,m.b,m.promo||'q')&&!game.winner, 'ply '+ply);
+ const state=lanRecord(),tail=lanTail(state,base);
+ appendBytes+=Buffer.byteLength(JSON.stringify(tail));
+ fullBytes+=Buffer.byteLength(JSON.stringify(state));
+ assert.equal(tail.frames.length,1);
+ base=lanLengths();
  if(![100,500,1000].includes(ply))continue;
+ console.log('cumulative full / append bytes',fullBytes,appendBytes);
  console.log(ply+' plies, heap change',heap()-startHeap);
  const options=candidates(game);
  time('fallback at '+ply+' plies, '+options.length+' candidates',10,()=>emergencyMove(game,options));

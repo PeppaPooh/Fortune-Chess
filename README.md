@@ -29,6 +29,10 @@ Select **New Game** to play, **Game Archive** to revisit a saved match, or **Wor
 
 In a **LAN game**, share the invite link with a friend on the same network. White hosts and Black joins in a browser. Each player picks their own skills in Classic. Either player can offer a draw. The host can enable a 15–600 second hourglass per action. It starts at 60 seconds by default and warns you with 15 seconds left. Run out and you get bonked, losing that action. If you were responding with Swift, the original capture goes ahead.
 
+**Play only with a trusted host on a trusted private IPv4 network.** LAN traffic, including seat credentials, travels over unencrypted HTTP. The host browser runs the rules and rolls the dice. Keep the launcher and host tab open.
+
+Black keeps the seat throughout setup and play, even after leaving. Return in the same tab or refresh it to reconnect. Closing the tab or clearing its session data can lose access. The clock keeps running during disconnects. If the host tab goes offline, accepted moves and timeouts wait for it to return. Only the host can close the room.
+
 ## Choose your battle
 
 Your two rooks stand on opposite wings. One inspires the soldiers at its side. The other leaves no survivors.
@@ -42,6 +46,7 @@ In **Play vs bot**, choose your color and your opponent separately. The ranks ru
 
 ## On the board
 
+- **Keyboard play** — Tab to the board and use the arrow keys to inspect squares. Press Enter or Space to select a piece and again to move. Escape clears the selection. You can still inspect squares during replay or the other player's turn.
 - **Resign** during a bot or LAN game to concede the game to your opponent. The game asks for confirmation first.
 - **White moves first.** Select a piece to see what its skill does.
 - **Take the enemy king.** You can move through danger, but pieces may refuse orders or defect. All rolls are visible in the chronicle.

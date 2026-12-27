@@ -104,17 +104,45 @@ script = """
  $('confirm').click();$('confirm').click();
  check(!bot&&!game.fortune&&game.chess960==null,'local setup');
  const at=i=>$('board').children[flipped?63-i:i];
+ const key=(i,key)=>at(i).dispatchEvent(new KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
  const pawn=at(52);
+ at(0).focus();key(0,'ArrowLeft');key(0,'ArrowUp');
+ check(document.activeElement===at(0),'arrow at corner');
+ key(0,'ArrowRight');check(document.activeElement===at(1),'arrow across rank');
+ key(1,'ArrowDown');check(document.activeElement===at(9),'arrow down file');
+ check([...squares].filter(b=>b.tabIndex===0).length===1,'one tab stop');
+ pawn.focus();pawn.click();
+ const buttonY=$('flip').getBoundingClientRect().top;
+ pawn.blur();
+ check($('flip').getBoundingClientRect().top===buttonY,'board blur moved controls');
+ pawn.focus();
+ check(pawn.getAttribute('aria-pressed')==='true','selection state');
+ check(at(36).getAttribute('aria-label').includes(L('boardTarget')),'target label');
+ key(52,'Escape');check(selected===null,'clear selection');
  pawn.focus();pawn.click();
  check(document.activeElement===pawn&&pawn.classList.contains('selected'),'selection focus');
  $('flip').click();
  check(at(52)===pawn&&pawn.getAttribute('aria-label').startsWith('e2'),'flipped pawn');
+ pawn.focus();key(52,'ArrowRight');
+ check(document.activeElement===at(51),'flipped navigation');
  at(36).dispatchEvent(new PointerEvent('click',{pointerType:'touch',bubbles:true}));
  check(game.board[36]?.id==='wp4'&&!pawn.title,'touch click and empty tooltip');
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft'}));
- check(cursor===0&&at(52).disabled&&at(52).querySelector('.piece'),'keyboard review');
+ check(cursor===0&&at(52).getAttribute('aria-disabled')==='true'&&at(52).querySelector('.piece'),'keyboard review');
+ pawn.focus();key(52,'ArrowRight');at(51).click();
+ check(document.activeElement===at(51)&&cursor===0&&selected===null&&!$('boardDetail').hidden,'review inspection');
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'End'}));
- check(cursor===-1&&!at(52).disabled,'return to live play');
+ check(cursor===-1&&at(52).getAttribute('aria-disabled')==='false','return to live play');
+ const latest=JSON.stringify([game.board,game.commands,frames]);
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check(L('boardCapture')&&L('boardCastle')&&L('boardTarget'),code+' target labels');
+  for(const error of ['transport','seat','active','network','full','protocol','size','snapshot','turn'])
+   check(lanStatusMessage(error),code+' LAN error '+error);
+  check(document.documentElement.scrollWidth<=innerWidth,code+' board overflow');
+ }
+ check(latest===JSON.stringify([game.board,game.commands,frames]),'cosmetic paints mutated history');
+ applyLanguage('en');
  // Arrange a promotion capture interrupted by Swift.
  resetMatch();configure();choosingMode=false;
  $('confirm').click();$('confirm').click();
@@ -123,7 +151,8 @@ script = """
  game.board[9]=mover;mover.moved=true;mover.skill='brutal';
  game.board[0]=target;target.skill='swift';game.rng=()=>0;
  beginHistory();render();
- at(9).click();at(0).click();
+ at(9).click();check(at(0).getAttribute('aria-label').includes(L('boardCapture')),'capture label');
+ at(0).click();
  check($('promotion').open&&$('promoChoices').children.length===4,'promotion choices');
  $('cancelPromo').click();
  check(!queued&&!$('promotion').open&&frames.length===1,'cancel promotion');
@@ -131,7 +160,7 @@ script = """
  check(game.pending&&$('skip')&&!$('promotion').open,'Swift response');
  const pendingSave=JSON.parse(JSON.stringify(record()));
  openSaved(decode(pendingSave));
- check(cursor===1&&at(9).disabled,'saved review');
+ check(cursor===1&&at(9).getAttribute('aria-disabled')==='true','saved review');
  window.confirm=()=>true;
  $('resume').click();$('skip').click();
  check(game.board[0].id===mover.id&&game.board[0].type==='n'&&!game.pending,'resumed promotion');
@@ -156,6 +185,14 @@ script = """
  $('closeRules').click();
  await closed;
  check(game.ply===1&&!busy&&calls===1,'resume on native close');
+ resetMatch();
+ lan=lanSession('host',{invites:['http://127.0.0.1:9000/#invite=example']});
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  check($('lanInvites').children[0].getAttribute('aria-label')===L('lanInvite'),code+' invite');
+  check($('lanInviteLabel').textContent===L('lanShare'),code+' invite text');
+  check(document.documentElement.scrollWidth<=innerWidth,code+' LAN overflow');
+ }
  document.title='PASS';
 })().catch(e=>document.title='FAIL '+e.message);
 </script>
