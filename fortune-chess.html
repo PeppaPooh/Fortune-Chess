@@ -277,6 +277,14 @@ html[data-lan-wait] main{display:none}
 #modeMessage:empty{display:none}
 #variantBar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;color:var(--gold)}
 #variantBar button{padding:6px 10px;margin-inline-start:auto}
+.square[aria-disabled=true]{cursor:default}
+.square:focus-visible{z-index:1;outline:3px solid #fff;outline-offset:-5px;box-shadow:inset 0 0 0 7px #18201c}
+.square.last:before{content:"";position:absolute;top:3px;right:3px;border:5px solid transparent;border-top-color:#263324;border-right-color:#263324}
+.square.effectSquare{outline-style:dashed}
+.square.target:after{box-shadow:0 0 0 1px #273a2c}
+/* Keep controls below the board stationary between pointer down and up. */
+#boardDetail{height:2.8em;line-height:1.4;overflow:auto;overflow-wrap:anywhere;color:var(--gold)}
+@media(max-width:560px){.square .badge{font-size:10px;line-height:1.05;padding:1px 2px;bottom:0}.square .coord{font-size:9px;top:1px;left:2px}}
 .square.castleTarget:after{width:88%;height:88%;border:3px solid #f2d18a;border-radius:4px;background:transparent}
 @media(max-width:700px){
  #modeScreen{margin:20px auto;padding:0 16px 24px}
@@ -360,6 +368,9 @@ html[data-lan-wait] main{display:none}
   <strong id="clock" role="timer"></strong><span id="drawStatus" role="status"></span>
   <button id="offerDraw"></button><button id="acceptDraw"></button><button id="declineDraw"></button>
  </div>
+ <p id="lanNotice" role="alert" hidden></p>
+ <button id="lanRetry" hidden></button>
+ <button id="lanReturn" hidden></button>
  <button id="lanLeave" hidden></button>
 </section>
 <section id="modeScreen" aria-labelledby="modeTitle" hidden>
@@ -409,7 +420,7 @@ html[data-lan-wait] main{display:none}
  <p id="modeMessage" role="status"></p>
  <div class="modeActions"><button id="homeBack"></button><button type="button" id="modePrev" hidden></button><button type="button" class="primary" id="modeNext"></button></div>
 </section>
-<main id="match" hidden><section><div id="variantBar"><span id="variantStatus"></span><button id="backModes"></button></div><p id="castleHelp" hidden></p><div class="toolbar" id="archiveBar" hidden><button id="returnGame">返回原对局</button><button id="resume" class="primary" hidden>继续存档对局</button></div><div class="status" id="status"></div><p class="muted" id="hint"></p><div id="moveError" role="alert" hidden><span id="moveProblem"></span> <a id="reportError"></a></div><button id="retry" hidden>重试</button><div class="mat" id="upper"></div><div id="board" class="board" aria-label="棋盘"></div><div class="mat" id="lower"></div>
+<main id="match" hidden><section><div id="variantBar"><span id="variantStatus"></span><button id="backModes"></button></div><p id="castleHelp" hidden></p><div class="toolbar" id="archiveBar" hidden><button id="returnGame">返回原对局</button><button id="resume" class="primary" hidden>继续存档对局</button></div><div class="status" id="status"></div><p class="muted" id="hint"></p><div id="moveError" role="alert" hidden><span id="moveProblem"></span> <a id="reportError"></a></div><button id="retry" hidden>重试</button><div class="mat" id="upper"></div><div id="board" role="group" class="board" aria-label="棋盘"></div><div id="boardDetail"></div><div class="mat" id="lower"></div>
 <nav class="nav" id="navigation" aria-label="回看棋局">
 <button id="first" title="初始局面" aria-label="初始局面">⇤</button>
 <button id="prev" title="上一步" aria-label="上一步">←</button>
@@ -424,6 +435,30 @@ html[data-lan-wait] main{display:none}
 const GAME_VERSION = '1.5.1';
 const locales={
  "zh": {
+  "lanShare": "仅在可信网络中分享此链接。",
+  "lanInvite": "局域网邀请链接",
+  "lanOpen": "正在创建房间…",
+  "lanJoin": "请打开房主发来的邀请链接。",
+  "lanJoining": "正在加入…",
+  "lanReconnect": "连接中断，正在重连…",
+  "lanHost": "正在等待房主…",
+  "lanAway": "对手已离线，席位已保留。",
+  "lanDuplicate": "另一个标签页正在使用你的席位。",
+  "lanActive": "已有房间，请返回房主标签页。",
+  "lanNetwork": "找不到局域网，请检查 Wi-Fi 或网线。",
+  "lanFull": "房间已满。",
+  "lanSeat": "邀请或席位已失效，请索取新链接。",
+  "lanProtocol": "版本不兼容，请重新打开邀请链接。",
+  "lanSize": "对局过大，无法同步。请在离开前导出。",
+  "lanSnapshot": "无法恢复对局，请重试同步。",
+  "lanRejected": "操作未获接受，请确认轮到哪方。",
+  "lanReserve": "席位将保留，请在本标签页返回。",
+  "lanClose": "房间将对双方关闭。",
+  "lanStale": "计时未同步",
+  "promoExpired": "局面已变化或连接中断，升变已取消。",
+  "boardCastle": "王车易位",
+  "boardCapture": "吃子",
+  "boardTarget": "可移动到此处",
   "noMoves": "内部错误：当前一方无棋可走。",
   "reportError": "通过邮件报告错误",
   "sound": "音效",
@@ -530,6 +565,30 @@ const locales={
   "aiError": "Maia 未能完成走子"
  },
  "en": {
+  "lanShare": "Share this link only on a trusted network.",
+  "lanInvite": "LAN invite link",
+  "lanOpen": "Opening room…",
+  "lanJoin": "Open the host’s invite link.",
+  "lanJoining": "Joining…",
+  "lanReconnect": "Connection lost. Reconnecting…",
+  "lanHost": "Waiting for the host…",
+  "lanAway": "Opponent offline. Seat reserved.",
+  "lanDuplicate": "Another tab is using your seat.",
+  "lanActive": "A room is open. Return to the host tab.",
+  "lanNetwork": "No local network found. Check Wi-Fi or Ethernet.",
+  "lanFull": "Room full.",
+  "lanSeat": "Invite or seat expired. Ask for a new link.",
+  "lanProtocol": "Incompatible game. Reload the invite link.",
+  "lanSize": "Game too large to sync. Export it before leaving.",
+  "lanSnapshot": "Cannot restore the game. Retry synchronization.",
+  "lanRejected": "Action rejected. Check whose turn it is.",
+  "lanReserve": "Your seat stays reserved. Return in this tab.",
+  "lanClose": "This closes the room for both players.",
+  "lanStale": "Clock out of sync",
+  "promoExpired": "Position changed or connection lost. Promotion cancelled.",
+  "boardCastle": "Castle",
+  "boardCapture": "Capture",
+  "boardTarget": "Legal move",
   "noMoves": "Internal error. No moves available.",
   "reportError": "Report by email",
   "sound": "Sound effects",
@@ -648,6 +707,30 @@ const locales={
   "aiError": "Maia could not finish its move"
  },
  "es": {
+  "lanShare": "Comparte el enlace solo en una red de confianza.",
+  "lanInvite": "Enlace de invitación LAN",
+  "lanOpen": "Abriendo sala…",
+  "lanJoin": "Abre la invitación del anfitrión.",
+  "lanJoining": "Entrando…",
+  "lanReconnect": "Se perdió la conexión. Reconectando…",
+  "lanHost": "Esperando al anfitrión…",
+  "lanAway": "Rival sin conexión. Lugar reservado.",
+  "lanDuplicate": "Otra pestaña usa tu lugar.",
+  "lanActive": "Ya hay una sala. Vuelve a la pestaña del anfitrión.",
+  "lanNetwork": "No se encontró la red local. Revisa el wifi o el cable.",
+  "lanFull": "Sala llena.",
+  "lanSeat": "La invitación o el lugar ya no son válidos. Pide otro enlace.",
+  "lanProtocol": "Versión incompatible. Vuelve a abrir el enlace.",
+  "lanSize": "La partida es demasiado grande. Expórtala antes de salir.",
+  "lanSnapshot": "No se pudo restaurar la partida. Vuelve a sincronizar.",
+  "lanRejected": "Acción rechazada. Comprueba de quién es el turno.",
+  "lanReserve": "Conservas tu lugar. Regresa desde esta pestaña.",
+  "lanClose": "La sala se cerrará para ambos.",
+  "lanStale": "Reloj sin sincronizar",
+  "promoExpired": "La posición cambió o se perdió la conexión. Se canceló la promoción.",
+  "boardCastle": "Enroque",
+  "boardCapture": "Captura",
+  "boardTarget": "Movimiento legal",
   "noMoves": "Error interno. No hay movimientos disponibles.",
   "reportError": "Informar por correo",
   "sound": "Efectos de sonido",
@@ -766,6 +849,30 @@ const locales={
   "aiError": "Maia no pudo completar su jugada"
  },
  "fr": {
+  "lanShare": "Ne partagez ce lien que sur un réseau de confiance.",
+  "lanInvite": "Lien d’invitation en réseau local",
+  "lanOpen": "Ouverture du salon…",
+  "lanJoin": "Ouvrez le lien de l’hôte.",
+  "lanJoining": "Connexion au salon…",
+  "lanReconnect": "Connexion perdue. Reconnexion…",
+  "lanHost": "En attente de l’hôte…",
+  "lanAway": "Adversaire hors ligne. Place réservée.",
+  "lanDuplicate": "Un autre onglet utilise votre place.",
+  "lanActive": "Un salon est ouvert. Revenez à l’onglet de l’hôte.",
+  "lanNetwork": "Réseau local introuvable. Vérifiez le Wi-Fi ou le câble.",
+  "lanFull": "Salon complet.",
+  "lanSeat": "Invitation ou place expirée. Demandez un nouveau lien.",
+  "lanProtocol": "Version incompatible. Rouvrez le lien.",
+  "lanSize": "Partie trop volumineuse. Exportez-la avant de quitter.",
+  "lanSnapshot": "Restauration impossible. Relancez la synchronisation.",
+  "lanRejected": "Action refusée. Vérifiez à qui est le tour.",
+  "lanReserve": "Votre place reste réservée. Revenez dans cet onglet.",
+  "lanClose": "Le salon fermera pour les deux joueurs.",
+  "lanStale": "Pendule désynchronisée",
+  "promoExpired": "Position modifiée ou connexion perdue. Promotion annulée.",
+  "boardCastle": "Roque",
+  "boardCapture": "Prise",
+  "boardTarget": "Coup légal",
   "noMoves": "Erreur interne. Aucun coup possible.",
   "reportError": "Signaler par e-mail",
   "sound": "Effets sonores",
@@ -884,6 +991,30 @@ const locales={
   "aiError": "Maia n’a pas pu terminer son coup"
  },
  "de": {
+  "lanShare": "Link nur in einem vertrauenswürdigen Netz teilen.",
+  "lanInvite": "LAN-Einladungslink",
+  "lanOpen": "Raum wird geöffnet…",
+  "lanJoin": "Öffne den Einladungslink des Gastgebers.",
+  "lanJoining": "Beitritt läuft…",
+  "lanReconnect": "Verbindung verloren. Neuer Versuch…",
+  "lanHost": "Warten auf den Gastgeber…",
+  "lanAway": "Gegner offline. Platz reserviert.",
+  "lanDuplicate": "Ein anderer Tab nutzt deinen Platz.",
+  "lanActive": "Raum bereits geöffnet. Wechsle zum Gastgeber-Tab.",
+  "lanNetwork": "Kein lokales Netz gefunden. Prüfe WLAN oder Kabel.",
+  "lanFull": "Raum voll.",
+  "lanSeat": "Einladung oder Platz abgelaufen. Bitte um einen neuen Link.",
+  "lanProtocol": "Inkompatible Version. Öffne den Link erneut.",
+  "lanSize": "Partie zu groß. Exportiere sie vor dem Verlassen.",
+  "lanSnapshot": "Partie konnte nicht geladen werden. Synchronisiere erneut.",
+  "lanRejected": "Aktion abgelehnt. Prüfe, wer am Zug ist.",
+  "lanReserve": "Dein Platz bleibt reserviert. Kehre in diesem Tab zurück.",
+  "lanClose": "Der Raum wird für beide geschlossen.",
+  "lanStale": "Uhr nicht synchron",
+  "promoExpired": "Stellung geändert oder Verbindung verloren. Umwandlung abgebrochen.",
+  "boardCastle": "Rochade",
+  "boardCapture": "Schlagen",
+  "boardTarget": "Erlaubter Zug",
   "noMoves": "Interner Fehler. Kein Zug möglich.",
   "reportError": "Per E-Mail melden",
   "sound": "Soundeffekte",
@@ -1002,6 +1133,30 @@ const locales={
   "aiError": "Maia konnte den Zug nicht abschließen"
  },
  "ru": {
+  "lanShare": "Делитесь ссылкой только в доверенной сети.",
+  "lanInvite": "Ссылка для игры по локальной сети",
+  "lanOpen": "Открываем комнату…",
+  "lanJoin": "Откройте ссылку от создателя комнаты.",
+  "lanJoining": "Подключаемся…",
+  "lanReconnect": "Связь потеряна. Подключаемся снова…",
+  "lanHost": "Ждём создателя комнаты…",
+  "lanAway": "Соперник не в сети. Место сохранено.",
+  "lanDuplicate": "Ваше место занято в другой вкладке.",
+  "lanActive": "Комната уже открыта. Вернитесь во вкладку создателя.",
+  "lanNetwork": "Локальная сеть не найдена. Проверьте Wi-Fi или кабель.",
+  "lanFull": "Нет свободных мест.",
+  "lanSeat": "Приглашение или место недействительно. Запросите новую ссылку.",
+  "lanProtocol": "Несовместимая версия. Снова откройте ссылку.",
+  "lanSize": "Партия слишком велика. Экспортируйте её перед выходом.",
+  "lanSnapshot": "Не удалось восстановить партию. Повторите синхронизацию.",
+  "lanRejected": "Действие отклонено. Проверьте, чей ход.",
+  "lanReserve": "Место сохранится. Вернитесь в эту вкладку.",
+  "lanClose": "Комната закроется для обоих игроков.",
+  "lanStale": "Часы не синхронизированы",
+  "promoExpired": "Позиция изменилась или связь потеряна. Превращение отменено.",
+  "boardCastle": "Рокировка",
+  "boardCapture": "Взятие",
+  "boardTarget": "Допустимый ход",
   "noMoves": "Внутренняя ошибка. Нет доступных ходов.",
   "reportError": "Сообщить по почте",
   "sound": "Звуковые эффекты",
@@ -1120,6 +1275,30 @@ const locales={
   "aiError": "Maia не удалось завершить ход"
  },
  "ja": {
+  "lanShare": "信頼できるネットワーク内でのみ共有してください。",
+  "lanInvite": "LAN対局の招待リンク",
+  "lanOpen": "部屋を作成中…",
+  "lanJoin": "ホストの招待リンクを開いてください。",
+  "lanJoining": "参加中…",
+  "lanReconnect": "接続が切れました。再接続中…",
+  "lanHost": "ホストを待っています…",
+  "lanAway": "相手はオフラインです。席は確保されています。",
+  "lanDuplicate": "別のタブで同じ席を使用中です。",
+  "lanActive": "部屋は作成済みです。ホストのタブに戻ってください。",
+  "lanNetwork": "LANが見つかりません。Wi-Fiかケーブルを確認してください。",
+  "lanFull": "満室です。",
+  "lanSeat": "招待または席が無効です。新しいリンクを依頼してください。",
+  "lanProtocol": "バージョンが非対応です。リンクを開き直してください。",
+  "lanSize": "対局が大きすぎます。退出前に書き出してください。",
+  "lanSnapshot": "対局を復元できません。同期を再試行してください。",
+  "lanRejected": "操作できません。手番を確認してください。",
+  "lanReserve": "席は確保されます。このタブから戻れます。",
+  "lanClose": "両者とも部屋から退出します。",
+  "lanStale": "時計が未同期です",
+  "promoExpired": "局面の変化または切断により昇格を取り消しました。",
+  "boardCastle": "キャスリング",
+  "boardCapture": "駒を取る",
+  "boardTarget": "移動可能",
   "noMoves": "内部エラー。指せる手がありません。",
   "reportError": "メールで報告",
   "sound": "効果音",
@@ -1238,6 +1417,30 @@ const locales={
   "aiError": "Maia が手を完了できませんでした"
  },
  "ko": {
+  "lanShare": "신뢰할 수 있는 네트워크에서만 공유하세요.",
+  "lanInvite": "LAN 초대 링크",
+  "lanOpen": "방 여는 중…",
+  "lanJoin": "방장의 초대 링크를 여세요.",
+  "lanJoining": "입장 중…",
+  "lanReconnect": "연결이 끊겼습니다. 다시 연결 중…",
+  "lanHost": "방장을 기다리는 중…",
+  "lanAway": "상대가 오프라인입니다. 자리는 유지됩니다.",
+  "lanDuplicate": "다른 탭에서 내 자리를 사용 중입니다.",
+  "lanActive": "이미 방이 있습니다. 방장 탭으로 돌아가세요.",
+  "lanNetwork": "로컬 네트워크가 없습니다. Wi-Fi나 케이블을 확인하세요.",
+  "lanFull": "방이 가득 찼습니다.",
+  "lanSeat": "초대나 자리가 만료되었습니다. 새 링크를 요청하세요.",
+  "lanProtocol": "버전이 호환되지 않습니다. 링크를 다시 여세요.",
+  "lanSize": "대국이 너무 큽니다. 나가기 전에 내보내세요.",
+  "lanSnapshot": "대국을 복원할 수 없습니다. 다시 동기화하세요.",
+  "lanRejected": "요청이 거절되었습니다. 차례를 확인하세요.",
+  "lanReserve": "자리는 유지됩니다. 이 탭에서 복귀하세요.",
+  "lanClose": "두 플레이어 모두 방에서 나가게 됩니다.",
+  "lanStale": "시계 동기화 안 됨",
+  "promoExpired": "국면이 바뀌거나 연결이 끊겨 승격이 취소되었습니다.",
+  "boardCastle": "캐슬링",
+  "boardCapture": "잡기",
+  "boardTarget": "가능한 수",
   "noMoves": "내부 오류입니다. 가능한 수가 없습니다.",
   "reportError": "이메일로 신고",
   "sound": "효과음",
@@ -1356,6 +1559,30 @@ const locales={
   "aiError": "Maia가 수를 마치지 못했습니다"
  },
  "hi": {
+  "lanShare": "लिंक केवल भरोसेमंद नेटवर्क पर साझा करें।",
+  "lanInvite": "LAN आमंत्रण लिंक",
+  "lanOpen": "कमरा खुल रहा है…",
+  "lanJoin": "मेज़बान का आमंत्रण लिंक खोलें।",
+  "lanJoining": "जुड़ रहे हैं…",
+  "lanReconnect": "संपर्क टूटा। फिर से जुड़ रहे हैं…",
+  "lanHost": "मेज़बान की प्रतीक्षा है…",
+  "lanAway": "प्रतिद्वंद्वी ऑफ़लाइन है। सीट सुरक्षित है।",
+  "lanDuplicate": "दूसरे टैब में आपकी सीट इस्तेमाल हो रही है।",
+  "lanActive": "कमरा पहले से खुला है। मेज़बान के टैब पर लौटें।",
+  "lanNetwork": "स्थानीय नेटवर्क नहीं मिला। वाई-फ़ाई या केबल जाँचें।",
+  "lanFull": "कमरा भर गया है।",
+  "lanSeat": "आमंत्रण या सीट की अवधि खत्म हुई। नया लिंक माँगें।",
+  "lanProtocol": "संस्करण मेल नहीं खाता। लिंक फिर खोलें।",
+  "lanSize": "खेल बहुत बड़ा है। जाने से पहले निर्यात करें।",
+  "lanSnapshot": "खेल बहाल नहीं हुआ। फिर से सिंक करें।",
+  "lanRejected": "कार्रवाई अस्वीकार हुई। जाँचें किसकी बारी है।",
+  "lanReserve": "आपकी सीट सुरक्षित रहेगी। इसी टैब से लौटें।",
+  "lanClose": "कमरा दोनों खिलाड़ियों के लिए बंद हो जाएगा।",
+  "lanStale": "घड़ी सिंक नहीं है",
+  "promoExpired": "स्थिति बदली या संपर्क टूटा। पदोन्नति रद्द हुई।",
+  "boardCastle": "कैसलिंग",
+  "boardCapture": "मोहरा लें",
+  "boardTarget": "वैध चाल",
   "noMoves": "आंतरिक त्रुटि। कोई चाल उपलब्ध नहीं है।",
   "reportError": "ईमेल से रिपोर्ट करें",
   "sound": "ध्वनि प्रभाव",
@@ -1474,6 +1701,30 @@ const locales={
   "aiError": "Maia चाल पूरी नहीं कर पाया"
  },
  "tl": {
+  "lanShare": "Ibahagi lang ang link sa pinagkakatiwalaang network.",
+  "lanInvite": "Link ng imbitasyon sa LAN",
+  "lanOpen": "Binubuksan ang silid…",
+  "lanJoin": "Buksan ang imbitasyon ng host.",
+  "lanJoining": "Sumasali…",
+  "lanReconnect": "Naputol ang koneksyon. Kumokonekta muli…",
+  "lanHost": "Hinihintay ang host…",
+  "lanAway": "Offline ang kalaban. Nakalaan pa rin ang puwesto.",
+  "lanDuplicate": "Ginagamit ng ibang tab ang puwesto mo.",
+  "lanActive": "May bukas nang silid. Bumalik sa tab ng host.",
+  "lanNetwork": "Walang makitang lokal na network. Suriin ang Wi-Fi o kable.",
+  "lanFull": "Puno ang silid.",
+  "lanSeat": "Hindi na valid ang imbitasyon o puwesto. Humingi ng bagong link.",
+  "lanProtocol": "Hindi tugma ang bersyon. Buksang muli ang link.",
+  "lanSize": "Masyadong malaki ang laro. I-export bago umalis.",
+  "lanSnapshot": "Hindi maibalik ang laro. Subukang mag-sync muli.",
+  "lanRejected": "Tinanggihan ang aksyon. Tingnan kung sino ang titira.",
+  "lanReserve": "Nakalaan ang puwesto mo. Bumalik sa tab na ito.",
+  "lanClose": "Magsasara ang silid para sa inyong dalawa.",
+  "lanStale": "Hindi naka-sync ang orasan",
+  "promoExpired": "Nagbago ang posisyon o naputol ang koneksyon. Kinansela ang promosyon.",
+  "boardCastle": "Pagkakastilyo",
+  "boardCapture": "Kumain",
+  "boardTarget": "Puwedeng tira",
   "noMoves": "May error sa laro. Walang magawang tira.",
   "reportError": "Iulat sa email",
   "sound": "Mga tunog",
@@ -1592,6 +1843,30 @@ const locales={
   "aiError": "Hindi natapos ni Maia ang tira"
  },
  "ar": {
+  "lanShare": "شارك الرابط على شبكة موثوقة فقط.",
+  "lanInvite": "رابط دعوة للشبكة المحلية",
+  "lanOpen": "جارٍ فتح الغرفة…",
+  "lanJoin": "افتح رابط دعوة المضيف.",
+  "lanJoining": "جارٍ الانضمام…",
+  "lanReconnect": "انقطع الاتصال. جارٍ إعادة الاتصال…",
+  "lanHost": "بانتظار المضيف…",
+  "lanAway": "الخصم غير متصل. مقعده محفوظ.",
+  "lanDuplicate": "تستخدم علامة تبويب أخرى مقعدك.",
+  "lanActive": "الغرفة مفتوحة بالفعل. عُد إلى علامة تبويب المضيف.",
+  "lanNetwork": "لم نجد شبكة محلية. تحقّق من الاتصال اللاسلكي أو الكابل.",
+  "lanFull": "الغرفة ممتلئة.",
+  "lanSeat": "انتهت صلاحية الدعوة أو المقعد. اطلب رابطًا جديدًا.",
+  "lanProtocol": "الإصدار غير متوافق. افتح الرابط مجددًا.",
+  "lanSize": "المباراة كبيرة جدًا. صدّرها قبل المغادرة.",
+  "lanSnapshot": "تعذّرت استعادة المباراة. أعد المزامنة.",
+  "lanRejected": "رُفض الإجراء. تحقّق مِن صاحب الدور.",
+  "lanReserve": "مقعدك محفوظ. عُد من علامة التبويب هذه.",
+  "lanClose": "ستُغلق الغرفة لكلا اللاعبين.",
+  "lanStale": "الساعة غير متزامنة",
+  "promoExpired": "تغيّر الوضع أو انقطع الاتصال. أُلغيت الترقية.",
+  "boardCastle": "تبييت",
+  "boardCapture": "أسر",
+  "boardTarget": "نقلة قانونية",
   "noMoves": "خطأ داخلي. لا توجد نقلات متاحة.",
   "reportError": "الإبلاغ بالبريد الإلكتروني",
   "sound": "المؤثرات الصوتية",
@@ -1710,6 +1985,30 @@ const locales={
   "aiError": "تعذر على Maia إكمال النقلة"
  },
  "fa": {
+  "lanShare": "پیوند را فقط در شبکه‌ای مطمئن به اشتراک بگذارید.",
+  "lanInvite": "پیوند دعوت به بازی محلی",
+  "lanOpen": "در حال باز کردن اتاق…",
+  "lanJoin": "پیوند دعوت میزبان را باز کنید.",
+  "lanJoining": "در حال پیوستن…",
+  "lanReconnect": "ارتباط قطع شد. در حال اتصال مجدد…",
+  "lanHost": "منتظر میزبان…",
+  "lanAway": "حریف آفلاین است. جای او محفوظ است.",
+  "lanDuplicate": "برگهٔ دیگری از جای شما استفاده می‌کند.",
+  "lanActive": "اتاق باز است. به برگهٔ میزبان برگردید.",
+  "lanNetwork": "شبکهٔ محلی پیدا نشد. وای‌فای یا کابل را بررسی کنید.",
+  "lanFull": "اتاق پر است.",
+  "lanSeat": "دعوت یا جای شما دیگر معتبر نیست. پیوند جدید بگیرید.",
+  "lanProtocol": "نسخه ناسازگار است. پیوند را دوباره باز کنید.",
+  "lanSize": "بازی بیش از حد بزرگ است. پیش از خروج آن را صادر کنید.",
+  "lanSnapshot": "بازی بازیابی نشد. دوباره همگام‌سازی کنید.",
+  "lanRejected": "درخواست رد شد. نوبت را بررسی کنید.",
+  "lanReserve": "جای شما محفوظ می‌ماند. از همین برگه برگردید.",
+  "lanClose": "اتاق برای هر دو بازیکن بسته می‌شود.",
+  "lanStale": "ساعت همگام نیست",
+  "promoExpired": "وضعیت تغییر کرد یا ارتباط قطع شد. ارتقا لغو شد.",
+  "boardCastle": "قلعه رفتن",
+  "boardCapture": "گرفتن مهره",
+  "boardTarget": "حرکت مجاز",
   "noMoves": "خطای داخلی. حرکتی ممکن نیست.",
   "reportError": "گزارش از طریق ایمیل",
   "sound": "جلوه‌های صوتی",
@@ -1828,6 +2127,30 @@ const locales={
   "aiError": "Maia نتوانست حرکت را تمام کند"
  },
  "sw": {
+  "lanShare": "Shiriki kiungo kwenye mtandao unaouamini tu.",
+  "lanInvite": "Kiungo cha mwaliko wa LAN",
+  "lanOpen": "Tunafungua chumba…",
+  "lanJoin": "Fungua kiungo cha mwaliko kutoka kwa mwenyeji.",
+  "lanJoining": "Unajiunga…",
+  "lanReconnect": "Muunganisho umekatika. Unaunganishwa tena…",
+  "lanHost": "Tunamsubiri mwenyeji…",
+  "lanAway": "Mpinzani hayuko mtandaoni. Nafasi yake imehifadhiwa.",
+  "lanDuplicate": "Kichupo kingine kinatumia nafasi yako.",
+  "lanActive": "Chumba tayari kimefunguliwa. Rudi kwenye kichupo cha mwenyeji.",
+  "lanNetwork": "Mtandao wa ndani haupatikani. Angalia Wi-Fi au kebo.",
+  "lanFull": "Chumba kimejaa.",
+  "lanSeat": "Mwaliko au nafasi imekwisha muda. Omba kiungo kipya.",
+  "lanProtocol": "Toleo halioani. Fungua kiungo tena.",
+  "lanSize": "Mchezo ni mkubwa sana. Hamisha kabla ya kuondoka.",
+  "lanSnapshot": "Imeshindikana kurejesha mchezo. Sawazisha tena.",
+  "lanRejected": "Kitendo kimekataliwa. Angalia zamu ya nani.",
+  "lanReserve": "Nafasi yako itahifadhiwa. Rudi kupitia kichupo hiki.",
+  "lanClose": "Chumba kitafungwa kwa wachezaji wote wawili.",
+  "lanStale": "Saa haijasawazishwa",
+  "promoExpired": "Hali imebadilika au muunganisho umekatika. Pandisho limeghairiwa.",
+  "boardCastle": "Kubadilishana mfalme na ngome",
+  "boardCapture": "Teka",
+  "boardTarget": "Hatua halali",
   "noMoves": "Hitilafu ya ndani. Hakuna hatua inayowezekana.",
   "reportError": "Ripoti kwa barua pepe",
   "sound": "Athari za sauti",
@@ -9187,7 +9510,7 @@ function paused(){
  return suspended||cursor>=0||queued||pauseDialogs.some(id=>$(id).open);
 }
 for(const id of pauseDialogs)$(id).onclose=()=>{
- if(!paused()&&(aiTurn()||game.winner))render();
+ if(!paused()&&(aiTurn()||game.winner||$('setup').hidden))render();
 };
 // Redrawing the board must not shorten a turn or let a previous game move.
 let scheduledBot=null;
@@ -9500,6 +9823,28 @@ document.onkeydown=e=>{
  if(id){e.preventDefault();if(!$(id).disabled)$(id).onclick()}
 };
 const squares=[];
+let boardFocus=0;
+function canPlay(){
+ return $('setup').hidden&&!paused()&&!game.winner&&!aiTurn()&&!busy&&!lanOpening&&lanCanAct();
+}
+function inspectSquare(i){
+ squares[boardFocus].tabIndex=-1;
+ boardFocus=i;squares[i].tabIndex=0;
+ const detail=$('boardDetail');
+ detail.textContent=squares[i].getAttribute('aria-label');
+}
+function boardKey(e,i){
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='Escape'){
+  if(selected!==null&&!queued){selected=null;render()}
+  e.stopPropagation();return;
+ }
+ const dir={ArrowLeft:-1,ArrowRight:1,ArrowUp:-8,ArrowDown:8}[e.key];
+ if(!dir)return; // Enter and Space use native button activation.
+ e.preventDefault();e.stopPropagation();
+ const j=i+(flipped?-dir:dir);
+ if(isSquare(j)&&(Math.abs(dir)===8||Math.floor(i/8)===Math.floor(j/8)))squares[j].focus();
+}
 // Do not send anything in the background. The player reviews the draft
 // in their own mail application. Use only bounded, mechanical fields.
 function showMoveError(blocked){
@@ -9518,7 +9863,12 @@ function showMoveError(blocked){
  link.textContent=L('reportError');
  link.href='mailto:tfan0715@gmail.com?subject='+encodeURIComponent(details[0])+'&body='+encodeURIComponent(details.join('\r\n'));
 }
-function render(){
+function presentFrame(frame){
+ showMarks=false;
+ flash(frame.fx);
+ sounds.play(soundCues(frames.at(-2),frame));
+}
+function render(restoring=false){
  const playing=$('setup').hidden;
  const network=!!lan||LAN_GUEST;
  showLan();
@@ -9535,15 +9885,12 @@ function render(){
  if(liveFrame&&liveFrame===frames.at(-1)){
   const frame=liveFrame;
   liveFrame=null;
-  if(cursor<0){
-   showMarks=false;flash(frame.fx);
-   sounds.play(soundCues(frames.at(-2),frame));
-  }
+  if(cursor<0)presentFrame(frame);
  }
  $('resign').hidden=!playing||!!suspended||cursor>=0||!!game.winner||(!bot&&!lan?.loaded);
  $('resign').disabled=!!queued||!!lan&&(!lan.connected||lan.sending||lan.waiting||!!lan.outgoing||!!lan.leaving);
  $('showResult').hidden=!!suspended||!game.winner;
- if(playing&&game.winner)finishScreen(game,!game.resigned&&frames.at(-1).fx.length>0);
+ if(!restoring&&playing&&game.winner)finishScreen(game,!game.resigned&&frames.at(-1).fx.length>0);
  const review=cursor>=0;
  let view=review?{...frames[cursor],events:game.events.slice(0,frames[cursor].end)}:game;
  if(!playing&&!$('match').hidden){
@@ -9560,12 +9907,20 @@ function render(){
  const effects=new Set((frames[index]?.fx||[]).flatMap(f=>[f.i,f.at]));
  for(const i of [attempt?.castle?.rookFrom,attempt?.castle?.rookTo,attempt?.home,attempt?.victim,attempt?.interrupted?.from,attempt?.interrupted?.to])if(Number.isInteger(i))effects.add(i);
  const legal=selected===null?[]:view.moves(selected);
- const disabled=review||aiTurn()||!lanCanAct()||!playing||!!view.winner||!!queued;
+ const disabled=!canPlay();
+ const bySquare=new Map();
+ if(playing)for(const fx of frames[index]?.fx||[]){
+  if(!bySquare.has(fx.at))bySquare.set(fx.at,[]);
+  bySquare.get(fx.at).push(fx);
+ }
  const board=$('board');
  if(!squares.length){
   for(let i=0;i<64;i++){
    const button=document.createElement('button');
-   button.onclick=()=>click(i);
+   button.onclick=()=>{click(i);inspectSquare(i)};
+   button.onfocus=()=>inspectSquare(i);
+   button.onblur=()=>$('boardDetail').textContent='';
+   button.onkeydown=e=>boardKey(e,i);
    squares.push(button);
   }
  }
@@ -9577,12 +9932,21 @@ function render(){
  }
  for(const [i,btn] of squares.entries()){
   const p=view.board[i],coord=square(i);
-  btn.disabled=disabled;
+  btn.tabIndex=i===boardFocus?0:-1;
+  if(btn.getAttribute('aria-disabled')!==String(disabled))btn.setAttribute('aria-disabled',String(disabled));
+  if(btn.getAttribute('aria-pressed')!==String(selected===i))btn.setAttribute('aria-pressed',String(selected===i));
   btn.className='square '+((Math.floor(i/8)+i%8)%2?'dark ':'')+
    (attempt?.from===i||attempt?.to===i?'last ':'')+(effects.has(i)?'effectSquare ':'')+
    (selected===i?'selected ':'')+(legal.includes(i)?(p?.color===view.turn?'target castleTarget':p?'target capture':'target'):'');
-  const marks=playing&&(review||showMarks)?frames[index].fx.filter(f=>f.at===i):[];
-  const label=coord+(p?' '+pieceLabel(p.color,p.type)+(playing?' '+L(p.skill):''):'');
+  const squareFx=bySquare.get(i)||[];
+  const marks=review||showMarks?squareFx:[];
+  let label=coord+(p?' '+pieceLabel(p.color,p.type)+(playing?' '+L(p.skill):''):'');
+  if(legal.includes(i)){
+   const castle=view.castlePlan(selected,i);
+   const capture=p||enPassantVictim(view,selected,i)!==null;
+   label+=' · '+L(castle?'boardCastle':capture?'boardCapture':'boardTarget');
+  }
+  if(squareFx.length)label+=' · '+squareFx.map(f=>L(f.k)).join(' / ');
   const title=marks.length?marks.map(f=>pieceText(f.name)+' · '+L(f.k)).join(' / '):p&&playing?pieceInfo(p,i):'';
   let html='<span class="coord">'+coord+'</span>';
   if(p)html+='<span class="piece '+(p.color==='b'?'black':'')+'">'+glyph[p.color][p.type]+'</span>'+
@@ -9591,6 +9955,7 @@ function render(){
   if(btn.title!==title)btn.title=title;
   if(btn.getAttribute('aria-label')!==label)btn.setAttribute('aria-label',label);
   if(btn.innerHTML!==html)btn.innerHTML=html;
+  if(i===boardFocus&&$('boardDetail').textContent)$('boardDetail').textContent=label;
  }
  $('status').textContent=!playing?teamName(setupSide)+' · '+L('choose'):view.winner?L('over')+' · '+resultLabel(game):teamName(view.turn)+' · '+(view.pending?L('swift')+' · '+L('extra'):L('turn'));$('hint').textContent=view.pending?descFor('swift'):L('hint');$('ply').textContent=' · '+view.ply;drawLog(view.events,index);let skip=$('skip');if(skip)skip.remove();if(!review&&!view.winner&&view.pending&&!aiTurn()&&lanCanAct()){let b=document.createElement('button');b.id='skip';b.textContent=L('skip');b.onclick=()=>{playLanCommand({type:'skip'});selected=null;render()};$('status').append(' ',b);}
  $('retry').textContent=L('retry')+' · '+botName();
@@ -9614,7 +9979,7 @@ function render(){
  else if(!failure&&!paused())scheduleBot();
  }
 }
-function click(i){if(!lanCanAct())return;showMarks=false;let p=game.board[i];if(selected!==null&&game.moves(selected).includes(i)){let mover=game.board[selected];if(mover.type==='p'&&(i<8||i>=56)){choosePromotion(selected,i);return;}playLanCommand({type:'move',from:selected,to:i,promotion:'q'});selected=null;}else if(p?.color===game.turn&&(!game.pending||p.id===game.pending.pieceId)){selected=i;$('inspect').textContent=pieceInfo(p,i);}else selected=null;render();}
+function click(i){if(!canPlay()||!isSquare(i))return;showMarks=false;let p=game.board[i];if(selected!==null&&game.moves(selected).includes(i)){let mover=game.board[selected];if(mover.type==='p'&&(i<8||i>=56)){choosePromotion(selected,i);return;}playLanCommand({type:'move',from:selected,to:i,promotion:'q'});selected=null;}else if(p?.color===game.turn&&(!game.pending||p.id===game.pending.pieceId)){selected=i;$('inspect').textContent=pieceInfo(p,i);}else selected=null;render();}
 $('randomizeSkills').onclick=()=>{draft[setupSide]=randomSkillLoadout();setup();$('inspect').textContent=teamName(setupSide)+' · '+L('shuffle')};
 function startMatch(){
  $('setup').hidden=true;
@@ -9640,7 +10005,7 @@ $('confirm').onclick=()=>{
 };
 function choosePromotion(a,b){
  const pawn=game.board[a],dialog=$('promotion');
- const request={a,b};queued=request;
+ const request={a,b,game,frame:frames.at(-1),session:lan,revision:lan?.revision,id:pawn.id};queued=request;
  $('promoTitle').textContent=square(a)+' → '+square(b)+' · '+L('promote');
  $('promoChoices').replaceChildren();
  for(const type of 'qrbn'){
@@ -9649,6 +10014,10 @@ function choosePromotion(a,b){
   button.onclick=()=>{
    if(queued!==request)return;
    queued=null;selected=null;dialog.close();
+   if(request.game!==game||request.frame!==frames.at(-1)||request.session!==lan||
+      request.revision!==lan?.revision||game.board[a]?.id!==request.id||!canPlay()){
+    cancelStalePromotion();render();return;
+   }
    try{playLanCommand({type:'move',from:a,to:b,promotion:type})}finally{render()}
   };
   $('promoChoices').append(button);
@@ -9664,24 +10033,47 @@ $('flip').onclick=()=>{flipped=!flipped;render()};$('restart').onclick=()=>{if(c
 const LAN_GUEST=false;
 const LAN_PROTOCOL=1;
 let lan=null,lanOpening=false;
-const lanText=(en,zh)=>lang==='zh'?zh:en;
 const lanLauncher=()=>hosted&&location.hostname==='127.0.0.1';
+const lanNow=()=>globalThis.performance?.now()??Date.now();
 function lanCanAct(){
- return !lan||lan.connected&&lan.joined&&!lan.outgoing&&!lan.sending&&!lan.waiting&&
-  lan.loaded&&game.turn===(lan.role==='host'?'w':'b');
+ return !lan?!LAN_GUEST:lan.connected&&lan.joined&&!lan.outgoing&&!lan.sending&&!lan.waiting&&
+  !lan.leaving&&!lan.stopped&&lan.loaded&&game.turn===(lan.role==='host'?'w':'b');
 }
 
 async function lanRequest(role,action,data={}){
  const endpoint=(role==='host'?'/lan/host/':'/lan/')+action;
- const response=await fetch(endpoint,{
-  method:'POST',headers:{'Content-Type':'application/json'},
-  body:JSON.stringify({protocol:LAN_PROTOCOL,...data}),signal:AbortSignal.timeout(5000)
- });
- const result=await response.json();
- if(!response.ok)throw Error(result.error||'network');
+ let response,result;
+ try{
+  response=await fetch(endpoint,{
+   method:'POST',headers:{'Content-Type':'application/json'},
+   body:JSON.stringify({protocol:LAN_PROTOCOL,...data}),signal:AbortSignal.timeout(5000)
+  });
+  result=await response.json();
+ }catch{
+  throw Error(response?.status===403?'seat':response?.status===413?'size':'transport');
+ }
+ if(!response.ok)throw Error(result?.error||(response.status===403?'seat':'transport'));
+ if(!result||typeof result!=='object'||Array.isArray(result))throw Error('transport');
  return result;
 }
 
+function tickClock(session){
+ clearTimeout(session.clockTimer);
+ if(lan!==session)return;
+ const clock=$('clock');
+ clock.hidden=!session.loaded||!!game.winner||!session.seconds||session.remaining==null||
+  !!session.outgoing||!!session.waiting;
+ if(clock.hidden)return;
+ const elapsed=Math.max(0,lanNow()-session.sampled);
+ const left=Math.max(0,Math.ceil(session.remaining-elapsed/1000));
+ const stale=!session.connected||elapsed>6000;
+ clock.className=left<=15?'urgent':'';
+ const mine=session.role==='host'?'w':'b';
+ clock.textContent='⏳ '+teamName(game.turn)+' · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+
+  (stale?' · '+L('lanStale'):left<=15&&game.turn===mine?' · '+menu(4):'');
+ // Only the room can expire an action.
+ if(left>0)session.clockTimer=setTimeout(()=>tickClock(session),250);
+}
 function updateLanActions(){
  const active=lan?.loaded&&!game.winner;
  $('lanActions').hidden=!active;
@@ -9691,20 +10083,20 @@ function updateLanActions(){
  $('acceptDraw').hidden=$('declineDraw').hidden=!reply;
  $('drawStatus').textContent=lan.offer?teamName(lan.offer)+' · '+menu(6):'';
  for(const id of ['offerDraw','acceptDraw','declineDraw'])
-  $(id).disabled=!lan.connected||!!lan.sending||!!lan.waiting||!!lan.outgoing;
- const clock=$('clock'),left=Math.ceil(lan.remaining);
- clock.hidden=!lan.seconds||lan.remaining==null||!!lan.outgoing||!!lan.waiting;
- if(!clock.hidden){
-  clock.className=left<=15?'urgent':'';
-  clock.textContent='⏳ '+teamName(game.turn)+' · '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0')+
-   (left<=15&&game.turn===mine?' · '+menu(4):'');
- }
+  $(id).disabled=!lan.connected||!!lan.sending||!!lan.waiting||!!lan.outgoing||!!lan.leaving;
+ tickClock(lan);
+}
+function cancelStalePromotion(){
+ queued=null;selected=null;
+ if($('promotion').open)$('promotion').close();
+ if(lan)lan.notice='cancelPromo';
 }
 function showBonk(session,bonk){
  if(!bonk||bonk.id===session.lastBonk)return;
  session.lastBonk=bonk.id;
  if(bonk.color!==(session.role==='host'?'w':'b'))return;
- if(queued){queued=null;selected=null;$('promotion').close()}
+ if(queued)cancelStalePromotion();
+ session.notice='bonk';
  $('bonkMessage').textContent=menu(11);
  $('bonk').hidden=false;
  clearTimeout(session.bonkTimer);
@@ -9715,112 +10107,143 @@ function showLan(){
  updateLanActions();
  $('lanPanel').hidden=!LAN_GUEST&&!lan&&!lanOpening;
  $('lanLeave').hidden=!lan;
- $('lanLeave').disabled=!!lan?.leaving;
+ $('lanLeave').disabled=!!lan?.leaving||!!lan?.start;
  $('lanLeave').textContent=L('leaveLan');
+ $('lanReturn').hidden=!LAN_GUEST||!!lan||!lanLoad('fortuneLanGuest');
+ $('lanReturn').textContent=L('returnGame');
+ $('lanRetry').hidden=!lan?.retryable;
+ $('lanRetry').textContent=L('retry');
+ const notice=lan?.notice==='bonk'?menu(11):lan?.notice?L('promoExpired'):'';
+ if($('lanNotice').textContent!==notice)$('lanNotice').textContent=notice;
+ $('lanNotice').hidden=!notice;
  if(lan)$('newGame').textContent=$('lanLeave').textContent;
- $('lanInviteLabel').hidden=lan?.role!=='host'||lan.joined;
- $('lanInviteLabel').textContent=lanText('Share an invite with your opponent on the same network','把邀请发给同一网络上的对手');
- $('lanInvites').hidden=lan?.role!=='host'||lan.joined;
+ $('lanInviteLabel').hidden=lan?.role!=='host'||lan.joined||!!lan.start;
+ $('lanInviteLabel').textContent=L('lanShare');
+ $('lanInvites').hidden=$('lanInviteLabel').hidden;
  if(lan?.role==='host'&&!$('lanInvites').children.length){
-  for(const address of lan.invites){
+  for(const address of lan.invites||[]){
    const input=document.createElement('input');
-   input.type='text';input.readOnly=true;input.value=address;
-   input.setAttribute('aria-label',lanText('LAN invite link','局域网邀请链接'));
+   input.type='text';input.dir='ltr';input.readOnly=true;input.value=address;
    input.onclick=()=>input.select();
    $('lanInvites').append(input);
   }
  }
- const status=lan?.error||(
-  lanOpening?lanText('Opening LAN room…','正在打开局域网房间…'):
-  !lan?lanText('Open an invite link from the host to join.','请打开房主发来的邀请链接。'):
-  lan.joining?lanText('Joining the LAN game…','正在加入局域网对局…'):
-  !lan.connected?lanText('Connection lost. Reconnecting…','连接中断，正在重连…'):
-  !lan.joined?lanText('Waiting for your opponent to join. You play White.','等待对手加入。你执白。'):
-  $('setup').hidden?lanText('LAN game · You play ','局域网对局 · 你执')+teamName(lan.role==='host'?'w':'b'):
-  lan.setup?.own||game.fortune?menu(10):teamName(setupSide)+' · '+L('choose')
- );
- $('lanStatus').textContent=status;
+ for(const input of $('lanInvites').children)input.setAttribute('aria-label',L('lanInvite'));
+ const mine=lan?.role==='host'?'w':'b';
+ const status=lan?.error?lanStatusMessage(lan.error):
+  lanOpening||lan?.start?L('lanOpen'):
+  !lan?$('lanReturn').hidden?L('lanJoin'):L('lanReserve'):
+  lan.joining?L('lanJoining'):
+  !lan.connected?L('lanReconnect'):
+  !lan.joined?menu(10)+' · '+L('me')+' '+teamName(mine):
+  lan.role==='guest'&&lan.waiting?L('lanHost'):
+  !game.winner&&lan.peerOnline===false?(mine==='b'?L('lanHost'):L('lanAway')):
+  $('setup').hidden?modeLabels[lang][4]+' · '+L('me')+' '+teamName(mine):
+  lan.setup?.own||game.fortune?menu(10):teamName(setupSide)+' · '+L('choose');
+ const message=status+(lan?.duplicate?' · '+L('lanDuplicate'):'');
+ if($('lanStatus').textContent!==message)$('lanStatus').textContent=message;
 }
 
 function lanStatusMessage(code){
  switch(code){
-  case 'active':return lanText('A LAN room is already open. Return to its host tab or restart the launcher.','已有局域网房间。请返回房主标签页，或重启启动器。');
-  case 'network':return lanText('Could not open the LAN room. Check your Wi-Fi or Ethernet connection.','无法打开局域网房间，请检查 Wi-Fi 或网线连接。');
-  case 'full':return lanText('This room already has two players.','这个房间已有两名玩家。');
-  case 'invite':case 'seat':case 'closed':
-   return lanText('This invite or seat is no longer active. Ask the host for a new link.','此邀请或席位已失效，请向房主索取新链接。');
-  case 'protocol':return lanText('The game versions differ. Reload the host’s link.','游戏版本不同，请重新打开房主的链接。');
-  default:return lanText('The move was not accepted. Try again on your turn.','走法未获接受，请在自己的回合重试。');
+  case 'active':return L('lanActive');
+  case 'network':return L('lanNetwork');
+  case 'full':return L('lanFull');
+  case 'origin':case 'invite':case 'seat':case 'closed':return L('lanSeat');
+  case 'protocol':return L('lanProtocol');
+  case 'transport':return L('lanReconnect');
+  case 'size':return L('lanSize');
+  case 'setup':case 'snapshot':case 'invalid':return L('lanSnapshot');
+  case 'stale':case 'pending':case 'turn':case 'locked':return L('lanRejected');
+  default:return L('lanReconnect');
  }
 }
 
+const lanMemory=new Map();
 function lanStore(key,data){
- try{if(data)sessionStorage.setItem(key,JSON.stringify(data));else sessionStorage.removeItem(key)}catch{}
+ try{
+  if(data)sessionStorage.setItem(key,JSON.stringify(data));else sessionStorage.removeItem(key);
+  lanMemory.delete(key);
+ }catch{lanMemory.set(key,data)}
 }
 function lanLoad(key){
+ if(lanMemory.has(key))return lanMemory.get(key);
  try{return JSON.parse(sessionStorage.getItem(key))}catch{return null}
 }
+function lanKey(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+}
 function lanSession(role,info){
- return {role,...info,serial:0,revision:-1,connected:false,joined:false,outgoing:null,waiting:false,sending:false};
+ return {role,...info,client:lanKey(),serial:0,revision:-1,connected:false,joined:false,outgoing:null,waiting:false,sending:false};
 }
 
-async function hostLan(){
+async function hostLan(saved){
  if(!lanLauncher()||lan||lanOpening||$('setup').hidden)return;
+ // Store the retry key before sending. A refresh can recover even if the first
+ // response is lost between room creation and receipt of the host token.
+ const start=saved||{key:lanKey(),fortune:game.fortune,chess960:game.chess960,
+  seconds:$('timed').checked?Number($('seconds').value):0};
+ lanStore('fortuneLanStart',start);
  lanOpening=true;
- $('past').disabled=true;
- showLan();
- try{
-  const info=await lanRequest('host','start',{fortune:game.fortune,chess960:game.chess960,
-   seconds:$('timed').checked?Number($('seconds').value):0});
-  if(lan||$('setup').hidden||suspended){
-   await lanRequest('host','close',{token:info.token});
-   return;
-  }
-  info.chess960=game.chess960;
-  info.fortune=game.fortune;
-  lanStore('fortuneLanHost',info);
-  lan=lanSession('host',info);
-  configure();
-  lanPoll(lan);
- }catch(e){
-  $('notice').textContent=lanStatusMessage(e.message);
- }finally{
-  lanOpening=false;
-  render();
- }
+ lan=lanSession('host',{start,invites:[]});
+ configure();
+ try{await lanPoll(lan)}
+ finally{lanOpening=false;render()}
 }
 
 function lanRecord(){
  // Keep the host's personal dialogue collection on their own machine.
  return {...record(),editions:{}};
 }
+const historyKeys=['frames','events','commands'];
+function lanLengths(){
+ return {frames:frames.length,events:game.events.length,commands:game.commands.length};
+}
+function lanTail(state,base){
+ const tail={...state};
+ for(const k of historyKeys)tail[k]=state[k].slice(base[k]);
+ return tail;
+}
+function extendLanState(tail){
+ return {...tail,frames:frames.concat(tail.frames),events:game.events.concat(tail.events),
+  commands:game.commands.concat(tail.commands)};
+}
 
 function loadLanState(state,session){
+ if(state?.version!==4)throw Error('protocol');
  const r=decode(state);
- const newTurn=session.loaded&&session.role==='guest'&&r.frames.length===frames.length+1;
- game=new Engine();
+ const next=new Engine();
  for(const key of ['fortune','chess960','board','commands','events','loadouts','ply','pending','winner','turn','action','lastMove','ep'])
-  game[key]=r[key]??null;
- game.agreed=r.agreed===true;
- game.resigned=r.resigned;
- if(game.resigned)showMarks=false;
- game.storySeed=r.storySeed;
- game.editions={};
- game.localColor=session.role==='host'?'w':'b';
- // Preserve the result dialog's dismissal across reconnects to the same revision.
- game.resultSeen=!!session.seenResult;
- frames=r.frames;game.restorePositions(frames);trackHistory(game,frames);
- draft=r.loadouts;bot='';selected=null;
- if(!session.loaded)flipped=session.role==='guest';
- session.loaded=true;
- if(queued){
-  queued=null;
-  if($('promotion').open)$('promotion').close();
+  next[key]=r[key]??null;
+ next.agreed=r.agreed===true;
+ next.resigned=r.resigned;
+ next.storySeed=r.storySeed;
+ next.editions={};
+ next.localColor=session.role==='host'?'w':'b';
+ next.resultSeen=!!session.seenResult;
+ next.restorePositions(r.frames);
+ trackHistory(next,r.frames);
+ const previous={game,frames,draft,bot,selected,flipped,showMarks,liveFrame,queued};
+ const hidden=$('setup').hidden,loaded=session.loaded;
+ const present=loaded&&session.role==='guest'&&session.wasConnected!==false&&cursor<0&&r.frames.length>frames.length;
+ try{
+  game=next;frames=r.frames;draft=r.loadouts;bot='';selected=liveFrame=queued=null;
+  if(!loaded)flipped=session.role==='guest';
+  if(game.resigned||present)showMarks=false;
+  session.loaded=true;
+  $('setup').hidden=true;
+  refreshPanel();
+  render(true);
+ }catch(e){
+  ({game,frames,draft,bot,selected,flipped,showMarks,liveFrame,queued}=previous);
+  session.loaded=loaded;
+  $('setup').hidden=hidden;
+  throw e;
  }
- $('setup').hidden=true;
- refreshPanel();
- render();
- if(newTurn&&cursor<0)sounds.play(soundCues(frames.at(-2),frames.at(-1)));
+ if(previous.queued)cancelStalePromotion();
+ // Only present the newest live transition. Reconnection is silent.
+ if(present)presentFrame(frames.at(-1));
+ if(game.winner)finishScreen(game,present&&!game.resigned&&frames.at(-1).fx.length>0);
  session.seenResult=game.resultSeen;
 }
 
@@ -9844,11 +10267,14 @@ function applyLanCommand(command){
  return game.command(command.from,command.to,command.promotion);
 }
 function pushLanState(){
- lan.outgoing=lanRecord();
+ const state=lanRecord();
+ lan.append=!!(lan.canAppend&&lan.base);
+ lan.outgoing=lan.append?lanTail(state,lan.base):state;
  render();
 }
 
 function playLanCommand(command){
+ if(!canPlay())return;
  if(!lan){applyLanCommand(command);return}
  if(lanCanAct())return submitLan('action',{command});
 }
@@ -9857,8 +10283,9 @@ function playLanCommand(command){
 // the room clock and an accepted draw cannot be overwritten by a move.
 async function submitLan(action,fields){
  const session=lan;
- if(!session?.connected||session.sending||session.outgoing||session.waiting)return;
- session.error='';
+ if(action==='action'&&!canPlay())return;
+ if(!session?.connected||session.leaving||session.sending||session.outgoing||session.waiting)return;
+ session.error='';session.notice=null;
  session.sending=true;
  session.serial++;
  render();
@@ -9868,50 +10295,85 @@ async function submitLan(action,fields){
   if(action==='action'||action==='resign')session.waiting=true;
   if(action==='skills')session.setup.own=fields.skills;
  }catch(e){
-  if(['turn','stale','pending','invalid','locked'].includes(e.message))session.error=lanStatusMessage(e.message);
-  else session.connected=false;
+  session.error=e.message;
+  session.transient=true;
+  if(!['turn','stale','pending','invalid','locked'].includes(e.message))session.connected=false;
  }finally{
   session.sending=false;
   if(lan===session)render();
  }
 }
 
+function scheduleLan(session,delay){
+ if(lan!==session||session.leaving||session.stopped||session.polling)return;
+ clearTimeout(session.timer);
+ const generation=session.generation=(session.generation||0)+1;
+ session.timer=setTimeout(()=>{
+  if(session.generation===generation)return lanPoll(session);
+ },delay);
+}
+
 async function lanPoll(session){
- if(lan!==session||session.leaving||session.stopped)return;
+ if(lan!==session||session.leaving||session.stopped||session.polling)return;
+ clearTimeout(session.timer);
+ session.generation=(session.generation||0)+1;
+ session.polling=true;
+ const serial=session.serial;
+ const stale=()=>lan!==session||session.leaving||serial!==session.serial;
  try{
+  if(session.start){
+   const info=await lanRequest('host','start',session.start);
+   if(stale())return;
+   if(!info.token||!Array.isArray(info.invites))throw Error('transport');
+   Object.assign(session,info);
+   lanStore('fortuneLanHost',info);
+   lanStore('fortuneLanStart',null);
+   session.start=null;
+  }
   if(session.joining){
    await lanRequest('guest','join',{token:session.invite,key:session.token});
-   if(lan!==session||session.leaving)return;
+   if(stale())return;
    session.joining=false;
   }
   let needsRender=false;
   if(session.outgoing&&session.role==='host'){
    try{
     const ack=await lanRequest('host','commit',{
-     token:session.token,revision:session.revision,state:session.outgoing
+     token:session.token,revision:session.revision,state:session.outgoing,append:!!session.append
     });
-    if(lan!==session||session.leaving)return;
+    if(stale())return;
+    if(ack.revision!==session.revision+1)throw Error('transport');
     session.revision=ack.revision;
+    session.base=lanLengths();
     session.outgoing=null;
     needsRender=true;
    }catch(e){
-    if(e.message!=='stale')throw e;
-    // The last reply may have been lost. Reload the accepted snapshot.
+    if(stale()||e.message!=='stale')throw e;
+    // A lost acknowledgement may already have committed this exact action.
     session.outgoing=null;
     session.revision=-1;
    }
   }
   if(session.sending)return;
-  const serial=session.serial;
-  const sync=await lanRequest(session.role,'sync',{token:session.token,revision:session.revision});
-  if(lan!==session||session.leaving||session.sending||serial!==session.serial)return;
+  const sent=lanNow();
+  const sync=await lanRequest(session.role,'sync',{token:session.token,revision:session.revision,
+   client:session.client,append:session.loaded&&session.revision>=0});
+  if(stale()||session.sending)return;
+  if(sync.protocol!==undefined&&sync.protocol!==LAN_PROTOCOL)throw Error('protocol');
+  if(!Number.isSafeInteger(sync.revision)||sync.revision<0||sync.revision<session.revision)throw Error('transport');
   const changed=!session.connected||session.joined!==sync.joined||session.waiting!==!!sync.pending;
+  session.wasConnected=session.connected&&session.revision>=0;
   session.connected=true;
   session.joined=sync.joined;
   session.waiting=!!sync.pending;
   session.offer=sync.offer;
   session.seconds=sync.seconds;
   session.remaining=sync.remaining;
+  session.sampled=(sent+lanNow())/2;
+  session.peerOnline=sync.peerOnline;
+  session.duplicate=sync.duplicate;
+  session.canAppend=sync.canAppend;
+  if(session.transient){session.error='';session.transient=false}
   if(sync.setup){
    const first=!session.setup,locked=!!sync.setup.own;
    if(first||locked!==!!session.setup.own){
@@ -9925,69 +10387,106 @@ async function lanPoll(session){
    }
    session.setup=sync.setup;
   }
-  if(session.revision>=0||sync.pending&&sync.bonk?.id===sync.revision)showBonk(session,sync.bonk);
-  else session.lastBonk=sync.bonk?.id;
-  updateLanActions();
   if(sync.revision!==session.revision){
-   needsRender=true;
-   session.revision=sync.revision;
-   if(sync.state)loadLanState(sync.state,session);
-  }
-  // Only the host deals skills, after checking for an existing snapshot.
+   try{
+    if(sync.revision===0&&sync.setup)render();
+    else{
+     if(sync.delta&&(!session.loaded||session.revision<0||sync.revision!==session.revision+1))throw Error();
+     const state=sync.delta?extendLanState(sync.delta):sync.state;
+     if(!state)throw Error();
+     loadLanState(state,session);
+     session.base=lanLengths();
+    }
+    session.revision=sync.revision;
+    session.restoreFailures=0;
+   }catch(e){
+    session.revision=-1;
+    session.restoreFailures=(session.restoreFailures||0)+1;
+    throw Error(e.message==='protocol'?'protocol':'snapshot');
+   }
+  }else if(changed||needsRender)render();
+  if(session.wasConnected||sync.pending&&sync.bonk?.id===sync.revision)showBonk(session,sync.bonk);
+  else session.lastBonk=sync.bonk?.id;
+  if(queued&&!lanCanAct())cancelStalePromotion();
+  showLan();
   if(session.role==='host'&&session.joined&&(game.fortune||sync.setup?.loadouts)&&
      !session.loaded&&session.revision===0&&!session.outgoing){
    if(!game.fortune)draft=sync.setup.loadouts;
    startMatch();
    session.loaded=true;
-   render();
    pushLanState();
   }
   if(session.role==='host'&&sync.pending&&!session.outgoing){
    applyLanCommand(sync.pending);
-   render();
-   // A rejected intent is also acknowledged, so the guest can try again.
    pushLanState();
-  }else if(changed||needsRender)render();
+  }
  }catch(e){
-  if(lan!==session||session.leaving)return;
+  if(stale())return;
   session.connected=false;
-  if(['full','invite','seat','closed','protocol','size','invalid'].includes(e.message)){
-   session.error=lanStatusMessage(e.message);
+  if(queued)cancelStalePromotion();
+  session.error=e.message;
+  session.transient=true;
+  const permanent=['full','invite','seat','closed','protocol','active'].includes(e.message);
+  if(session.start&&e.message!=='transport'){
+   lanStore('fortuneLanStart',null);
+   $('notice').textContent=lanStatusMessage(e.message);
+   $('modeMessage').textContent=$('notice').textContent;
+   lan=null;choosingMode=true;
+  }else if(permanent){
    session.stopped=true;
-   lanStore(session.role==='host'?'fortuneLanHost':'fortuneLanGuest',null);
+   // A compatible page can still recover this authenticated seat after a reload.
+   if(e.message!=='protocol')lanStore(session.role==='host'?'fortuneLanHost':'fortuneLanGuest',null);
+  }else if(['size','setup','invalid'].includes(e.message)||session.restoreFailures>=3||
+           e.message==='snapshot'&&session.outgoing){
+   // Preserve the game and retry payload for export, explicit retry or close.
+   session.stopped=session.retryable=true;
   }
   render();
  }finally{
-  if(lan===session&&!session.leaving&&!session.stopped)setTimeout(()=>lanPoll(session),session.outgoing?0:session.connected?350:1300);
+  session.polling=false;
+  const idle=!session.loaded||game.winner||globalThis.document.hidden;
+  scheduleLan(session,!session.connected?1300:session.outgoing?0:idle?1200:350);
  }
 }
 
 async function leaveLan(){
- if(!lan||lan.leaving)return;
+ if(!lan||lan.leaving||lan.start)return;
  const session=lan;
- if((!$('setup').hidden&&session.role==='guest')||confirm(lanText('Leave this LAN game?','要离开这场局域网对局吗？'))){
-  session.leaving=true;
-  showLan();
-  try{
-   if(session.role==='host'&&!session.stopped)await lanRequest('host','close',{token:session.token});
-  }catch(e){
-   if(!['closed','seat'].includes(e.message)){
-    session.leaving=false;session.error=lanStatusMessage(e.message);lanPoll(session);render();return;
-   }
+ const guest=session.role==='guest';
+ if(!session.stopped&&!confirm(L('leaveLan')+'? '+L(guest?'lanReserve':'lanClose')))return;
+ session.leaving=true;
+ session.serial++;
+ clearTimeout(session.timer);
+ showLan();
+ try{
+  if(!guest)await lanRequest('host','close',{token:session.token});
+ }catch(e){
+  if(!['closed','seat'].includes(e.message)){
+   session.leaving=false;session.error=e.message;session.transient=true;
+   scheduleLan(session,350);render();return;
   }
-  lanStore(session.role==='host'?'fortuneLanHost':'fortuneLanGuest',null);
-  clearTimeout(session.bonkTimer);
-  $('bonk').hidden=true;
-  lan=null;
-  $('lanInvites').replaceChildren();
-  if($('result').open)$('result').close();
-  $('newGame').textContent=L('newGame');
-  resetMatch();
  }
+ // Leaving the guest view never transfers the seat or concedes the match.
+ if(!guest)lanStore('fortuneLanHost',null);
+ clearTimeout(session.bonkTimer);
+ clearTimeout(session.clockTimer);
+ $('bonk').hidden=$('lanNotice').hidden=true;
+ lan=null;
+ $('lanInvites').replaceChildren();
+ if($('result').open)$('result').close();
+ $('newGame').textContent=L('newGame');
+ resetMatch();
 }
 
 function initLan(){
  $('lanLeave').onclick=leaveLan;
+ $('lanReturn').onclick=initLan;
+ $('lanRetry').onclick=()=>{
+  if(!lan?.retryable)return;
+  lan.retryable=lan.stopped=false;
+  lan.restoreFailures=0;
+  lanPoll(lan);
+ };
  for(const decision of ['offer','accept','decline'])
   $(decision+'Draw').onclick=()=>submitLan('draw',{decision});
  if(LAN_GUEST){
@@ -9995,7 +10494,7 @@ function initLan(){
   let info=lanLoad('fortuneLanGuest');
   if(invite){
    if(info?.invite!==invite){
-    const token=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join('');
+    const token=lanKey();
     info={invite,token};
    }
    history.replaceState(null,'',location.pathname);
@@ -10007,8 +10506,12 @@ function initLan(){
    lanPoll(lan);
   }
  }else if(lanLauncher()){
-  const info=lanLoad('fortuneLanHost');
-  if(info){
+  const info=lanLoad('fortuneLanHost'),start=lanLoad('fortuneLanStart');
+  if(!info&&start){
+   game.chess960=start.chess960;game.fortune=start.fortune;
+   hostLan(start);
+  }else if(info){
+   lanStore('fortuneLanStart',null);
    game.chess960=info.chess960??null;
    game.fortune=info.fortune===true;
    lan=lanSession('host',info);

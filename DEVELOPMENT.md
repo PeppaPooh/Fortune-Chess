@@ -85,13 +85,21 @@ Change only `GAME_VERSION` at the beginning of the script in [fortune-chess.html
 
 Launch the current source checkout or a desktop build containing LAN support. In the game, choose **LAN game** and share one of the displayed invite links with a second device on the same trusted Wi-Fi or Ethernet network. The host plays White. In Classic each seat locks in its own six skills privately. The host receives both choices once both seats have confirmed. In Fortune's Hand the host deals all 32 skills once and shares the board in the first snapshot. The guest opens the link in their browser and plays Black. Keep the launcher and host tab open while you play. If your operating system prompts for local network access, allow it on the trusted network. Some guest Wi-Fi networks isolate devices and block LAN games.
 
-A match reserves the Black seat for the joining browser tab. Refreshing that tab keeps the seat. Use **Leave LAN game** on the host to end the room and start a fresh match. Export the game to retain its replay.
+Black keeps the seat from the first successful join until the room closes. The guest can leave, return in the same tab or refresh, including during setup. Each tab keeps its credentials in `sessionStorage`. Closing the tab or clearing that storage may lose access. If a duplicate-tab warning appears, keep one controller open for that seat. Use **Leave LAN game** on the host to close the room. Export the game first to keep its replay.
+
+Use a trusted host and a trusted private IPv4 network. Anyone able to intercept HTTP traffic could read or change it, including seat credentials. The host controls the rules and dice. If an adapter is missing, check the default route and hostname resolution. IPv6-only networks are unsupported.
 
 The local launcher stores victory stars in `fortune-mode-wins.json` by difficulty, human color, starting position and skill mode (for example, `2000:w:chess960:fortune`). A null position is Standard. Every Chess960 index from 0 to 959 counts as Chess960. On first use, the launcher checks entries in `fortune-wins.json` and `fortune-stars.json` against archived victories to recover the modes. It leaves both old files intact and skips unverifiable entries. Once recorded, stars survive deletion of the corresponding saves. Only the local launcher serves `/progress`.
 
 ### Multiplayer protocol
 
 `lan.py` defines protocol version 1. It uses same-origin HTTP polling, a private invitation, separate seat credentials, and monotonically increasing revisions. The host runs the shared JavaScript rules engine and publishes snapshots after applying move, promotion, or Swift-pass intents. Both seats submit commands against the last confirmed revision. The room timestamps receipt with a monotonic clock and queues at most one intent, including timeout passes. A draw by agreement ends the current revision immediately. The optional per-action clock starts with the first committed position and resets only after an action advances play. The guest listener serves the game and its room endpoints, while the launcher keeps the engines, saved games, and dialogue files on loopback.
+
+The clock continues through disconnects. The display estimates time between server samples. A pending move or timeout waits for the host browser to resolve it once, including during a Swift response. A seat can stay reserved while its browser is offline. The six-second activity indicator is an estimate. Polls normally run every 350 ms during active play and every 1.2 seconds during setup, in hidden tabs or after the result.
+
+Protocol 1 carries version 4 game records. Cosmetic changes to `gameVersion` are compatible. Bump the protocol for incompatible changes to intents, rule interpretation or required fields. Increment the record version for incompatible save formats. A room advertises `canAppend` to let a host send only new frames, commands and events. A client requesting `append` from exactly one revision behind can receive the same delta. Other clients, missed revisions, reconnects and server-side results receive a full record when behind. The room keeps the full history within 32 MiB. On a size error, export the game before closing. Retrying cannot remove history.
+
+Run `node --expose-gc profile.cjs` to compare cumulative JSON bytes for full and incremental host updates over the same 1,000 plies. The totals exclude HTTP headers, polling and reconnects.
 
 For internet play, the same command and snapshot contract can be served by a dedicated rules authority running the shared game engine. That deployment will need HTTPS, authenticated room access, and its own reconnect policy. The LAN listener uses plain HTTP on private IPv4 networks.
 
@@ -178,9 +186,13 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/
 
 ### 局域网联机
 
-启动支持联机的桌面版或当前源码版，选择 **局域网对战**。将邀请链接发给连接到同一可信 Wi-Fi 或有线网络的对手。房主执白。经典模式下由房主为双方选技能。时势造英雄模式下，房主端为 32 枚棋子独立随机分配技能，并将棋盘同步给对手。对手在浏览器打开链接并执黑。对局时请保持启动器和房主标签页开启。若系统询问是否允许访问局域网，请在可信网络上放行。部分访客网络会隔离设备，导致无法互相连接。
+启动支持联机的桌面版或当前源码版，选择 **局域网对战**。将邀请链接发给连接到同一可信 Wi-Fi 或有线网络的对手。房主执白。经典模式下双方独立选定各自的技能，均确认后房主才会收到双方的选择。时势造英雄模式下，房主端为 32 枚棋子独立随机分配技能，并将棋盘同步给对手。对手在浏览器打开链接并执黑。对局时请保持启动器和房主标签页开启。若系统询问是否允许访问局域网，请在可信网络上放行。部分访客网络会隔离设备，导致无法互相连接。
 
-刷新对手的标签页可保留席位。房主可点击 **离开局域网对局** 来结束房间。需要保留复盘时，请先导出棋谱。
+从首次加入到房间关闭，黑方席位始终保留。选技能或对局期间离开后，可在原标签页返回或刷新重连。关闭标签页或清除会话存储可能导致凭据丢失。若提示多个标签页在操作同一席位，请只保留一个。房主可点击 **离开局域网对局** 来结束房间。需要保留复盘时，请先导出棋谱。
+
+请仅在可信的 IPv4 私有网络上与可信的房主对战。HTTP 明文传输的内容（包括席位凭据）可能被截获或篡改。房主浏览器负责规则判定和掷骰。断线期间计时继续，以服务器为准。已接收的行动和超时（包括迅捷响应超时）会等房主浏览器重新上线后处理。在线提示根据最近六秒的活动估算。
+
+协议版本 1 使用版本 4 的棋谱。仅界面变化导致的游戏版本差异不影响兼容性。指令、规则解释或必填字段不兼容时应升级协议，存档格式不兼容时应升级棋谱版本。双方支持增量同步且只相差一个版本时，可只传输新增历史。重连、跨版本追赶、认输或协议和棋后会传输完整棋谱。完整历史上限为 32 MiB，超限时请在关闭房间前先导出。
 
 ### 鸣谢与许可
 

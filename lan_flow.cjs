@@ -19,6 +19,10 @@ async function client(origin, guest) {
       documentElement:{toggleAttribute(){}},
       getElementById:id=>elements[id]??=element(), createElement:element
     },
+    sessionStorage:{
+      data:new Map(),
+      setItem(k,v){this.data.set(k,v)},getItem(k){return this.data.get(k)},removeItem(k){this.data.delete(k)}
+    },
     location:new URL(origin),
     fetch:(url,options)=>fetch(origin+url,{
       ...options, headers:{...options.headers,Origin:origin}
@@ -36,17 +40,42 @@ async function client(origin, guest) {
 (async()=>{
   const white = await client(room.local,false);
   const black = await client(room.remote,true);
-  white("lan=lanSession('host',"+JSON.stringify({token:room.host,invites:[]})+");configure()");
+  // Retry a lost start response from the key persisted before the request.
+  white(`const requestStart=lanRequest;
+    lanRequest=async(...args)=>{await requestStart(...args);throw Error('transport')}`);
+  await white("hostLan({key:'a'.repeat(64),seconds:60})");
+  assert(white("lan.start&&!lan.connected&&!!lanLoad('fortuneLanStart')"));
+  white('lan=null;lanRequest=requestStart');
+  await white("hostLan(lanLoad('fortuneLanStart'))");
+  assert.equal(white("lanLoad('fortuneLanHost').token"),room.host);
+  assert(!white("lanLoad('fortuneLanStart')"));
   black("lan=lanSession('guest',"+JSON.stringify({token:'b'.repeat(64),invite:room.invite,joining:true})+")");
   async function poll(player){
     await player('lanPoll(lan)');
     assert(player('lan.connected'),player('lan.error')||'poll failed');
   }
+  // Accept the first join and discard its response. Retrying must retain the seat.
+  black(`const send=lanRequest;
+    lanRequest=async(...args)=>{await send(...args);throw Error('transport')};
+    lanStore('fortuneLanGuest',{invite:lan.invite,token:lan.token})`);
+  await black('lanPoll(lan)');
+  assert(black('lan.joining&&!lan.connected'));
+  black('lanRequest=send');
   await poll(black);
   await poll(white);
   assert.equal(black('setupSide'),'b');
   assert.equal(white('setupSide'),'w');
+  async function returnGuest(){
+    await black('leaveLan()');
+    assert(black("!lan&&lanLoad('fortuneLanGuest').token&&!$('lanReturn').hidden"));
+    black("lan=lanSession('guest',{...lanLoad('fortuneLanGuest'),joining:true})");
+    await poll(black);
+  }
+  await returnGuest();
+  assert(black("!lan.setup.own"));
   await black("draft.b.q='terrifying';$('confirm').onclick()");
+  await returnGuest();
+  assert(black("lan.setup.own.q==='terrifying'&&$('confirm').disabled"));
   await poll(white);
   assert.equal(white('draft.b.q'),undefined);
   await white("draft.w.q='swift';$('confirm').onclick()");
@@ -80,7 +109,39 @@ async function client(origin, guest) {
     await poll(black);
   }
   assert(white("$('bonk').hidden") && black("$('bonk').hidden"));
-  await move(white,52,36);
+  // Lose the action reply, then fail before and after accepting its commit.
+  white(`const send=lanRequest;
+    lanRequest=async(...args)=>{await send(...args);throw Error('transport')}`);
+  await white("playLanCommand({type:'move',promotion:'q',from:52,to:36})");
+  white('lanRequest=send');
+  await poll(white);
+  const resolved=white('JSON.stringify([game.commands,game.events,frames])');
+  assert(white('lan.append&&lan.outgoing.frames.length===1'));
+  white("lanRequest=async()=>{throw Error('transport')}");
+  await white('lanPoll(lan)');
+  assert(white('!lan.connected&&lan.outgoing'));
+  white("lanRequest=async(...a)=>{await send(...a);throw Error('transport')}");
+  await white('lanPoll(lan)');
+  assert(white('!lan.connected&&lan.outgoing'));
+  white('lanRequest=send');
+  await poll(white);
+  assert.equal(white('JSON.stringify([game.commands,game.events,frames])'),resolved);
+  // Inject a bad delta, then a failed restore and a failed render on full resync.
+  black(`const previous=game,restore=Engine.prototype.restorePositions,paint=render;
+    lanRequest=async(...a)=>{const r=await send(...a);r.delta.board=[];return r}`);
+  await black('lanPoll(lan)');
+  assert(black("lan.revision===-1&&game===previous&&lan.error==='snapshot'"));
+  black("lanRequest=send;Engine.prototype.restorePositions=()=>{throw Error('test')}");
+  await black('lanPoll(lan)');
+  assert(black('lan.revision===-1&&game===previous'));
+  black("Engine.prototype.restorePositions=restore;render=restoring=>{if(restoring)throw Error('test');paint()}");
+  await black('lanPoll(lan)');
+  assert(black("lan.retryable&&lan.stopped&&game===previous&&lan.revision===-1"));
+  black("render=paint;lan.stopped=lan.retryable=false");
+  await poll(black);
+  assert(black('game.ply===1&&lan.revision===2&&lanCanAct()'));
+  await returnGuest();
+  assert(black("game.ply===1&&lanCanAct()"));
   await move(black,12,28);
   // The test clock crosses White's deadline after the second ply.
   assert(white("!$('bonk').hidden"));

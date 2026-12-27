@@ -364,3 +364,92 @@ const promotion=simulate('b7a8n');
 assert.equal(promotion.taken.type,'r');assert.equal(promotion.sim.board[0].type,'n');
 assert.equal(promotion.sim.board[0].id,game.board[9].id);
 `);
+
+runGame(`
+(async()=>{
+ const originalRequest=lanRequest;
+ // Guard command entry even when no browser has disabled a button.
+ const attempt=()=>{
+  const old=JSON.stringify([game.board,game.commands,frames]);
+  click(52);click(36);
+  playLanCommand({type:'move',from:52,to:36,promotion:'q'});
+  assert.equal(JSON.stringify([game.board,game.commands,frames]),old);
+ };
+ attempt();
+ configure('w');$('confirm').onclick();attempt();
+ resetMatch();configure();$('confirm').onclick();$('confirm').onclick();
+ queued={};attempt();queued=null;
+ game.winner='b';attempt();game.winner=null;
+ $('rules').showModal();attempt();$('rules').close();
+ assert(game.command(52,36));seek(0);attempt();seek(1);
+ const id=game.board[12].id;
+ game.board[48]=game.board[12];game.board[12]=game.board[56]=null;
+ const guest=lan=lanSession('guest',{token:'test'});
+ Object.assign(guest,{joined:true,connected:true,loaded:true,revision:1});
+ choosePromotion(48,56);
+ const promote=$('promoChoices').children[0].onclick;
+ guest.revision++;promote();promote();
+ assert(!queued&&!$('promotion').open&&game.board[48].id===id&&!guest.sending);
+ // A stale timer or a failed close while a poll is in flight never creates a second loop.
+ lan=null;resetMatch();
+ const timers=new Map();let handle=0;
+ setTimeout=(fn,ms)=>{timers.set(++handle,fn);return handle};
+ clearTimeout=id=>timers.delete(id);
+ const session=lan=lanSession('host',{token:'test',invites:[]});
+ let calls=0,done;
+ lanRequest=async(role,action)=>{
+  if(action==='close')throw Error('transport');
+  calls++;
+  return new Promise(resolve=>done=resolve);
+ };
+ scheduleLan(session,1);
+ const stale=timers.get(session.timer);
+ const pending=lanPoll(session);
+ await lanPoll(session);await leaveLan();await leaveLan();
+ assert.equal(calls,1);
+ done({revision:9});await pending;await stale();
+ assert.equal(session.revision,-1);assert.equal(calls,1);
+ assert.equal(timers.size,1);
+ // Interpolate a delayed clock sample without resolving an action in the browser.
+ let now=2000;
+ globalThis.performance={now:()=>now};
+ Object.assign(session,{connected:true,loaded:true,seconds:60,remaining:17,sampled:0});
+ const ply=game.ply;
+ tickClock(session);
+ assert($('clock').textContent.includes('0:15')&&$('clock').className==='urgent');
+ now=18000;tickClock(session);
+ assert($('clock').textContent.includes('0:00')&&$('clock').textContent.includes(L('lanStale')));
+ assert.equal(game.ply,ply);
+ // Distinguish transport failures from a rejected move.
+ lan=null;
+ for(const [status,code] of [[403,'seat'],[413,'size'],[500,'transport'],[200,'transport']]){
+  fetch=async()=>({status,json:async()=>{throw Error('html')}});
+  await assert.rejects(originalRequest('host','sync'),e=>e.message===code);
+ }
+})()`).catch(e=>{console.error(e);process.exitCode=1});
+
+runGame(`
+ // A guest catching up in live play presents only the newest frame.
+ $('confirm').onclick();$('confirm').onclick();
+ game.rng=()=>.99;
+ const first=structuredClone(lanRecord());
+ assert(game.command(52,36)&&game.command(12,28));
+ const second=structuredClone(lanRecord());
+ assert(game.command(62,45));
+ const third=structuredClone(lanRecord());
+ let flashes=0,audio=0;
+ flash=fx=>{assert.equal(fx,frames.at(-1).fx);flashes++};
+ sounds.play=()=>audio++;
+ const guest=lan=lanSession('guest',{connected:true,joined:true});
+ loadLanState(first,guest);
+ assert.equal(audio+flashes,0);
+ loadLanState(second,guest);
+ assert.equal(audio,1);assert.equal(flashes,1);
+ const before=JSON.stringify(lanRecord().frames);
+ render();render();$('flip').onclick();
+ assert.equal(JSON.stringify(frames),before);
+ guest.wasConnected=false;
+ loadLanState(third,guest);
+ assert.equal(game.ply,3);
+ assert.equal(audio,1);assert.equal(flashes,1);
+`);

@@ -1,6 +1,7 @@
 import sys,json,os,threading,webbrowser
 from pathlib import Path
-from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from http.server import BaseHTTPRequestHandler
+from lan import BoundedServer as ThreadingHTTPServer
 root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'vendor'))
 import chess,chess.engine,chess.polyglot
@@ -412,6 +413,7 @@ def game_html():
     return html.replace(b'const INITIAL_EDITS=null;',b'const INITIAL_EDITS='+literal+b';',1)
 
 class Handler(BaseHTTPRequestHandler):
+    timeout = 10
     lan = LanService(root / "fortune-chess.html")
 
     def log_request(self, code='-', size='-'):
@@ -474,7 +476,7 @@ class Handler(BaseHTTPRequestHandler):
             try:
                 limit = SNAPSHOT_LIMIT if action == 'commit' else COMMAND_LIMIT
                 body = self.lan.request(action, lan_json(self, limit))
-                return self.reply(json.dumps(body).encode())
+                return self.reply(json.dumps(body, ensure_ascii=False, separators=(',', ':')).encode())
             except LanError as exc:
                 return self.reply(json.dumps({'error': str(exc)}).encode(), exc.status)
         if self.path not in ('/choose','/games','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)

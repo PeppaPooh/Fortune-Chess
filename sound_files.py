@@ -1,5 +1,6 @@
 """Optional audio assets shared by the launcher, LAN guest and desktop build."""
 import json
+import os
 import re
 
 
@@ -34,12 +35,17 @@ def serve_sound(handler, folder):
     try:
         if path.is_symlink() or not path.is_file():
             return handler.send_error(404)
-        data = path.read_bytes()
+        file = path.open('rb')
     except OSError:
         return handler.send_error(404)
 
+    with file:
+        send_range(handler, file, path.suffix)
+
+
+def send_range(handler, file, suffix):
     # Safari probes media with a small byte range before starting playback.
-    size = len(data)
+    size = os.fstat(file.fileno()).st_size
     start, end = 0, size - 1
     match = re.fullmatch(r'bytes=([0-9]{1,18})-([0-9]{0,18})', handler.headers.get('Range', ''))
     if match:
@@ -54,10 +60,17 @@ def serve_sound(handler, folder):
     handler.send_response(206 if match else 200)
     if match:
         handler.send_header('Content-Range', f'bytes {start}-{end}/{size}')
-    handler.send_header('Content-Type', FORMATS[path.suffix[1:]])
+    handler.send_header('Content-Type', FORMATS[suffix[1:]])
     handler.send_header('Accept-Ranges', 'bytes')
     handler.send_header('Cache-Control', 'no-store')
     handler.send_header('X-Content-Type-Options', 'nosniff')
     handler.send_header('Content-Length', str(end - start + 1))
     handler.end_headers()
-    handler.wfile.write(data[start:end + 1])
+    file.seek(start)
+    remaining = end - start + 1
+    while remaining:
+        chunk = file.read(min(remaining, 64 * 1024))
+        if not chunk:
+            break
+        handler.wfile.write(chunk)
+        remaining -= len(chunk)
