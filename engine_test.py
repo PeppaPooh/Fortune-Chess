@@ -1,4 +1,7 @@
 """Check engine discovery without requiring a Stockfish installation."""
+import json
+import threading
+from http.client import HTTPConnection
 import os
 import struct
 from pathlib import Path
@@ -48,16 +51,136 @@ class OpeningTests(unittest.TestCase):
 
     def test_maia_takes_over(self):
         self.board.fullmove_number = 4
-        with patch.object(server, 'maia3_move') as maia:
-            for changes in (dict(bookUntil=0), dict(bookUntil=8), dict(bookUntil=3.0),
+        with patch.object(server, 'maia3_move') as maia, self.assertLogs(server.log, 'WARNING') as warnings:
+            for changes in (dict(bookUntil=0),
                             dict(chess960=True), dict(fen=self.board.fen()), dict(moves=['g1f3']),
                             dict(rating=1200)):
                 pos = dict(self.pos, **changes)
                 move = pos['moves'][0]
                 maia.return_value = server.chess.Move.from_uci(move)
                 self.assertEqual(server.choose(pos), {'move': move})
+            self.assertEqual(len(warnings.records), 1)  # Only the missing 1200 book.
             self.path.write_bytes(b'broken')
             self.assertEqual(server.choose(self.pos), {'move': 'e2e4'})
+            self.assertEqual(len(warnings.records), 2)
+            self.assertEqual(server.choose(self.pos), {'move': 'e2e4'})
+            self.assertEqual(len(warnings.records), 2)
+
+
+class ChoiceTests(unittest.TestCase):
+    pos = dict(fen=server.chess.STARTING_FEN, moves=['e2e4'])
+
+    @classmethod
+    def setUpClass(cls):
+        cls.http = server.ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)
+        threading.Thread(target=cls.http.serve_forever, daemon=True).start()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.http.shutdown()
+        cls.http.server_close()
+
+    def post(self, data, expected, status=200):
+        conn = HTTPConnection(*self.http.server_address, timeout=3)
+        try:
+            body = data if isinstance(data, bytes) else json.dumps(data)
+            conn.request('POST', '/choose', body, {'Content-Type': 'application/json'})
+            response = conn.getresponse()
+            self.assertEqual(response.status, status)
+            self.assertEqual(json.load(response), expected)
+        finally:
+            conn.close()
+
+    def test_schema_and_legacy(self):
+        invalid = [b'{', b' ' * 16384, None, [], {}, dict(moves=[]), dict(fen=self.pos['fen'])]
+        for field, values in dict(fen=[None, 42, '8/8', 'x'*161, '9/8/8/8/8/8/8/8 w - - 0 1'],
+                                  moves=[None, 'e2e4', {}, [[]], [12], ['a2a2'], ['0000'], ['a2a3k'],
+                                         ['a2a3'] * 1025], rating=[True, '1500', 1500.0, 700, []],
+                                  bookUntil=[True, 8, 3.0, None], chess960=[1, 'false', None]).items():
+            invalid.extend(dict(self.pos, **{field: value}) for value in values)
+        with patch.object(server, 'maia3_move', return_value=server.chess.Move.from_uci('e2e4')) as ai:
+            for data in invalid:
+                self.post(data, {'error': 'invalid_request'}, 400)
+            ai.assert_not_called()
+            self.post(self.pos, {'move': 'e2e4'})
+            self.assertEqual(ai.call_args.args[2], 1500)
+            self.post(dict(self.pos, moves=[]), {'fallback': True})
+            self.post(dict(self.pos, fen='8/8/8/8/8/8/8/8 w - - 0 1', rating='lc0'),
+                      {'fallback': True, 'reason': 'position'})
+
+    def test_swift_and_position_boundaries(self):
+        # A pinned Swift rook can take its attacker or expose its king.
+        fen = '4r1k1/8/8/8/8/8/4R3/4K3 w - - 0 1'
+        with patch.object(server, 'maia3_move', side_effect=lambda board, moves, rating: moves[0]) as ai:
+            result = server.choose(dict(fen=fen, moves=['e2d2', 'e2e8'], bookUntil=0))
+            self.assertEqual(result, {'move': 'e2e8'})
+            self.assertEqual([m.uci() for m in ai.call_args.args[1]], ['e2e8'])
+            self.assertEqual(server.choose(dict(fen=fen, moves=['e2d2'])), {'fallback': True})
+            ai.assert_called_once()
+        for fen in ('4k3/8/8/8/8/8/8/4R2K w - - 0 1',  # Opposing king exposed.
+                    '4k2r/8/8/8/8/8/8/4R2K w - - 0 1',  # Both exposed.
+                    'rnbqkbnr/pppppppp/8/8/P7/8/PPPPPPPP/RNBQKBNR w - - 0 1'):
+            self.assertFalse(server.model_compatible(server.chess.Board(fen)))
+
+    def test_concurrent_requests(self):
+        from concurrent.futures import ThreadPoolExecutor
+        entered, release = threading.Event(), threading.Event()
+        slots = threading.BoundedSemaphore(2)
+
+        def slow(*args):
+            entered.set()
+            release.wait(3)
+            return server.chess.Move.from_uci('e2e4')
+
+        with patch.object(server, 'ai_slots', slots), patch.object(server, 'maia3_move', side_effect=slow), \
+                ThreadPoolExecutor(max_workers=2) as clients:
+            first = clients.submit(self.post, self.pos, {'move': 'e2e4'})
+            try:
+                self.assertTrue(entered.wait(2))
+                with slots:
+                    self.post(self.pos, {'error': 'bot_busy'}, 429)
+                second = clients.submit(self.post, self.pos, {'move': 'e2e4'})
+            finally:
+                release.set()
+            first.result()
+            second.result()
+
+    def test_failure_categories(self):
+        with self.assertLogs(server.log, 'WARNING'):
+            for exc, code, label in [(FileNotFoundError('/private/path'), 503, 'bot_unavailable'),
+                                     (server.chess.engine.EngineTerminatedError('exit'), 503, 'bot_unavailable'),
+                                     (server.BotUnavailable('wrong version'), 503, 'bot_unavailable'),
+                                     (server.InferenceError('NaN'), 503, 'inference_failed'),
+                                     (TimeoutError(), 504, 'bot_timeout'),
+                                     (RuntimeError('detail'), 500, 'internal_error')]:
+                with patch.object(server.warlord, 'search', side_effect=exc):
+                    self.post(dict(self.pos, rating='lc0'), {'error': label}, code)
+
+    def test_deadline_admission_and_recovery(self):
+        started, release = threading.Event(), threading.Event()
+
+        def stall(*args):
+            started.set()
+            release.wait(5)
+            return server.chess.Move.from_uci('e2e4')
+
+        with patch.object(server, 'maia3_move', side_effect=stall) as ai, \
+                patch.object(server, 'AI_RUN', .1), patch.object(server, 'AI_WAIT', .05), \
+                self.assertLogs(server.log, 'WARNING'):
+            try:
+                self.post(self.pos, {'error': 'bot_timeout'}, 504)
+                self.assertTrue(started.is_set())
+                # The timed-out worker still owns one slot. Fill both waiting places.
+                with server.ai_slots, server.ai_slots:
+                    self.post(self.pos, {'error': 'bot_busy'}, 429)
+                self.post(self.pos, {'error': 'bot_timeout'}, 504)
+                self.assertEqual(ai.call_count, 1)
+            finally:
+                release.set()
+            with server.ai_lock:
+                pass
+            self.post(self.pos, {'move': 'e2e4'})
+            self.assertEqual(ai.call_count, 2)
 
 
 class EngineTests(unittest.TestCase):
@@ -97,7 +220,10 @@ class EngineTests(unittest.TestCase):
     def test_warlord_search(self):
         with patch.object(server, 'stockfish_command', return_value='bundled'), \
                 patch.object(server.chess.engine.SimpleEngine, 'popen_uci') as spawn:
-            engine = spawn.return_value.__enter__.return_value
+            self.addCleanup(server.warlord.close)
+            engine = spawn.return_value
+            engine.returncode.done.return_value = False
+            tokens = set()
             engine.id = {'name': 'Stockfish 19'}
             for level, count in (('warlord', 4), ('lc0', 2), ('warlord', 1)):
                 moves = ['e2e4', 'd2d4', 'c2c4', 'g1f3'][:count]
@@ -107,10 +233,27 @@ class EngineTests(unittest.TestCase):
                 self.assertEqual(spawn.call_args.args[0], ['bundled'])
                 engine.configure.assert_called_with({'Threads': 1, 'Hash': 64})
                 args, kwargs = engine.analyse.call_args
+                tokens.add(kwargs['game'])
                 self.assertEqual(args[1].time, 1.0)
                 self.assertIsNone(args[1].nodes)
                 self.assertEqual(kwargs['multipv'], min(3, count))
                 self.assertCountEqual([m.uci() for m in kwargs['root_moves']], moves)
+                if count == 4:
+                    stale = server.warlord.timer
+            self.assertEqual(len(tokens), 3)
+            spawn.assert_called_once()
+            server.warlord.close(stale)
+            engine.close.assert_not_called()
+            server.warlord.close(server.warlord.timer)
+            engine.close.assert_called_once()
+            engine.analyse.side_effect = server.chess.engine.EngineTerminatedError('exit')
+            with self.assertRaises(server.chess.engine.EngineTerminatedError):
+                server.choose(pos)
+            self.assertIsNone(server.warlord.engine)
+            engine.analyse.side_effect = None
+            self.assertEqual(server.choose(pos), {'move': 'e2e4'})
+            self.assertEqual(spawn.call_count, 3)
+            engine.returncode.done.return_value = True
             engine.id = {'name': 'Stockfish 17.1'}
             with self.assertRaisesRegex(RuntimeError, 'Stockfish 19'):
                 server.choose(pos)

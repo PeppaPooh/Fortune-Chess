@@ -142,6 +142,20 @@ script = """
   check(at(0).title.includes(L(game.board[0].skill)),code+' promotion tooltip');
   check($('log').textContent&&!/undefined|NaN/.test($('log').textContent),code+' chronicle');
  }
+ // Use native modal close dispatch to resume a deferred reply exactly once.
+ resetMatch();configure('w');$('confirm').click();
+ let deliver,calls=0;
+ window.fetch=()=>{calls++;return new Promise(resolve=>deliver=resolve)};
+ const search=playBot();
+ $('rulesBtn').click();
+ check($('rules').open,'rules during search');
+ deliver({ok:true,json:async()=>({move:'e2e4'})});
+ await search;
+ check(!game.ply&&busy,'move behind rules');
+ const closed=new Promise(resolve=>$('rules').addEventListener('close',resolve,{once:true}));
+ $('closeRules').click();
+ await closed;
+ check(game.ply===1&&!busy&&calls===1,'resume on native close');
  document.title='PASS';
 })().catch(e=>document.title='FAIL '+e.message);
 </script>
@@ -154,7 +168,7 @@ with TemporaryDirectory() as tmp:
     for width in (390, 820, 1280):
         result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run',
                                  '--user-data-dir=' + tmp + '/profile-' + str(width), f'--window-size={width},940',
-                                 '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
+                                 '--virtual-time-budget=2000', '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
         title = result.stdout.split('<title>')[-1].split('</title>')[0]
         assert title == 'PASS', (width, title[:150])
         print('Menus and gameplay passed at', width)

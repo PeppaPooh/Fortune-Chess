@@ -5,7 +5,12 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root/'vendor'))
 import chess,chess.engine,chess.polyglot
 from opening_books import BOOK_DIR, BOOKS
-from bot_models import MAIA3, WARLORD, maia3_move
+from bot_models import InferenceError, MAIA3, WARLORD, maia3_move
+from concurrent.futures import Future, TimeoutError as FutureTimeout
+from functools import lru_cache
+import atexit
+import logging
+import re
 import random
 import shutil
 import subprocess
@@ -51,7 +56,55 @@ def stockfish_command():
                 return path
     return 'stockfish'
 
-lock=threading.Lock()
+# At most one native call and two waiters. 5 + 35 seconds leaves five
+# seconds for HTTP transport before the browser's 45-second deadline.
+AI_WAIT = 5
+AI_RUN = 35
+ai_slots = threading.BoundedSemaphore(3)
+ai_lock = threading.Lock()
+log = logging.getLogger(__name__)
+
+
+class InvalidChoice(ValueError):
+    pass
+
+
+class BotUnavailable(RuntimeError):
+    pass
+
+
+class BotBusy(RuntimeError):
+    pass
+
+
+def run_bot(operation):
+    if not ai_slots.acquire(blocking=False):
+        raise BotBusy()
+    if not ai_lock.acquire(timeout=AI_WAIT):
+        ai_slots.release()
+        raise TimeoutError('Bot queue timeout')
+    result = Future()
+
+    def run():
+        # A native call can outlive the HTTP deadline. Keep its slot and
+        # exclusive ownership until it exits, even on client disconnect.
+        try:
+            result.set_result(operation())
+        except Exception as exc:
+            result.set_exception(exc)
+        finally:
+            ai_lock.release()
+            ai_slots.release()
+
+    try:
+        threading.Thread(target=run, daemon=True).start()
+    except Exception:
+        ai_lock.release()
+        ai_slots.release()
+        raise
+    return result.result(timeout=AI_RUN)
+
+
 # Conversion can change the balance between armies without adding any pieces.
 COUNT_FLAGS = (chess.STATUS_TOO_MANY_WHITE_PIECES | chess.STATUS_TOO_MANY_BLACK_PIECES |
                chess.STATUS_TOO_MANY_WHITE_PAWNS | chess.STATUS_TOO_MANY_BLACK_PAWNS)
@@ -79,7 +132,7 @@ def warlord_move(board, moves, lines):
         if pv and pv[0] in moves and 'score' in line:
             scores.setdefault(pv[0], line['score'].pov(board.turn))
     if not scores:
-        raise RuntimeError('Stockfish returned no usable moves')
+        raise BotUnavailable('Stockfish returned no usable moves')
     best = max(scores.values())
     if best.is_mate():
         # Mate distances are not centipawns. Keep the fastest win or longest defense.
@@ -90,42 +143,118 @@ def warlord_move(board, moves, lines):
     return random.choice(choices)
 
 
-def choose(data):
+def parse_choice(data):
+    if not isinstance(data, dict):
+        raise InvalidChoice()
     rating = data.get('rating', 1500)
     if rating == 'lc0':  # Legacy v1.4.0 clients and saves.
         rating = WARLORD
     if rating != WARLORD and (type(rating) is not int or rating not in MAIA3):
-        raise ValueError('Unsupported bot')
-    board=chess.Board(data['fen'], chess960=data.get('chess960') is True)
-    if not model_compatible(board): return dict(fallback=True, reason="position")
-    allowed=set(data['moves'])
-    moves=[m for m in board.legal_moves if m.uci() in allowed]
-    if not moves:return dict(fallback=True)
-    # Full moves are inclusive for either colour. Older clients opt out.
-    until = data.get('bookUntil')
-    if rating != WARLORD and not board.chess960 and type(until) is int and 3 <= until <= 7 and board.fullmove_number <= until:
+        raise InvalidChoice('Unsupported bot')
+    random_start = data.get('chess960', False)
+    until = data.get('bookUntil', 0)
+    if type(random_start) is not bool or type(until) is not int or until not in (0, 3, 4, 5, 6, 7):
+        raise InvalidChoice()
+    fen, moves = data.get('fen'), data.get('moves')
+    if not isinstance(fen, str) or len(fen) > 160 or not re.fullmatch(
+            r'[prnbqkPRNBQK1-8/]+ [wb] (?:-|[KQkqA-Ha-h]{1,4}) (?:-|[a-h][36]) [0-9]{1,9} [0-9]{1,9}', fen):
+        raise InvalidChoice()
+    if not isinstance(moves, list) or len(moves) > 1024:
+        raise InvalidChoice()
+    for move in moves:
+        if not isinstance(move, str) or not re.fullmatch(r'[a-h][1-8][a-h][1-8][qrbn]?', move) or move[:2] == move[2:4]:
+            raise InvalidChoice()
+    try:
+        board = chess.Board(fen, chess960=random_start)
+    except ValueError as exc:
+        raise InvalidChoice() from exc
+    return board, set(moves), rating, until
+
+
+@lru_cache(maxsize=5)
+def warn_book(path):
+    log.warning('Cannot read opening book %s. Using Maia.', path, exc_info=True)
+
+
+def choose(data):
+    board, allowed, rating, until = parse_choice(data)
+    if not model_compatible(board):
+        return dict(fallback=True, reason='position')
+    legal = list(board.legal_moves)
+    moves = [m for m in legal if m.uci() in allowed]
+    if not moves:
+        return dict(fallback=True)
+    if rating != WARLORD and not board.chess960 and until and board.fullmove_number <= until:
+        path = BOOK_DIR / BOOKS[rating][0]
         try:
-            with chess.polyglot.open_reader(BOOK_DIR / BOOKS[rating][0]) as book:
-                blocked = set(board.legal_moves).difference(moves)
+            with chess.polyglot.open_reader(path) as book:
+                if not len(book):
+                    raise ValueError('Empty book')
+                blocked = set(legal).difference(moves)
                 entry = book.weighted_choice(board, exclude_moves=blocked)
                 return dict(move=entry.move.uci(), source='book')
-        except (IndexError, OSError, ValueError):
-            # No eligible line, or an absent/unreadable book. Ask Maia as usual.
-            pass
+        except IndexError:
+            pass  # No eligible line.
+        except (OSError, ValueError):
+            warn_book(path)
     if rating in MAIA3:
-        with lock:
-            return dict(move=maia3_move(board, moves, rating).uci())
+        return run_bot(lambda: dict(move=maia3_move(board, moves, rating).uci()))
     if not stockfish_material(board):
         return dict(fallback=True, reason='position')
-    launch = {'creationflags': subprocess.CREATE_NO_WINDOW} if sys.platform == 'win32' else {}
-    with lock, chess.engine.SimpleEngine.popen_uci([stockfish_command()], timeout=20, **launch) as engine:
-        if engine.id.get('name') != 'Stockfish 19':
-            raise RuntimeError('Warlord requires Stockfish 19')
-        engine.configure({'Threads': 1, 'Hash': 64})
-        lines = engine.analyse(board, chess.engine.Limit(time=1.0),
-                               multipv=min(3, len(moves)), root_moves=moves,
-                               info=chess.engine.INFO_SCORE | chess.engine.INFO_PV)
-        return dict(move=warlord_move(board, moves, lines).uci())
+    return run_bot(lambda: warlord.search(board, moves))
+
+
+class Warlord:
+    """The AI lock serializes searches. This lock also excludes idle cleanup."""
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.engine = self.timer = None
+
+    def _discard(self):
+        if self.timer:
+            self.timer.cancel()
+            self.timer = None
+        if self.engine:
+            self.engine.close()
+            self.engine = None
+
+    def close(self, timer=None):
+        with self.lock:
+            # A cancelled timer may already be waiting for this lock.
+            if timer is None or timer is self.timer:
+                self._discard()
+
+    def search(self, board, moves):
+        with self.lock:
+            try:
+                if self.timer:
+                    self.timer.cancel()
+                    self.timer = None
+                if self.engine and self.engine.returncode.done():
+                    self._discard()
+                if self.engine is None:
+                    launch = {'creationflags': subprocess.CREATE_NO_WINDOW} if sys.platform == 'win32' else {}
+                    self.engine = chess.engine.SimpleEngine.popen_uci([stockfish_command()], timeout=10, **launch)
+                    if self.engine.id.get('name') != 'Stockfish 19':
+                        raise BotUnavailable('Warlord requires Stockfish 19')
+                    self.engine.configure({'Threads': 1, 'Hash': 64})
+                # A unique game token forces ucinewgame (including a hash reset)
+                # even for consecutive decisions in the same match.
+                lines = self.engine.analyse(board, chess.engine.Limit(time=1.0), game=object(),
+                                            multipv=min(3, len(moves)), root_moves=moves,
+                                            info=chess.engine.INFO_SCORE | chess.engine.INFO_PV)
+                move = warlord_move(board, moves, lines).uci()
+                timer = self.timer = threading.Timer(60, lambda: self.close(timer))
+                timer.daemon = True
+                timer.start()
+                return dict(move=move)
+            except Exception:
+                self._discard()
+                raise
+
+
+warlord = Warlord()
+atexit.register(warlord.close)
 
 
 from datetime import datetime,timezone
@@ -310,6 +439,32 @@ class Handler(BaseHTTPRequestHandler):
             except (ValueError,OSError,RecursionError):return self.send_error(404)
         if self.path not in ('/','/fortune-chess.html'):return self.send_error(404)
         self.reply(game_html(),200,'text/html')
+    def choose_reply(self):
+        try:
+            size = int(self.headers.get('Content-Length', 0))
+            if not 0 < size <= 16383:
+                raise ValueError()
+            data = json.loads(self.rfile.read(size))
+        except (ValueError, RecursionError):
+            return self.reply(b'{"error":"invalid_request"}', 400)
+        try:
+            answer = choose(data)
+        except InvalidChoice:
+            return self.reply(b'{"error":"invalid_request"}', 400)
+        except BotBusy:
+            return self.reply(b'{"error":"bot_busy"}', 429)
+        except (FutureTimeout, TimeoutError):
+            log.warning('Bot deadline exceeded', exc_info=True)
+            return self.reply(b'{"error":"bot_timeout"}', 504)
+        except (InferenceError, BotUnavailable, chess.engine.EngineError, ImportError, OSError) as exc:
+            log.exception('Bot unavailable')
+            error = 'inference_failed' if isinstance(exc, InferenceError) else 'bot_unavailable'
+            return self.reply(json.dumps(dict(error=error)).encode(), 503)
+        except Exception:
+            log.exception('Unexpected bot error')
+            return self.reply(b'{"error":"internal_error"}', 500)
+        return self.reply(json.dumps(answer).encode())
+
     def do_POST(self):
         host='127.0.0.1:'+str(self.server.server_port)
         if self.path.startswith('/lan/host/'):
@@ -323,10 +478,12 @@ class Handler(BaseHTTPRequestHandler):
             except LanError as exc:
                 return self.reply(json.dumps({'error': str(exc)}).encode(), exc.status)
         if self.path not in ('/choose','/games','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
+        if self.path == '/choose':
+            return self.choose_reply()
         try:
             n=int(self.headers.get('Content-Length',0))
             if not 0<n<=(LIMIT if self.path=='/games' else DIALOGUE_LIMIT if self.path=='/dialogue' else 16383):raise ValueError('Bad size')
-            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': stars, '/choose': choose}
+            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': stars}
             self.reply(json.dumps(handler[self.path](json.loads(self.rfile.read(n)))).encode())
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():

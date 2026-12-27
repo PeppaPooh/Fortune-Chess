@@ -37,6 +37,25 @@ class ModelTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     models.maia3_move(board, moves, 600, temperature=invalid)
 
+    def test_invalid_policy(self):
+        board = s.chess.Board()
+        moves = list(board.legal_moves)[:2]
+        with patch.object(models, 'session') as session:
+            with self.assertRaises(ValueError):
+                models.maia3_move(board, [], 600)
+            session.assert_not_called()
+            logits = np.full((1, 4352), np.nan)
+            session.return_value.run.return_value = (logits,)
+            a, b = [models.policy_index(m, True) for m in moves]
+            logits[0, a] = 1e30
+            for bad in (np.inf, -np.inf, np.nan):
+                logits[0, b] = bad
+                for temperature in (0, 1):
+                    with self.assertRaisesRegex(models.InferenceError, 'Non-finite'):
+                        models.maia3_move(board, moves, 600, temperature)
+            logits[0, b] = -1e30
+            self.assertEqual(models.maia3_move(board, moves, 600), moves[0])
+
     def test_rated_network(self):
         for level in models.MAIA3:
             board = s.chess.Board()
