@@ -42,7 +42,15 @@ Choose **Standard** or **Chess960**, then decide how your army gets its skills.
 - **Classic** lets you choose one skill for each piece type.
 - **Fortune's Hand** deals each of the 32 pieces its own random skill. Even two pawns side by side can have different talents.
 
-In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Beat a bot to earn a ★ beside its name. Each bot has eight stars to collect, one for each combination of starting position (Standard or Chess960), skills (Classic or Fortune's Hand), and color (White or Black). The difficulty list shows stars for your current choices. All Chess960 starting positions count together.
+In **Play vs bot**, choose your color and your opponent separately. The ranks run from Recruit, Militia, Squire and Man-at-Arms through Knight, Champion and Commander to Warlord. Each win earns a ★, up to three per bot for each combination of color, starting layout and skill mode. Each bot has eight combinations and 24 stars to collect. All Chess960 positions count together.
+
+## Achievements and statistics
+
+- Select **Achievements** on the home screen to browse 122 achievements in nine categories. Filter by category or show only unlocked items. Hidden achievements reveal their names and conditions when you earn them. Each unlocked card records the first unlock time, opponent, color, mode and move.
+- Play ordinary matches against bots to earn achievements. Opening an archive, watching a replay or playing local or LAN multiplayer gives no credit.
+- In **Play vs bot**, choose **Statistics** to see wins, losses and draws by opponent. Filter by layout, skill mode and color, or select a bot to compare its eight combinations. Results keep counting after the third star. Resigning counts as a loss. Leaving an unfinished game gives no result.
+- Existing stars carry over as one star per earned combination. Statistics start with games completed in v1.6.0. Earlier versions did not keep complete win, loss and draw counts.
+- **Clear progress** in the bot menu clears all bot stars. **Reset achievement** in the achievement menu clears unlocks and achievement counters. Both keep statistics and saved games. Each asks you to type `yes i'm sure` to confirm. Case and punctuation do not matter.
 
 ## On the board
 

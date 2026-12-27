@@ -389,7 +389,7 @@ class LanTests(unittest.TestCase):
                         self.assertEqual(error.exception.code, 404)
 
     def test_private_endpoints_and_origin(self):
-        for path in ('/games', '/progress', '/dialogue', '/choose', '/lan/host/commit'):
+        for path in ('/games', '/progress', '/career', '/dialogue', '/choose', '/lan/host/commit'):
             with self.assertRaises(HTTPError) as error:
                 urlopen(self.remote + path, timeout=5)
             self.assertEqual(error.exception.code, 404)
