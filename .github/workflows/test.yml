@@ -83,3 +83,21 @@ jobs:
         run: |
           python models_test.py
           python conversion.py
+
+  verify-desktop-cleanup:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/codex/windows-opening-book-cleanup'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python server.py --smoke-test
+      - run: python engine_test.py
