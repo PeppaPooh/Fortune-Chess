@@ -23,6 +23,8 @@
 
 请先完整解压。Mac 打开 **Fortune Chess.app**，Windows 运行 **Fortune Chess.exe**，Linux 运行解压目录中的 **Fortune Chess**。从 v1.7.0 起，游戏在独立窗口中打开。关闭窗口时，本地服务器、你创建的局域网房间和电脑对手都会停止运行。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
+**Ubuntu 24.04 及更新版本**可能限制 Chromium 创建沙盒。如启动时出现沙盒错误，请让管理员将完整应用安装到由 root 管理的 `/opt/fortune-chess` 目录，并为该路径加载[时运棋局 AppArmor 配置](packaging/fortune-chess.apparmor)。详见 [Ubuntu 说明](https://documentation.ubuntu.com/release-notes/24.04/)。请保持沙盒开启。
+
 如果只想**在同一台设备上双人对弈**，也可以保存网页版，直接用浏览器打开 HTML 文件。
 
 在**设置**中可以切换语言或更改棋盘方向键的功能。偏好设置会保存在当前设备上。

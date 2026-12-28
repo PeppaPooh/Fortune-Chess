@@ -23,6 +23,8 @@ Play on one screen, invite a friend over LAN, or challenge an offline opponent. 
 
 Extract the entire archive. Open **Fortune Chess.app** on Mac, **Fortune Chess.exe** on Windows, or **Fortune Chess** inside the extracted folder on Linux. Starting with v1.7.0, the game opens in its own window. Closing it stops the local server, any LAN room you host and all offline opponents. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
+**Ubuntu 24.04 and newer** may restrict Chromium’s sandbox. If startup reports a sandbox error, ask your administrator to install the complete app in a root-owned `/opt/fortune-chess` directory and load the [Fortune Chess AppArmor profile](packaging/fortune-chess.apparmor) for that path. See [Ubuntu’s user namespace guidance](https://documentation.ubuntu.com/release-notes/24.04/). Keep sandboxing enabled.
+
 For **two players on one device**, you can also save the browser edition and open the HTML file directly.
 
 Open **Settings** to change the language or choose what the arrow keys do on the board. These preferences are saved on this device.
