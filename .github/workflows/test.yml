@@ -23,4 +23,7 @@ jobs:
         run: |
           npm ci --prefix desktop
           python -m pip install psutil==7.2.2
+          # Use the runner's installed sandbox in the disposable test copy.
+          electron=$(cd desktop && node -p "require('electron')" | tail -1)
+          ln -sf /opt/google/chrome/chrome-sandbox "$(dirname "$electron")/chrome-sandbox"
           python desktop_test.py

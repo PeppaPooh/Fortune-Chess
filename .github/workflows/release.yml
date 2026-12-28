@@ -53,6 +53,8 @@ jobs:
           test "$("$server/fortune-server" --version)" = "$GAME_VERSION"
           export STOCKFISH_PATH=/missing/stockfish
           "$server/fortune-server" --smoke-test
+          # Preserve the archive. Only the extracted copy uses the runner's sandbox.
+          ln -sf /opt/google/chrome/chrome-sandbox "$stage/Fortune Chess/chrome-sandbox"
           python desktop_test.py "$app"
       - name: Check and archive macOS app
         if: runner.os == 'macOS'

@@ -33,8 +33,8 @@ def exercise(command, crash):
                         break
                     time.sleep(.05)
                 code = app.wait(timeout=10)
+                assert (crash and engine) or code == 0, f'Electron exited with {code}'
                 assert engine, 'Stockfish never started'
-                assert crash or code == 0, f'Electron exited with {code}'
                 # A container init may defer reaping zombies after a simulated crash.
                 for _ in range(100):
                     live = []
