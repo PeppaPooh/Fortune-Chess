@@ -10,9 +10,18 @@ script = """
  applyLanguage('en');
  check($('home').offsetWidth&&!$('modeScreen').offsetWidth,'main menu');
  check($('homeTitle').textContent==='Fortune Chess','title');
- check($('rulesBtn').offsetWidth&&$('languages').offsetWidth,'header controls');
+ check($('rulesBtn').offsetWidth&&$('settings').offsetWidth,'header controls');
  check(document.documentElement.scrollWidth<=innerWidth,'home overflow');
  check(!document.getElementById('editVoices'),'editor shortcut in chronicle');
+ $('settings').click();
+ check($('settingsDialog').open&&$('boardArrows').checked,'default square navigation');
+ for(const code of Object.keys(locales)){
+  [...$('languageGrid').children].find(button=>button.lang===code).click();
+  check(lang===code&&readLanguage()===code&&$('settingsDialog').open,code+' language in settings');
+  check($('settingsLabel').textContent===settingsText[code][0]&&$('historyArrowsLabel').textContent,code+' settings labels');
+  check($('settingsDialog').scrollWidth<=$('settingsDialog').clientWidth,code+' settings overflow');
+ }
+ $('closeSettings').click();applyLanguage('en');
  $('workshop').click();
  check($('editor').open,'workshop');
  $('editor').close();
@@ -190,6 +199,18 @@ script = """
  check(document.activeElement===at(51)&&cursor===0&&selected===null&&!$('boardDetail').hidden,'review inspection');
  document.dispatchEvent(new KeyboardEvent('keydown',{key:'End'}));
  check(cursor===-1&&at(52).getAttribute('aria-disabled')==='false','return to live play');
+ $('settings').click();$('historyArrows').click();
+ key(52,'ArrowLeft');check(cursor===-1,'settings block review');
+ $('closeSettings').click();
+ check(readPreference('fortuneArrows')==='history','save keyboard preference');
+ $('boardArrows').checked=true;wireSettings();
+ check($('historyArrows').checked,'restore history mode');
+ pawn.focus();key(52,'ArrowLeft');
+ check(cursor===0&&document.activeElement===pawn,'review from focused square');
+ key(52,'ArrowRight');check(cursor===-1,'forward from focused square');
+ $('settings').click();$('boardArrows').click();$('closeSettings').click();
+ pawn.focus();key(52,'ArrowLeft');
+ check(cursor===-1&&document.activeElement===at(53),'restore flipped square mode');
  const latest=JSON.stringify([game.board,game.commands,frames]);
  for(const code of Object.keys(locales)){
   applyLanguage(code);

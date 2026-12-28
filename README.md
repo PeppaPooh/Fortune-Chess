@@ -21,17 +21,19 @@ Play on one screen, invite a friend over LAN, or challenge an offline opponent. 
 | Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Windows-x64.zip) |
 | Linux x64 | [FortuneChess-Linux-x64.tar.gz](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Linux-x64.tar.gz) |
 
-Extract the entire archive. Open **Fortune Chess.app** on Mac, **Fortune Chess.exe** on Windows, or **Fortune Chess** inside the extracted folder on Linux. The game opens in your browser. Keep the launcher open while you play. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
+Extract the entire archive. Open **Fortune Chess.app** on Mac, **Fortune Chess.exe** on Windows, or **Fortune Chess** inside the extracted folder on Linux. Starting with v1.7.0, the game opens in its own window. Closing it stops the local server, any LAN room you host and all offline opponents. [All versions](https://github.com/PeppaPooh/Fortune-Chess/releases)
 
 For **two players on one device**, you can also save the browser edition and open the HTML file directly.
+
+Open **Settings** to change the language or choose what the arrow keys do on the board. These preferences are saved on this device.
 
 Select **New Game** to play, **Game Archive** to revisit a saved match, or **Workshop** to write new dialogue for your pieces.
 
 In a **LAN game**, share the invite link with a friend on the same network. White hosts and Black joins in a browser. Each player picks their own skills in Classic. Either player can offer a draw. The host can enable a 15–600 second hourglass per action. It starts at 60 seconds by default and warns you with 15 seconds left. Run out and you get bonked, losing that action. If you were responding with Swift, the original capture goes ahead.
 
-**Play only with a trusted host on a trusted private IPv4 network.** LAN traffic, including seat credentials, travels over unencrypted HTTP. The host browser runs the rules and rolls the dice. Keep the launcher and host tab open.
+**Play only with a trusted host on a trusted private IPv4 network.** LAN traffic, including seat credentials, travels over unencrypted HTTP. The host runs the rules and rolls the dice. Keep the host game open.
 
-Black keeps the seat throughout setup and play, even after leaving. Return in the same tab or refresh it to reconnect. Closing the tab or clearing its session data can lose access. The clock keeps running during disconnects. If the host tab goes offline, accepted moves and timeouts wait for it to return. Only the host can close the room.
+Black keeps the seat throughout setup and play, even after leaving. Return in the same tab or refresh it to reconnect. Closing the tab or clearing its session data can lose access. The clock keeps running during disconnects. If the host goes offline, accepted moves and timeouts wait for it to return. Only the host can close the room.
 
 ## Choose your battle
 
@@ -87,7 +89,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 <details>
 <summary>Save files and dialogue settings</summary>
 
-Use the arrow keys to step through a replay, **Home** for the opening and **End** for the latest action.
+By default, the arrow keys navigate squares while the board has focus. To step through moves even when a square has focus, choose **Settings → Arrow keys on the board → Review moves with ← and →**. Press **Home** for the opening and **End** for the latest action.
 
 Desktop matches and dialogue edits live in `~/Library/Application Support/Fortune Chess/` on Mac, `%LOCALAPPDATA%\Fortune Chess\` on Windows, or `~/.local/share/Fortune Chess/` on Linux by default. Export your matches and dialogue as JSON to take them with you. The browser edition downloads matches and stores edited lines in the browser.
 
@@ -95,6 +97,6 @@ The editor has 21 scenes, each with a preview, an opening line, optional narrati
 
 </details>
 
-Fortune Chess is licensed under the [GNU GPL v3](LICENSE.txt). The desktop game includes [Maia-3](https://github.com/CSSLab/maia3) and [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19).
+Fortune Chess is licensed under the [GNU GPL v3](LICENSE.txt). The desktop game includes [Electron](https://www.electronjs.org/), [Maia-3](https://github.com/CSSLab/maia3) and [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19).
 
 [Developer documentation](DEVELOPMENT.md)

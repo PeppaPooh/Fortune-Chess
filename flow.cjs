@@ -271,7 +271,7 @@ runGame(`
  game.pending={a:0,b:1,pieceId:game.board[1].id,victimIndex:1,attackerId:game.board[0].id,promotion:'q'};
  assert.equal(candidates(game).length,0);await playBot();assert(!game.pending);assert.equal(game.ply,1);assert($('moveError').hidden);
  // A paused turn can start at most one search and consume its reply once.
- for(const id of ['rules','library','editor','languageDialog','replay']){
+ for(const id of ['rules','library','editor','settingsDialog','replay']){
   resetMatch();configure('b');$('confirm').onclick();
   game.rng=()=>.99;
   assert(game.command(52,36));render();

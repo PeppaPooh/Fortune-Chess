@@ -1,4 +1,4 @@
-import sys,json,os,threading,webbrowser
+import sys,json,os,threading
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 from lan import BoundedServer as ThreadingHTTPServer
@@ -220,6 +220,7 @@ class Warlord:
     def __init__(self):
         self.lock = threading.Lock()
         self.engine = self.timer = None
+        self.stopping = False
 
     def _discard(self):
         if self.timer:
@@ -235,8 +236,18 @@ class Warlord:
             if timer is None or timer is self.timer:
                 self._discard()
 
+    def shutdown(self):
+        with self.lock:
+            self.stopping = True
+            engine = self.engine
+            self._discard()
+        if engine:
+            engine.returncode.result(timeout=2)
+
     def search(self, board, moves):
         with self.lock:
+            if self.stopping:
+                raise BotUnavailable('Game closing')
             try:
                 if self.timer:
                     self.timer.cancel()
@@ -597,8 +608,6 @@ class Handler(BaseHTTPRequestHandler):
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.
-    if FROZEN:
-        import tkinter.ttk
     game_version()
     if not json.loads((root / 'dialogue-defaults.json').read_text(encoding='utf-8'))['scenes']:
         raise RuntimeError('Empty dialogue collection')
@@ -627,64 +636,30 @@ def smoke_test():
             if result.get('move') not in legal:
                 raise RuntimeError(f'Bundled opponent {rating} failed to play a legal move')
 
-def desktop():
-    import tkinter as tk
-    from tkinter import ttk, messagebox
-    window = tk.Tk()
-    window.title('Fortune Chess v' + game_version())
-    window.resizable(False, False)
-    try:
-        directory()
-        httpd = ThreadingHTTPServer(('127.0.0.1', 0), Handler)
-    except OSError as exc:
-        messagebox.showerror('Fortune Chess', str(exc))
-        window.destroy()
-        return
-    url = f'http://127.0.0.1:{httpd.server_port}'
-    panel = ttk.Frame(window, padding=22)
-    panel.grid()
-    ttk.Label(panel, text='Fortune Chess', font=('Georgia', 22)).grid(columnspan=2, sticky='w')
-    ttk.Label(panel, text='Keep this window open while you play.').grid(columnspan=2, sticky='w', pady=(6, 3))
-    address = ttk.Entry(panel, width=40)
-    address.insert(0, url)
-    address.configure(state='readonly')
-    address.grid(columnspan=2, sticky='ew', pady=8)
-    ttk.Button(panel, text='Open game', command=lambda: webbrowser.open(url)).grid(row=3, column=0, sticky='ew')
-    ttk.Button(panel, text='Quit', command=window.destroy).grid(row=3, column=1, sticky='ew')
-    thread = threading.Thread(target=httpd.serve_forever, daemon=True)
-    thread.start()
-    try:
-        window.after(200, lambda: webbrowser.open(url))
-        window.mainloop()
-    finally:
-        Handler.lan.close()
-        httpd.shutdown()
-        httpd.server_close()
-        thread.join()
-
 if __name__=='__main__':
-    if FROZEN:
-        # Windowed PyInstaller apps have no stdout/stderr for HTTP and UCI logs.
-        if sys.stderr is None:
-            sys.stderr = open(os.devnull, 'w')
-        if sys.stdout is None:
-            sys.stdout = open(os.devnull, 'w')
     if '--version' in sys.argv:
         print(game_version())
-        sys.exit(0)
-    if '--smoke-test' in sys.argv:
-        smoke_test()
-        sys.exit(0)
-    if FROZEN:
-        desktop()
-        sys.exit(0)
-    directory()
-    server=ThreadingHTTPServer(('127.0.0.1',0),Handler)
-    url='http://127.0.0.1:'+str(server.server_port)
-    print(url,flush=True)
-    webbrowser.open(url)
-    try:
-        server.serve_forever()
-    finally:
-        Handler.lan.close()
-        server.server_close()
+    elif '--smoke-test' in sys.argv:
+        try:
+            smoke_test()
+        finally:
+            warlord.shutdown()
+    else:
+        directory()
+        with ThreadingHTTPServer(('127.0.0.1', 0), Handler) as server:
+            if '--desktop' in sys.argv:
+                from desktop_host import serve
+                serve(server, Handler.lan, warlord)
+            elif FROZEN:
+                sys.exit('Open Fortune Chess to start the game.')
+            else:
+                # Optional browser development server.
+                import webbrowser
+                url = f'http://127.0.0.1:{server.server_port}'
+                print(url, flush=True)
+                webbrowser.open(url)
+                try:
+                    server.serve_forever()
+                finally:
+                    Handler.lan.close()
+                    warlord.shutdown()

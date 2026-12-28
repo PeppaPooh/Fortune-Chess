@@ -19,3 +19,8 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/game-checks
+      - name: Check Electron startup, window close and crash cleanup
+        run: |
+          npm ci --prefix desktop
+          python -m pip install psutil==7.2.2
+          python desktop_test.py

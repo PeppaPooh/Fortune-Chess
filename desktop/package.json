@@ -1,0 +1,14 @@
+{
+  "name": "fortune-chess",
+  "productName": "Fortune Chess",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "package": "node package.mjs"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.1",
+    "electron": "45.8.2"
+  }
+}
