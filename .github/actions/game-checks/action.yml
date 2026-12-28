@@ -1,0 +1,62 @@
+name: Fortune Chess checks
+description: Validate the version, set GAME_VERSION, stage offline resources and run the game tests.
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v6
+      with:
+        python-version: '3.12'
+    - name: Read game version and validate release tags
+      shell: bash
+      run: |
+        set -euo pipefail
+        if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+          version=$(python game_version.py --check-tag "$GITHUB_REF_NAME")
+        else
+          version=$(python game_version.py)
+        fi
+        echo "GAME_VERSION=$version" >> "$GITHUB_ENV"
+        echo "Testing Fortune Chess v$version"
+    - uses: actions/setup-node@v6
+      with:
+        node-version: '22'
+        package-manager-cache: false
+    - name: Install CPU inference and verify Maia-3
+      shell: bash
+      run: |
+        python -m pip install -r requirements-bots.txt
+        python bot_models.py
+        python bot_test.py
+    - name: Fetch and verify offline opening books
+      shell: bash
+      run: python opening_books.py
+    - name: Check resources and server imports
+      shell: bash
+      run: |
+        python server.py --smoke-test
+        python engine_test.py
+    - name: Run engine, interface and chronicle tests
+      shell: bash
+      run: |
+        set -euo pipefail
+        for suite in engine.test.cjs repetition.test.cjs dialogue.test.cjs chronicle.test.cjs defense.cjs effects.cjs flow.cjs achievements.cjs results.cjs review.cjs v111.cjs; do
+          node "$suite"
+        done
+    - name: Exercise menus in Chrome at phone, tablet and desktop widths
+      if: runner.os == 'Linux'
+      shell: bash
+      run: python menu_test.py
+    - name: Test local HTTP saves, replay and resumption
+      shell: bash
+      run: python archive_test.py
+    - name: Test LAN room transport
+      shell: bash
+      run: python lan_test.py
+    - name: Stage verified Stockfish 19
+      shell: bash
+      run: python packaging/stage_stockfish.py
+    - name: Check all eight bots and converted positions
+      shell: bash
+      run: |
+        python models_test.py
+        python conversion.py
