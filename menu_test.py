@@ -18,6 +18,8 @@ script = """
  announceAwards([2,3,4,5].map(medalId));
  check(titles()===expected(1,2,3),'overlapping unlocks in order: '+titles());
  check(visible().every(card=>card.getBoundingClientRect().right<=innerWidth),'notice overflow');
+ check(visible().every(card=>card.matches('.awardCard')&&card.querySelector('.awardIcon svg')),'shared notification cards');
+ check(visible()[0].querySelector('p').textContent===medalText.en[medalId(1)][1],'notice description');
  const dismiss=visible()[1].querySelector('button');
  check(dismiss.getAttribute('aria-label').includes(L('close')),'accessible close');
  dismiss.click();
@@ -318,14 +320,104 @@ script = """
 </script>
 """
 
-with TemporaryDirectory() as tmp:
+awards = """
+<script>
+try{
+ const check=(condition,message)=>{if(!condition)throw Error(lang+' '+message)};
+ const list=$('resultCards'),dialog=$('result');
+ const fits=()=>{
+  for(const id of ['resultTitle','score','resultReason','reviewGame','newGame']){
+   const el=$(id),r=el.getBoundingClientRect();
+   check(r.height>0 && r.top>=0 && r.bottom<=innerHeight && r.left>=0 && r.right<=innerWidth,id+' outside viewport');
+  }
+  check(dialog.scrollHeight<=dialog.clientHeight && dialog.scrollWidth<=dialog.clientWidth,'dialog overflow');
+  check(list.scrollWidth<=list.clientWidth,'list overflow');
+ };
+ applyLanguage('en');
+ configure();$('confirm').click();$('confirm').click();
+ const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ check(reduced===REDUCED_MOTION,'motion emulation');
+ announceAwards([medalId(1)]);
+ const notice=$('earnedNotice').firstElementChild;
+ if(reduced)check([notice,notice.querySelector('.awardIcon')].every(el=>getComputedStyle(el).animationName==='none'),'popup motion');
+ notice.querySelector('button').click();
+ const before=JSON.stringify(profile);
+ game.winner='draw';game.events.push(REPETITION_EVENT);
+ openResult();
+ check($('resultAwards').hidden&&!list.children.length,'empty results');
+ fits();
+ game.newMedals=[medalId(1)];updateResult();
+ check(list.children.length===1 && !$('resultAwards').hidden,'one achievement');
+ check(list.querySelector('use:last-child').getAttribute('href')==='#awardStar','default medal');
+ if(innerHeight>600)check(list.scrollHeight===list.clientHeight,'unnecessary scrollbar');
+ fits();
+ const ids=[2,1,4].map(medalId);
+ game.newMedals=[...ids,ids[0]];
+ for(const code of Object.keys(locales)){
+  applyLanguage(code);
+  const exit={en:'Exit Game',zh:'退出对局'}[code];
+  if(exit)check($('restart').textContent===exit && $('newGame').textContent===exit,'exit labels');
+  check($('awardsLabel').textContent===L('awardsHeading') && $('awardsCount').textContent===(3).toLocaleString(code),'heading');
+  check(list.children.length===3 && !list.querySelector('button'),'duplicate or dismissible result');
+  check(list.querySelector('use:last-child').getAttribute('href')==='#awardCrown','custom medal');
+  ids.forEach((id,i)=>{
+   const card=list.children[i],name=card.querySelector('b'),desc=card.querySelector('p');
+   const [title,text]=medalText[code][id];
+   check(name.textContent===title && desc.textContent===text,'localized card order');
+   check(name.offsetLeft===desc.offsetLeft && name.offsetTop+name.offsetHeight<=desc.offsetTop+1,'description alignment');
+  });
+  fits();
+ }
+ applyLanguage('en');
+ const [first,second]=list.children;
+ check((first.offsetTop===second.offsetTop)===(innerWidth>=800),'responsive columns');
+ if(reduced)check(getComputedStyle(first).animationName==='none' && getComputedStyle(dialog).animationName==='none','reduced motion');
+ else check(getComputedStyle(first).animationName!=='none' && parseFloat(getComputedStyle(second).animationDelay)>0,'stagger');
+ const long=first.querySelector('p');
+ long.textContent='ExtraLongDescription'.repeat(120);
+ check(long.clientHeight>list.clientHeight && long.scrollHeight<=long.clientHeight+1,'clipped long description');
+ fits();
+ game.newMedals=Object.keys(medals);
+ const original=game.newMedals.slice();
+ updateResult();
+ check(list.children.length===original.length && list.clientHeight>0 && list.scrollHeight>list.clientHeight,'many achievements');
+ list.scrollTop=list.scrollHeight;
+ const last=list.lastElementChild,position=list.scrollTop;
+ updateResult();openResult();
+ check(list.lastElementChild===last && list.scrollTop===position && position>0,'repeated render lost scroll');
+ check(last.getBoundingClientRect().bottom<=list.getBoundingClientRect().bottom+1,'last card unreachable');
+ fits();
+ dialog.close();openResult();
+ check(list.children.length===original.length && JSON.stringify(game.newMedals)===JSON.stringify(original),'reopened results');
+ game.newMedals=[];updateResult();
+ check($('resultAwards').hidden && !list.children.length,'stale cards');
+ check(before===JSON.stringify(profile),'presentation changed progression');
+ $('newGame').click();
+ check(!dialog.open && choosingMode && $('begin').textContent==='New Game','exit to mode choice');
+ document.title='PASS';
+}catch(e){document.title='FAIL '+e.message}
+</script>
+"""
+
+
+def run_chrome(tmp, html, checks, width, height, reduced=False):
     test = Path(tmp) / 'menu.html'
+    script_text = checks.replace('REDUCED_MOTION', 'true' if reduced else 'false')
+    test.write_text(html.replace('</html>', script_text + '</html>'), encoding='utf-8')
+    flags = ['--force-prefers-reduced-motion'] if reduced else []
+    result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run', *flags,
+                             f'--user-data-dir={tmp}/profile-{width}-{height}', f'--window-size={width},{height}',
+                             '--virtual-time-budget=30000', '--dump-dom', test.as_uri()],
+                            capture_output=True, text=True, timeout=35, check=True)
+    title = result.stdout.split('<title>')[-1].split('</title>')[0]
+    assert title == 'PASS', (width, height, title[:150])
+
+
+with TemporaryDirectory() as tmp:
     html = Path('fortune-chess.html').read_text(encoding='utf-8')
-    test.write_text(html.replace('</html>', script + '</html>'), encoding='utf-8')
     for width in (390, 820, 1280):
-        result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run',
-                                 '--user-data-dir=' + tmp + '/profile-' + str(width), f'--window-size={width},940',
-                                 '--virtual-time-budget=30000', '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
-        title = result.stdout.split('<title>')[-1].split('</title>')[0]
-        assert title == 'PASS', (width, title[:150])
+        run_chrome(tmp, html, script, width, 940)
         print('Menus and gameplay passed at', width)
+    for width, height in [(360, 480), (840, 360), (1024, 740)]:
+        run_chrome(tmp, html, awards, width, height, reduced=height == 360)
+        print('Achievement results passed at', width, height)
