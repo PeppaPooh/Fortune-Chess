@@ -1,0 +1,678 @@
+{
+  "flinch": {
+    "group": "combat",
+    "trigger": "refusal",
+    "slots": "first second from to peril",
+    "cast": [
+      "bn",
+      "bq"
+    ],
+    "roles": [
+      "-",
+      "brutal"
+    ],
+    "a": "b8",
+    "b": "b2",
+    "skills": [
+      "brutal",
+      "fear"
+    ]
+  },
+  "terror": {
+    "group": "combat",
+    "trigger": "refusal",
+    "slots": "first second from to peril",
+    "cast": [
+      "bb",
+      "wr"
+    ],
+    "roles": [
+      "terrifying",
+      "scare"
+    ],
+    "a": "b1",
+    "b": "b6",
+    "skills": [
+      "terrifying",
+      "scare"
+    ]
+  },
+  "royal": {
+    "group": "combat",
+    "trigger": "refusal",
+    "slots": "first second from to peril",
+    "cast": [
+      "wk",
+      "bq"
+    ],
+    "roles": [
+      "-",
+      "-"
+    ],
+    "a": "b8",
+    "b": "b2",
+    "skills": [
+      "fear"
+    ]
+  },
+  "mercy": {
+    "group": "combat",
+    "trigger": "refusal",
+    "slots": "first second from to peril",
+    "cast": [
+      "br",
+      "wk"
+    ],
+    "roles": [
+      "brutal",
+      "fear"
+    ],
+    "a": "a1",
+    "b": "b1",
+    "skills": [
+      "brutal",
+      "fear"
+    ]
+  },
+  "fear": {
+    "group": "combat",
+    "trigger": "refusal",
+    "slots": "first second from to peril",
+    "cast": [
+      "bn",
+      "wp"
+    ],
+    "roles": [
+      "-",
+      "fear"
+    ],
+    "a": "e2",
+    "b": "e4",
+    "skills": [
+      "fear"
+    ]
+  },
+  "panic": {
+    "group": "combat",
+    "trigger": "flight",
+    "slots": "first second from to peril",
+    "cast": [
+      "bb",
+      "wr"
+    ],
+    "roles": [
+      "terrifying",
+      "fear"
+    ],
+    "a": "b1",
+    "b": "b6",
+    "skills": [
+      "terrifying",
+      "scare",
+      "fear"
+    ]
+  },
+  "alone": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "first second from to peril",
+    "cast": [
+      "br",
+      "wn"
+    ],
+    "roles": [
+      "-",
+      "turncoat"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "surrender"
+    ]
+  },
+  "again": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "first second from to peril",
+    "cast": [
+      "bb",
+      "wn"
+    ],
+    "roles": [
+      "-",
+      "turncoat"
+    ],
+    "a": "a5",
+    "b": "b5",
+    "skills": [
+      "surrender"
+    ]
+  },
+  "kingChanges": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "first second from to peril",
+    "cast": [
+      "wb",
+      "bk"
+    ],
+    "roles": [
+      "-",
+      "turncoat"
+    ],
+    "a": "e8",
+    "b": "e1",
+    "skills": [
+      "surrender"
+    ]
+  },
+  "desertion": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "first second from to peril",
+    "cast": [
+      "wk",
+      "bn"
+    ],
+    "roles": [
+      "-",
+      "turncoat"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "surrender"
+    ]
+  },
+  "betrayal": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "first second from to peril",
+    "cast": [
+      "wr",
+      "bn"
+    ],
+    "roles": [
+      "-",
+      "turncoat"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "surrender"
+    ]
+  },
+  "reunion": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "wr",
+      "bn"
+    ],
+    "roles": [
+      "-",
+      "turncoat"
+    ],
+    "a": "a5",
+    "b": "b5",
+    "skills": [
+      "surrender"
+    ]
+  },
+  "lastMercy": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "bq",
+      "wn"
+    ],
+    "roles": [
+      "brutal",
+      "brave"
+    ],
+    "a": "b8",
+    "b": "b2",
+    "skills": [
+      "brutal",
+      "brave"
+    ]
+  },
+  "unafraid": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "bb",
+      "wr"
+    ],
+    "roles": [
+      "terrifying",
+      "brave"
+    ],
+    "a": "b1",
+    "b": "b6",
+    "skills": [
+      "terrifying",
+      "brave"
+    ]
+  },
+  "execution": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "br",
+      "wb"
+    ],
+    "roles": [
+      "brutal",
+      "-"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "brutal"
+    ]
+  },
+  "plea": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "wp",
+      "bq"
+    ],
+    "roles": [
+      "-",
+      "brutal"
+    ],
+    "a": "b8",
+    "b": "b2",
+    "skills": [
+      "brutal"
+    ]
+  },
+  "lastStand": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "bq",
+      "wn"
+    ],
+    "roles": [
+      "-",
+      "brave"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "brave"
+    ]
+  },
+  "failedPitch": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "first second from to peril",
+    "cast": [
+      "wq",
+      "bn"
+    ],
+    "roles": [
+      "eloquent",
+      "-"
+    ],
+    "a": "d1",
+    "b": "d5",
+    "skills": [
+      "eloquent",
+      "surrender"
+    ]
+  },
+  "defiance": {
+    "group": "skills",
+    "trigger": "skill",
+    "slots": "first second from to peril",
+    "cast": [
+      "br",
+      "wp"
+    ],
+    "roles": [
+      "brutal",
+      "brave"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "brutal",
+      "brave"
+    ]
+  },
+  "rally": {
+    "group": "skills",
+    "trigger": "skill",
+    "slots": "first second from to peril",
+    "cast": [
+      "wb",
+      "wp"
+    ],
+    "roles": [
+      "inspire",
+      "-"
+    ],
+    "a": "d2",
+    "b": "d4",
+    "skills": [
+      "inspire"
+    ]
+  },
+  "advance": {
+    "group": "skills",
+    "trigger": "skill",
+    "slots": "first second from to peril",
+    "cast": [
+      "bq",
+      "wp"
+    ],
+    "roles": [
+      "-",
+      "brave"
+    ],
+    "a": "c2",
+    "b": "c4",
+    "skills": [
+      "brave"
+    ]
+  },
+  "promotion": {
+    "group": "skills",
+    "trigger": "promotion",
+    "slots": "first second from to peril",
+    "cast": [
+      "wk",
+      "wq"
+    ],
+    "roles": [
+      "-",
+      "-"
+    ],
+    "a": "c7",
+    "b": "c8",
+    "skills": [
+      "promote"
+    ]
+  },
+  "swift": {
+    "group": "skills",
+    "trigger": "swift",
+    "slots": "first second from to peril",
+    "cast": [
+      "br",
+      "wn"
+    ],
+    "roles": [
+      "-",
+      "swift"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "swift"
+    ]
+  },
+  "prophet": {
+    "group": "skills",
+    "trigger": "revival",
+    "slots": "first second from to peril",
+    "cast": [
+      "br",
+      "wb"
+    ],
+    "roles": [
+      "-",
+      "prophet"
+    ],
+    "a": "b8",
+    "b": "b5",
+    "skills": [
+      "prophet"
+    ]
+  },
+  "brutal.equals": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "actor target"
+  },
+  "brutal.reckoning": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "actor target"
+  },
+  "brutal.cruelty": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "actor target"
+  },
+  "brutal.turncoat": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "actor target"
+  },
+  "story.turn": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "team turn"
+  },
+  "story.response": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "swift team"
+  },
+  "story.castle": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun from rook rookFrom rookTo to"
+  },
+  "story.march": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun from to verb"
+  },
+  "story.danger": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun from to"
+  },
+  "story.attack": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun from target targetNoun to"
+  },
+  "story.attackCheck": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor from king kingSquare target to"
+  },
+  "story.check": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun details from king kingSquare to"
+  },
+  "story.crown": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun from target to"
+  },
+  "story.ep": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun from spot target to"
+  },
+  "story.mate": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor actorNoun details from king to"
+  },
+  "story.mateCapture": {
+    "group": "movement",
+    "trigger": "attempt",
+    "slots": "actor from king spot target to"
+  },
+  "story.fallback": {
+    "group": "movement",
+    "trigger": "fallback",
+    "slots": "fallback"
+  },
+  "story.break": {
+    "group": "movement",
+    "trigger": "move",
+    "slots": "actor actorNoun to"
+  },
+  "story.breakCheck": {
+    "group": "movement",
+    "trigger": "move",
+    "slots": "actor king to"
+  },
+  "story.brave": {
+    "group": "skills",
+    "trigger": "skill",
+    "slots": "actor brave"
+  },
+  "story.inspire": {
+    "group": "skills",
+    "trigger": "skill",
+    "slots": "actor ally allySquare inspire"
+  },
+  "story.halt": {
+    "group": "skills",
+    "trigger": "refusal",
+    "slots": "actor actorNoun from"
+  },
+  "story.fled": {
+    "group": "skills",
+    "trigger": "flight",
+    "slots": "actor actorNoun from target"
+  },
+  "story.skip": {
+    "group": "skills",
+    "trigger": "pass",
+    "slots": "actor skip spot target"
+  },
+  "story.epTerms": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "count spot target voices"
+  },
+  "story.epTwice": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "count spot target voices"
+  },
+  "story.eloquent": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "actor eloquent"
+  },
+  "story.eloquentMany": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "count eloquent"
+  },
+  "story.chorus": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "count spot target"
+  },
+  "story.parley": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "actor target"
+  },
+  "story.terms": {
+    "group": "allegiance",
+    "trigger": "offer",
+    "slots": "terms"
+  },
+  "story.blocked": {
+    "group": "allegiance",
+    "trigger": "blocked",
+    "slots": "reason"
+  },
+  "story.brutal": {
+    "group": "allegiance",
+    "trigger": "blocked",
+    "slots": "actor brutal"
+  },
+  "story.blockedBrave": {
+    "group": "allegiance",
+    "trigger": "blocked",
+    "slots": "brave target"
+  },
+  "story.blockedInspire": {
+    "group": "allegiance",
+    "trigger": "blocked",
+    "slots": "guard inspire target"
+  },
+  "story.blockedNone": {
+    "group": "allegiance",
+    "trigger": "blocked",
+    "slots": ""
+  },
+  "story.convert": {
+    "group": "allegiance",
+    "trigger": "defect",
+    "slots": "actor from spot target targetNoun team"
+  },
+  "story.swift": {
+    "group": "skills",
+    "trigger": "swift",
+    "slots": "actor target targetNoun"
+  },
+  "story.resume": {
+    "group": "skills",
+    "trigger": "resume",
+    "slots": "actor spot target"
+  },
+  "story.cancel": {
+    "group": "skills",
+    "trigger": "cancel",
+    "slots": ""
+  },
+  "story.promote": {
+    "group": "skills",
+    "trigger": "promotion",
+    "slots": "actor gift piece to"
+  },
+  "story.shut": {
+    "group": "skills",
+    "trigger": "occupied",
+    "slots": "home target"
+  },
+  "story.reborn": {
+    "group": "skills",
+    "trigger": "revival",
+    "slots": "home target targetNoun"
+  },
+  "story.fall": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "landing spot target targetNoun victor"
+  },
+  "story.dread": {
+    "group": "combat",
+    "trigger": "capture",
+    "slots": "victor"
+  },
+  "story.win": {
+    "group": "outcome",
+    "trigger": "end",
+    "slots": "verdict winner"
+  },
+  "story.draw": {
+    "group": "outcome",
+    "trigger": "end",
+    "slots": "verdict"
+  }
+}

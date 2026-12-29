@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "ko",
+  "grammar": {
+    "names": {
+      "wk": "백킹",
+      "wq": "백퀸",
+      "wr": "백룩",
+      "wb": "백비숍",
+      "wn": "백나이트",
+      "wp": "백폰",
+      "bk": "흑킹",
+      "bq": "흑퀸",
+      "br": "흑룩",
+      "bb": "흑비숍",
+      "bn": "흑나이트",
+      "bp": "흑폰"
+    },
+    "guard": "차례",
+    "peril": [
+      "위기에 처한",
+      "죽음을 앞둔"
+    ],
+    "turncoat": "{actor} · 변절",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "대사 편집",
+    "nounForm": "plain",
+    "verbs": {
+      "p": "전진한다",
+      "n": "전진한다",
+      "b": "전진한다",
+      "r": "전진한다",
+      "q": "전진한다",
+      "k": "전진한다"
+    }
+  },
+  "titles": {
+    "royal": "왕의 눈빛",
+    "defiance": "죽음에 맞서",
+    "mercy": "무자비한 선고",
+    "fear": "멈춘 돌격",
+    "terror": "투구 아래",
+    "panic": "세상 끝으로",
+    "unafraid": "두려움 없이",
+    "advance": "돌파",
+    "lastStand": "최후의 보루",
+    "execution": "처형",
+    "failedPitch": "헛된 설득",
+    "betrayal": "깨진 맹세",
+    "again": "두 번째 맹세",
+    "reunion": "옛 전우",
+    "desertion": "주군과의 이별",
+    "kingChanges": "왕의 항복",
+    "alone": "마지막 신병",
+    "swift": "훔친 순간",
+    "prophet": "열린 무덤",
+    "rally": "북소리",
+    "promotion": "병사의 포상",
+    "plea": "항복은 없다",
+    "lastMercy": "단칼에",
+    "flinch": "망나니의 두려움",
+    "brutal.cruelty": "잔혹함",
+    "brutal.reckoning": "응보",
+    "brutal.equals": "폭군의 결투",
+    "brutal.turncoat": "잔혹한 배신자",
+    "story.turn": "차례 시작",
+    "story.response": "신속한 대응",
+    "story.fallback": "대체 수",
+    "story.skip": "대응 포기",
+    "story.march": "진군",
+    "story.danger": "위험",
+    "story.attack": "공격",
+    "story.check": "왕에 대한 위협",
+    "story.mate": "최후의 일격",
+    "story.crown": "왕관",
+    "story.castle": "캐슬링",
+    "story.ep": "앙파상",
+    "story.halt": "명령 거부",
+    "story.fled": "도주",
+    "story.terms": "항복 협상",
+    "story.blocked": "협상 저지",
+    "story.convert": "전향",
+    "story.swift": "끼어들기",
+    "story.resume": "공격 재개",
+    "story.cancel": "공격 취소",
+    "story.promote": "승격",
+    "story.fall": "기물 잡기",
+    "story.dread": "여파",
+    "story.reborn": "부활",
+    "story.shut": "귀환 차단",
+    "story.win": "승리",
+    "story.draw": "무승부",
+    "story.break": "돌파",
+    "story.brave": "용기",
+    "story.inspire": "격려"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "ko.royal.110f90149c4b",
+        "first": "한 발짝만 더 와 보아라.",
+        "second": "…왕관은 맡겨 두겠습니다. 동이 트면 다시 오지요.",
+        "narration": "왕이 목을 드러냈다. 떨고 있는 것은 {from} 쪽의 칼날이었다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.royal.11281666f377",
+        "first": "내 목을 가지러 왔느냐?",
+        "second": "고개를 숙이러 왔습니다, 폐하.",
+        "narration": "왕관이 비뚤어졌다. 감히 바로잡을 자가 없다.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "ko.defiance.f2033ab75052",
+        "first": "다음은 누구냐?",
+        "second": "죽음이 날 원한다면 직접 오라 해라!",
+        "narration": "한 걸음 앞으로. 창끝들이 좌우로 갈라진다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.defiance.f2457e6b53a2",
+        "first": "묘비에 새길 이름은?",
+        "second": "네 이름 들어갈 자리도 남겨라.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "ko.mercy.03db02a8d91d",
+        "first": "죽을 준비는 됐나?",
+        "second": "백 년 뒤에 다시 묻게.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.mercy.91997f16b4a1",
+        "first": "유언은?",
+        "second": "늙어 죽을 때 해 주지.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "ko.fear.e3b62e06ac05",
+        "first": "누가 돌격을 외쳤지?",
+        "second": "내가. 뛰는 건 자네 몫이야.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.fear.37a5cd62ea36",
+        "first": "왜 멈췄나?",
+        "second": "여기선 낭떠러지 밑이 보여.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "ko.terror.566e747604b8",
+        "first": "내 얼굴을 똑똑히 봐라.",
+        "second": "제발 투구의 면갑부터 내려 줘.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.terror.e17f651916bc",
+        "first": "무슨 소리지?",
+        "second": "이가 부딪치는 소리야. 몸은 꼼짝도 못 해.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "ko.panic.7b1f80845130",
+        "first": "어디까지 도망갈 셈이냐?",
+        "second": "체스판 밖까지!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.panic.3830d90af5b8",
+        "first": "거기가 세상 끝이다!",
+        "second": "길을 알려 줘서 고맙군!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "ko.unafraid.8ed3bbba7e5e",
+        "first": "내 눈을 봐라.",
+        "second": "네가 먼저 깜빡였군.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.unafraid.19eae58ed760",
+        "first": "죽음이 두렵지 않나?",
+        "second": "제 차례를 기다리라 해.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "ko.advance.59cf00976a2f",
+        "first": "한 걸음만 더 오면 죽는다!",
+        "second": "그럼 이 자리를 기억해 둬.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.advance.fc8ee1236025",
+        "first": "혼자인가?",
+        "second": "한 명도 너무 많나?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "ko.lastStand.0c844b4d059e",
+        "first": "퇴로가 끊겼다.",
+        "second": "앞만 보느라 몰랐군.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.lastStand.93cbe8b437f0",
+        "first": "한 시간을 더 주지.",
+        "second": "네가 써. 네 하루도 곧 저무니까.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "ko.execution.391027fe84bf",
+        "first": "무릎 꿇어라.",
+        "second": "내가 쓰러지면 무릎을 꿇었다고 해 둬.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.execution.b0182b5eb5e5",
+        "first": "난 증인을 남기지 않는다.",
+        "second": "그럼 누가 네 무용담을 퍼뜨렸지?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "ko.failedPitch.0b2e8ecd688f",
+        "first": "온갖 미사여구를 다 썼건만.",
+        "second": "내 인내심도 바닥났어.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.failedPitch.84e648b3a9ed",
+        "first": "대답은?",
+        "second": "조용해지길 기다렸지.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "ko.betrayal.cb5a1f37d68c",
+        "first": "무슨 낯으로 왕을 뵐 셈이냐?",
+        "second": "적어도 내일 해는 보겠지.",
+        "narration": "가슴의 낡은 표장을 뜯어 낸다. 마지막 실 한 올이 잠시 버틴다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.betrayal.bf8ebe92eef9",
+        "first": "어젯밤 같은 빵을 나눠 먹었잖아.",
+        "second": "그래서 더 큰 조각을 네게 남겼지.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "ko.again.2867fb4018ed",
+        "first": "어제도 똑같이 맹세했잖아!",
+        "second": "어제도 진심이었어.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.again.1ee958c7ac60",
+        "first": "내일은 어느 깃발 아래 설 텐가?",
+        "second": "바람이 어디로 불지?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "ko.reunion.4824333ef0f9",
+        "first": "아직 날 알아보나?",
+        "second": "칼을 휘두르기 전에 왼쪽 어깨가 들리지. 지금처럼.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.reunion.ea8cd89c40e8",
+        "first": "그 기술은 내가 가르쳤지.",
+        "second": "너한테 그 기술을 쓸 날이 오지 않길 빌었어.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "ko.desertion.7ba0227a3ae0",
+        "first": "원하는 건 다 주지 않았느냐?",
+        "second": "누릴 세월만 빼고요, 폐하.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.desertion.39f8651a069e",
+        "first": "맹세를 잊었느냐?",
+        "second": "제가 무사히 돌아올 거라고 어머니께 약속하셨지요.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "ko.kingChanges.ee9bf511882f",
+        "first": "폐하, 아직도 저희가 죽어 갑니다!",
+        "second": "마지막으로 내 이름을 버리거라.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.kingChanges.2203a1a5b165",
+        "first": "이제 누구를 섬겨야 합니까?",
+        "second": "나도 방금 승자에게 물었다.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "ko.alone.ce805255f2dd",
+        "first": "바라는 것이 무엇인가?",
+        "second": "묻히기 전에 일굴 땅 한 뙈기요.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.alone.53bebfd6f1c8",
+        "first": "깃발을 받아라.",
+        "second": "새벽부터 이 자리를 지켜 왔습니다.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "ko.swift.d7a7848bc254",
+        "first": "드디어 잡았다!",
+        "second": "주먹을 쥐어 봐. 뭐가 남지?",
+        "narration": "마른 잎 하나가 땅에 닿기까지 영겁이 흘렀다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.swift.c5d2c1e693ae",
+        "first": "도망치지 말고 네 운명을 받아들여라!",
+        "second": "운명더러 달리는 법부터 배우라고 해.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "ko.prophet.73e4f6452041",
+        "first": "네가 죽는 걸 봤어!",
+        "second": "나도 봤지. 너보다 훨씬 전에.",
+        "narration": "소맷자락에서 무덤의 흙이 쏟아진다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.prophet.f0fde335c5cd",
+        "first": "목숨이 몇 개냐?",
+        "second": "하나. 사관이 자꾸 줄을 잘못 짚어.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "ko.rally.e98443f21cce",
+        "first": "가라. 등은 내가 지킨다.",
+        "second": "그럼 심장이 둘이군.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.rally.e3491353769b",
+        "first": "북소리가 들리나?",
+        "second": "내 심장 소리인 줄 알았어.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "ko.promotion.317c5a663956",
+        "first": "무슨 상을 원하는가?",
+        "second": "걸어온 길을 한 번 돌아보게 해 주십시오.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.promotion.96b1b8e27a73",
+        "first": "이제 무릎을 꿇지 않아도 된다.",
+        "second": "그럼 잠깐 앉아도 될까요?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "ko.plea.f90c3921ddcf",
+        "first": "항복이야! 이미 항복했잖아!",
+        "second": "내가 언제 포로를 받겠다고 했지?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.plea.7bcfa2fa50df",
+        "first": "칼도 버렸어!",
+        "second": "잘됐군. 이제 두 손 모아 빌 수 있겠어.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ko.plea.885d29ba9b8a",
+        "first": "제발, 단칼에 끝내 줘…",
+        "second": "누가 그렇게 편하게 죽어도 된댔지?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "ko.lastMercy.85ceba42f665",
+        "first": "살려 달라고 빌어 봐. 단칼에 끝내 줄지도 모르지.",
+        "second": "내 입에서 그런 말이 나오길 바라느니 네 칼이 닳아 없어지길 기다려라.",
+        "narration": "",
+        "weight": 1,
+        "closing": "좋아. 사냥감은 저항할 줄 알아야 제맛이지."
+      },
+      {
+        "id": "ko.lastMercy.8ee4586ea884",
+        "first": "무릎 꿇어. 한 번이면 돼.",
+        "second": "내 무릎은 네 칼보다 단단하다.",
+        "narration": "",
+        "weight": 1,
+        "closing": "어느 쪽이 먼저 부러지나 볼까?"
+      }
+    ],
+    "flinch": [
+      {
+        "id": "ko.flinch.6e8a36885a63",
+        "first": "너도 무서운 게 있구나.",
+        "second": "닥쳐! 아직 때가 아닐 뿐이야!",
+        "narration": "남의 목숨은 파리 목숨으로 여기더니, 제 목숨은 금쪽같이 아까운 모양이다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.flinch.2890f5c994d3",
+        "first": "왜 꾸물거려? 우릴 사지로 보낼 땐 그렇게 서두르더니.",
+        "second": "이걸 신중하다고 하는 거야!",
+        "narration": "수많은 적을 무릎 꿇린 장본인이 이제는 제 다리가 후들거려 한 발짝도 떼지 못했다.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "ko.brutal.cruelty.5dac1f52bc81",
+        "narration": "명령은 한 치의 오차도 없이 이행됐다. 다만 그 방법에 있어서는 상상력을 좀 지나치게 발휘했다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.brutal.cruelty.99c70a3d661f",
+        "narration": "오죽 잔혹했으면 아군마저 고개를 돌렸을까. 비명이 멎고도 한참 동안 아무도 고개를 들지 못했다.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "ko.brutal.reckoning.00274c189a06",
+        "narration": "죽음을 앞두고 떠는 적을 그토록 비웃더니, 막상 제 차례가 되자 웃음이 싹 가셨다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.brutal.reckoning.00c7d2d0b327",
+        "narration": "살려 달라는 소리를 그토록 즐겨 듣더니, 제 입에서 나오는 소리는 참 낯설었나 보다.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "ko.brutal.equals.7ad589810c92",
+        "narration": "그동안 적에게 안겨 준 고통을 마침내 제 몸으로 맛보았다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.brutal.equals.7068f61729ee",
+        "narration": "드디어 꼭 닮은 상대를 만났다. 둘을 합쳐도 자비 한 방울 나오지 않았다.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "ko.brutal.turncoat.993c18e4cde5",
+        "narration": "깃발이야 무슨 색이면 어떠랴. 전쟁만 계속된다면.",
+        "weight": 1
+      },
+      {
+        "id": "ko.brutal.turncoat.56abbea1725f",
+        "narration": "단 한 번도 적에게 자비를 베푼 적이 없건만, 적이 베푸는 자비는 냉큼 받아들였다.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "ko.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "ko.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "ko.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "ko.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "ko.story.march.c217204febde",
+        "narration": "뿔나팔이 울린다. {actorNoun}, {from}에서 {to}로 진군한다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.story.march.e78316e9df2a",
+        "narration": "{from}를 떠난 {actorNoun}, 이제 {to}를 지킨다.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "ko.story.danger.0116e0c81fa6",
+        "narration": "{actorNoun}, {from}에서 {to}를 살핀다. 풀숲에 칼날이 번뜩인다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.story.danger.08a9fe8680c5",
+        "narration": "{actorNoun}, {from}에서 {to}로 진군하라는 명을 받았다. 복병은 숨을 죽인다.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "ko.story.attack.639381e0c48c",
+        "narration": "{from}에서 칼을 뽑는 {actorNoun}. {to}의 {targetNoun}에게도 그 소리가 들린다.",
+        "weight": 1
+      },
+      {
+        "id": "ko.story.attack.21b92a9ad50e",
+        "narration": "{from}의 {actorNoun}, {to}의 {targetNoun}에게 칼끝을 겨눈다.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "ko.story.check.afecdfd1848d",
+        "narration": "{actorNoun}, {from}에서 {to}로 가면 {kingSquare}의 왕에게 체크다. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "ko.story.mate.98f7a2a29d17",
+        "narration": "{actorNoun}, {from}에서 {to}로 한 수면 왕의 시대가 끝난다. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "ko.story.crown.031faa39f35f",
+        "narration": "{from}에서 {to}의 왕관을 향해 손을 뻗는 {actorNoun}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "ko.story.castle.544094e31c83",
+        "narration": "{actorNoun} · 캐슬링. 룩의 호위를 받으며 왕이 {from}에서 {to}로 옮겨 간다. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "ko.story.ep.bda354f59392",
+        "narration": "{actorNoun}, {from}에서 {to}로 비껴가며 {spot}의 폰을 앙파상으로 잡으려 한다. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "ko.story.halt.e858475e8527",
+        "narration": "명령은 바람에 흩어졌다. {actorNoun}, {from}에 남는다.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "ko.story.fled.7d72de055170",
+        "narration": "{from}에 빈 투구만 구른다. {actorNoun}, 체스판 밖으로 달아났다.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "ko.story.terms.7212a377516f",
+        "narration": "칼날이 멈춘다. 맹세 하나로 목숨을 사라는 제안이다. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "ko.story.blocked.fb719d1e7389",
+        "narration": "협상은 열리지 않는다. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "ko.story.convert.13baf8d1f182",
+        "narration": "{spot}의 {targetNoun}, 한 걸음도 떼지 않고 깃발을 바꿨다. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "ko.story.convert.5dda23844665",
+        "narration": "{spot}의 {targetNoun}, 새 주인에게 충성을 맹세한다. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "ko.story.swift.28a866374377",
+        "narration": "{targetNoun}, 운명에서 한순간을 훔쳤다. 먼저 움직일까, 넘길까?",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "ko.story.resume.e939200a59ce",
+        "narration": "허공에 멈춘 칼이 다시 {spot}에 떨어진다. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "ko.story.cancel.abb88f4434fe",
+        "narration": "첫 공격은 허공을 갈랐다.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "ko.story.promote.940a17085bb3",
+        "narration": "{to}에서 폰의 행군이 끝났다. 그 자리에 새 기물이 선다. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "ko.story.fall.922b4436a317",
+        "narration": "쇳소리도 가시기 전에 {targetNoun}, {spot}에서 쓰러졌다.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "ko.story.fall.bf9616cef1cb",
+        "narration": "{spot}에서 목소리 하나가 끊겼다. {targetNoun} 전사.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "ko.story.dread.bb38ee835fa3",
+        "narration": "다음 한 수 동안 공포가 이 땅을 지킨다.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "ko.story.reborn.510cce912331",
+        "narration": "전사자 명단의 먹이 마르기도 전에 {targetNoun}, {home}에 돌아왔다.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "ko.story.shut.733731106c7b",
+        "narration": "돌아갈 칸 {home}에는 이미 다른 기물이 있다. 무덤은 열리지 않는다.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "ko.story.win.353c93f26ff3",
+        "narration": "마지막 북소리가 멎는다. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "ko.story.draw.d652d7955929",
+        "narration": "두 왕관이 흙에 뒹군다. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "ko.story.break.f476302408c9",
+        "narration": "{actorNoun}, {to}에 깃발을 꽂았다.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "ko.story.brave.aa889169a453",
+        "narration": "{brave} · {actor} · 함성이 두려움을 삼켰다.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "ko.story.inspire.8610226c6cdf",
+        "narration": "{inspire} · {ally} · {allySquare} · 함성이 두려움을 삼켰다.",
+        "weight": 1
+      }
+    ]
+  }
+}

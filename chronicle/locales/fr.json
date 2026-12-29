@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "fr",
+  "grammar": {
+    "names": {
+      "wk": "Roi blanc",
+      "wq": "Dame blanche",
+      "wr": "Tour blanche",
+      "wb": "Fou blanc",
+      "wn": "Cavalier blanc",
+      "wp": "Pion blanc",
+      "bk": "Roi noir",
+      "bq": "Dame noire",
+      "br": "Tour noire",
+      "bb": "Fou noir",
+      "bn": "Cavalier noir",
+      "bp": "Pion noir"
+    },
+    "guard": "Au trait",
+    "peril": [
+      "en danger",
+      "au bord de la défaite"
+    ],
+    "turncoat": "{actor} · Transfuge",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "Modifier les dialogues",
+    "nounForm": "french",
+    "verbs": {
+      "p": "avance",
+      "n": "avance",
+      "b": "avance",
+      "r": "avance",
+      "q": "avance",
+      "k": "avance"
+    }
+  },
+  "titles": {
+    "royal": "Le dernier défi",
+    "defiance": "Défier la mort",
+    "mercy": "Sans merci",
+    "fear": "La charge hésite",
+    "terror": "Sous la visière",
+    "panic": "Hors du monde",
+    "unafraid": "Sans trembler",
+    "advance": "La brèche",
+    "lastStand": "Dernier carré",
+    "execution": "Sentence",
+    "failedPitch": "Vaines paroles",
+    "betrayal": "Le serment brisé",
+    "again": "Le second serment",
+    "reunion": "Frères d’armes",
+    "desertion": "Désertion",
+    "kingChanges": "Le roi à genoux",
+    "alone": "La recrue",
+    "swift": "Un instant volé",
+    "prophet": "Le tombeau s’ouvre",
+    "rally": "Le rappel",
+    "promotion": "La récompense",
+    "plea": "La reddition refusée",
+    "lastMercy": "Une mort rapide",
+    "flinch": "La peur du bourreau",
+    "brutal.cruelty": "Cruauté",
+    "brutal.reckoning": "Règlement de comptes",
+    "brutal.equals": "Duel de brutes",
+    "brutal.turncoat": "Transfuge cruel",
+    "story.turn": "Début du tour",
+    "story.response": "Riposte éclair",
+    "story.fallback": "Coup de secours",
+    "story.skip": "Passer son tour",
+    "story.march": "Marche",
+    "story.danger": "Danger",
+    "story.attack": "Attaque",
+    "story.check": "Menace sur le roi",
+    "story.mate": "Coup de grâce",
+    "story.crown": "La couronne",
+    "story.castle": "Roque",
+    "story.ep": "Prise en passant",
+    "story.halt": "Ordre refusé",
+    "story.fled": "Fuite",
+    "story.terms": "Pourparlers",
+    "story.blocked": "Pourparlers empêchés",
+    "story.convert": "Changement de camp",
+    "story.swift": "Interruption éclair",
+    "story.resume": "Reprise de l’attaque",
+    "story.cancel": "Attaque annulée",
+    "story.promote": "Promotion",
+    "story.fall": "Prise",
+    "story.dread": "Contrecoup",
+    "story.reborn": "Résurrection",
+    "story.shut": "Retour impossible",
+    "story.win": "Victoire",
+    "story.draw": "Partie nulle",
+    "story.break": "Percée",
+    "story.brave": "Bravoure",
+    "story.inspire": "Inspiration"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "fr.royal.59c32af6629f",
+        "first": "Encore un pas. Qui osera ?",
+        "second": "… Gardez donc votre couronne. Je reviendrai à l’aube.",
+        "narration": "Le roi offre sa gorge sans ciller. En {from}, la lame qui le menace se met à trembler.",
+        "weight": 1
+      },
+      {
+        "id": "fr.royal.dfbb9c21749b",
+        "first": "Tu venais me trancher la tête ?",
+        "second": "Je venais incliner la mienne, sire.",
+        "narration": "La couronne du roi penche. Nul n’ose la redresser.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "fr.defiance.f28cb013b49e",
+        "first": "À qui le tour ?",
+        "second": "Que la Mort vienne en personne !",
+        "narration": "Un pas en avant, et les lances s’écartent.",
+        "weight": 1
+      },
+      {
+        "id": "fr.defiance.0c59e0532a1f",
+        "first": "Quel nom dois-je graver sur la pierre ?",
+        "second": "Fais donc de la place pour le tien.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "fr.mercy.5c11f3a091e9",
+        "first": "As-tu fait la paix avec la mort ?",
+        "second": "Nous ne nous parlons plus.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.mercy.a9dfe7c40d9c",
+        "first": "Un dernier mot ?",
+        "second": "Reviens me le demander quand je mourrai de vieillesse.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "fr.fear.232ca1b60230",
+        "first": "Qui a crié « À la charge ! » ?",
+        "second": "Moi. Pour courir, je comptais sur toi.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.fear.1b647fc9023b",
+        "first": "Pourquoi t’arrêtes-tu ?",
+        "second": "D’ici, je vois le fond du ravin.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "fr.terror.9d1506d8dc59",
+        "first": "Regarde-moi bien.",
+        "second": "Par pitié, rabats ta visière.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.terror.42308c56812b",
+        "first": "Qu’est-ce qui claque comme ça ?",
+        "second": "Mes dents. Le reste ne bouge plus.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "fr.panic.f753bf322293",
+        "first": "Où cours-tu comme ça ?",
+        "second": "Au-delà de l’échiquier !",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.panic.0e35baaa171c",
+        "first": "Le monde finit là !",
+        "second": "Merci pour le renseignement !",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "fr.unafraid.988a34071e0a",
+        "first": "Regarde-moi dans les yeux.",
+        "second": "C’est fait. C’est toi qui as cillé.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.unafraid.d679450464e2",
+        "first": "Tu ne crains pas la mort ?",
+        "second": "Elle attendra son tour.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "fr.advance.a44839b3a0e7",
+        "first": "Un pas de plus et tu meurs.",
+        "second": "Alors retiens bien l’endroit.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.advance.cc007c51b646",
+        "first": "Tu viens sans escorte ?",
+        "second": "À moi seul, je te fais déjà peur ?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "fr.lastStand.3a86c8aae8cd",
+        "first": "La retraite est coupée.",
+        "second": "Je ne comptais pas faire demi-tour.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.lastStand.5781f2dc7e25",
+        "first": "Je t’offre une heure.",
+        "second": "Garde-la. Ton jour aussi touche à sa fin.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "fr.execution.74a576a7305c",
+        "first": "À genoux.",
+        "second": "Quand je tomberai, tu pourras toujours dire que j’ai obéi.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.execution.3bb8d25dc13b",
+        "first": "Je ne laisse aucun témoin.",
+        "second": "Qui chantera tes exploits, alors ?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "fr.failedPitch.68ce1f1d6283",
+        "first": "J’ai épuisé mes plus beaux mots.",
+        "second": "Tu es à court de mots. Moi, je suis à court de patience.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.failedPitch.b1a4ea4d6e97",
+        "first": "Pas de réponse ?",
+        "second": "J’attendais que tu te taises.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "fr.betrayal.8157e215f197",
+        "first": "Comment oseras-tu regarder ton roi en face ?",
+        "second": "Au moins, je verrai le soleil se lever.",
+        "narration": "Sur la cuirasse, le vieil écusson ne tient plus qu’à un fil. Puis le fil cède.",
+        "weight": 1
+      },
+      {
+        "id": "fr.betrayal.116c02733f6f",
+        "first": "Hier encore, nous partagions le même pain.",
+        "second": "Je t’avais laissé le plus gros morceau.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "fr.again.1cd63efc57ba",
+        "first": "Hier, tu faisais le même serment !",
+        "second": "Hier aussi, je le pensais.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.again.91ad21b75e86",
+        "first": "Sous quelle bannière demain ?",
+        "second": "Dis-moi d’abord d’où soufflera le vent.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "fr.reunion.2a32f384ee8c",
+        "first": "Tu me reconnais ?",
+        "second": "Tu lèves toujours l’épaule avant de frapper. Comme à l’instant.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.reunion.201349a36142",
+        "first": "C’est moi qui t’ai appris cette botte.",
+        "second": "J’espérais ne jamais avoir à m’en servir contre toi.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "fr.desertion.37476123ab2c",
+        "first": "Ne t’ai-je pas tout donné ?",
+        "second": "Tout, sauf les années pour en profiter, sire.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.desertion.24e781f0f908",
+        "first": "Et le serment que tu m’as prêté ?",
+        "second": "Vous aviez promis à ma mère que je rentrerais.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "fr.kingChanges.2d9d68a54d60",
+        "first": "Sire, les nôtres meurent encore pour vous !",
+        "second": "Alors renoncez à mon nom en dernier.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.kingChanges.64ab203bbcf7",
+        "first": "Qui devons-nous servir ?",
+        "second": "Je viens de poser la même question au vainqueur.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "fr.alone.ef1f44e1b556",
+        "first": "Que demandes-tu ?",
+        "second": "Un peu de terre à cultiver avant qu’elle ne me recouvre.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.alone.a39d65a6d9ac",
+        "first": "Prends nos couleurs.",
+        "second": "Je vous tiens cette place depuis l’aube.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "fr.swift.7fea1d7e9483",
+        "first": "Je te tiens enfin !",
+        "second": "Serre le poing. Que te reste-t-il ?",
+        "narration": "Une feuille morte met une éternité à toucher terre.",
+        "weight": 1
+      },
+      {
+        "id": "fr.swift.b163161b5c5c",
+        "first": "Ne bouge pas. Ton destin t’attend.",
+        "second": "Qu’il apprenne à courir.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "fr.prophet.819b01410648",
+        "first": "Je t’ai vu mourir !",
+        "second": "J’avais vu ma mort bien avant toi.",
+        "narration": "Un peu de terre du tombeau s’échappe d’une manche.",
+        "weight": 1
+      },
+      {
+        "id": "fr.prophet.5e667e7c1a9d",
+        "first": "Combien de vies as-tu ?",
+        "second": "Une seule. Le scribe se trompe de ligne.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "fr.rally.025f02f0555f",
+        "first": "Va. Je protège tes arrières.",
+        "second": "J’aurai donc deux cœurs pour aller au combat.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.rally.76e35b80a9f6",
+        "first": "Entends-tu les tambours ?",
+        "second": "Je les prenais pour les battements de mon cœur.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "fr.promotion.24e0e7c96158",
+        "first": "Quelle récompense veux-tu ?",
+        "second": "La permission de me retourner un instant sur le chemin parcouru.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.promotion.cba976c998e9",
+        "first": "Tu n’auras plus à t’agenouiller.",
+        "second": "Alors, laissez-moi m’asseoir un instant, sire.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "fr.plea.870ce711f16e",
+        "first": "Je me rends ! Je vous dis que je me rends !",
+        "second": "Et qui t’a dit que je faisais des prisonniers ?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.plea.e0768b41b61b",
+        "first": "J’ai jeté mon épée !",
+        "second": "Parfait. Tu as les mains libres pour les joindre et supplier.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fr.plea.fd2d09e7cd77",
+        "first": "Par pitié, que ce soit vite fini…",
+        "second": "Qui t’a permis de mourir si facilement ?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "fr.lastMercy.4966e4b90561",
+        "first": "Implore ma pitié et j’abrégerai peut-être tes souffrances.",
+        "second": "Ta lame sera usée avant que tu m’entendes supplier.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Tant mieux. J’aime que ma proie se débatte."
+      },
+      {
+        "id": "fr.lastMercy.456dde368fbb",
+        "first": "À genoux. Un seul coup, je te le promets.",
+        "second": "Mes genoux sont plus durs que ton acier.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Voyons ce qui cédera en premier."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "fr.flinch.b79f78d3d69b",
+        "first": "Tiens, tu connais la peur, toi aussi ?",
+        "second": "Silence ! J’attends le bon moment, voilà tout.",
+        "narration": "Tant de vies sacrifiées sans un regret. Et soudain, la sienne n’avait pas de prix.",
+        "weight": 1
+      },
+      {
+        "id": "fr.flinch.e337db0ab71b",
+        "first": "Qu’est-ce qui te retient ? Tu avais si hâte de nous envoyer à la mort.",
+        "second": "Ça s’appelle de la prudence !",
+        "narration": "Des rangs entiers avaient plié le genou devant le bourreau. À présent, ses propres jambes refusaient d’avancer.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "fr.brutal.cruelty.d8063fcfda38",
+        "narration": "L’ordre a été exécuté à la lettre. Quant à la manière, on avait laissé un peu trop de place à l’imagination.",
+        "weight": 1
+      },
+      {
+        "id": "fr.brutal.cruelty.0c9148346c36",
+        "narration": "Même dans les rangs du vainqueur, on a détourné le regard. Les cris se sont tus. Personne n’a relevé la tête.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "fr.brutal.reckoning.3a7f1e6b6e68",
+        "narration": "La terreur des mourants prêtait jadis à rire. À l’heure de mourir, le rire s’est étranglé.",
+        "weight": 1
+      },
+      {
+        "id": "fr.brutal.reckoning.2ce7ccb7cbbc",
+        "narration": "Ces supplications, quel délice autrefois ! Comme elles sonnent faux quand on les entend sortir de sa propre bouche.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "fr.brutal.equals.0625e678d8b5",
+        "narration": "Le bourreau a découvert, coup après coup, le sort qu’il réservait à ses victimes.",
+        "weight": 1
+      },
+      {
+        "id": "fr.brutal.equals.bf14109f1dfc",
+        "narration": "Enfin, deux âmes sœurs. Pas une once de pitié entre elles.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "fr.brutal.turncoat.664325449915",
+        "narration": "Qu’importe la couleur de l’étendard, pourvu que la guerre continue !",
+        "weight": 1
+      },
+      {
+        "id": "fr.brutal.turncoat.6fcf284162b9",
+        "narration": "Jamais le bourreau n’avait fait grâce à personne. Il a pourtant accepté de fort bonne grâce qu’on lui laisse la vie.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "fr.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "fr.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "fr.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "fr.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "fr.story.march.827ad8cfd863",
+        "narration": "Au son du cor, {actorNoun} avance de {from} à {to}.",
+        "weight": 1
+      },
+      {
+        "id": "fr.story.march.755508ca0073",
+        "narration": "{actorNoun} quitte {from} et prend position en {to}.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "fr.story.danger.b5541a2fb137",
+        "narration": "Depuis {from}, {actorNoun} observe la case {to}. Des lames brillent dans les hautes herbes.",
+        "weight": 1
+      },
+      {
+        "id": "fr.story.danger.139b0bb26fe3",
+        "narration": "{actorNoun} a reçu l’ordre de gagner {to} depuis {from}. Une embuscade l’y attend.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "fr.story.attack.e9a4a73b27df",
+        "narration": "En {from}, {actorNoun} dégaine. En {to}, {targetNoun} entend l’acier glisser hors du fourreau.",
+        "weight": 1
+      },
+      {
+        "id": "fr.story.attack.d175800a0ddc",
+        "narration": "Depuis {from}, {actorNoun} braque son arme sur {targetNoun} en {to}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "fr.story.check.ae2d0e2c14cc",
+        "narration": "Si {actorNoun} gagne {to} depuis {from}, le roi en {kingSquare} sera en échec. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "fr.story.mate.b756c4a0363e",
+        "narration": "{actorNoun} peut mettre fin au règne en un coup, de {from} à {to}. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "fr.story.crown.d39379414bb5",
+        "narration": "Depuis {from}, {actorNoun} s’apprête à prendre la couronne en {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "fr.story.castle.899a431dfe9f",
+        "narration": "{actorNoun} roque de {from} à {to} sous la protection de la tour. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "fr.story.ep.85db6c49c48a",
+        "narration": "{actorNoun} oblique de {from} vers {to} pour prendre en passant la pièce en {spot}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "fr.story.halt.5a2bfce2c6d0",
+        "narration": "L’ordre se perd dans le vent. {actorNoun} reste en {from}.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "fr.story.fled.c47444978d4b",
+        "narration": "{actorNoun} s’enfuit hors de l’échiquier. Il ne reste en {from} qu’un heaume vide.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "fr.story.terms.5e8d76d8a60c",
+        "narration": "Les lames s’immobilisent. On épargnera une vie en échange d’un serment. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "fr.story.blocked.99fde825b696",
+        "narration": "Les armes restent levées. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "fr.story.convert.a255adf2bbe8",
+        "narration": "Sans quitter la case {spot}, {targetNoun} change de camp. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "fr.story.convert.dc1e849fa0a5",
+        "narration": "En {spot}, {targetNoun} prête serment à l’autre camp. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "fr.story.swift.114128f6db52",
+        "narration": "{targetNoun} arrache un instant au destin. La pièce peut jouer tout de suite ou passer.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "fr.story.resume.307bc9dcef65",
+        "narration": "La lame, un instant suspendue, s’abat en {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "fr.story.cancel.66d64418732d",
+        "narration": "Le premier coup se perd dans le vide.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "fr.story.promote.430cd3046114",
+        "narration": "En {to}, le pion achève sa marche. Une nouvelle pièce prend sa place. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "fr.story.fall.28c7209edd69",
+        "narration": "{targetNoun} tombe en {spot}. L’écho du coup résonne encore.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "fr.story.fall.003497148c2c",
+        "narration": "{targetNoun} s’effondre en {spot}. Une voix se tait.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "fr.story.dread.cd58f876983f",
+        "narration": "La terreur régnera sur ces cases un tour de plus.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "fr.story.reborn.6245ee21aa10",
+        "narration": "L’encre du registre des morts est à peine sèche que {targetNoun} reparaît en {home}.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "fr.story.shut.9117f859b051",
+        "narration": "La case {home} est déjà occupée. La tombe reste close.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "fr.story.win.0f8163dc718a",
+        "narration": "Le dernier tambour se tait. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "fr.story.draw.bcad878cb499",
+        "narration": "Deux couronnes gisent dans la poussière. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "fr.story.break.a93f38086020",
+        "narration": "{actorNoun} plante son étendard en {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "fr.story.brave.81eb6a132756",
+        "narration": "{brave} · {actor} · Un cri de guerre fait taire la peur.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "fr.story.inspire.d4e4c8719e11",
+        "narration": "{inspire} · {ally} · {allySquare} · Un cri de guerre fait taire la peur.",
+        "weight": 1
+      }
+    ]
+  }
+}

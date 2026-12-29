@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "ar",
+  "grammar": {
+    "names": {
+      "wk": "الملك الأبيض",
+      "wq": "الوزير الأبيض",
+      "wr": "الرخ الأبيض",
+      "wb": "الفيل الأبيض",
+      "wn": "الحصان الأبيض",
+      "wp": "البيدق الأبيض",
+      "bk": "الملك الأسود",
+      "bq": "الوزير الأسود",
+      "br": "الرخ الأسود",
+      "bb": "الفيل الأسود",
+      "bn": "الحصان الأسود",
+      "bp": "البيدق الأسود"
+    },
+    "guard": "الدور",
+    "peril": [
+      "في خطر",
+      "على شفا الموت"
+    ],
+    "turncoat": "{actor} · خائن",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "تحرير الحوار",
+    "nounForm": "plain",
+    "verbs": {
+      "p": "يتقدم",
+      "n": "يتقدم",
+      "b": "يتقدم",
+      "r": "يتقدم",
+      "q": "يتقدم",
+      "k": "يتقدم"
+    }
+  },
+  "titles": {
+    "royal": "تحدّي الملك",
+    "defiance": "موعد الموت",
+    "mercy": "بلا رحمة",
+    "fear": "خطوة مترددة",
+    "terror": "الفزع",
+    "panic": "وراء الحافة",
+    "unafraid": "بلا وجل",
+    "advance": "الاقتحام",
+    "lastStand": "الصمود الأخير",
+    "execution": "الحكم",
+    "failedPitch": "كلام ضائع",
+    "betrayal": "الخيانة",
+    "again": "قسم جديد",
+    "reunion": "رفاق الأمس",
+    "desertion": "الفرار",
+    "kingChanges": "التاج ينحني",
+    "alone": "آخر المجندين",
+    "swift": "لحظة مسروقة",
+    "prophet": "القبر المفتوح",
+    "rally": "قرع الطبول",
+    "promotion": "جزاء البيدق",
+    "plea": "لا أسرى",
+    "lastMercy": "ضربة واحدة",
+    "flinch": "خوف الجلاد",
+    "brutal.cruelty": "القسوة",
+    "brutal.reckoning": "الحساب",
+    "brutal.equals": "مبارزة القساة",
+    "brutal.turncoat": "المنشق القاسي",
+    "story.turn": "بداية الدور",
+    "story.response": "رد سريع",
+    "story.fallback": "نقلة بديلة",
+    "story.skip": "تخطي الرد",
+    "story.march": "المسير",
+    "story.danger": "الخطر",
+    "story.attack": "الهجوم",
+    "story.check": "تهديد الملك",
+    "story.mate": "الضربة القاضية",
+    "story.crown": "التاج",
+    "story.castle": "التبييت",
+    "story.ep": "الأخذ بالتجاوز",
+    "story.halt": "رفض الأمر",
+    "story.fled": "الفرار",
+    "story.terms": "مفاوضات الاستسلام",
+    "story.blocked": "تعطيل المفاوضات",
+    "story.convert": "تغيير الولاء",
+    "story.swift": "المقاطعة السريعة",
+    "story.resume": "استئناف الهجوم",
+    "story.cancel": "إلغاء الهجوم",
+    "story.promote": "الترقية",
+    "story.fall": "الأسر",
+    "story.dread": "العواقب",
+    "story.reborn": "العودة إلى الحياة",
+    "story.shut": "منع العودة",
+    "story.win": "النصر",
+    "story.draw": "التعادل",
+    "story.break": "الاختراق",
+    "story.brave": "الشجاعة",
+    "story.inspire": "الإلهام"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "ar.royal.8abfa5ba4af1",
+        "first": "اخطُ خطوة أخرى إن جرؤت.",
+        "second": "…احتفظ بتاجك. سأعود عند الفجر.",
+        "narration": "كشف الملك عن عنقه. في {from} ارتجف النصل وحده.",
+        "weight": 1
+      },
+      {
+        "id": "ar.royal.bc3652dd21d5",
+        "first": "جئت تطلب رأسي؟",
+        "second": "بل أرجو أن أعود برأسي.",
+        "narration": "مال التاج. لم تجرؤ يد على تقويمه.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "ar.defiance.7ed39aa0266a",
+        "first": "من التالي؟",
+        "second": "إن أرادني الموت فليأت بنفسه.",
+        "narration": "خطوة إلى الأمام. تفرّقت أسنّة الرماح.",
+        "weight": 1
+      },
+      {
+        "id": "ar.defiance.ee196cd24bcb",
+        "first": "أي اسم أنقش على القبر؟",
+        "second": "اكتب اسمك.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "ar.mercy.c2931e1cfefd",
+        "first": "هل تهيأت للموت؟",
+        "second": "لا، ولن أفعل.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.mercy.eac706fbcd4d",
+        "first": "وصية أخيرة؟",
+        "second": "سلني يوم أموت من الهرم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "ar.fear.05860011a4c4",
+        "first": "من صاح بالهجوم؟",
+        "second": "أنا. كنت أعوّل على ساقيك.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.fear.af664c4f68fe",
+        "first": "ما أوقفك؟",
+        "second": "أبصرت قاع الهاوية.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "ar.terror.050e425f55e2",
+        "first": "انظر في عينيّ.",
+        "second": "أطبق جفنيك رحمة بي.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.terror.64acc4101004",
+        "first": "ما هذه القعقعة؟",
+        "second": "أسناني يا سيدي.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "ar.panic.707a83b7ce10",
+        "first": "إلى أين؟",
+        "second": "إلى ما وراء الرقعة!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.panic.eb9a939d0904",
+        "first": "هنا تنتهي الدنيا!",
+        "second": "وينتهي المطاردون!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "ar.unafraid.74f25725210f",
+        "first": "انظر في عينيّ.",
+        "second": "نظرت. وأنت من رمش.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.unafraid.d14f405e6ecf",
+        "first": "أما تخشى الموت؟",
+        "second": "فلينتظر دوره.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "ar.advance.d98938b6b803",
+        "first": "خطوة أخرى وتهلك.",
+        "second": "احفظ موضع قدمي إذن.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.advance.5005af15c740",
+        "first": "أتيت وحدك؟",
+        "second": "أما أكفيك؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "ar.lastStand.c8c2222c3273",
+        "first": "انقطع طريق الرجوع.",
+        "second": "ما نويت الرجوع.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.lastStand.81a163f2c828",
+        "first": "أمهلك ساعة.",
+        "second": "خذها لنفسك. أوشك نهارك أن ينقضي.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "ar.execution.7305f9b25e8d",
+        "first": "اركع.",
+        "second": "إذا سقطت فاحسبني ركعت.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.execution.912cd2acde1e",
+        "first": "لن أترك شاهدًا.",
+        "second": "فمن يروي بطولتك؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "ar.failedPitch.dff32bb3d18a",
+        "first": "أنفقت أجمل ما عندي من كلام.",
+        "second": "ما أفقر خزانتك.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.failedPitch.38f50fc68bf2",
+        "first": "ألا تجيب؟",
+        "second": "كنت أنتظر منك صمتًا.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "ar.betrayal.d944833febe5",
+        "first": "بأي وجه تلقى ملكك؟",
+        "second": "يكفيني أن ألقى شمس الغد.",
+        "narration": "انتُزعت الشارة القديمة من على الصدر. صمد خيط أخير لحظة أخرى.",
+        "weight": 1
+      },
+      {
+        "id": "ar.betrayal.bf8091cc522d",
+        "first": "تقاسمنا رغيفًا بالأمس.",
+        "second": "وتركت لك النصف الأكبر.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "ar.again.d62f4561632a",
+        "first": "أقسمت بالأمس مثل هذا!",
+        "second": "وكنت صادقًا بالأمس أيضًا.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.again.d1c32715343a",
+        "first": "مع من أنت؟",
+        "second": "من أين تهب الريح؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "ar.reunion.dd6fa9506135",
+        "first": "أما عرفتني؟",
+        "second": "ترفع كتفك قبل الضربة. كما تفعل الآن.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.reunion.fa928eced163",
+        "first": "أنا علّمتك هذه الضربة.",
+        "second": "تمنّيت ألّا أضطر إلى استعمالها ضدّك.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "ar.desertion.2e6cd53ca8fe",
+        "first": "ماذا بخلت به عليك؟",
+        "second": "وقت أهنأ فيه بعطاياك.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.desertion.2836e8b99631",
+        "first": "وعهدك لي؟",
+        "second": "وعدت أمي أيضًا أن أعود إلى البيت.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "ar.kingChanges.d2b61c585707",
+        "first": "ما زلنا نموت في سبيلك!",
+        "second": "كفى. عودوا إلى بيوتكم.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.kingChanges.cc46a3180f72",
+        "first": "لمن الطاعة الآن؟",
+        "second": "هذا سؤالي للمنتصر.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "ar.alone.bf32a0c7932f",
+        "first": "ماذا تطلب من ملكك الجديد؟",
+        "second": "أرضًا أحرثها قبل أن تضمّني.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.alone.c64e6be2bee8",
+        "first": "هذه رايتنا.",
+        "second": "تركت لها موضعًا منذ الصباح.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "ar.swift.d93cee4e3950",
+        "first": "صرت في قبضتي!",
+        "second": "افتح كفك وانظر.",
+        "narration": "مرّ دهر قبل أن تلامس ورقة يابسة الأرض.",
+        "weight": 1
+      },
+      {
+        "id": "ar.swift.b5ab539294bd",
+        "first": "انتظر قدرك!",
+        "second": "فليتعلم الركض.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "ar.prophet.97d12afc2669",
+        "first": "دفنتك بيدي!",
+        "second": "ولكنك لم تعمّق الحفرة.",
+        "narration": "تناثر من الكمّ تراب القبر.",
+        "weight": 1
+      },
+      {
+        "id": "ar.prophet.0c8b0d3b043f",
+        "first": "كم لك من روح؟",
+        "second": "واحدة. أخطأ الكاتب في العد.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "ar.rally.5b807815717e",
+        "first": "تقدّم. ظهرك في حماي.",
+        "second": "إذن في صدري قلبان.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.rally.3c08203d579d",
+        "first": "أتسمع الطبول؟",
+        "second": "حسبتها دقّات قلبي.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "ar.promotion.446ba07e4c39",
+        "first": "أيّ مكافأة تريد؟",
+        "second": "أن ألتفت فأرى الطريق.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.promotion.d4587abca6ef",
+        "first": "لن تركع بعد اليوم.",
+        "second": "دعني أجلس أولًا. طال المسير.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "ar.plea.05f8162614e6",
+        "first": "أستسلم! قلت إنني أستسلم!",
+        "second": "ومتى قلت إنني آخذ أسرى؟",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.plea.e478f7ee3629",
+        "first": "ألقيت سيفي أرضًا!",
+        "second": "حسنًا. ها قد فرغت يداك للتوسّل.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ar.plea.590750ee5caa",
+        "first": "بالله عليك، ضربة واحدة تكفيني…",
+        "second": "ومن أذن لك أن تموت بهذه السهولة؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "ar.lastMercy.fcc281fa9010",
+        "first": "كلمة رجاء واحدة، ولعلّي أكتفي بضربة.",
+        "second": "سوف يكلّ حدّ سيفك قبل أن تسمع منّي رجاءً.",
+        "narration": "",
+        "weight": 1,
+        "closing": "حسنًا. لا لذّة في صيد لا يقاوم."
+      },
+      {
+        "id": "ar.lastMercy.ab269daa227e",
+        "first": "على ركبتيك. ضربة واحدة، أعدك.",
+        "second": "ركبتاي أصلب من حديدك.",
+        "narration": "",
+        "weight": 1,
+        "closing": "لنرَ أيّهما ينكسر أولًا."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "ar.flinch.5296c6988182",
+        "first": "حتى أنت تعرف للخوف طعمًا؟",
+        "second": "صه! لم يحن الوقت بعد، هذا كل ما في الأمر!",
+        "narration": "ما أرخص أرواح الناس، وما أغلى الروح حين تكون روح المرء نفسه!",
+        "weight": 1
+      },
+      {
+        "id": "ar.flinch.a3692b297a56",
+        "first": "ما هذا التردّد؟ أين تلك العجلة في إرسالنا إلى الموت؟",
+        "second": "هذا ما يسمّونه الحذر!",
+        "narration": "كم من عدوّ خرّ على ركبتيه أمام الجلّاد! والآن ترتجف ركبتا الجلّاد فلا يقوى على التقدّم خطوة.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "ar.brutal.cruelty.0f34f2a15581",
+        "narration": "نُفّذ الأمر بحذافيره. أمّا طريقة التنفيذ، فقد تُرك فيها للخيال مجال أوسع ممّا ينبغي.",
+        "weight": 1
+      },
+      {
+        "id": "ar.brutal.cruelty.952f6704fbd9",
+        "narration": "بلغت القسوة حدًّا أدار معه رفاق السلاح وجوههم. وسكت الصراخ طويلًا قبل أن يجرؤ أحد على رفع رأسه.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "ar.brutal.reckoning.b69ccdf50bdc",
+        "narration": "لطالما كان فزع المحتضرين مدعاة للضحك. وحين جاء الدور، غصّ الحلق بالضحكة.",
+        "weight": 1
+      },
+      {
+        "id": "ar.brutal.reckoning.c5ebecedf332",
+        "narration": "ما أعذب التوسّل بالرحمة حين يأتي من فم العدوّ، وما أمرّه حين يخرج من فمك!",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "ar.brutal.equals.b9bf7e945128",
+        "narration": "ضربة تلو الأخرى، ذاق الجلّاد ما كان يذيقه لضحاياه.",
+        "weight": 1
+      },
+      {
+        "id": "ar.brutal.equals.199d5e1d3118",
+        "narration": "وأخيرًا التقى الندّان. لا أثر للرحمة في قلب أيّ منهما.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "ar.brutal.turncoat.9886c172def2",
+        "narration": "وما همّ لون الراية ما دامت الحرب مستمرّة؟",
+        "weight": 1
+      },
+      {
+        "id": "ar.brutal.turncoat.29bde93c7465",
+        "narration": "ما رحم الجلّاد عدوًّا قطّ، لكنّه قبل رحمة العدوّ بطيب خاطر.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "ar.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "ar.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "ar.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "ar.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "ar.story.march.d1ad8d20a6bb",
+        "narration": "دوّى البوق. تحرّك {actorNoun} من {from} إلى {to}.",
+        "weight": 1
+      },
+      {
+        "id": "ar.story.march.0251eb597dd8",
+        "narration": "خلا موضع {from}. على {to} راية {actorNoun}.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "ar.story.danger.ab3ed323da71",
+        "narration": "طريق {actorNoun} من {from} إلى {to} مفروش بالرماح.",
+        "weight": 1
+      },
+      {
+        "id": "ar.story.danger.47005993cf8d",
+        "narration": "أمر بالمسير من {from} إلى {to}. الموت في انتظار {actorNoun}.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "ar.story.attack.27b10cf47e30",
+        "narration": "سُلّ سيف {actorNoun} في {from}. الهدف في {to} هو {targetNoun}.",
+        "weight": 1
+      },
+      {
+        "id": "ar.story.attack.2962b237418a",
+        "narration": "من {from} يستعدّ {actorNoun} للانقضاض على {targetNoun} في {to}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "ar.story.check.8bb6a2865977",
+        "narration": "إذا انتقل {actorNoun} من {from} إلى {to}، تعرّض الملك في {kingSquare} للكشّ. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "ar.story.mate.ae83b60b8c37",
+        "narration": "تكفي {actorNoun} نقلة واحدة من {from} إلى {to} لإنهاء العهد. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "ar.story.crown.d18549853321",
+        "narration": "من {from} يطمع {actorNoun} في تاج {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "ar.story.castle.6715eababc88",
+        "narration": "التبييت. في كنف الرخ انتقل {actorNoun} من {from} إلى {to}. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "ar.story.ep.c1edef017e83",
+        "narration": "يتأهّب {actorNoun} للنقلة من {from} إلى {to} كي يأخذ بيدق {spot} بالتجاوز. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "ar.story.halt.71f3643f681b",
+        "narration": "ضاع الأمر في الريح. لا يزال {actorNoun} في {from}.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "ar.story.fled.6f8ed6029400",
+        "narration": "خوذة خاوية عند {from}. فرّ {actorNoun} من الرقعة.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "ar.story.terms.b30e2bb6bf51",
+        "narration": "توقفت السيوف. حياة لقاء يمين. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "ar.story.blocked.f86ff51627b0",
+        "narration": "لن تُعقد مفاوضات. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "ar.story.convert.1dbdc623c7f0",
+        "narration": "تبدّلت راية {targetNoun} في {spot}. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "ar.story.convert.6475a3002e74",
+        "narration": "في {spot} جدّد {targetNoun} قسم الولاء، ولكن للمعسكر الآخر. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "ar.story.swift.451b9299309c",
+        "narration": "اختلس {targetNoun} لحظة من القدر. يمكنه أن يلعب أولًا أو يتنازل عن الفرصة.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "ar.story.resume.134bec1196bf",
+        "narration": "هوى النصل مجددًا على {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "ar.story.cancel.91f2591403dc",
+        "narration": "شقّ السيف الهواء.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "ar.story.promote.c9b818d869a4",
+        "narration": "في {to} انتهى مسير البيدق. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "ar.story.fall.88606f6f7a37",
+        "narration": "سقط {targetNoun} في {spot}. ما زال صدى الضربة يتردد.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "ar.story.fall.a3b4c5fb2654",
+        "narration": "خمد صوت في {spot}. سقط {targetNoun} في المعركة.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "ar.story.dread.021f7d82dce2",
+        "narration": "سيحرس الرعب هذا الموضع دورًا آخر.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "ar.story.reborn.e634afff77dd",
+        "narration": "ما جفّ حبر النعي. ها هو {targetNoun} في {home} من جديد.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "ar.story.shut.64cd6636d8aa",
+        "narration": "الموضع {home} مشغول. بقي القبر موصدًا.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "ar.story.win.77acaefc10c3",
+        "narration": "سكت آخر طبل من طبول الحرب. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "ar.story.draw.317957d8041c",
+        "narration": "تاجان في التراب. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "ar.story.break.2c60b0760747",
+        "narration": "في {to} ارتفعت راية {actorNoun}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "ar.story.brave.95b8c2639be2",
+        "narration": "{brave} · {actor} · غلبت صيحة الحرب صوت الخوف.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "ar.story.inspire.17475aea9260",
+        "narration": "{inspire} · {ally} · {allySquare} · غلبت صيحة الحرب صوت الخوف.",
+        "weight": 1
+      }
+    ]
+  }
+}

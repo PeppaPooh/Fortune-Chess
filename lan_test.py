@@ -17,7 +17,7 @@ from lan import host_addresses as discover
 class LanTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        # Produce real v4 records, including a clock expiry without a command.
+        # Produce real v5 records, including a clock expiry without a command.
         script = """
         const {runGame}=require('./game-test.cjs');
         runGame(`
@@ -60,7 +60,7 @@ class LanTests(unittest.TestCase):
         self.guest_key = 'b' * 64
 
     def post(self, url, path, *, status=200, origin=None, **body):
-        request = Request(url + path, data=json.dumps({'protocol': 1, **body}).encode(),
+        request = Request(url + path, data=json.dumps({'protocol': lan.VERSION, **body}).encode(),
                           headers={'Origin': origin or url, 'Content-Type': 'application/json'})
         try:
             with urlopen(request, timeout=5) as response:
@@ -126,7 +126,7 @@ class LanTests(unittest.TestCase):
         snapshots = []
 
         def sync():
-            response = room.request('guest', 'sync', dict(protocol=1, token=self.guest_key))
+            response = room.request('guest', 'sync', dict(protocol=lan.VERSION, token=self.guest_key))
             barrier.wait()
             barrier.wait()
             snapshots.append(json.loads(json.dumps(response)))
@@ -149,7 +149,7 @@ class LanTests(unittest.TestCase):
         room.deadline = 0
         self.assertTrue(self.guest('sync')['pending'])
         good = self.states[1]
-        self.assertEqual(self.host('sync', protocol=2, status=409)['error'], 'protocol')
+        self.assertEqual(self.host('sync', protocol=1, status=409)['error'], 'protocol')
         for changes in [dict(version=3), dict(board=[]), dict(commands=[{}]), dict(frames=[]), dict(turn='w'),
                         dict(events=[]), dict(storySeed=-1), dict(editions={'0': {}}),
                         dict(frames=[good['frames'][0], dict(good['frames'][1], fx=[{}])])]:
@@ -186,7 +186,7 @@ class LanTests(unittest.TestCase):
          game.rng=()=>.99;
          const roll=Engine.prototype.roll;
          game.roll=function(label,...args){
-          this.rng=()=>label==='迅捷'?0:.99;
+          this.rng=()=>label==='swift'?0:.99;
           return roll.call(this,label,...args);
          };
          assert(game.command(a,b));records.push(structuredClone(lanRecord()));
@@ -221,7 +221,7 @@ class LanTests(unittest.TestCase):
             self.host('commit', revision=4, state=records[4])
             self.host('commit', revision=4, state=records[4], status=409)
             resumed = self.guest('sync')
-            self.assertEqual(resumed['state']['events'].count('BONK:b'), 1)
+            self.assertEqual(resumed['state']['events'].count({'type':'timeout','color':'b'}), 1)
             self.assertEqual(resumed['remaining'], 15)
             self.assertFalse(resumed['pending'])
 

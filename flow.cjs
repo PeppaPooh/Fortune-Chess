@@ -49,9 +49,9 @@ runGame(`
  await scheduled.fn();
  assert.equal(requests.length,1);
  assert.equal(requests[0].bookUntil,7);
- assert(game.events.includes('Opening book · e2e4'));
+ assert(game.events.some(e=>e.type==='bot'&&e.source==='book'&&e.uci==='e2e4'));
  assert.equal(game.turn,'b');assert(game.board[52]);assert(!game.board[36]);assert.equal(position(game).split(' ')[0],before.split(' ')[0]);
- assert(game.events.some(x=>x.includes('拒绝')));
+ assert(game.events.some(x=>x.type==='refusal'));
  resetMatch();
  wireModes();
  labelModes();
@@ -203,7 +203,7 @@ runGame(`
  assert.equal(game.turn,'b');
  assert.equal(game.ply,1);
  assert.equal(game.ep,null);
- assert.equal(game.events.at(-1),'BONK:w');
+ assert(game.events.some(e=>e.type==='timeout'&&e.color==='w'));
  const restored=decode(structuredClone(record()));
  assert.equal(restored.frames.length,2);
  assert.equal(restored.turn,'b');

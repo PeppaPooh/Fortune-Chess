@@ -60,4 +60,6 @@ if __name__ == '__main__':
         binary = subprocess.check_output(['node', '-p', "require('electron')"], cwd='desktop', text=True)
         command = [binary.splitlines()[-1], str(Path('desktop').resolve())]
     exercise(command, False)
+    exercise([*command, '--test-quit-home'], False)
+    exercise([*command, '--test-quit-mode'], False)
     exercise(command, True)

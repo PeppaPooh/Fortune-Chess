@@ -17,6 +17,27 @@ with tempfile.TemporaryDirectory() as tmp:
  threading.Thread(target=h.serve_forever,daemon=True).start()
  url='http://127.0.0.1:'+str(h.server_port)
  try:
+  s.DIALOGUE_FILE=Path(tmp)/'dialogue.json'
+  def submit_book(data,status=200):
+   req=Request(url+'/dialogue',json.dumps(data).encode(),{'Content-Type':'application/json','Origin':url})
+   try:
+    with urlopen(req) as resp:assert status==resp.status and json.load(resp)['saved']
+   except HTTPError as err:
+    assert err.code==status,err
+  old_book=dict(format='fortune-dialogue',version=1,scenes={'en':{'royal':[
+   dict(first='Sire',second='Aye',narration='',weight=1)]}})
+  submit_book(old_book)
+  assert json.loads(s.DIALOGUE_FILE.read_text())==old_book
+  submit_book(s.narrative_defaults())
+  row=dict(id='test',narration='{{{actor}}} </script><b>',weight=1)
+  pack=dict(format='fortune-narrative',version=2,scenes={'en':{'story.march':[row]}})
+  submit_book(pack)
+  with urlopen(url) as resp:
+   html=resp.read()
+   assert b'</script><b>' not in html and br'\u003c/script>\u003cb>' in html
+  for bad in [dict(row,narration='{king}'),dict(row,narration='{unknown}'),dict(row,weight=True),dict(row,id='')]:
+   submit_book(dict(pack,scenes={'en':{'story.march':[bad]}}),503)
+  assert json.loads(s.DIALOGUE_FILE.read_text())==pack
   def star(result):
    r=Request(url+'/progress',json.dumps(result).encode(),{'Content-Type':'application/json','Origin':url})
    with urlopen(r) as resp:return json.load(resp)

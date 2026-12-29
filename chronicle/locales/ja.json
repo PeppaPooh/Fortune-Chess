@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "ja",
+  "grammar": {
+    "names": {
+      "wk": "白キング",
+      "wq": "白クイーン",
+      "wr": "白ルーク",
+      "wb": "白ビショップ",
+      "wn": "白ナイト",
+      "wp": "白ポーン",
+      "bk": "黒キング",
+      "bq": "黒クイーン",
+      "br": "黒ルーク",
+      "bb": "黒ビショップ",
+      "bn": "黒ナイト",
+      "bp": "黒ポーン"
+    },
+    "guard": "手番",
+    "peril": [
+      "窮地の",
+      "死に瀕した"
+    ],
+    "turncoat": "{actor} · 寝返り",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "台詞を編集",
+    "nounForm": "plain",
+    "verbs": {
+      "p": "進む",
+      "n": "進む",
+      "b": "進む",
+      "r": "進む",
+      "q": "進む",
+      "k": "進む"
+    }
+  },
+  "titles": {
+    "royal": "王の一睨み",
+    "defiance": "死への挑戦",
+    "mercy": "無慈悲な宣告",
+    "fear": "足がすくむ",
+    "terror": "面頬の下",
+    "panic": "盤外へ",
+    "unafraid": "恐れ知らず",
+    "advance": "突破口",
+    "lastStand": "最後の砦",
+    "execution": "処刑",
+    "failedPitch": "尽きた言葉",
+    "betrayal": "破られた誓い",
+    "again": "二度目の誓い",
+    "reunion": "かつての戦友",
+    "desertion": "主君との別れ",
+    "kingChanges": "王の降伏",
+    "alone": "最後の新兵",
+    "swift": "盗んだ一瞬",
+    "prophet": "墓が開く",
+    "rally": "陣太鼓",
+    "promotion": "歩兵の褒美",
+    "plea": "降伏は許さぬ",
+    "lastMercy": "せめてひと思いに",
+    "flinch": "処刑人の足がすくむ",
+    "brutal.cruelty": "残虐",
+    "brutal.reckoning": "報い",
+    "brutal.equals": "猛者の決闘",
+    "brutal.turncoat": "残虐な裏切り者",
+    "story.turn": "手番開始",
+    "story.response": "素早い応答",
+    "story.fallback": "代替手",
+    "story.skip": "応答を見送る",
+    "story.march": "進軍",
+    "story.danger": "危険",
+    "story.attack": "攻撃",
+    "story.check": "キングへの脅威",
+    "story.mate": "とどめの一撃",
+    "story.crown": "王冠",
+    "story.castle": "キャスリング",
+    "story.ep": "アンパッサン",
+    "story.halt": "命令拒否",
+    "story.fled": "逃走",
+    "story.terms": "降伏交渉",
+    "story.blocked": "交渉阻止",
+    "story.convert": "寝返り",
+    "story.swift": "割り込み",
+    "story.resume": "攻撃再開",
+    "story.cancel": "攻撃中止",
+    "story.promote": "昇格",
+    "story.fall": "駒取り",
+    "story.dread": "余波",
+    "story.reborn": "復活",
+    "story.shut": "帰還阻止",
+    "story.win": "勝利",
+    "story.draw": "引き分け",
+    "story.break": "突破",
+    "story.brave": "勇気",
+    "story.inspire": "鼓舞"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "ja.royal.aa572b11ad86",
+        "first": "もう一歩、踏み出してみよ。",
+        "second": "……王冠はお預けします。夜明けにまた参ります。",
+        "narration": "王は喉元をさらした。震えているのは、{from} の刃のほうだ。",
+        "weight": 1
+      },
+      {
+        "id": "ja.royal.6d9db67d1679",
+        "first": "余の首を取りに来たか。",
+        "second": "いえ、頭を垂れに参りました。",
+        "narration": "王冠が傾いた。直そうと手を伸ばす者はいない。",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "ja.defiance.2d4cdf137ed4",
+        "first": "次は誰だ。",
+        "second": "死神に用があるなら、自分で来い！",
+        "narration": "一歩、前へ。槍の穂先が左右に割れる。",
+        "weight": 1
+      },
+      {
+        "id": "ja.defiance.efc7e3135f2a",
+        "first": "墓に刻む名を言え。",
+        "second": "お前の名を刻む場所も空けておけ。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "ja.mercy.558f2a22047e",
+        "first": "死ぬ覚悟はできたか。",
+        "second": "まだだ。百年後にまた聞け。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.mercy.986f5d987500",
+        "first": "言い残すことは？",
+        "second": "老衰で死ぬときにでも聞いてくれ。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "ja.fear.dc523b020bb4",
+        "first": "突撃と叫んだのは誰だ。",
+        "second": "私だ。走るのは任せた。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.fear.288c47369d92",
+        "first": "なぜ止まる？",
+        "second": "ここからだと谷底が見える。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "ja.terror.9ba51b2af2c1",
+        "first": "よく顔を見ろ。",
+        "second": "頼む。兜の面頬を下ろしてくれ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.terror.af5faf23cc60",
+        "first": "何の音だ？",
+        "second": "歯が鳴ってる。体はぴくりとも動かない。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "ja.panic.31fd943ad04f",
+        "first": "どこへ逃げる？",
+        "second": "盤の外まで！",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.panic.0c3dfc440aed",
+        "first": "そこは世界の果てだぞ！",
+        "second": "教えてくれてかたじけない！",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "ja.unafraid.8baf02a74107",
+        "first": "目を見ろ。",
+        "second": "見ている。先に瞬いたのはそっちだ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.unafraid.7637e477ffc5",
+        "first": "死が怖くないのか。",
+        "second": "順番を待ってもらう。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "ja.advance.6f9fa08ae4d8",
+        "first": "一歩でも出れば死ぬぞ。",
+        "second": "ならばここを覚えておけ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.advance.77132cb058d8",
+        "first": "たった一人で？",
+        "second": "私一人で手に余るか？",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "ja.lastStand.45f80300acfb",
+        "first": "退路はもうない。",
+        "second": "前しか見ていなかった。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.lastStand.6b576cf62f2f",
+        "first": "あと一刻やろう。",
+        "second": "取っておけ。お前の日も暮れる。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "ja.execution.586bf1e8aa1f",
+        "first": "ひざまずけ。",
+        "second": "倒れたら、従ったことにしてくれ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.execution.7b6d468c6c19",
+        "first": "生き証人は残さぬ。",
+        "second": "では誰が武勇を語った？",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "ja.failedPitch.3527bcb6f65d",
+        "first": "言葉は尽くした。",
+        "second": "こちらも耳を使い果たした。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.failedPitch.1b35e9295d1e",
+        "first": "返事はまだか。",
+        "second": "静かになるのを待っていた。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "ja.betrayal.5c705a516e7e",
+        "first": "どの面下げて王に会うつもりだ！",
+        "second": "少なくとも明日の朝日は拝める。",
+        "narration": "胸の古い紋章をむしり取る。糸が一本だけ、なおも逆らった。",
+        "weight": 1
+      },
+      {
+        "id": "ja.betrayal.536a14d9fe67",
+        "first": "昨夜は同じパンを分けた仲だぞ。",
+        "second": "大きい方はお前に残しておいたよ。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "ja.again.4d73cbb52441",
+        "first": "昨日も同じ誓いを立てたな！",
+        "second": "昨日も本心だった。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.again.cb98915a4480",
+        "first": "明日はどの旗の下だ？",
+        "second": "風向き次第さ。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "ja.reunion.7b72f5099155",
+        "first": "まだ私がわかるか。",
+        "second": "斬る前に左肩が上がる。ほら、今だ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.reunion.c71854079d52",
+        "first": "その技は私が教えた。",
+        "second": "お前に向けて使う日が来ないよう祈っていた。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "ja.desertion.20f358edbfc1",
+        "first": "余は何でも与えたではないか。",
+        "second": "それを楽しむだけの歳月は、いただいておりません。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.desertion.2ec6fb9c80af",
+        "first": "誓いを忘れたか。",
+        "second": "私が無事に帰ると母に約束なさったのは、陛下です。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "ja.kingChanges.99dc54094a12",
+        "first": "陛下、我らはまだ戦っております！",
+        "second": "ならば最後に捨てるのは余の名にせよ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.kingChanges.c7bcbc28b468",
+        "first": "これから誰に仕えれば？",
+        "second": "今、勝者に尋ねたところだ。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "ja.alone.9ddc515e8940",
+        "first": "何を望む？",
+        "second": "墓に入る前に、少しばかり耕す土地を。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.alone.1c9084344821",
+        "first": "旗を受け取れ。",
+        "second": "夜明けからここを守ってお待ちしていました。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "ja.swift.08f39cc67c17",
+        "first": "ついに捕まえたぞ！",
+        "second": "拳を閉じてみろ。何が残る？",
+        "narration": "枯れ葉が地に落ちるまでに、永遠がひとつ過ぎた。",
+        "weight": 1
+      },
+      {
+        "id": "ja.swift.ae781fe32b34",
+        "first": "逃げるな。運命を受け入れろ！",
+        "second": "運命に走り方を教えておけ。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "ja.prophet.3d7bd105cd91",
+        "first": "お前が死ぬのを見たぞ。",
+        "second": "私もだ。お前よりずっと前に。",
+        "narration": "袖口から墓土がこぼれた。",
+        "weight": 1
+      },
+      {
+        "id": "ja.prophet.1efb8b947f7d",
+        "first": "命がいくつある？",
+        "second": "一つだ。記録係が何度も行を読み違える。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "ja.rally.e62f641273a8",
+        "first": "行け。背中は任せろ。",
+        "second": "これで心臓が二つだ。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.rally.bce6554b4da1",
+        "first": "太鼓が聞こえるか。",
+        "second": "自分の鼓動かと思った。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "ja.promotion.33d8282d5110",
+        "first": "褒美は何がよい。",
+        "second": "来た道を一度だけ振り返る許しを。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.promotion.6e4b28307d40",
+        "first": "もうひざまずかずともよい。",
+        "second": "では少し座らせてください。",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "ja.plea.60541dfed425",
+        "first": "降参だ！　もう降参したじゃないか！",
+        "second": "ほう。いつ捕虜を取ると言った？",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.plea.d2d0d5a17203",
+        "first": "剣ならもう捨てた！",
+        "second": "ちょうどいい。両手を合わせて命乞いができるな。",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ja.plea.a0e1f265ef9b",
+        "first": "頼む、せめてひと思いに……。",
+        "second": "そう楽に死ねると誰が言った？",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "ja.lastMercy.8830c98ac2dd",
+        "first": "命乞いをすれば、ひと思いに楽にしてやってもいいぞ。",
+        "second": "この口から命乞いの言葉が出るものか。",
+        "narration": "",
+        "weight": 1,
+        "closing": "いいぞ。獲物は威勢がいい方が楽しい。"
+      },
+      {
+        "id": "ja.lastMercy.a12815290593",
+        "first": "ひざまずけ。一太刀で済ませてやる。",
+        "second": "この膝はお前の剣よりも硬いぞ。",
+        "narration": "",
+        "weight": 1,
+        "closing": "どちらが先に折れるか、試してみよう。"
+      }
+    ],
+    "flinch": [
+      {
+        "id": "ja.flinch.be4dddcf3502",
+        "first": "お前にも怖いものがあったのか。",
+        "second": "黙れ！　まだその時ではないだけだ！",
+        "narration": "人の命など塵ほどにも思わぬ{second}も、我が命となると、ずいぶん惜しいらしい。",
+        "weight": 1
+      },
+      {
+        "id": "ja.flinch.1f1b37d2a844",
+        "first": "どうした？　味方を死地に送るときは、あんなにせっかちなのに。",
+        "second": "慎重と言え！",
+        "narration": "幾多の敵をひざまずかせてきた{second}。今はその膝が震え、一歩も踏み出せない。",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "ja.brutal.cruelty.ab8bf57191ad",
+        "narration": "{actor}は忠実に命令を遂行した。ただ、その手口には少々独創性を発揮しすぎたようだ。",
+        "weight": 1
+      },
+      {
+        "id": "ja.brutal.cruelty.a51da81e1928",
+        "narration": "{actor}のあまりにむごい仕打ちに、味方さえ目を背けた。悲鳴がやんでも、誰も顔を上げなかった。",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "ja.brutal.reckoning.e86e6c8607ed",
+        "narration": "死にゆく敵の怯えようを、さんざん笑ってきた{target}。いざ我が身となると、笑みも消えた。",
+        "weight": 1
+      },
+      {
+        "id": "ja.brutal.reckoning.e7798e44c539",
+        "narration": "あれほど聞くのが好きだった命乞い。いざ自分の口から出ると、なんと耳障りなことか。",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "ja.brutal.equals.8765ed13d1ae",
+        "narration": "{target}はとうとう、これまで敵に味わわせてきた苦しみを身をもって知った。",
+        "weight": 1
+      },
+      {
+        "id": "ja.brutal.equals.49ef75853617",
+        "narration": "ようやく巡り会えた似た者同士。どちらの辞書にも、慈悲の二文字はなかった。",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "ja.brutal.turncoat.2b5a3511199a",
+        "narration": "{target}は喜んで旗を替えた。戦さえ続けば、旗の色など何でもよかった。",
+        "weight": 1
+      },
+      {
+        "id": "ja.brutal.turncoat.6d3752b6934c",
+        "narration": "敵に情けをかけたことなど一度もない{target}が、敵の情けにはすがってみせた。",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "ja.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "ja.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "ja.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "ja.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "ja.story.march.743b7b212bac",
+        "narration": "角笛が鳴る。{actorNoun}は {from} から {to} へ進む。",
+        "weight": 1
+      },
+      {
+        "id": "ja.story.march.4bc1dfd3dd3b",
+        "narration": "{actorNoun}は {from} を離れ、{to} の守りに就いた。",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "ja.story.danger.b100df2f4496",
+        "narration": "{from} の{actorNoun}が {to} をうかがう。草むらに刃が光る。",
+        "weight": 1
+      },
+      {
+        "id": "ja.story.danger.b1758c75e8d3",
+        "narration": "{actorNoun}に {from} から {to} へ進めとの命が下る。伏兵は息を殺す。",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "ja.story.attack.081336802954",
+        "narration": "{from} で{actorNoun}が剣を抜く。{to} の{targetNoun}にまで音が届いた。",
+        "weight": 1
+      },
+      {
+        "id": "ja.story.attack.0102079dbf2a",
+        "narration": "{actorNoun}が {from} から狙うは {to} の{targetNoun}。",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "ja.story.check.f8130f6db070",
+        "narration": "{actorNoun}が {from} から {to} に進めば、{kingSquare} の王に王手がかかる。 ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "ja.story.mate.af2ccf84dd3b",
+        "narration": "{actorNoun}が {from} から {to} へ進めば、王の治世はその一手で終わる。 ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "ja.story.crown.c66717f6b7b2",
+        "narration": "{actorNoun}が {from} から {to} の王冠に手を伸ばす。 ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "ja.story.castle.3345a9eb9222",
+        "narration": "キャスリング。{actorNoun}は {from} から {to} へ。ルークが脇を固める。 {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "ja.story.ep.29c53e3eba60",
+        "narration": "{actorNoun}は {from} から {to} へ斜めに進み、{spot} のポーンをアンパッサンで取る構え。 ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "ja.story.halt.6c554c68cf90",
+        "narration": "命令は風に消えた。{actorNoun}は {from} にとどまった。",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "ja.story.fled.ca0ac3f47121",
+        "narration": "{from} に空の兜が転がる。{actorNoun}は盤外に逃げ去った。",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "ja.story.terms.63e9141b023a",
+        "narration": "刃が止まる。誓い一つで命を助けようというのだ。 · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "ja.story.blocked.4d392bf0e327",
+        "narration": "交渉は行われない。 {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "ja.story.convert.1cdf056ef1d3",
+        "narration": "{targetNoun}は一歩も動かず、{spot} の旗だけが替わった。 ({team})",
+        "weight": 1
+      },
+      {
+        "id": "ja.story.convert.f05f46fe3fb1",
+        "narration": "{spot} で{targetNoun}が新たな主に忠誠を誓う。 ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "ja.story.swift.45b5a20b8b7f",
+        "narration": "{targetNoun}が運命から一瞬を奪った。先に動くか、見送るか。",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "ja.story.resume.468590c0dbbc",
+        "narration": "宙で止まった刃が再び {spot} に落ちる。 ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "ja.story.cancel.bb87bc93bee4",
+        "narration": "先の一撃は空を切った。",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "ja.story.promote.42175e1f45e8",
+        "narration": "{to} でポーンの行軍は終わり、新たな駒に姿を変えた。 {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "ja.story.fall.64bb307b613d",
+        "narration": "剣の響きが消えるより早く、{targetNoun}は {spot} に倒れた。{landing}",
+        "weight": 1
+      },
+      {
+        "id": "ja.story.fall.9e2abeadb7af",
+        "narration": "{spot} で声が一つ途絶えた。{targetNoun}、討ち死に。{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "ja.story.dread.b880721aefc6",
+        "narration": "次の一手、この地は恐怖が支配する。",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "ja.story.reborn.8cee731c9189",
+        "narration": "戦死者名簿の墨も乾かぬうちに、{targetNoun}が {home} に帰還した。",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "ja.story.shut.5d0eb0b31f50",
+        "narration": "帰るはずの {home} はすでに駒で埋まっていた。墓は開かない。",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "ja.story.win.57a79c71c16c",
+        "narration": "最後の陣太鼓が鳴りやむ。 {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "ja.story.draw.1795dc99ae19",
+        "narration": "二つの王冠が土にまみれた。 {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "ja.story.break.407e3b6b66a3",
+        "narration": "{actorNoun}が {to} に旗を立てた。",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "ja.story.brave.9186bf61af89",
+        "narration": "{brave} · {actor} · 鬨の声が恐怖をかき消した。",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "ja.story.inspire.dc18afa42d09",
+        "narration": "{inspire} · {ally} · {allySquare} · 鬨の声が恐怖をかき消した。",
+        "weight": 1
+      }
+    ]
+  }
+}

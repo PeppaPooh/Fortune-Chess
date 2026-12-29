@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "tl",
+  "grammar": {
+    "names": {
+      "wk": "Puting hari",
+      "wq": "Puting reyna",
+      "wr": "Puting tore",
+      "wb": "Puting obispo",
+      "wn": "Puting kabayo",
+      "wp": "Puting pawn",
+      "bk": "Itim na hari",
+      "bq": "Itim na reyna",
+      "br": "Itim na tore",
+      "bb": "Itim na obispo",
+      "bn": "Itim na kabayo",
+      "bp": "Itim na pawn"
+    },
+    "guard": "Titira",
+    "peril": [
+      "nanganganib",
+      "nasa bingit ng kamatayan"
+    ],
+    "turncoat": "{actor} · Taksil",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "Baguhin ang usapan",
+    "nounForm": "lower",
+    "verbs": {
+      "p": "sumusulong",
+      "n": "sumusulong",
+      "b": "sumusulong",
+      "r": "sumusulong",
+      "q": "sumusulong",
+      "k": "sumusulong"
+    }
+  },
+  "titles": {
+    "royal": "Hamon ng hari",
+    "defiance": "Hamon sa kamatayan",
+    "mercy": "Walang awa",
+    "fear": "Nauutal na utos",
+    "terror": "Sindak",
+    "panic": "Sa dulo ng daigdig",
+    "unafraid": "Walang takot",
+    "advance": "Pagsalakay",
+    "lastStand": "Huling tindig",
+    "execution": "Hatol",
+    "failedPitch": "Binging tainga",
+    "betrayal": "Pagtataksil",
+    "again": "Panibagong sumpa",
+    "reunion": "Dating kasama",
+    "desertion": "Pagtiwalag",
+    "kingChanges": "Yumukong korona",
+    "alone": "Huling kawal",
+    "swift": "Hiram na sandali",
+    "prophet": "Bukas na libingan",
+    "rally": "Tambol",
+    "promotion": "Gantimpala",
+    "plea": "Walang bihag",
+    "lastMercy": "Isang taga lang",
+    "flinch": "Takot ng berdugo",
+    "brutal.cruelty": "Kalupitan",
+    "brutal.reckoning": "Pagsingil",
+    "brutal.equals": "Laban ng malulupit",
+    "brutal.turncoat": "Malupit na taksil",
+    "story.turn": "Simula ng tira",
+    "story.response": "Mabilis na tugon",
+    "story.fallback": "Pamalit na tira",
+    "story.skip": "Pagpasa",
+    "story.march": "Pagmartsa",
+    "story.danger": "Panganib",
+    "story.attack": "Pagsalakay",
+    "story.check": "Banta sa hari",
+    "story.mate": "Huling dagok",
+    "story.crown": "Korona",
+    "story.castle": "Castling",
+    "story.ep": "En passant",
+    "story.halt": "Pagtanggi sa utos",
+    "story.fled": "Pagtakas",
+    "story.terms": "Negosasyon",
+    "story.blocked": "Hindi natuloy ang usapan",
+    "story.convert": "Paglipat ng panig",
+    "story.swift": "Pagsingit",
+    "story.resume": "Pagpapatuloy ng atake",
+    "story.cancel": "Pagkansela ng atake",
+    "story.promote": "Promosyon",
+    "story.fall": "Pagkuha",
+    "story.dread": "Epekto",
+    "story.reborn": "Muling pagkabuhay",
+    "story.shut": "Naharang na pagbabalik",
+    "story.win": "Tagumpay",
+    "story.draw": "Tabla",
+    "story.break": "Paglusot",
+    "story.brave": "Tapang",
+    "story.inspire": "Pagpapalakas ng loob"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "tl.royal.34d36049d3c1",
+        "first": "Humakbang ka pa, kung nangangahas ka.",
+        "second": "…Sa inyo muna ang korona. Babalik ako sa madaling-araw.",
+        "narration": "Inilantad ng hari ang leeg niya. Sa {from}, ang patalim lang ang nanginig.",
+        "weight": 1
+      },
+      {
+        "id": "tl.royal.332d83e1c5f2",
+        "first": "Ulo ko ang pakay mo?",
+        "second": "Ang iligtas na lang ang sarili kong ulo, mahal na hari.",
+        "narration": "Tumagilid ang korona. Walang nangahas na ituwid iyon.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "tl.defiance.81c072707152",
+        "first": "Sino ang susunod?",
+        "second": "Kung ako ang nais kunin ng kamatayan, siya mismo ang pumarito.",
+        "narration": "Isang hakbang pasulong. Nahawi ang mga sibat.",
+        "weight": 1
+      },
+      {
+        "id": "tl.defiance.f53e6d825862",
+        "first": "Anong iuukit ko sa lapida?",
+        "second": "Pangalan mo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "tl.mercy.67654b1dce79",
+        "first": "Handa ka nang mamatay?",
+        "second": "Hindi. At wala akong balak maghanda.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.mercy.8750588df23b",
+        "first": "Huling habilin?",
+        "second": "Balikan mo ako sa katandaan ko.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "tl.fear.5c07ebe7b662",
+        "first": "Sino ang sumigaw ng “Sugod!”?",
+        "second": "Ako. Akala ko tatakbo ka.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.fear.e3c8925c2d62",
+        "first": "Bakit ka huminto?",
+        "second": "Tanaw ko na ang ilalim ng bangin.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "tl.terror.c99b740eb4de",
+        "first": "Tumingin ka sa akin.",
+        "second": "Maawa ka. Ibaba mo ang panangga sa mukha.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.terror.aad01b71df35",
+        "first": "Ano ang kumakalansing?",
+        "second": "Mga ngipin ko.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "tl.panic.24ce8e8f3a98",
+        "first": "Saan ka tatakas?",
+        "second": "Sa labas ng pisara!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.panic.3c7d762fb97a",
+        "first": "Wala nang lupa riyan!",
+        "second": "Wala ring kaaway!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "tl.unafraid.c158e03522cd",
+        "first": "Tingnan mo ako sa mata.",
+        "second": "Tumingin na ako. Ikaw ang unang kumurap.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.unafraid.a215eb1dec8e",
+        "first": "Di ka takot sa kamatayan?",
+        "second": "Maghintay siya ng pagkakataon niya.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "tl.advance.a25851011123",
+        "first": "Isang hakbang pa at patay ka.",
+        "second": "Tandaan mo kung saan ako nagsimula.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.advance.979476e96a42",
+        "first": "Wala kang kasama?",
+        "second": "Kulang ba ako?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "tl.lastStand.a0e12f1b872d",
+        "first": "Putol na ang daan pabalik.",
+        "second": "Hindi naman ako pauwi.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.lastStand.e6401af2725d",
+        "first": "Isang oras pa ang ibibigay ko.",
+        "second": "Itabi mo. Malapit na ring lumubog ang araw mo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "tl.execution.cc8fd60ba50b",
+        "first": "Lumuhod ka.",
+        "second": "Pagbagsak ko, isipin mong lumuhod ako.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.execution.e4c6e7ef67d4",
+        "first": "Walang maiiwang saksi.",
+        "second": "Sino ang aawit ng tagumpay mo?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "tl.failedPitch.5c9e4019bcea",
+        "first": "Naubos na ang mga salita ko.",
+        "second": "Salamat sa langit.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.failedPitch.9efb75398ff8",
+        "first": "Wala kang sagot?",
+        "second": "Hinihintay kong tumahimik ka.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "tl.betrayal.15b40b2c3772",
+        "first": "Paano mo ngayon haharapin ang hari?",
+        "second": "Kahit paano, aabutan ko pa ang pagsikat ng araw bukas.",
+        "narration": "Hinablot ang lumang sagisag sa dibdib. Isang hibla pa ang kumapit.",
+        "weight": 1
+      },
+      {
+        "id": "tl.betrayal.35e17ec557c0",
+        "first": "Kagabi naghati tayo sa tinapay.",
+        "second": "Iniwan ko sa iyo ang mas malaking piraso.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "tl.again.7a668d2d164c",
+        "first": "Iyan din ang ipinangako mo kahapon!",
+        "second": "Tapat din ako kahapon.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.again.9485b9e9fb1d",
+        "first": "Kanino ka ba?",
+        "second": "Saan ba galing ang hangin?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "tl.reunion.095fef1d491a",
+        "first": "Kilala mo pa ako?",
+        "second": "Umaangat pa rin ang balikat mo bago ka tumaga.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.reunion.6c8017eec59b",
+        "first": "Ako ang nagturo sa iyo niyan.",
+        "second": "Sana hindi ko na kinailangang gamitin iyan laban sa iyo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "tl.desertion.f81cf3c2401f",
+        "first": "Ano pa ang ipinagkait ko sa iyo?",
+        "second": "Panahong tamasahin ang biyaya mo.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.desertion.cd60bcd7a355",
+        "first": "Paano ang pangako mo?",
+        "second": "Nangako rin ako kay Inay na uuwi.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "tl.kingChanges.ba578f4eda9a",
+        "first": "Para sa inyo pa rin kami namamatay!",
+        "second": "Tama na. Umuwi kayong buhay.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.kingChanges.0e77c089e542",
+        "first": "Kanino na kami susunod?",
+        "second": "Iyan din ang tanong ko sa nagwagi.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "tl.alone.eb4e53321d8d",
+        "first": "Ano ang hiling mo?",
+        "second": "Lupang mabubungkal ko bago ako mahimlay roon.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.alone.6bb4a9066649",
+        "first": "Heto ang aming bandila.",
+        "second": "Kanina pa ako naglaan ng puwang.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "tl.swift.7e0f8c5e69de",
+        "first": "Huli ka!",
+        "second": "Ibuka mo ang palad mo.",
+        "narration": "Tila walang katapusan ang pagbagsak ng isang tuyong dahon.",
+        "weight": 1
+      },
+      {
+        "id": "tl.swift.99e6247d608b",
+        "first": "Huminto ka at harapin mo ang tadhana mo!",
+        "second": "Matuto muna siyang tumakbo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "tl.prophet.9425daee6d7f",
+        "first": "Inilibing kita!",
+        "second": "Mababaw ang hukay na pinaglibingan mo sa akin.",
+        "narration": "May nalaglag na lupa mula sa manggas.",
+        "weight": 1
+      },
+      {
+        "id": "tl.prophet.f43665350994",
+        "first": "Ilang buhay ba ang mayroon ka?",
+        "second": "Isa. Mali ang tala.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "tl.rally.db9cf49f4397",
+        "first": "Sugod. Ako ang bahala sa likod mo.",
+        "second": "Dalawa na ang puso ko.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.rally.ede0a79f97d6",
+        "first": "Narinig mo ang tambol?",
+        "second": "Akala ko tibok ng puso ko iyon.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "tl.promotion.c55376254348",
+        "first": "Ano ang gantimpalang nais mo?",
+        "second": "Malingon ang dinaanan ko.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.promotion.14db299a9bac",
+        "first": "Di mo na kailangang lumuhod.",
+        "second": "Maupo muna ako. Kay layo ng nilakad ko.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "tl.plea.d7341ef1f544",
+        "first": "Sumusuko ako! Sumuko na nga ako!",
+        "second": "Kailan ko sinabing tumatanggap ako ng bihag?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.plea.c4d839d551f1",
+        "first": "Binitiwan ko na ang espada ko!",
+        "second": "Mabuti. Maipagdadaop mo na ang mga kamay mo sa pagmamakaawa.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "tl.plea.38cc14a0ee2a",
+        "first": "Maawa ka. Bilisan mo na…",
+        "second": "Sino’ng nagsabing hahayaan kitang mamatay nang ganoon kadali?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "tl.lastMercy.e58b6c632927",
+        "first": "Magmakaawa ka. Baka sakaling isang taga lang ang abutin mo.",
+        "second": "Pupurol muna ang talim mo bago mo ako marinig na magmakaawa.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Mabuti. Mas masarap mangaso kapag lumalaban ang biktima."
+      },
+      {
+        "id": "tl.lastMercy.a5a85f4f9b8f",
+        "first": "Lumuhod ka. Isang taga lang, pangako.",
+        "second": "Mas matigas pa sa bakal mo ang mga tuhod ko.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Tingnan natin kung alin ang unang mababali."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "tl.flinch.0784302e2249",
+        "first": "Marunong ka rin palang matakot.",
+        "second": "Tumahimik ka! Hindi pa lang oras!",
+        "narration": "Barya lang sa kaniya ang buhay ng iba. Ang sarili pala niyang buhay, hindi matutumbasan ng ginto.",
+        "weight": 1
+      },
+      {
+        "id": "tl.flinch.42b4971b18a4",
+        "first": "Ano pang hinihintay mo? Kanina, nagmamadali kang ipadala kami sa kamatayan.",
+        "second": "Ang tawag diyan, pag-iingat!",
+        "narration": "Kay rami nang napaluhod ng berdugo. Ngayon, sa tindi ng panginginig ng sarili niyang mga tuhod, hindi siya makahakbang.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "tl.brutal.cruelty.8b7020dd648b",
+        "narration": "Sinunod ang utos hanggang sa huling titik. Sa pagpili lang ng paraan medyo sumobra ang imahinasyon.",
+        "weight": 1
+      },
+      {
+        "id": "tl.brutal.cruelty.01f36804229e",
+        "narration": "Sa tindi ng kalupitan, pati mga kakampi ay napalingon sa ibang dako. Matagal nang wala ang mga sigaw, wala pa ring makatingala.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "tl.brutal.reckoning.85f7270fadbb",
+        "narration": "Dati, tawang-tawa siya sa takot ng mga naghihingalo. Nang siya na ang sumunod, napawi ang ngiti niya.",
+        "weight": 1
+      },
+      {
+        "id": "tl.brutal.reckoning.d7525312796d",
+        "narration": "Kay tamis noon sa pandinig niya ng mga samo para sa awa. Kay pait pala kapag sa sarili niyang bibig nanggaling.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "tl.brutal.equals.ac97c85e9265",
+        "narration": "Sa bawat taga, natikman ng berdugo ang ipinatikim niya sa iba.",
+        "weight": 1
+      },
+      {
+        "id": "tl.brutal.equals.6c070ccd3718",
+        "narration": "Sa wakas, nagkatagpo ang magkauri. Kahit pagsamahin pa sila, wala ni katiting na awa.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "tl.brutal.turncoat.25cfbda640d5",
+        "narration": "Anong kulay man ng bandila, ayos lang sa kaniya. Basta tuloy ang digmaan.",
+        "weight": 1
+      },
+      {
+        "id": "tl.brutal.turncoat.6db1ff1a4fa0",
+        "narration": "Kailanma’y hindi siya naawa sa kaaway. Pero ang awang inialok ng kaaway, malugod niyang tinanggap.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "tl.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "tl.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "tl.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "tl.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "tl.story.march.4c64bfe8dd56",
+        "narration": "Umalingawngaw ang tambuli. Mula {from} tumungo sa {to} ang {actorNoun}.",
+        "weight": 1
+      },
+      {
+        "id": "tl.story.march.c596e6ed84f5",
+        "narration": "Nilisan ng {actorNoun} ang {from} at nagbantay sa {to}.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "tl.story.danger.680653805507",
+        "narration": "May mga sibat sa daan ng {actorNoun} mula {from} hanggang {to}.",
+        "weight": 1
+      },
+      {
+        "id": "tl.story.danger.d2157824ffe4",
+        "narration": "Iniutos na tumungo ang {actorNoun} mula {from} sa {to}. Naghihintay roon ang kamatayan.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "tl.story.attack.45f3ef34d2ee",
+        "narration": "Humugot ng tabak ang {actorNoun} sa {from}. Puntirya sa {to} ang {targetNoun}.",
+        "weight": 1
+      },
+      {
+        "id": "tl.story.attack.5f133a423d57",
+        "narration": "Mula {from}, ang {actorNoun} ay nagbabanta sa {targetNoun} sa {to}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "tl.story.check.b4cb9c63afff",
+        "narration": "Kapag tumira ang {actorNoun} mula {from} patungong {to}, malalagay sa tsek ang hari sa {kingSquare}. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "tl.story.mate.bcbb6f93ec01",
+        "narration": "Kayang wakasan ng {actorNoun} ang paghahari sa isang tira mula {from} patungong {to}. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "tl.story.crown.cdf5059add35",
+        "narration": "Mula {from}, puntirya ng {actorNoun} ang korona sa {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "tl.story.castle.c069905996ca",
+        "narration": "Sa lilim ng tore lumipat ang {actorNoun} mula {from} sa {to}. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "tl.story.ep.774c61e2a4ab",
+        "narration": "Balak ng {actorNoun} na tumira mula {from} patungong {to} para kainin nang en passant ang pawn sa {spot}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "tl.story.halt.f5850f1d40fb",
+        "narration": "Namatay ang utos sa hangin. Nasa {from} pa rin ang {actorNoun}.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "tl.story.fled.8b92a465ce3c",
+        "narration": "Tumakas sa pisara ang {actorNoun}. Isang bakanteng helmet na lang ang naiwan sa {from}.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "tl.story.terms.d294242bd2d9",
+        "narration": "Pinigil ang mga talim. Buhay kapalit ng panunumpa. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "tl.story.blocked.d4d15f15fa80",
+        "narration": "Walang magaganap na pag-uusap. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "tl.story.convert.a7dbd8452951",
+        "narration": "Nagpalit ng bandila ang {targetNoun} sa {spot}. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "tl.story.convert.1ac774016367",
+        "narration": "Nanumpa sa kabilang hukbo ang {targetNoun} nang hindi umaalis sa {spot}. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "tl.story.swift.bf0c718df729",
+        "narration": "Nagnakaw ng isang saglit sa tadhana ang {targetNoun}. Maaari siyang maunang tumira o palampasin ang pagkakataon.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "tl.story.resume.d13b328213c0",
+        "narration": "Bumagsak muli ang talim sa {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "tl.story.cancel.2d97ff8d12b6",
+        "narration": "Hangin lamang ang tinamaan.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "tl.story.promote.9c78f578e3c5",
+        "narration": "Sa {to} natapos ang martsa ng pawn. Nagbagong-anyo ang piyesa. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "tl.story.fall.af5ccf89d3c1",
+        "narration": "Bumagsak ang {targetNoun} sa {spot}.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "tl.story.fall.ae8848de35f6",
+        "narration": "Nawala ang isang tinig sa {spot}. Patay na ang {targetNoun}.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "tl.story.dread.cd37b0d6321c",
+        "narration": "Isang tira pang maghahari ang lagim dito.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "tl.story.reborn.b5b0edce5d40",
+        "narration": "Basa pa ang tinta sa tala ng mga patay. Nagbalik ang {targetNoun} sa {home}.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "tl.story.shut.0f9e45634555",
+        "narration": "Okupado na ang {home}. Hindi bumukas ang libingan.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "tl.story.win.08a0e25ac4d9",
+        "narration": "Tumahimik ang huling tambol. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "tl.story.draw.1c5f1fcadf7f",
+        "narration": "Dalawang korona sa alabok. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "tl.story.break.3cfdc3af7c63",
+        "narration": "Itinaas ng {actorNoun} ang watawat sa {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "tl.story.brave.d9994d51bbf9",
+        "narration": "{brave} · {actor} · Nilunod ng sigaw ng digmaan ang takot.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "tl.story.inspire.8c9528af2bdf",
+        "narration": "{inspire} · {ally} · {allySquare} · Nilunod ng sigaw ng digmaan ang takot.",
+        "weight": 1
+      }
+    ]
+  }
+}

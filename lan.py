@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
 from sound_files import serve_sound, with_sound_files
 
-VERSION = 1
+VERSION = 2
 SNAPSHOT_LIMIT = 32 * 1024 * 1024
 COMMAND_LIMIT = 2048
 LOCAL_NETWORKS = tuple(map(ipaddress.ip_network, (
@@ -175,7 +175,7 @@ def append_history(state, old, incremental):
                 raise LanError('snapshot')
             tail[key] = state[key][len(prior):]
     if (not full['frames'] or len(tail['frames']) > 1 or len(tail['commands']) > 1
-            or any(not isinstance(e, str) for e in tail['events'])):
+            or any(not isinstance(e, dict) or not isinstance(e.get('type'), str) for e in tail['events'])):
         raise LanError('snapshot')
     last = full['frames'][-1]
     if (not isinstance(last, dict) or any(k not in full or k not in last or last[k] != full[k]
@@ -243,8 +243,12 @@ class Room:
         # Published histories can still be in flight on a different HTTP thread.
         # Copy only the changed path, never mutate an earlier revision.
         frames = self.state['frames'].copy()
-        frames[-1] = dict(frames[-1], winner=winner)
-        self.state = dict(self.state, frames=frames, winner=winner, **reason)
+        event = dict(type='end', winner=winner, reason='resigned' if 'resigned' in reason else 'agreed')
+        if 'resigned' in reason:
+            event['color'] = reason['resigned']
+        events = [*self.state['events'], event]
+        frames[-1] = dict(frames[-1], winner=winner, end=len(events))
+        self.state = dict(self.state, frames=frames, events=events, winner=winner, **reason)
         self.delta = None
         self.revision += 1
         self.deadline = self.offer = None
@@ -261,7 +265,7 @@ class Room:
         return {'offer': self.offer}
 
     def _commit(self, state, now, incremental=False):
-        if (not isinstance(state, dict) or type(state.get('version')) is not int or state['version'] != 4 or state.get('bot') != ''
+        if (not isinstance(state, dict) or type(state.get('version')) is not int or state['version'] != 5 or state.get('bot') != ''
                 or state.get('turn') not in ('w', 'b') or 'winner' not in state
                 or state['winner'] not in (None, 'w', 'b', 'draw') or state.get('editions') != {}
                 or state.get('agreed') is not False or state.get('resigned') is not None):
@@ -288,7 +292,7 @@ class Room:
                        [('a', 'from'), ('b', 'to'), ('promotion', 'promotion')]):
                     raise LanError('snapshot')
             if self.pending and self.pending['type'] == 'timeout' and (
-                    not tail['events'] or tail['events'][0] != 'BONK:' + self.state['turn']):
+                    not tail['events'] or tail['events'][0] != {'type':'timeout','color':self.state['turn']}):
                 raise LanError('snapshot')
         elif self.pending['type'] == 'timeout':
             raise LanError('snapshot')

@@ -1,0 +1,1024 @@
+{
+  "version": 2,
+  "locale": "en",
+  "grammar": {
+    "names": {
+      "wk": "White king",
+      "wq": "White queen",
+      "wr": "White rook",
+      "wb": "White bishop",
+      "wn": "White knight",
+      "wp": "White pawn",
+      "bk": "Black king",
+      "bq": "Black queen",
+      "br": "Black rook",
+      "bb": "Black bishop",
+      "bn": "Black knight",
+      "bp": "Black pawn"
+    },
+    "guard": "the guard",
+    "peril": [
+      "embattled",
+      "doomed"
+    ],
+    "turncoat": "{actor} · Turncoat",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "Certain · {brutal}",
+    "royalHalt": false,
+    "finishKind": "finish",
+    "verbs": {
+      "p": "marches",
+      "n": "springs",
+      "b": "cuts across the field",
+      "r": "rolls",
+      "q": "sweeps",
+      "k": "takes the field"
+    },
+    "voices": [
+      "voice",
+      "voices"
+    ],
+    "lowerPromotion": true
+  },
+  "titles": {
+    "royal": "The king’s last word",
+    "defiance": "A challenge to Death",
+    "mercy": "The price of fear",
+    "fear": "A faltering charge",
+    "terror": "Behind the visor",
+    "panic": "Flight beyond the board",
+    "unafraid": "The unflinching gaze",
+    "advance": "Into the breach",
+    "lastStand": "The last stand",
+    "execution": "No quarter",
+    "failedPitch": "Words spent in vain",
+    "betrayal": "A broken oath",
+    "again": "The second oath",
+    "reunion": "Old comrades cross blades",
+    "desertion": "Forsaking the crown",
+    "kingChanges": "The crown kneels",
+    "alone": "The last recruit",
+    "swift": "A stolen instant",
+    "prophet": "The grave opens",
+    "rally": "The drumbeat",
+    "promotion": "A pawn’s reward",
+    "plea": "Terms refused",
+    "lastMercy": "A quick death",
+    "flinch": "The butcher flinches",
+    "brutal.equals": "A clash of brutes",
+    "brutal.reckoning": "Reckoning",
+    "brutal.cruelty": "Cruelty",
+    "brutal.turncoat": "A brutal turncoat",
+    "story.turn": "Turn begins",
+    "story.response": "Fleet response",
+    "story.castle": "Castling",
+    "story.march": "March",
+    "story.danger": "Danger ahead",
+    "story.attack": "Attack",
+    "story.attackCheck": "Attacking with a threat",
+    "story.check": "Royal threat",
+    "story.crown": "Taking the crown",
+    "story.ep": "En passant",
+    "story.mate": "Finishing blow",
+    "story.mateCapture": "Finishing blow with capture",
+    "story.fallback": "Backup move",
+    "story.break": "Breakthrough",
+    "story.breakCheck": "Threat realized",
+    "story.brave": "Gallant advance",
+    "story.inspire": "Rallying cry",
+    "story.halt": "Order refused",
+    "story.fled": "Flight",
+    "story.skip": "Passing a Fleet response",
+    "story.epTerms": "En passant terms",
+    "story.epTwice": "Two offers in passing",
+    "story.eloquent": "Two offers",
+    "story.eloquentMany": "Many envoys",
+    "story.chorus": "Many voices",
+    "story.parley": "One envoy",
+    "story.brutal": "No mercy",
+    "story.blockedBrave": "Defiant defender",
+    "story.blockedInspire": "Protected defender",
+    "story.blockedNone": "No envoys",
+    "story.convert": "Change of allegiance",
+    "story.swift": "Fleet interruption",
+    "story.resume": "Attack resumes",
+    "story.cancel": "Attack canceled",
+    "story.promote": "Promotion",
+    "story.shut": "Return blocked",
+    "story.reborn": "Resurrection",
+    "story.fall": "Capture",
+    "story.dread": "Aftermath",
+    "story.win": "Victory",
+    "story.draw": "Draw"
+  },
+  "aliases": {
+    "story.epCheck": "story.ep",
+    "story.crownCheck": "story.crown"
+  },
+  "motifs": {
+    "check": "royalThreat",
+    "fled": "panic",
+    "convert": "betrayal",
+    "fall": "capture",
+    "reborn": "return",
+    "break": "through"
+  },
+  "scenes": {
+    "defiance": [
+      {
+        "id": "en.defiance.ed02ced06505",
+        "first": "Who comes next?",
+        "second": "If Death would have me, let him come himself.",
+        "narration": "The {second} steps out of the silence.",
+        "weight": 1
+      },
+      {
+        "id": "en.defiance.d4970384b551",
+        "first": "Give me a name for the stone.",
+        "second": "Leave room beneath it for your own.",
+        "narration": "The {second} measures the ground between them with the point of a sword.",
+        "weight": 1
+      },
+      {
+        "id": "en.defiance.4e3d89fd5c05",
+        "first": "In such haste to meet your end?",
+        "second": "I feared the grave would take you first.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "en.terror.512f4a59f67c",
+        "first": "Lift your eyes. Look upon me.",
+        "second": "For pity’s sake, lower the visor.",
+        "narration": "Beneath the visor, something smiles.",
+        "weight": 1
+      },
+      {
+        "id": "en.terror.8fafa2e8ea46",
+        "first": "What’s rattling in the dark?",
+        "second": "My teeth. The rest of me is still.",
+        "narration": "For a moment the whole field listens.",
+        "weight": 1
+      },
+      {
+        "id": "en.terror.3455b9295b0f",
+        "first": "My sword sleeps in its sheath.",
+        "second": "Let it sleep. I have no quarrel with dreams.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "royal": [
+      {
+        "id": "en.royal.fabad33ebfdd",
+        "first": "One step more. Let’s see who dares.",
+        "second": "…Keep your crown. I shall come for it at dawn.",
+        "narration": "The {first} bares his throat. His hand is steady. On {from}, the {second} lowers a trembling blade.",
+        "weight": 1
+      },
+      {
+        "id": "en.royal.d724c148f0bd",
+        "first": "Come, then. I yield you my seat.",
+        "second": "Keep it, Your Majesty. The stone is cold.",
+        "narration": "The {first} rises an inch from the throne. On {from}, the {second} takes a very long time to sheathe a sword.",
+        "weight": 1
+      },
+      {
+        "id": "en.royal.ba1de74ba1f5",
+        "first": "They tell me you have come for my head.",
+        "second": "I came to bow my own.",
+        "narration": "The {first} tips back his crown to reveal an old scar across his brow. On {from}, the {second} bows low.",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "en.mercy.bf1b2562206d",
+        "first": "Are you prepared to die?",
+        "second": "I was not at dawn. I shall be no readier at dusk.",
+        "narration": "The {second} considers the matter with the care it deserves.",
+        "weight": 1
+      },
+      {
+        "id": "en.mercy.910049acd8fa",
+        "first": "Have you a last word?",
+        "second": "Ask me at the end of a long and peaceful life.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.mercy.6dfe7ce584dd",
+        "first": "Where shall I bury you?",
+        "second": "Far from here, and many winters hence.",
+        "narration": "The {second} casts a wistful glance over the distant hills.",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "en.fear.23e65c044c6f",
+        "first": "Whose voice was that, crying the charge?",
+        "second": "Mine. I had hoped a braver soul would lend the legs.",
+        "narration": "The {second} clears a throat still raw from shouting.",
+        "weight": 1
+      },
+      {
+        "id": "en.fear.2bc868fe61dc",
+        "first": "Why halt upon the very brink?",
+        "second": "From here I see the bottom.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.fear.397e19635043",
+        "first": "Where are the legions at your back?",
+        "second": "They wait for me to lead. I wait for them to follow.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "en.alone.3471443c29b3",
+        "first": "What do you ask of your new sovereign?",
+        "second": "A little earth to till, before I lie beneath it.",
+        "narration": "The {second} looks down at two hands that once knew a plough.",
+        "weight": 1
+      },
+      {
+        "id": "en.alone.677645eb290b",
+        "first": "Take your place beneath our colours.",
+        "second": "I have kept this ground for you all day.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "en.again.ab4ac396ef19",
+        "first": "Yesterday you swore those very words.",
+        "second": "And yesterday I meant them.",
+        "narration": "The {second} puts a hand over the same heart.",
+        "weight": 1
+      },
+      {
+        "id": "en.again.f89df2df4a9e",
+        "first": "Whose colours will you wear at dawn?",
+        "second": "Tell me which way the wind will blow.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "en.kingChanges.9803d8925b6c",
+        "first": "Sire, we are still dying in your name!",
+        "second": "Then let my name be the last thing you surrender.",
+        "narration": "For the first time in living memory, the crown dips below the colours.",
+        "weight": 1
+      },
+      {
+        "id": "en.kingChanges.8b756bcb43bf",
+        "first": "If the crown kneels, whom shall we serve?",
+        "second": "I have just put that question to our conqueror.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "en.desertion.bb0fa5cda00d",
+        "first": "Did I not give you all you asked?",
+        "second": "All but the years in which to spend it, Sire.",
+        "narration": "The {second} unpins a medal and sets it gently in the dust.",
+        "weight": 1
+      },
+      {
+        "id": "en.desertion.2cfb4e691c59",
+        "first": "Do you remember what you swore to me?",
+        "second": "I remember what you swore to my mother. That I would come home.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "en.betrayal.47ee97783f49",
+        "first": "Oathbreaker! How will you face your king?",
+        "second": "I shall at least live to face the dawn.",
+        "narration": "The {second} turns east. A thread of gold has caught along the hills.",
+        "weight": 1
+      },
+      {
+        "id": "en.betrayal.563be6683453",
+        "first": "Last night we broke the same loaf.",
+        "second": "I left you the bigger piece. I knew.",
+        "narration": "A few crumbs still cling to the lining of an old campaign coat.",
+        "weight": 1
+      },
+      {
+        "id": "en.betrayal.7b9a69de9086",
+        "first": "We swore to die upon the selfsame day.",
+        "second": "We never named the day.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "en.reunion.be1a2ef1a584",
+        "first": "Do you remember me, stranger?",
+        "second": "Your left shoulder rises just before you strike. It rises now.",
+        "narration": "For a moment neither draws. The years between them fall away.",
+        "weight": 1
+      },
+      {
+        "id": "en.reunion.2887139d50b0",
+        "first": "I taught you that stroke.",
+        "second": "I prayed I would never have to use it against you.",
+        "narration": "The {second} settles into the old, familiar guard.",
+        "weight": 1
+      },
+      {
+        "id": "en.reunion.de9f3654b078",
+        "first": "Once you took a blade meant for me.",
+        "second": "I would do it again. Do not spare me for it.",
+        "narration": "An old wound aches beneath the mail.",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "en.unafraid.d46a3a1c5388",
+        "first": "Look into my eyes.",
+        "second": "I did. Yours were the first to close.",
+        "narration": "The two regard each other across a sliver of daylight.",
+        "weight": 1
+      },
+      {
+        "id": "en.unafraid.505b07f62621",
+        "first": "Have you no fear of death?",
+        "second": "I have. Let it wait its turn.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "en.execution.204d93bcc9ae",
+        "first": "Kneel.",
+        "second": "When I fall, you may call it kneeling.",
+        "narration": "The {second} draws up to full height.",
+        "weight": 1
+      },
+      {
+        "id": "en.execution.90933334776f",
+        "first": "I leave no living witness.",
+        "second": "Who, then, has been singing your praises?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "en.lastStand.42a85fe0eda6",
+        "first": "Yield. The road behind you is gone.",
+        "second": "I had no further use for it.",
+        "narration": "Behind the {second}, the last bridge burns.",
+        "weight": 1
+      },
+      {
+        "id": "en.lastStand.250211b89396",
+        "first": "I offer you one last hour.",
+        "second": "Keep it. The day grows short for us both.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "en.failedPitch.4bca8122226a",
+        "first": "I have spent my finest words on you.",
+        "second": "Then we are both the poorer.",
+        "narration": "The {second} lets the silence lengthen.",
+        "weight": 1
+      },
+      {
+        "id": "en.failedPitch.328c962c8a07",
+        "first": "Will you give me no answer?",
+        "second": "I have been waiting for the silence in which to give it.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "en.panic.ed0b73847057",
+        "first": "Where will you run when the world ends?",
+        "second": "One stride farther.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.panic.37cbc35e08a3",
+        "first": "Beyond that edge lies nothing.",
+        "second": "Then nothing shall have me before you do.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "en.swift.d7284e84a581",
+        "first": "At last I have you in my grasp.",
+        "second": "Close your hand. Tell me what remains.",
+        "narration": "For an instant the {first} can see two shadows.",
+        "weight": 1
+      },
+      {
+        "id": "en.swift.8b76af925fc8",
+        "first": "Stand still and meet your fate.",
+        "second": "Let fate learn to keep pace.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "en.promotion.a99c8754e466",
+        "first": "What gift would you have of your king?",
+        "second": "Leave to turn and look upon the road that brought me here.",
+        "narration": "The new rank sits strangely on shoulders long accustomed to a pack.",
+        "weight": 1
+      },
+      {
+        "id": "en.promotion.bc7cf4d7c4e3",
+        "first": "Henceforth you need not kneel before me.",
+        "second": "Then may I stand awhile? It has been a long march.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "en.prophet.14915a6ff25e",
+        "first": "I watched you die.",
+        "second": "I saw it too, long before you did.",
+        "narration": "A little grave soil spills from the cuff of the {second}.",
+        "weight": 1
+      },
+      {
+        "id": "en.prophet.7de433556cd5",
+        "first": "Who opened the grave for you?",
+        "second": "The same hand that wrote tomorrow.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.prophet.d8c593f2c616",
+        "first": "How many lives were you allotted?",
+        "second": "One. The chronicler keeps losing his place.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "en.rally.96d38533de5a",
+        "first": "Go on. I hold the ground behind you.",
+        "second": "Then I carry two hearts into battle.",
+        "narration": "The {second} turns once, to remember the face behind that voice.",
+        "weight": 1
+      },
+      {
+        "id": "en.rally.6676628672f8",
+        "first": "Can you hear our drums?",
+        "second": "I mistook them for my heart.",
+        "narration": "The {second} presses a palm against the breastplate.",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "en.advance.e2a74f36e4c9",
+        "first": "One step more and you are dead.",
+        "second": "Then remember where I stood.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.advance.59ef85e26a3b",
+        "first": "Do you come alone?",
+        "second": "Count me again when the dust has settled.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "en.plea.51afae6c1ea3",
+        "first": "I yield! I’ve already yielded!",
+        "second": "And when did I agree to take prisoners?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.plea.d51d1c64f50d",
+        "first": "I laid down my sword!",
+        "second": "Good. Now you can beg with both hands.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "en.plea.f3c10aae148e",
+        "first": "Please. Make it quick.",
+        "second": "Who gave you leave to die so easily?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "en.lastMercy.c02b3348fea2",
+        "first": "Beg, and I might make it quick.",
+        "second": "You’ll wear out that blade before you hear me beg.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Good. I like my prey to put up a fight."
+      },
+      {
+        "id": "en.lastMercy.9d3e5358dd64",
+        "first": "On your knees. One stroke, I promise.",
+        "second": "My knees are harder than your steel.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Let’s see which breaks first."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "en.flinch.9f946597e202",
+        "first": "So even you know fear.",
+        "second": "Hold your tongue. The time isn’t ripe, that’s all.",
+        "narration": "The {second} had spent lives like copper. How dear a single life had suddenly become.",
+        "weight": 1
+      },
+      {
+        "id": "en.flinch.b62ebc5ffb79",
+        "first": "What’s the delay? You were in such a hurry to send us to our deaths.",
+        "second": "I was waiting for the right moment!",
+        "narration": "The {second} had brought whole ranks to their knees. Now a single pair of trembling knees held up the advance.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "en.brutal.cruelty.5fbf89ccacf6",
+        "narration": "The {actor} obeyed to the letter. The order said nothing about how. That was a grave oversight.",
+        "weight": 1
+      },
+      {
+        "id": "en.brutal.cruelty.ecc9c934b7d8",
+        "narration": "Even the soldiers behind the {actor} turned away. Long after the screaming stopped, they stood with their eyes on the ground.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "en.brutal.reckoning.6de34a3f046a",
+        "narration": "The {target} used to laugh at the terror in a dying face. No laughter came now.",
+        "weight": 1
+      },
+      {
+        "id": "en.brutal.reckoning.10669b3a6360",
+        "narration": "How often the {target} had savoured those last pleas for mercy. How strange to hear them in one’s own voice.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "en.brutal.equals.eed953ce96e2",
+        "narration": "The {target} knew every stroke by heart. For the first time, each one hurt.",
+        "weight": 1
+      },
+      {
+        "id": "en.brutal.equals.063de2d1ca39",
+        "narration": "At last the {target} met a kindred spirit. Neither knew the meaning of mercy.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "en.brutal.turncoat.64b5c71e3725",
+        "narration": "The {target} took the new colours gladly. Any banner would do, so long as the war went on.",
+        "weight": 1
+      },
+      {
+        "id": "en.brutal.turncoat.5908de78da3f",
+        "narration": "The {target} had never once shown mercy. How graciously it was received.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "en.story.turn.fbe2810f3cbb",
+        "narration": "{team} moves",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "en.story.response.755ad26873a3",
+        "narration": "{team} · {swift} response",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "en.story.fallback.2a7143bf0c83",
+        "narration": "Backup move · material and safety",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "en.story.castle.49d052d6b592",
+        "narration": "The guards change at the palace gate. The {actor} moves from {from} to {to}, the rook from {rookFrom} to {rookTo}.",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "en.story.mate.3bfd40a7b88e",
+        "narration": "From {from} the {actor} eyes {to}. One stroke there would end the {king}’s reign.",
+        "weight": 1
+      }
+    ],
+    "story.mateCapture": [
+      {
+        "id": "en.story.mateCapture.e02b57caa5f8",
+        "narration": "From {from} the {actor} eyes {to}, where the {target} stands guard. One stroke there would end the {king}’s reign.",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "en.story.halt.f6966a86f813",
+        "narration": "The order dies on the wind. The {actor} remains on {from}.",
+        "weight": 1
+      }
+    ],
+    "story.epTerms": [
+      {
+        "id": "en.story.epTerms.301f73531c57",
+        "narration": "On {spot}, the {target} hears {count} {voices} calling for surrender.",
+        "weight": 1
+      }
+    ],
+    "story.epTwice": [
+      {
+        "id": "en.story.epTwice.7ec4c088824d",
+        "narration": "On {spot}, the {target} hears {count} {voices} calling for surrender. Each voice calls twice.",
+        "weight": 1
+      }
+    ],
+    "story.blockedNone": [
+      {
+        "id": "en.story.blockedNone.07ef11c791ca",
+        "narration": "The attackers have no one covering the target square. No terms are offered.",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "en.story.cancel.f85736cc694e",
+        "narration": "The first attack comes to nothing. The moment has passed.",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "en.story.draw.98fc61824cf0",
+        "narration": "Two crowns lie in the dust. No one remains to claim the field. Draw.",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "en.story.skip.c7a9151d0275",
+        "narration": "The {target} lets the moment pass. The {actor} strikes.",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "en.story.ep.d14bfa753da6",
+        "narration": "From {from} the {actor} makes for {to}, seeking to cut down the {target} on {spot} in passing.",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "en.story.crown.e5c90f08381f",
+        "narration": "From {from} the {actor} reaches for the crown. On {to}, the {target} stands within a blade’s length of ruin.",
+        "weight": 1
+      }
+    ],
+    "story.attackCheck": [
+      {
+        "id": "en.story.attackCheck.a3e2fb58a1ff",
+        "narration": "The {actor} marks the {target} on {to} for death. From {from}, the road to the {king} on {kingSquare} runs through that square.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "en.story.attack.8a9f2880b706",
+        "narration": "On {from} the {actor} draws steel. On {to} the {target} hears it.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.attack.152f0031374f",
+        "narration": "The sentries at {to} sound the horn. From {from} the {actor} means to take the {target}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.attack.ffe27b421387",
+        "narration": "On {from}, the {actor} calls for the head of the {target} on {to}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "en.story.check.f057df8eb44f",
+        "narration": "From {from}, the {actor} sights a road to {to}. At its far end stands the {king} on {kingSquare}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.check.2f69dce04192",
+        "narration": "The {king} watches from {kingSquare}. Should the {actor} reach {to} from {from}, the crown will be within reach.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "en.story.danger.5498fc47469a",
+        "narration": "The {actor} has orders to march from {from} to {to}. Steel glints in the grass ahead.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.danger.f617f4753684",
+        "narration": "From {from}, the {actor} studies {to}. The enemy has the ground well covered.",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "en.story.march.1adce9832a8e",
+        "narration": "The {actor} {verb} from {from} to {to}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.march.c935ef9008e4",
+        "narration": "At the horn, the {actor} leaves {from} for {to}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.march.b958de880f5d",
+        "narration": "The {actor} leaves {from} and takes up a post on {to}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.march.9ccc39b7355a",
+        "narration": "A pennant dips. The {actor} crosses from {from} to {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "en.story.brave.19edbe6cf821",
+        "narration": "{brave} · The {actor} walks straight into the teeth of it.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "en.story.inspire.b38d009e8af3",
+        "narration": "{inspire} · From {allySquare} the {ally} beats the advance. The {actor} takes heart.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "en.story.fled.87c5ce828a85",
+        "narration": "One look at the {target} sends the {actor} fleeing beyond the last square of the world.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.fled.ac5a4b36d56d",
+        "narration": "An empty helm rolls to a stop on {from}. The {actor} has fled the field.",
+        "weight": 1
+      }
+    ],
+    "story.eloquent": [
+      {
+        "id": "en.story.eloquent.52ddd3829fad",
+        "narration": "{eloquent} · Twice the {actor} makes the offer. Once in the name of honour, once in gold.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.eloquent.f8775d4b1529",
+        "narration": "{eloquent} · The {actor} bears two letters. One promises mercy, the other a command.",
+        "weight": 1
+      }
+    ],
+    "story.eloquentMany": [
+      {
+        "id": "en.story.eloquentMany.a15a8b452ad8",
+        "narration": "{eloquent} · Each of the {count} envoys carries two offers of peace.",
+        "weight": 1
+      }
+    ],
+    "story.parley": [
+      {
+        "id": "en.story.parley.3cdf4cb64f28",
+        "narration": "The {actor} offers a choice of colours before the blades meet.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.parley.62894dea2ad5",
+        "narration": "The {actor} offers the {target} a place beneath a different banner.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.parley.f131f581323c",
+        "narration": "The {actor} lowers the blade. There is still time for the {target} to yield.",
+        "weight": 1
+      }
+    ],
+    "story.chorus": [
+      {
+        "id": "en.story.chorus.b65056396c9d",
+        "narration": "For a moment the swords hang still. {count} voices call on the {target} to yield.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.chorus.29c088b4650f",
+        "narration": "On {spot} the {target} hears the same offer from {count} mouths. A life for an oath.",
+        "weight": 1
+      }
+    ],
+    "story.brutal": [
+      {
+        "id": "en.story.brutal.67172b6a4193",
+        "narration": "{brutal} · The {actor} sends the heralds back unheard.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.brutal.28a323e1752f",
+        "narration": "{brutal} · The {actor} brings steel. The parchment stays blank.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.brutal.1cbdb3cfc155",
+        "narration": "{brutal} · At a sign from the {actor}, the flag of truce comes down.",
+        "weight": 1
+      }
+    ],
+    "story.blockedBrave": [
+      {
+        "id": "en.story.blockedBrave.b660bfdd51eb",
+        "narration": "{brave} · The {target} breaks the seal and burns the terms.",
+        "weight": 1
+      }
+    ],
+    "story.blockedInspire": [
+      {
+        "id": "en.story.blockedInspire.60962325beea",
+        "narration": "{inspire} · A cry rises from {guard}. The {target} holds fast to the oath.",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "en.story.convert.1567f1eafa2e",
+        "narration": "Neither army gains an inch. On {spot}, the {target} tears down the old colours and raises the flag of {team}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.convert.9e89694c0df7",
+        "narration": "The {actor} stands fast on {from}. Across the field on {spot}, the {target} takes a knee and swears fealty to {team}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.convert.34c6b4209b18",
+        "narration": "On {spot}, the {target} changes sides. From {from} the {actor} accepts the oath in the name of {team}.",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "en.story.swift.a9404e4c6372",
+        "narration": "Between the lifting of the blade and its fall, the {target} steals a heartbeat. Move once or pass.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.swift.ec1ba53880bc",
+        "narration": "The blade of the {actor} hangs in the air. The {target} may move first or pass.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "en.story.resume.c1713f1287da",
+        "narration": "The {target} still holds {spot}. The suspended blade of the {actor} falls at last.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "en.story.promote.5babb0310715",
+        "narration": "At {to} the {actor} lays down a pawn’s small shield. The ranks part for a new {piece} bearing the gift of {gift}.",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "en.story.fall.5d2295c4c5db",
+        "narration": "The {victor} strikes. The {target} falls on {spot} before the echo dies.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.fall.fa73973b4089",
+        "narration": "When the dust lifts over {spot}, the {victor} stands over the fallen {target}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.fall.d57fd7500564",
+        "narration": "The {target} gives up {spot} and life together. The blow belongs to the {victor}.",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "en.story.dread.aad845fb473d",
+        "narration": "The next turn will tell who dares to enter the {victor}’s reach.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.dread.b82065859cd6",
+        "narration": "For one turn more, dread will hold the ground the {victor} commands.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "en.story.reborn.009e94085c5b",
+        "narration": "The scribe has barely crossed out a name when the {target} answers the roll on {home}.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.reborn.cc2e66de9170",
+        "narration": "At {home}, a familiar hand takes up the standard. The {target} has returned from the dead.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "en.story.shut.e8f402e635d3",
+        "narration": "The {target} foresaw the road home. Someone stands on {home}, and the road ends at a shut gate. The dead must stay dead.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "en.story.win.e3f046e2dca7",
+        "narration": "The last drum falls silent. The field belongs to {winner}.",
+        "weight": 1
+      }
+    ],
+    "story.breakCheck": [
+      {
+        "id": "en.story.breakCheck.04511f6d1436",
+        "narration": "The {actor} holds {to}. The {king} can hear the enemy breathing.",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "en.story.break.b7ae432e1f20",
+        "narration": "The {actor} breaks through to {to} under a hail of iron.",
+        "weight": 1
+      },
+      {
+        "id": "en.story.break.3759259032ec",
+        "narration": "The standard of the {actor} rises over {to}.",
+        "weight": 1
+      }
+    ]
+  }
+}
