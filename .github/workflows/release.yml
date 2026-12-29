@@ -74,8 +74,9 @@ jobs:
         run: |
           $env:STOCKFISH_PATH = 'Z:\missing\stockfish.exe'
           if (!(Test-Path 'dist/Fortune Chess/resources/fortune-server/_internal/engine/stockfish.exe')) { throw 'Missing Stockfish executable' }
-          $version = (Get-Item 'dist/Fortune Chess/Fortune Chess.exe').VersionInfo.ProductVersion
-          if ($version -ne $env:GAME_VERSION) { throw "Unexpected product version $version" }
+          $info = (Get-Item 'dist/Fortune Chess/Fortune Chess.exe').VersionInfo
+          if ($info.CompanyName -ne 'Fortune Chess') { throw 'Unexpected Windows company name' }
+          if ($info.ProductVersion -ne $env:GAME_VERSION) { throw "Unexpected product version $($info.ProductVersion)" }
           & 'dist/Fortune Chess/resources/fortune-server/fortune-server.exe' --smoke-test
           if ($LASTEXITCODE) { throw 'Offline bot smoke test failed' }
           python desktop_test.py 'dist/Fortune Chess/Fortune Chess.exe'

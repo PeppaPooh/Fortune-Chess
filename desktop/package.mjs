@@ -19,6 +19,7 @@ await writeFile(join(source, 'package.json'), JSON.stringify({ name, productName
 const [output] = await packager({
   dir: source, out: join(project, 'build', 'electron'), name: productName,
   electronVersion: devDependencies.electron, appVersion: version,
+  win32metadata: { CompanyName: productName },
   appBundleId: 'org.fortunechess.game', icon: join(project, 'packaging', 'icon'),
   asar: true, prune: false, overwrite: true
 });

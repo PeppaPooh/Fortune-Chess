@@ -8,6 +8,35 @@ script = """
 (async()=>{
  const check=(condition,message)=>{if(!condition)throw Error(message)};
  applyLanguage('en');
+ // Exercise overlapping batches with Chrome's virtual clock and real buttons.
+ const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ const visible=()=>[...$('earnedNotice').querySelectorAll('.awardNotice:not([hidden])')];
+ const titles=()=>visible().map(card=>card.querySelector('b').textContent).join('|');
+ const expected=(...numbers)=>numbers.map(n=>medalText[lang][medalId(n)][0]).join('|');
+ announceAwards([medalId(1)]);
+ await wait(1000);
+ announceAwards([2,3,4,5].map(medalId));
+ check(titles()===expected(1,2,3),'overlapping unlocks in order: '+titles());
+ check(visible().every(card=>card.getBoundingClientRect().right<=innerWidth),'notice overflow');
+ const dismiss=visible()[1].querySelector('button');
+ check(dismiss.getAttribute('aria-label').includes(L('close')),'accessible close');
+ dismiss.click();
+ check(titles()===expected(1,3,4),'dismiss only one, advance queue');
+ await wait(5900);
+ check(titles()===expected(1,3,4),'early timeout');
+ await wait(200);
+ check(titles()===expected(3,4,5),'independent expiry and promotion');
+ await wait(1000);
+ check(titles()===expected(5),'queued card gets its own timer');
+ $('settings').click();
+ await wait(7100);
+ check(!visible().length,'pause while modal covers notifications');
+ applyLanguage('zh');$('closeSettings').click();
+ await wait(5800);
+ check(titles()===expected(5),'resume and translate pending notification');
+ await wait(300);
+ check(!$('earnedNotice').children.length,'all notices expired');
+ applyLanguage('en');
  check($('home').offsetWidth&&!$('modeScreen').offsetWidth,'main menu');
  check($('homeTitle').textContent==='Fortune Chess','title');
  check($('rulesBtn').offsetWidth&&$('settings').offsetWidth,'header controls');
@@ -68,11 +97,17 @@ script = """
  }
  applyLanguage('en');
  check($('hint').textContent==='Take the king to win. You may ignore check.','English rules hint');
+ announceAwards([medalId(1)]);
  game.winner='draw';
+ announceAwards([medalId(2)]);
+ announceAwards([medalId(3)]);
  game.events.push(REPETITION_EVENT);
  render();
  check(!stars.size&&!$('rank2000').querySelector('.star'),'draw earned a star');
  openResult();
+ await Promise.resolve();
+ check(!visible().length,'results pause earlier notices');
+ check([2,3].every(n=>$('resultAwards').textContent.includes(medalText.en[medalId(n)][0])),'results retain both batches');
  for(const code of Object.keys(locales)){
   applyLanguage(code);
   check($('result').open && $('resultTitle').textContent===L('draw'),code+' draw');
@@ -81,6 +116,9 @@ script = """
   check($('showResult').textContent===L('showResult'),code+' result button');
  }
  $('newGame').click();
+ await Promise.resolve();
+ check(titles()===expected(1),'earlier notification survives results');
+ visible()[0].querySelector('button').click();
  applyLanguage('en');
  $('botChoice').disabled=false;
  $('botChoice').click();
@@ -145,6 +183,7 @@ script = """
  check(!$('phrase').value&&$('applyReset').disabled,'prompt resets');
  type('YeS I’m SuRe.');$('applyReset').click();
  check(!stars.size&&!$('rank2000').querySelector('.star')&&profile.awards[medalId(2)],'clear stars only');
+ announceAwards([1,2,3,4].map(medalId));
  $('modePrev').click();$('homeBack').click();$('achievements').click();
  for(const code of Object.keys(locales)){
   applyLanguage(code);
@@ -163,7 +202,10 @@ script = """
  check($('confirmReset').open&&profile.wins.length,'wrong confirmation');
  type('YES IM SURE');$('applyReset').click();
  check(!profile.wins.length&&!Object.keys(profile.awards).length&&profile.stats[modeKey].join()==='4,0,1','reset achievements only');
- $('exitCollection').click();$('begin').click();
+ $('exitCollection').click();
+ await Promise.resolve();
+ check(!awardQueue.length&&!$('earnedNotice').children.length,'reset clears visible and queued notices');
+ $('begin').click();
  // Exercise real dialog, focus, keyboard and pointer handlers in the offline game.
  pick('variant','standard');pick('skills','classic');pick('opponent','local');
  await $('modeNext').onclick();
@@ -283,7 +325,7 @@ with TemporaryDirectory() as tmp:
     for width in (390, 820, 1280):
         result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run',
                                  '--user-data-dir=' + tmp + '/profile-' + str(width), f'--window-size={width},940',
-                                 '--virtual-time-budget=2000', '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
+                                 '--virtual-time-budget=30000', '--dump-dom', test.as_uri()], capture_output=True, text=True, timeout=35, check=True)
         title = result.stdout.split('<title>')[-1].split('</title>')[0]
         assert title == 'PASS', (width, title[:150])
         print('Menus and gameplay passed at', width)
