@@ -9,6 +9,7 @@ const windows = process.platform === 'win32';
 const smoke = process.argv.includes('--smoke-test');
 let backend, window, starting, deadline;
 let stopping = false;
+let closing = false;
 let exitCode = 0;
 
 function stop() {
@@ -90,6 +91,20 @@ async function openGame(url) {
   });
   page.on('will-redirect', event => event.preventDefault());
   page.on('render-process-gone', (_event, details) => fail(new Error('Game window stopped: ' + details.reason)));
+  // Keep the loopback server alive until the last move reaches disk. A
+  // stalled or crashed renderer must never strand the server or Stockfish.
+  window.on('close', event => {
+    if (stopping) return;
+    event.preventDefault();
+    if (closing) return;
+    closing = true;
+    window.hide();
+    const timeout = setTimeout(stop, 4000);
+    page.executeJavaScript('globalThis.flushGameSaves?.()').catch(console.error).finally(() => {
+      clearTimeout(timeout);
+      stop();
+    });
+  });
   await window.loadURL(url);
   if (stopping) return;
   if (smoke) {
@@ -121,7 +136,8 @@ app.on('window-all-closed', stop);
 app.on('before-quit', event => {
   if (backend) {
     event.preventDefault();
-    stop();
+    if (window && !window.isDestroyed()) window.close();
+    else stop();
   }
 });
 process.on('SIGINT', stop);

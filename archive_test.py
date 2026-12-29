@@ -75,8 +75,30 @@ with tempfile.TemporaryDirectory() as tmp:
   assert profile()==reset and reset['stats'][key]==[1,0,0]
   assert not list(Path(tmp).glob('*.tmp'))
   subprocess.run(['node',str(s.root/'archive.cjs'),url],check=True)
-  assert len(list(s.SAVES.glob('*.json')))==2
-  for path in ['/games/..%2Fserver.py','/games/%2E%2E%2Fbad.json']:
+  assert len(list(s.SAVES.glob('*.json')))==1
+  assert len(s.list_games(recent=True))==2
+  pinned, = s.list_games()
+  prior = s.read_game(pinned['name'])
+  folder = s.recent_directory()
+  pointer = folder / (prior['matchId'] + '.json')
+  assert json.loads(pointer.read_text()) == {'manual': pinned['name']}
+  for i in range(31):
+   current = dict(prior, matchId=f'{i:032x}', bot='b' if i%2 else '', network=i%3==0)
+   s.checkpoint(current)
+   s.checkpoint(current)
+  recent = s.list_games(recent=True)
+  assert len(recent)==30 and {g['recent'] for g in recent}=={f'{i:032x}' for i in range(1,31)}
+  assert not pointer.exists() and s.read_game(pinned['name'])==prior
+  final = dict(prior, winner='w')
+  s.checkpoint(final)
+  s.checkpoint(prior)
+  assert s.read_recent(prior['matchId']) == (final,pinned['name'])
+  assert len(s.list_games())==1 and len(s.list_games(recent=True))==30
+  assert json.loads(pointer.read_text()) == {'manual': pinned['name']}
+  for invalid in ('../other', '', 'x'*32):
+   try:s.checkpoint(dict(prior, matchId=invalid));raise AssertionError()
+   except ValueError:pass
+  for path in ['/games/recent/..%2Fserver.py','/games/..%2Fserver.py','/games/%2E%2E%2Fbad.json']:
    try:urlopen(url+path);raise AssertionError()
    except HTTPError as e:assert e.code==404
  finally:h.shutdown();h.server_close()

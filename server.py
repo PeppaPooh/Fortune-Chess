@@ -299,37 +299,128 @@ def validate(record):
         raise ValueError('Invalid game record')
     return record
 
-def read_game(name):
-    if not name.endswith('.json') or name.startswith('.') or Path(name).name!=name or '\\' in name:
-        raise ValueError('Invalid name')
-    path=directory()/name
-    if not stat.S_ISREG(path.lstat().st_mode) or path.stat().st_size>LIMIT:
+archive_lock = threading.RLock()
+RECENT_LIMIT = 30
+
+
+def recent_directory():
+    folder = directory() / 'recent'
+    folder.mkdir(exist_ok=True)
+    if folder.is_symlink() or not folder.is_dir():
+        raise ValueError('Invalid recent directory')
+    return folder
+
+
+def read_json(path):
+    if not stat.S_ISREG(path.lstat().st_mode) or path.stat().st_size > LIMIT:
         raise ValueError('Invalid file')
-    with os.fdopen(os.open(path,os.O_RDONLY|getattr(os,'O_NOFOLLOW',0)),'rb') as f:
-        return validate(json.load(f))
+    with os.fdopen(os.open(path, os.O_RDONLY | getattr(os, 'O_NOFOLLOW', 0)), 'rb') as f:
+        return json.load(f)
+
+
+def read_game(name):
+    if not isinstance(name, str) or not name.endswith('.json') or name.startswith('.') or Path(name).name != name or '\\' in name:
+        raise ValueError('Invalid name')
+    return validate(read_json(directory() / name))
+
+
+def write_json(path, data):
+    raw = json.dumps(data, ensure_ascii=False, separators=(',', ':'), allow_nan=False).encode()
+    if len(raw) > LIMIT:
+        raise ValueError('Game too large')
+    temp = path.with_suffix('.' + uuid4().hex + '.tmp')
+    try:
+        with temp.open('xb') as f:
+            f.write(raw)
+        temp.replace(path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def recent_paths():
+    # Only files owned by the rolling archive participate in eviction.
+    files = [p for p in recent_directory().glob('*.json')
+             if match_id(p.stem) and stat.S_ISREG(p.lstat().st_mode)]
+    return sorted(files, key=lambda p: p.stat().st_mtime_ns, reverse=True)
+
+
+def read_recent(uid):
+    if not match_id(uid):
+        raise ValueError('Invalid match')
+    with archive_lock:
+        entry = read_json(recent_directory() / (uid + '.json'))
+        if isinstance(entry, dict) and entry.keys() == {'manual'}:
+            data = read_game(entry['manual'])
+            name = entry['manual']
+        else:
+            data, name = validate(entry), None
+        if data.get('matchId') != uid:
+            raise ValueError('Wrong match')
+        return data, name
+
 
 def save_game(record):
+    """Keep legacy imports and unidentified snapshots separate from live matches."""
     validate(record)
-    now=datetime.now(timezone.utc)
-    name=now.strftime('%Y-%m-%d_%H-%M-%S_')+uuid4().hex[:10]+'.json'
-    path=directory()/name
-    raw=json.dumps(record,ensure_ascii=False,separators=(',',':'),allow_nan=False).encode()
-    if len(raw)>LIMIT:raise ValueError('Game too large')
-    temp=path.with_suffix('.tmp')
-    with temp.open('xb') as f:f.write(raw)
-    temp.rename(path)
-    return {'name':name}
+    with archive_lock:
+        name = datetime.now(timezone.utc).strftime('%Y-%m-%d_%H-%M-%S_') + uuid4().hex[:10] + '.json'
+        write_json(directory() / name, record)
+        return {'name': name}
 
-def list_games():
-    games=[]
-    for path in directory().glob('*.json'):
-        try:
-            data=read_game(path.name)
-            games.append(dict(name=path.name,time=path.stat().st_mtime*1000,
-                              bot=data.get('bot'),rating=data.get('rating',1500),winner=data.get('winner'),
-                              chess960=data.get('chess960'),fortune=data.get('fortune',False),ply=data.get('ply',0)))
-        except (OSError,ValueError,RecursionError):continue
-    return sorted(games,key=lambda g:g['time'],reverse=True)
+
+def checkpoint(record, permanent=False):
+    """One live snapshot per match. Once pinned, only its reference can expire."""
+    validate(record)
+    uid = record.get('matchId')
+    if not match_id(uid):
+        raise ValueError('Missing match ID')
+    with archive_lock:
+        recent = recent_directory() / (uid + '.json')
+        manual = directory() / ('match-' + uid + '.json')
+        # A manual game can be resumed even after it has left the recent list.
+        if manual.exists():
+            prior = read_game(manual.name)
+            if prior.get('matchId') != uid:
+                raise ValueError('Wrong manual save')
+            if prior.get('winner'):
+                # Repeated exports or older copies cannot overwrite a finished game.
+                return {'name': manual.name}
+            permanent = True
+        if permanent:
+            write_json(manual, record)
+            write_json(recent, {'manual': manual.name})
+        else:
+            write_json(recent, record)
+        for old in recent_paths()[RECENT_LIMIT:]:
+            old.unlink()
+        return {'name': manual.name if permanent else recent.name}
+
+
+def game_summary(data, path):
+    return dict(name=path.name, time=path.stat().st_mtime * 1000,
+                bot=data.get('bot'), rating=data.get('rating', 1500), winner=data.get('winner'),
+                chess960=data.get('chess960'), fortune=data.get('fortune', False),
+                network=data.get('network') is True, ply=data.get('ply', 0))
+
+
+def list_games(recent=False):
+    games = []
+    with archive_lock:
+        paths = recent_paths() if recent else directory().glob('*.json')
+        for path in paths:
+            try:
+                if recent:
+                    data, manual = read_recent(path.stem)
+                    item = game_summary(data, path)
+                    item.update(recent=path.stem, manual=manual)
+                    if manual:
+                        item['name'] = manual
+                else:
+                    item = game_summary(read_game(path.name), path)
+                games.append(item)
+            except (OSError, ValueError, RecursionError):
+                continue
+    return sorted(games, key=lambda g: g['time'], reverse=True)
 
 # The launcher picks a new port each time, so browser storage alone is
 # insufficient. Legacy saves record one star per mode and color.
@@ -436,6 +527,9 @@ def game_html():
 
 # Profiles live beside the old star file because the launcher port changes.
 # A revision check prevents two open games overwriting each other's results.
+AWARD_KEYS = STAR_KEYS | {f'{mode}:{side}:{layout}:{rules}' for mode in ('local', 'lan')
+                          for side in 'wb' for layout in ('standard', 'chess960')
+                          for rules in ('classic', 'fortune')}
 AWARD_IDS = {f'FC-A{i:03d}' for i in range(1, 123)}
 SKILL_IDS = {'brave', 'swift', 'eloquent', 'brutal', 'terrifying', 'prophet', 'inspire'}
 AWARD_EVENTS = {'result', 'position', 'move', 'capture', 'defect', 'revival', 'promotion',
@@ -458,7 +552,7 @@ def valid_profile(data):
     if (not isinstance(data, dict)
             or data.keys() != {'revision', 'stars', 'stats', 'awards', 'wins', 'skills', 'streak'}
             or not number(data['revision']) or not number(data['streak'], 3)
-            or not subset(data['wins'], STAR_KEYS) or not subset(data['skills'], SKILL_IDS)):
+            or not subset(data['wins'], AWARD_KEYS) or not subset(data['skills'], SKILL_IDS)):
         return False
     for field in ('stars', 'stats', 'awards'):
         values = data[field]
@@ -473,7 +567,7 @@ def valid_profile(data):
         if (not isinstance(item, dict) or item.keys() != {'id', 'key', 'ply', 'time', 'event'}
                 or not match_id(item['id']) or not number(item['ply'])
                 or not number(item['time'], 8640000000000000)
-                or not isinstance(item['key'], str) or item['key'] not in STAR_KEYS
+                or not isinstance(item['key'], str) or item['key'] not in AWARD_KEYS
                 or not isinstance(item['event'], str) or item['event'] not in AWARD_EVENTS):
             return False
     return True
@@ -541,6 +635,8 @@ class Handler(BaseHTTPRequestHandler):
                 if self.path=='/career':result=career()[0]
                 elif self.path=='/progress':result=stars()
                 elif self.path=='/games':result=list_games()
+                elif self.path=='/games/recent':result=list_games(recent=True)
+                elif self.path.startswith('/games/recent/'):result=read_recent(self.path[len('/games/recent/'):])[0]
                 elif self.path.startswith('/games/'):result=read_game(unquote(self.path[7:]))
                 else:return self.send_error(404)
                 return self.reply(json.dumps(result).encode())
@@ -597,13 +693,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(b'{}', 400)
             except OSError:
                 return self.reply(b'{}', 503)
-        if self.path not in ('/choose','/games','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
+        if self.path not in ('/choose','/games','/games/recent','/games/manual','/dialogue','/progress') or self.headers.get('Host')!=host or self.headers.get('Origin','http://'+host)!='http://'+host or self.headers.get_content_type()!='application/json':return self.send_error(403)
         if self.path == '/choose':
             return self.choose_reply()
         try:
             n=int(self.headers.get('Content-Length',0))
-            if not 0<n<=(LIMIT if self.path=='/games' else DIALOGUE_LIMIT if self.path=='/dialogue' else 16383):raise ValueError('Bad size')
-            handler = {'/games': save_game, '/dialogue': save_dialogue, '/progress': stars}
+            if not 0<n<=(LIMIT if self.path.startswith('/games') else DIALOGUE_LIMIT if self.path=='/dialogue' else 16383):raise ValueError('Bad size')
+            handler = {'/games': save_game, '/games/recent': checkpoint,
+                       '/games/manual': lambda r: checkpoint(r, permanent=True), '/dialogue': save_dialogue, '/progress': stars}
             self.reply(json.dumps(handler[self.path](json.loads(self.rfile.read(n)))).encode())
         except Exception as e:self.reply(json.dumps(dict(error=str(e))).encode(),503)
 def smoke_test():

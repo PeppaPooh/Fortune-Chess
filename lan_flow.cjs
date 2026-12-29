@@ -10,7 +10,7 @@ async function client(origin, guest) {
   const script = gameScript(html);
   const elements = {};
   // Mirror the initially hidden elements from each served page.
-  for (const id of ['bonk', 'lanActions', 'acceptDraw']) {
+  for (const id of ['bonk', 'lanActions', 'acceptDraw', 'statistics']) {
     elements[id] = element();
     elements[id].hidden = html.match(new RegExp('<[^>]+id="'+id+'"[^>]*>'))[0].includes('hidden');
   }
@@ -86,6 +86,9 @@ async function client(origin, guest) {
     assert(seat("game.board[3].skill==='terrifying'&&game.board[59].skill==='swift'"));
     assert(seat("!$('clock').hidden && $('clock').textContent.includes('1:00')"));
   }
+  assert.equal(white('game.matchId'),black('game.matchId'));
+  assert.equal(white('game.tracker.me'),'w');
+  assert.equal(black('game.tracker.me'),'b');
   if(room.resign){
     // Black can resign on White's turn.
     assert(black("!$('resign').hidden && !$('resign').disabled"));
@@ -97,6 +100,11 @@ async function client(origin, guest) {
       assert.equal(seat('decode(structuredClone(record())).resigned'),'b');
       assert(seat("$('resign').hidden && $('clock').hidden && !stars.size"));
     }
+    await white('flushGameSaves()');
+    const saved=await white("gamesApi('/recent/'+game.matchId)");
+    assert(saved.network&&saved.winner==='w'&&saved.resigned==='b');
+    assert(white("profile.wins.includes('lan:w:standard:classic')&&!Object.keys(profile.stats).length"));
+    assert(black("!profile.wins.length&&!Object.keys(profile.stats).length"));
     assert(white("$('resultTitle').textContent===L('victory')"));
     assert(black("$('resultTitle').textContent===L('loss')"));
     return;
@@ -154,6 +162,16 @@ async function client(origin, guest) {
     assert.equal(seat('game.turn'),'b');
     assert.equal(seat('game.events.at(-1)'),'BONK:w');
   }
+  // Each seat earns its own captures. The host receives no credit for
+  // Black's moves, and the guest never writes to the host's profile.
+  white('game.rng=()=>.99');
+  await move(black,11,27);
+  await move(white,36,27);
+  assert.equal(white('profile.awards[medalId(1)].key'),'lan:w:standard:classic');
+  assert(black('!profile.awards[medalId(1)]'));
+  await move(black,3,27);
+  assert.equal(black('profile.awards[medalId(1)].key'),'lan:b:standard:classic');
+  for(const seat of [white,black])assert(seat('!stars.size&&!Object.keys(profile.stats).length'));
   await black("submitLan('draw',{decision:'offer'})");
   await poll(white);
   assert(white("!$('acceptDraw').hidden"));
@@ -164,5 +182,9 @@ async function client(origin, guest) {
     assert.equal(seat("endReason(game)"),'Draw by agreement');
     assert(seat("decode(structuredClone(record())).agreed"));
   }
+  await white('flushGameSaves()');
+  const entries=await white("gamesApi('/recent')");
+  assert.equal(entries.length,1);
+  assert(entries[0].network&&entries[0].winner==='draw');
   assert.equal(white('JSON.stringify(game.board)'),black('JSON.stringify(game.board)'));
 })().catch(error=>{ console.error(error);process.exitCode=1 });
