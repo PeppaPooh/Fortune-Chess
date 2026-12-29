@@ -21,9 +21,13 @@
 | Windows x64 | [FortuneChess-Windows-x64.zip](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Windows-x64.zip) |
 | Linux x64 | [FortuneChess-Linux-x64.tar.gz](https://github.com/PeppaPooh/Fortune-Chess/releases/latest/download/FortuneChess-Linux-x64.tar.gz) |
 
-请先完整解压。Mac 打开 **Fortune Chess.app**，Windows 运行 **Fortune Chess.exe**，Linux 运行解压目录中的 **Fortune Chess**。游戏会在浏览器中打开，对局期间请保持启动器开启。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
+请先完整解压。Mac 打开 **Fortune Chess.app**，Windows 运行 **Fortune Chess.exe**，Linux 运行解压目录中的 **Fortune Chess**。从 v1.7.0 起，游戏在独立窗口中打开。关闭窗口时，本地服务器、你创建的局域网房间和电脑对手都会停止运行。[查看所有版本](https://github.com/PeppaPooh/Fortune-Chess/releases)
+
+**Ubuntu 24.04 及更新版本**可能限制 Chromium 创建沙盒。如启动时出现沙盒错误，请让管理员将完整应用安装到由 root 管理的 `/opt/fortune-chess` 目录，并为该路径加载[时运棋局 AppArmor 配置](packaging/fortune-chess.apparmor)。详见 [Ubuntu 说明](https://documentation.ubuntu.com/release-notes/24.04/)。请保持沙盒开启。
 
 如果只想**在同一台设备上双人对弈**，也可以保存网页版，直接用浏览器打开 HTML 文件。
+
+在**设置**中可以切换语言或更改棋盘方向键的功能。偏好设置会保存在当前设备上。
 
 选择**新对局**开始游戏，打开**对局档案**回顾存档，或进入**创意工坊**为棋子编写对白。
 
@@ -74,7 +78,7 @@
 <details>
 <summary>查看存档位置与对白编辑说明</summary>
 
-复盘时可以用方向键逐步查看棋谱，按 Home 回到开局，按 End 跳到最新一步。
+默认情况下，棋盘获得焦点后，方向键用于选择棋格。如需在棋盘上用左右方向键查看上一步和下一步，请在**设置 → 棋盘方向键**中选择**用 ← 和 → 回顾走法**。按 Home 回到开局，按 End 跳到最新一步。
 
 Mac 桌面版的存档和自定义对白保存在 `~/Library/Application Support/Fortune Chess/`，Windows 下保存在 `%LOCALAPPDATA%\Fortune Chess\`，Linux 下默认保存在 `~/.local/share/Fortune Chess/`。换设备时可以导出棋谱和对白，再导入 JSON。网页版将棋谱下载到本机，自定义对白保存在当前浏览器中。
 
@@ -82,6 +86,6 @@ Mac 桌面版的存档和自定义对白保存在 `~/Library/Application Support
 
 </details>
 
-《时运棋局》采用 [GNU GPL v3 许可](LICENSE.txt)。桌面版包含 [Maia-3](https://github.com/CSSLab/maia3) 和 [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19)。
+《时运棋局》采用 [GNU GPL v3 许可](LICENSE.txt)。桌面版包含 [Electron](https://www.electronjs.org/)、[Maia-3](https://github.com/CSSLab/maia3) 和 [Stockfish 19](https://github.com/official-stockfish/Stockfish/releases/tag/sf_19)。
 
 [开发者文档](DEVELOPMENT.md#简体中文)

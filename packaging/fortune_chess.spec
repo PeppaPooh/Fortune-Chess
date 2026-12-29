@@ -10,9 +10,8 @@ from sound_files import available_files
 from game_version import game_version
 from bot_models import MODEL_DIR, ASSETS
 from opening_books import BOOK_DIR, BOOKS, verified
-mac = sys.platform == "darwin"
 windows = sys.platform == "win32"
-name = "Fortune Chess"
+name = "fortune-server"
 game = project / "fortune-chess.html"
 version = game_version(game)
 windows_version = None
@@ -61,7 +60,7 @@ a = Analysis(
     [str(project / "server.py")],
     pathex=[str(project / "vendor")],
     datas=resources,
-    hiddenimports=["chess", "chess.engine", "tkinter", "tkinter.ttk"],
+    hiddenimports=["chess", "chess.engine"],
     binaries=[(str(engine), "engine")],
 )
 pyz = PYZ(a.pure)
@@ -71,15 +70,7 @@ exe = EXE(
     name=name,
     icon=str(assets / "icon.ico") if windows else None,
     version=windows_version,
-    console=False,
+    console=True,
     upx=False,
 )
 folder = COLLECT(exe, a.binaries, a.datas, name=name, upx=False)
-if mac:
-    app = BUNDLE(
-        folder, name=name + ".app",
-        icon=str(assets / "icon.icns"),
-        bundle_identifier="org.fortunechess.game",
-        version=version,
-        info_plist={"NSHighResolutionCapable": True, "CFBundleShortVersionString": version},
-    )

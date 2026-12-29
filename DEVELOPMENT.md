@@ -4,7 +4,9 @@
 
 ## Run from source
 
-From the repository root, use Python 3.10 or newer. Run `python3 server.py` on macOS or Linux, or `py -3 server.py` on Windows. Mac users can also double-click [Play.command](Play.command). Keep the terminal open during play and press Ctrl+C to stop the server.
+For the desktop app, use Python 3.10+ and Node.js 22.12+ with npm. From the repository root run `npm ci --prefix desktop` and `npm --prefix desktop start`. Set `PYTHON` to select an interpreter. The app starts the loopback service and opens one sandboxed Electron window. Closing the window also quits on macOS.
+
+For browser development, use Python 3.10 or newer. Run `python3 server.py` on macOS or Linux, or `py -3 server.py` on Windows. Mac users can also double-click [Play.command](Play.command). Keep the terminal open during play and press Ctrl+C to stop the server.
 
 For all eight opponents, use Python 3.12 in a virtual environment. Install the CPU runtime with `python -m pip install -r requirements-bots.txt` and stage the verified Maia-3 network with `python bot_models.py`. The model lives in `build/models/`. The seven human opponents share one cached Maia-3 5M session. Warlord runs Stockfish 19.
 
@@ -30,7 +32,7 @@ Each Standard game against Maia saves a random last book move from 3 through 7, 
 
 ### Bot turns and results
 
-Only the live board may request or apply a move. Review and the Rules, Library, Workshop and language dialogs pause play. A reply belongs to one game and its latest history frame. Returning to live play consumes a held reply once. Restart and resignation invalidate it. A finished game records its victory once and can wait for effects or a dialog to clear before showing the result. Viewing a saved game never earns a star.
+Only the live board may request or apply a move. Review and the Rules, Library, Workshop and Settings dialogs pause play. A reply belongs to one game and its latest history frame. Returning to live play consumes a held reply once. Restart and resignation invalidate it. A finished game records its victory once and can wait for effects or a dialog to clear before showing the result. Viewing a saved game never earns a star.
 
 `/choose` checks the request format separately from chess compatibility. A valid variant position may still require local fallback. At most one model or engine runs with two waiting requests. Waiting is limited to 5 seconds and execution to 35 seconds within the client's 45-second budget. A timed-out native call retains its slot until it exits. Invalid input returns 400, overload 429, unavailable bots or failed inference 503, timeouts 504 and unexpected failures 500. Detailed exceptions stay on the server.
 
@@ -58,9 +60,9 @@ Each JSON line describes one game. Trials reuse a seed for the layout, skills, d
 
 After staging Maia-3, run `python3 bot_test.py` to check all seven Maia-3 levels. With Stockfish 19 staged, run `python3 models_test.py` and `python3 conversion.py` to check all opponents and positions with converted pieces.
 
-### Build a desktop launcher
+### Build the Electron app
 
-Use Python with Tk. Intel Mac builds also require Xcode Command Line Tools. On the target platform, run the following commands in a clean virtual environment.
+Use Python 3.12 and Node.js 22.12 or newer. Intel Mac builds also require Xcode Command Line Tools. On the target platform, run the following commands in a clean virtual environment.
 
 ```bash
 python -m pip install -r requirements-bots.txt pyinstaller==6.22.3
@@ -68,9 +70,13 @@ python bot_models.py
 python opening_books.py
 python packaging/stage_stockfish.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
+npm ci --prefix desktop
+npm --prefix desktop run package
 ```
 
-On macOS, distribute `dist/Fortune Chess.app`. On Windows and Linux, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. [Stockfish staging](packaging/stage_stockfish.py) verifies the official SF 19 archive against its SHA-256 digest. Intel Mac builds recompile the included source with the release's embedded network so the Intel executable remains self-contained when packaged. The bundle includes both READMEs. Run the packaged executable with `--smoke-test` to verify that all eight opponents play a legal move offline.
+On macOS, distribute `dist/Fortune Chess.app`. On Windows and Linux, keep the entire `dist/Fortune Chess/` folder together. The [build specification](packaging/fortune_chess.spec) bundles the game, models, dialogue defaults, licences and the platform icon. [Stockfish staging](packaging/stage_stockfish.py) verifies the official SF 19 archive against its SHA-256 digest. Intel Mac builds recompile the included source with the release's embedded network so the Intel executable remains self-contained when packaged. The bundle includes both READMEs. Run the bundled `fortune-server` with `--smoke-test` to verify all eight opponents. The app’s own `--smoke-test` checks the renderer, Settings, version and a Stockfish move. After staging Stockfish and installing `psutil==7.2.2`, run `python desktop_test.py` to check graceful close and sudden parent exit. Pass the packaged executable path as the first argument to test a distribution.
+
+The server announces an ephemeral loopback port over stdout and watches stdin for EOF. It stops accepting requests, closes the engine and LAN service, and exits. A dedicated POSIX process group or Windows job contains the engine if cleanup stalls. The game still stores saves and progress in the existing player directory. Electron has its own preferences, separate from external browsers.
 
 ### GitHub Actions
 
@@ -126,7 +132,9 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 
 ### 从源码运行
 
-以下步骤供开发者使用。请在项目根目录运行命令，并使用 Python 3.10 或更高版本。
+请在项目根目录运行命令，使用 Python 3.10 或更高版本。桌面版还需 Node.js 22.12 或更高版本及 npm。运行 `npm ci --prefix desktop` 和 `npm --prefix desktop start` 启动 Electron。可通过环境变量 `PYTHON` 指定解释器。所有平台关闭游戏窗口后都会退出应用。
+
+如需在浏览器中调试，请按以下步骤操作。
 
 - macOS 或 Linux 下运行 `python3 server.py`。Mac 也可双击 [Play.command](Play.command)。
 - Windows 下运行 `py -3 server.py`。
@@ -142,7 +150,7 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 
 ### 电脑回合与结算
 
-复盘或打开规则、棋谱库、工坊、语言窗口时，暂停请求和执行电脑走法。返回实时对局后，只执行一次仍属于当前对局和最新棋局快照的回复。重新开始或认输后，旧回复失效。胜利星只记一次，结算窗口会等特效结束、弹窗关闭并返回实时对局后再显示。查看存档不会获得星星。
+复盘或打开规则、棋谱库、工坊、设置窗口时，暂停请求和执行电脑走法。返回实时对局后，只执行一次仍属于当前对局和最新棋局快照的回复。重新开始或认输后，旧回复失效。胜利星只记一次，结算窗口会等特效结束、弹窗关闭并返回实时对局后再显示。查看存档不会获得星星。
 
 `/choose` 分别检查请求格式和引擎兼容性。合法的变体局面仍可能需要备用走法。最多同时执行一个推理或搜索任务，另有两个等待名额。排队上限 5 秒，执行上限 35 秒，浏览器超时为 45 秒。超时后仍在运行的原生调用会占用名额直到退出。请求错误、过载、引擎不可用或推理失败、超时、内部错误分别返回 400、429、503、504、500。详细异常只在服务端记录。
 
@@ -174,7 +182,7 @@ python3 archive_test.py
 
 ### 打包桌面版
 
-请使用带 Tk 的 Python。Intel Mac 还需安装 Xcode 命令行工具。请在目标平台上新建虚拟环境并运行以下命令。
+请使用 Python 3.12 和 Node.js 22.12 或更高版本。Intel Mac 还需安装 Xcode 命令行工具。请在目标平台上新建虚拟环境并运行以下命令。
 
 ```bash
 python -m pip install -r requirements-bots.txt pyinstaller==6.22.3
@@ -182,11 +190,15 @@ python bot_models.py
 python opening_books.py
 python packaging/stage_stockfish.py
 python -m PyInstaller --clean --noconfirm packaging/fortune_chess.spec
+npm ci --prefix desktop
+npm --prefix desktop run package
 ```
 
 [引擎准备脚本](packaging/stage_stockfish.py) 会校验 Stockfish 19 官方发布包的 SHA-256 摘要。Intel Mac 版会用随附源码及网络重新编译，以确保打包后仍可独立运行。[打包配置](packaging/fortune_chess.spec) 会将引擎、模型、游戏资源、中英文说明和许可文件一起打包。
 
-macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/Fortune Chess/` 目录。对打包后的程序运行 `--smoke-test` 会让八位对手各走一步，任何一个失败都会使检查失败。
+macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/Fortune Chess/` 目录。对内置的 `fortune-server` 运行 `--smoke-test` 可验证八位电脑对手。对桌面应用运行同一参数可以检查界面、设置、版本号和 Stockfish 走法。准备好 Stockfish 并安装 `psutil==7.2.2` 后，运行 `python desktop_test.py` 检查正常关窗及主进程崩溃后的清理情况。可将打包后的可执行文件路径作为第一个参数。
+
+本地服务器通过标准输出告知 Electron 端口号，标准输入关闭时停止服务，清理引擎及局域网房间。若清理超时，系统会终止对应的 POSIX 进程组或 Windows 作业。存档和进度沿用原有目录。Electron 和外部浏览器分别保存偏好设置。
 
 ### GitHub Actions
 

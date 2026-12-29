@@ -1,0 +1,7 @@
+# Ubuntu 24.04+. Allow this installation to create Chromium's sandbox.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile fortune-chess "/opt/fortune-chess/Fortune Chess" flags=(unconfined) {
+  userns,
+}

@@ -82,7 +82,7 @@ for(const [side,color] of [['w','b'],['b','w']]){
 assert.equal(stars.size,8);
 assert.equal(posted.length,8);
 // A delayed result should survive a modal or review, even after its timer fires.
-for(const id of ['rules','library','editor','languageDialog','replay']){
+for(const id of ['rules','library','editor','settingsDialog','replay']){
  savedProfile=freshProfile();displayProfile();posted.length=0;
  const timers=[];
  setTimeout=(fn,ms)=>timers.push({fn,ms});
