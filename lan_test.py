@@ -34,6 +34,12 @@ class LanTests(unittest.TestCase):
         cls.states = json.loads(subprocess.check_output(['node', '-e', script], cwd=server.root))
 
     def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        for key, path in [('SAVES', 'saved_games'), ('PROGRESS', 'fortune-mode-wins.json')]:
+            replacement = patch.object(server, key, Path(tmp.name) / path)
+            replacement.start()
+            self.addCleanup(replacement.stop)
         self.service = lan.LanService(server.root / 'fortune-chess.html')
         self.addCleanup(self.service.close)
         httpd = server.ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)

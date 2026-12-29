@@ -46,7 +46,7 @@
 #result[open]{display:flex;flex-direction:column;animation:arrive .25s ease-out}
 #result .resultSummary,#result .toolbar{flex:none}
 #result:has(#resultAwards:not([hidden])){width:min(94vw,510px);padding:clamp(16px,3vw,26px);gap:clamp(12px,2.6vh,22px)}
-#result:has(#resultCards>:nth-child(2)){width:min(94vw,780px)}
+#result:has(#resultCards .awardCard + .awardCard){width:min(94vw,780px)}
 #result:has(#resultAwards:not([hidden])) .toolbar{margin:0}
 #result:has(#resultAwards:not([hidden])) .resultSummary{display:grid;grid-template-columns:auto minmax(0,auto);align-items:center;justify-content:center;column-gap:20px;line-height:1.35;text-align:start}
 #result:has(#resultAwards:not([hidden])) .wood{grid-column:1;grid-row:1/5;width:clamp(64px,14dvh,110px);margin:0}
@@ -58,6 +58,8 @@
 #awardsHeading::before,#awardsHeading::after{content:"";height:1px;flex:1;background:#826538}
 #awardsCount{background:#432e18;border:1px solid #89663b;border-radius:16px;min-width:26px;padding:2px 7px;font-size:14px;font-variant-numeric:tabular-nums}
 #resultCards{display:grid;padding-bottom:5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:9px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#987348 transparent;scrollbar-width:thin}
+#resultCards h4{grid-column:1/-1;font:600 14px/1.35 system-ui;color:#ecd4a3;text-align:start;margin:0}
+#resultCards h4:not(:first-child){margin-top:5px;padding-top:10px;border-top:1px solid #745635}
 #resultCards:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #result .toolbar button{min-width:0;max-width:100%;overflow-wrap:anywhere}
 @media(max-height:540px){
@@ -90,7 +92,10 @@
 
 #library{width:min(94vw,650px);max-height:85dvh}
 #savedList{display:grid;gap:9px}
-#savedList button{text-align:left;overflow-wrap:anywhere}
+#archiveTabs{display:flex;gap:6px;margin:12px 0}
+#archiveTabs button{flex:1;min-width:0;overflow-wrap:anywhere}
+#archiveTabs [aria-pressed=true]{background:var(--gold);color:#17291f}
+#savedList button{text-align:start;overflow-wrap:anywhere}
 #savedList small{display:block;margin-top:5px}
 #notice{overflow-wrap:anywhere;color:var(--gold)}
 header{flex-wrap:wrap;gap:10px}
@@ -405,7 +410,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
  <div class="ledgerHead"><h2 id="collectionTitle"></h2><button id="exitCollection"></button></div>
  <div class="ledgerSummary"><strong id="medalTotal" dir="ltr"></strong><progress id="medalMeter" aria-labelledby="collectionTitle"></progress></div>
  <div class="ledgerTools"><select id="category"></select><label><input id="onlyEarned" type="checkbox"> <span id="earnedLabel"></span></label></div>
- <p class="muted" id="botOnly"></p>
+ <p class="muted" id="awardScope"></p>
  <div id="cards"></div>
  <div class="ledgerFoot"><button class="danger" id="resetAchievements"></button></div>
 </dialog>
@@ -484,6 +489,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
 <dialog id="library" aria-labelledby="pastTitle"><h2 id="pastTitle">See past games</h2>
 <small>saved_games · 最新保存的棋谱排在最前</small>
 <div class="toolbar"><button id="importGame">导入 JSON</button><input hidden id="jsonFile" type="file" accept=".json,application/json"><button id="refresh">刷新</button><button id="closeLibrary">关闭</button></div>
+<div id="archiveTabs"><button id="recentTab"></button><button id="manualTab"></button></div>
 <p id="archiveMsg" role="status"></p><div id="savedList"></div></dialog>
 <dialog id="result" aria-labelledby="resultTitle" aria-describedby="score resultReason">
 <div class="resultSummary">
@@ -498,7 +504,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
   </svg>
   <span id="awardsLabel"></span><bdi id="awardsCount"></bdi>
  </h3>
- <div id="resultCards" tabindex="0" role="list" aria-labelledby="awardsHeading"></div>
+ <div id="resultCards" tabindex="0" role="region" aria-labelledby="awardsHeading"></div>
 </section>
 <div class="toolbar"><button id="reviewGame" autofocus></button><button id="newGame" class="primary"></button></div>
 </dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · <span id="gameVersion"></span></small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><div class="soundControl">
@@ -527,6 +533,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
  <p id="lanNotice" role="alert" hidden></p>
  <button id="lanRetry" hidden></button>
  <button id="lanReturn" hidden></button>
+ <button id="guestAchievements" hidden aria-haspopup="dialog" aria-controls="collection"></button>
  <button id="lanLeave" hidden></button>
 </section>
 <section id="modeScreen" aria-labelledby="modeTitle" hidden>
@@ -603,7 +610,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
 <script>
 'use strict';
 // Single release version for the offline game, desktop apps and GitHub Actions.
-const GAME_VERSION = '1.7.1';
+const GAME_VERSION = '1.7.2';
 const locales={
  "zh": {
   "lanShare": "仅在可信网络中分享此链接。",
@@ -2645,6 +2652,7 @@ class Engine{
   this.loadouts={w:{},b:{}};
   this.agreed=this.resultSeen=false;this.resultPending=null;this.resigned=undefined;
   this.editions={};this.onFrame=null;this.tracker=this.facts=this.newMedals=null;
+  this.trackers=[];this.inPlay=[];this.matchId=this.lastSaved=null;this.network=false;
  }
  start(loadouts,index=this.chess960){
   const rankOrder=backRank(index);
@@ -9607,7 +9615,7 @@ const medals={
 const medalText={
  en:{categories:["First steps","The fall of kings","Loyalty and betrayal","Fear and brutality","Speed and resurrection","Battlefield legends","Material and reversals","Match length and outcomes","Mastery and exploration"],
   'FC-A001':["First Blood","Capture your first enemy piece."],
-  'FC-A002':["First Triumph","Win your first Fortune Chess match against a bot."],
+  'FC-A002':["First Triumph","Win your first Fortune Chess match."],
   'FC-A003':["Under Both Banners","Win as both White and Black."],
   'FC-A004':["Fortune's Hand","Claim victory in Fortune's Hand mode."],
   'FC-A005':["A New Battlefield","Win on a Chess960 battlefield."],
@@ -9731,7 +9739,7 @@ const medalText={
  },
  zh:{categories:["初露锋芒","王朝兴亡","忠奸风云","威势与残暴","神速与复生","沙场传奇","攻守易势","战局长短","百战精通"],
   'FC-A001':["初试锋芒","首次吃掉一枚敌方棋子。"],
-  'FC-A002':["旗开得胜","首次在时运棋局中击败电脑对手。"],
+  'FC-A002':["旗开得胜","首次在时运棋局中获胜。"],
   'FC-A003':["黑白双捷","分别执白棋和黑棋取得胜利。"],
   'FC-A004':["时势造英雄","在时势造英雄模式中取得胜利。"],
   'FC-A005':["别开生面","以 Chess960（国际象棋960）开局取得胜利。"],
@@ -9855,7 +9863,7 @@ const medalText={
  },
  es:{categories:["Primeros pasos","La caída de los reyes","Lealtad y traición","Miedo y brutalidad","Velocidad y resurrección","Leyendas del campo de batalla","Material y remontadas","Duración y desenlaces","Maestría y exploración"],
   'FC-A001':["Primera sangre","Captura tu primera pieza enemiga."],
-  'FC-A002':["Primera victoria","Gana tu primera partida de Fortune Chess contra la computadora."],
+  'FC-A002':["Primera victoria","Gana tu primera partida de Fortune Chess."],
   'FC-A003':["Bajo ambas banderas","Gana una partida con blancas y otra con negras."],
   'FC-A004':["La mano del destino","Gana una partida en el modo La mano del destino."],
   'FC-A005':["Un nuevo campo de batalla","Gana una partida con una posición inicial Chess960."],
@@ -9979,7 +9987,7 @@ const medalText={
  },
  fr:{categories:["Premiers pas","La chute des rois","Loyauté et trahison","Peur et brutalité","Vitesse et résurrection","Légendes du champ de bataille","Matériel et retournements","Durée et issues des parties","Maîtrise et exploration"],
   'FC-A001':["Premier sang","Capturez votre première pièce adverse."],
-  'FC-A002':["Premier triomphe","Remportez votre première partie de Fortune Chess contre l'ordinateur."],
+  'FC-A002':["Premier triomphe","Remportez votre première partie de Fortune Chess."],
   'FC-A003':["Sous les deux bannières","Gagnez avec les Blancs et avec les Noirs."],
   'FC-A004':["La main du destin","Remportez une partie en mode La main du destin."],
   'FC-A005':["Un nouveau champ de bataille","Gagnez une partie à partir d'une position Chess960."],
@@ -10103,7 +10111,7 @@ const medalText={
  },
  de:{categories:["Erste Schritte","Der Sturz der Könige","Treue und Verrat","Angst und Gnadenlosigkeit","Schnelligkeit und Wiederauferstehung","Legenden des Schlachtfelds","Material und Wendungen","Partiedauer und Ausgang","Meisterschaft und Entdeckung"],
   'FC-A001':["Erstes Blut","Schlage deine erste gegnerische Figur."],
-  'FC-A002':["Erster Triumph","Gewinne deine erste Partie Fortune Chess gegen den Computer."],
+  'FC-A002':["Erster Triumph","Gewinne deine erste Partie Fortune Chess."],
   'FC-A003':["Unter beiden Bannern","Gewinne sowohl mit Weiß als auch mit Schwarz."],
   'FC-A004':["Schicksalshand","Gewinne eine Partie im Modus Schicksalshand."],
   'FC-A005':["Ein neues Schlachtfeld","Gewinne eine Partie mit einer Chess960-Startstellung."],
@@ -10227,7 +10235,7 @@ const medalText={
  },
  ru:{categories:["Первые шаги","Падение королей","Верность и предательство","Страх и беспощадность","Скорость и воскрешение","Легенды поля битвы","Материал и переломные моменты","Длительность и исход партии","Мастерство и исследования"],
   'FC-A001':["Первая кровь","Возьмите первую фигуру противника."],
-  'FC-A002':["Первый триумф","Выиграйте свою первую партию в Fortune Chess против компьютера."],
+  'FC-A002':["Первый триумф","Выиграйте свою первую партию в Fortune Chess."],
   'FC-A003':["Под обоими знамёнами","Победите и белыми, и чёрными."],
   'FC-A004':["Рука судьбы","Выиграйте партию в режиме «Рука судьбы»."],
   'FC-A005':["Новое поле битвы","Выиграйте партию со стартовой позицией Chess960."],
@@ -10351,7 +10359,7 @@ const medalText={
  },
  ja:{categories:["最初の一歩","王の陥落","忠誠と裏切り","恐れと無慈悲","疾風と復活","戦場の伝説","駒得と形勢逆転","対局の長さと結果","熟達と探求"],
   'FC-A001':["初めての捕獲","初めて敵駒を取る。"],
-  'FC-A002':["初勝利","コンピューター対戦で初勝利を挙げる。"],
+  'FC-A002':["初勝利","初めて対局に勝利する。"],
   'FC-A003':["白と黒","白と黒の両方で勝利する。"],
   'FC-A004':["運命の采配","運命の采配モードで勝利する。"],
   'FC-A005':["新たな戦場","Chess960の初期配置で勝利する。"],
@@ -10475,7 +10483,7 @@ const medalText={
  },
  ko:{categories:["첫걸음","킹의 몰락","충성과 배신","공포와 무자비","질풍과 부활","전장의 전설","기물 점수와 역전","대국 길이와 결과","숙련과 탐구"],
   'FC-A001':["첫 포획","처음으로 상대 기물을 잡습니다."],
-  'FC-A002':["첫 승리","컴퓨터 대전에서 처음으로 승리합니다."],
+  'FC-A002':["첫 승리","처음으로 대국에서 승리합니다."],
   'FC-A003':["두 진영","백과 흑으로 각각 승리합니다."],
   'FC-A004':["운명의 손길","운명의 손길 모드에서 승리합니다."],
   'FC-A005':["새로운 전장","Chess960 시작 배치로 승리합니다."],
@@ -10599,7 +10607,7 @@ const medalText={
  },
  hi:{categories:["पहले कदम","राजाओं का पतन","निष्ठा और विश्वासघात","भय और निर्दयता","गति और पुनर्जीवन","रणक्षेत्र की उपलब्धियाँ","सामग्री और स्थिति का उलटाव","बाज़ी की अवधि और परिणाम","दक्षता और खोज"],
   'FC-A001':["पहला मोहरा","पहली बार विरोधी का मोहरा लें।"],
-  'FC-A002':["पहली जीत","कंप्यूटर के विरुद्ध Fortune Chess की पहली बाज़ी जीतें।"],
+  'FC-A002':["पहली जीत","Fortune Chess की पहली बाज़ी जीतें।"],
   'FC-A003':["दोनों रंग","सफ़ेद और काले दोनों रंगों से जीतें।"],
   'FC-A004':["किस्मत का हाथ","किस्मत का हाथ मोड में जीतें।"],
   'FC-A005':["नया रणक्षेत्र","Chess960 की शुरुआती स्थिति से जीतें।"],
@@ -10723,7 +10731,7 @@ const medalText={
  },
  tl:{categories:["Mga unang hakbang","Pagbagsak ng mga hari","Katapatan at pagtataksil","Takot at kawalan ng awa","Bilis at muling pagkabuhay","Mga tagumpay sa larangan","Materyal at pagbaligtad","Haba at resulta ng laro","Kahusayan at pagtuklas"],
   'FC-A001':["Unang bihag","Bihagin ang unang piyesa ng kalaban."],
-  'FC-A002':["Unang panalo","Manalo sa unang pagkakataon sa Fortune Chess laban sa computer."],
+  'FC-A002':["Unang panalo","Manalo sa unang pagkakataon sa Fortune Chess."],
   'FC-A003':["Dalawang panig","Manalo bilang Puti at bilang Itim."],
   'FC-A004':["Kamay ng Tadhana","Manalo sa mode na Kamay ng Tadhana."],
   'FC-A005':["Bagong larangan","Manalo mula sa panimulang posisyon ng Chess960."],
@@ -10847,7 +10855,7 @@ const medalText={
  },
  ar:{categories:["الخطوات الأولى","سقوط الملوك","الولاء والخيانة","الخوف والقسوة","السرعة والعودة إلى الحياة","إنجازات ساحة المعركة","قيمة القطع وانقلاب الموازين","مدة المباراة ونتائجها","الإتقان والاستكشاف"],
   'FC-A001':["أول أخذ","خذ أول قطعة للخصم."],
-  'FC-A002':["أول فوز","فز بأول مباراة لك في Fortune Chess ضد الحاسوب."],
+  'FC-A002':["أول فوز","فز بأول مباراة لك في Fortune Chess."],
   'FC-A003':["كلا اللونين","فز بالأبيض وبالأسود."],
   'FC-A004':["يد القدر","فز في نمط يد القدر."],
   'FC-A005':["ساحة جديدة","فز من وضع بداية Chess960."],
@@ -10971,7 +10979,7 @@ const medalText={
  },
  fa:{categories:["گام‌های نخست","سقوط شاهان","وفاداری و خیانت","ترس و سنگدلی","سرعت و زنده شدن","دستاوردهای میدان نبرد","ارزش مهره‌ها و وارونگی وضعیت","مدت و نتیجهٔ بازی","مهارت و کاوش"],
   'FC-A001':["نخستین مهره","نخستین مهرهٔ حریف را بگیر."],
-  'FC-A002':["نخستین پیروزی","نخستین بازی Fortune Chess در برابر رایانه را ببر."],
+  'FC-A002':["نخستین پیروزی","نخستین بازی Fortune Chess را ببر."],
   'FC-A003':["هر دو رنگ","هم با سفید و هم با سیاه پیروز شو."],
   'FC-A004':["دست سرنوشت","در حالت دست سرنوشت پیروز شو."],
   'FC-A005':["میدان تازه","با چیدمان آغازین Chess960 پیروز شو."],
@@ -11095,7 +11103,7 @@ const medalText={
  },
  sw:{categories:["Hatua za kwanza","Kuanguka kwa wafalme","Uaminifu na usaliti","Hofu na ukatili","Kasi na ufufuo","Mafanikio ya uwanja wa vita","Thamani ya kete na mabadiliko","Urefu na matokeo ya mchezo","Umahiri na uchunguzi"],
   'FC-A001':["Tekwa la kwanza","Teka kete yako ya kwanza ya mpinzani."],
-  'FC-A002':["Ushindi wa kwanza","Shinda mchezo wako wa kwanza wa Fortune Chess dhidi ya kompyuta."],
+  'FC-A002':["Ushindi wa kwanza","Shinda mchezo wako wa kwanza wa Fortune Chess."],
   'FC-A003':["Rangi zote mbili","Shinda kwa Nyeupe na kwa Nyeusi."],
   'FC-A004':["Mkono wa Bahati","Shinda mchezo katika hali ya Mkono wa Bahati."],
   'FC-A005':["Uwanja mpya","Shinda kutoka mpangilio wa kuanzia wa Chess960."],
@@ -11220,25 +11228,25 @@ const medalText={
 };
 
 // The confirmation phrase is shared across locales and shown verbatim in the prompt.
-const careerKeys='collection stats clear reset question type cancel hidden unlocked all total earned error scope clearHint resetHint'.split(' ');
+const careerKeys='recent manual auto during end collection stats clear reset question type cancel hidden unlocked all total earned error scope clearHint resetHint'.split(' ');
 const careerLabels={
- en:"Achievements|Statistics|Clear progress|Reset achievement|Are you sure?|Type the following phrase to confirm|Cancel|Undiscovered|Unlocked|All|Total|Achievement unlocked|Could not save or load progress.|Play against bots to unlock achievements.|Remove every bot star. Statistics and achievements stay intact.|Erase all achievements and their counters. Stars and statistics stay intact.",
- zh:"成就|统计|清除进度|重置成就|确定吗？|请输入以下短语以确认|取消|未发现|已解锁|全部|总计|解锁成就|无法保存或读取进度。|通过人机对战解锁成就。|清除所有人机对战星标，保留统计数据和成就。|清除所有成就和成就计数，保留星标和统计数据。",
- es:"Logros|Estadísticas|Borrar progreso|Reiniciar logros|¿Seguro?|Escribe esta frase para confirmar|Cancelar|Sin descubrir|Desbloqueados|Todo|Total|Logro desbloqueado|No se pudo guardar o cargar el progreso.|Juega contra la máquina para desbloquear logros.|Borra todas las estrellas. Conserva estadísticas y logros.|Borra los logros y sus contadores. Conserva estrellas y estadísticas.",
- fr:"Succès|Statistiques|Effacer la progression|Réinitialiser les succès|Confirmer cette action ?|Saisissez cette phrase pour confirmer|Annuler|À découvrir|Débloqués|Tout|Total|Succès débloqué|Impossible de charger ou d’enregistrer la progression.|Affrontez les bots pour débloquer des succès.|Efface toutes les étoiles. Statistiques et succès conservés.|Efface tous les succès et leurs compteurs. Étoiles et statistiques conservées.",
- de:"Erfolge|Statistik|Fortschritt löschen|Erfolge zurücksetzen|Bist du sicher?|Gib zur Bestätigung diesen Satz ein|Abbrechen|Unentdeckt|Freigeschaltet|Alle|Gesamt|Erfolg freigeschaltet|Fortschritt konnte nicht geladen oder gespeichert werden.|Spiele gegen Bots, um Erfolge freizuschalten.|Löscht alle Sterne. Statistik und Erfolge bleiben erhalten.|Löscht alle Erfolge und deren Zähler. Sterne und Statistik bleiben erhalten.",
- ru:"Достижения|Статистика|Очистить прогресс|Сбросить достижения|Вы уверены?|Введите эту фразу для подтверждения|Отмена|Не открыто|Открыто|Все|Всего|Достижение открыто|Не удалось загрузить или сохранить прогресс.|Играйте против ботов, чтобы открывать достижения.|Удаляет все звёзды. Статистика и достижения сохраняются.|Удаляет все достижения и их счётчики. Звёзды и статистика сохраняются.",
- ja:"実績|統計|進行状況を消去|実績をリセット|よろしいですか？|確認のため次の言葉を入力してください|キャンセル|未発見|解除済み|すべて|合計|実績を解除しました|進行状況の保存または読み込みに失敗しました。|ボットと対戦して実績を解除しましょう。|すべての星を消去します。統計と実績は残ります。|すべての実績とそのカウントを消去します。星と統計は残ります。",
- ko:"도전 과제|통계|진행 상황 초기화|도전 과제 초기화|정말 진행할까요?|확인하려면 다음 문구를 입력하세요|취소|미발견|달성|전체|합계|도전 과제 달성|진행 상황을 저장하거나 불러올 수 없습니다.|봇과 대전하여 도전 과제를 달성하세요.|모든 별을 삭제합니다. 통계와 도전 과제는 유지됩니다.|모든 도전 과제와 달성 기록을 삭제합니다. 별과 통계는 유지됩니다.",
- hi:"उपलब्धियाँ|आँकड़े|प्रगति मिटाएँ|उपलब्धियाँ रीसेट करें|क्या आप निश्चित हैं?|पुष्टि के लिए यह वाक्य लिखें|रद्द करें|अज्ञात|प्राप्त|सभी|कुल|उपलब्धि मिली|प्रगति सहेजी या लोड नहीं की जा सकी।|उपलब्धियाँ पाने के लिए बॉट के विरुद्ध खेलें।|सभी सितारे मिटेंगे। आँकड़े और उपलब्धियाँ सुरक्षित रहेंगी।|सभी उपलब्धियाँ और उनकी गिनती मिटेंगी। सितारे और आँकड़े सुरक्षित रहेंगे।",
- tl:"Mga nakamit|Estadistika|Burahin ang progreso|I-reset ang mga nakamit|Sigurado ka ba?|I-type ang pariralang ito para kumpirmahin|Kanselahin|Hindi pa natutuklasan|Nakamit na|Lahat|Kabuuan|Bagong nakamit|Hindi mai-save o mai-load ang progreso.|Maglaro laban sa mga bot para magkamit ng mga parangal.|Buburahin ang lahat ng bituin. Mananatili ang estadistika at mga nakamit.|Buburahin ang lahat ng nakamit at bilang nito. Mananatili ang mga bituin at estadistika.",
- ar:"الإنجازات|الإحصائيات|مسح التقدم|إعادة ضبط الإنجازات|هل أنت متأكد؟|اكتب العبارة التالية للتأكيد|إلغاء|غير مكتشف|تم فتحه|الكل|المجموع|إنجاز جديد|تعذر حفظ التقدم أو تحميله.|العب ضد الحاسوب لفتح الإنجازات.|سيتم مسح كل النجوم مع الاحتفاظ بالإحصائيات والإنجازات.|سيتم مسح الإنجازات وعداداتها مع الاحتفاظ بالنجوم والإحصائيات.",
- fa:"دستاوردها|آمار|پاک کردن پیشرفت|بازنشانی دستاوردها|مطمئن هستید؟|برای تأیید این عبارت را بنویسید|لغو|کشف نشده|کسب شده|همه|مجموع|دستاورد جدید|بارگذاری یا ذخیرهٔ پیشرفت ممکن نیست.|برای کسب دستاوردها با ربات‌ها بازی کنید.|همهٔ ستاره‌ها پاک می‌شوند. آمار و دستاوردها باقی می‌مانند.|همهٔ دستاوردها و شمارنده‌هایشان پاک می‌شوند. ستاره‌ها و آمار باقی می‌مانند.",
- sw:"Mafanikio|Takwimu|Futa maendeleo|Weka upya mafanikio|Una uhakika?|Andika maneno haya ili kuthibitisha|Ghairi|Bado hayajagunduliwa|Yamepatikana|Zote|Jumla|Umefungua mafanikio|Imeshindikana kuhifadhi au kupakia maendeleo.|Cheza dhidi ya roboti ili kufungua mafanikio.|Nyota zote zitafutwa. Takwimu na mafanikio vitabaki.|Mafanikio na hesabu zake zitafutwa. Nyota na takwimu zitabaki."
+ en:"Recent 30|Manual saves|Autosaved|During play|At game end|Achievements|Statistics|Clear progress|Reset achievement|Are you sure?|Type the following phrase to confirm|Cancel|Undiscovered|Unlocked|All|Total|Achievement unlocked|Could not save or load progress.|Earn achievements in all modes. Both colors count in local multiplayer.|Remove every bot star. Statistics and achievements stay intact.|Erase all achievements and their counters. Stars and statistics stay intact.",
+ zh:"最近 30 局|手动存档|自动存档|对局中解锁|结算时解锁|成就|统计|清除进度|重置成就|确定吗？|请输入以下短语以确认|取消|未发现|已解锁|全部|总计|解锁成就|无法保存或读取进度。|所有模式均可解锁成就。本地双人对战中，双方都可解锁成就。|清除所有人机对战星标，保留统计数据和成就。|清除所有成就和成就计数，保留星标和统计数据。",
+ es:"Últimas 30|Partidas guardadas manualmente|Guardado automático|Durante la partida|Al finalizar|Logros|Estadísticas|Borrar progreso|Reiniciar logros|¿Seguro?|Escribe esta frase para confirmar|Cancelar|Sin descubrir|Desbloqueados|Todo|Total|Logro desbloqueado|No se pudo guardar o cargar el progreso.|Consigue logros en todos los modos. En el multijugador local cuentan ambos colores.|Borra todas las estrellas. Conserva estadísticas y logros.|Borra los logros y sus contadores. Conserva estrellas y estadísticas.",
+ fr:"30 dernières parties|Sauvegardes manuelles|Sauvegarde automatique|En cours de partie|En fin de partie|Succès|Statistiques|Effacer la progression|Réinitialiser les succès|Confirmer cette action ?|Saisissez cette phrase pour confirmer|Annuler|À découvrir|Débloqués|Tout|Total|Succès débloqué|Impossible de charger ou d’enregistrer la progression.|Les succès sont disponibles dans tous les modes. En multijoueur local, les deux couleurs comptent.|Efface toutes les étoiles. Statistiques et succès conservés.|Efface tous les succès et leurs compteurs. Étoiles et statistiques conservées.",
+ de:"Letzte 30 Partien|Manuelle Spielstände|Automatisch gespeichert|Während der Partie|Am Ende der Partie|Erfolge|Statistik|Fortschritt löschen|Erfolge zurücksetzen|Bist du sicher?|Gib zur Bestätigung diesen Satz ein|Abbrechen|Unentdeckt|Freigeschaltet|Alle|Gesamt|Erfolg freigeschaltet|Fortschritt konnte nicht geladen oder gespeichert werden.|Erfolge sind in allen Modi möglich. Im lokalen Mehrspielermodus zählen beide Farben.|Löscht alle Sterne. Statistik und Erfolge bleiben erhalten.|Löscht alle Erfolge und deren Zähler. Sterne und Statistik bleiben erhalten.",
+ ru:"Последние 30 партий|Ручные сохранения|Автосохранение|Во время партии|По итогам партии|Достижения|Статистика|Очистить прогресс|Сбросить достижения|Вы уверены?|Введите эту фразу для подтверждения|Отмена|Не открыто|Открыто|Все|Всего|Достижение открыто|Не удалось загрузить или сохранить прогресс.|Достижения доступны во всех режимах. При игре на одном устройстве учитываются оба цвета.|Удаляет все звёзды. Статистика и достижения сохраняются.|Удаляет все достижения и их счётчики. Звёзды и статистика сохраняются.",
+ ja:"直近の30局|手動保存|自動保存|対局中|対局終了時|実績|統計|進行状況を消去|実績をリセット|よろしいですか？|確認のため次の言葉を入力してください|キャンセル|未発見|解除済み|すべて|合計|実績を解除しました|進行状況の保存または読み込みに失敗しました。|すべてのモードで実績を解除できます。ローカル対戦では白黒両方が対象です。|すべての星を消去します。統計と実績は残ります。|すべての実績とそのカウントを消去します。星と統計は残ります。",
+ ko:"최근 30판|수동 저장|자동 저장|대국 중|대국 종료 시|도전 과제|통계|진행 상황 초기화|도전 과제 초기화|정말 진행할까요?|확인하려면 다음 문구를 입력하세요|취소|미발견|달성|전체|합계|도전 과제 달성|진행 상황을 저장하거나 불러올 수 없습니다.|모든 모드에서 도전 과제를 달성할 수 있습니다. 로컬 대전에서는 양쪽 모두 인정됩니다.|모든 별을 삭제합니다. 통계와 도전 과제는 유지됩니다.|모든 도전 과제와 달성 기록을 삭제합니다. 별과 통계는 유지됩니다.",
+ hi:"पिछली 30 बाज़ियाँ|मैन्युअल रूप से सहेजी गई बाज़ियाँ|अपने आप सहेजा गया|बाज़ी के दौरान|बाज़ी के अंत में|उपलब्धियाँ|आँकड़े|प्रगति मिटाएँ|उपलब्धियाँ रीसेट करें|क्या आप निश्चित हैं?|पुष्टि के लिए यह वाक्य लिखें|रद्द करें|अज्ञात|प्राप्त|सभी|कुल|उपलब्धि मिली|प्रगति सहेजी या लोड नहीं की जा सकी।|हर मोड में उपलब्धियाँ पाएं। एक ही डिवाइस पर खेलते समय दोनों रंग गिने जाते हैं।|सभी सितारे मिटेंगे। आँकड़े और उपलब्धियाँ सुरक्षित रहेंगी।|सभी उपलब्धियाँ और उनकी गिनती मिटेंगी। सितारे और आँकड़े सुरक्षित रहेंगे।",
+ tl:"Huling 30 laro|Manu-manong na-save|Awtomatikong na-save|Habang naglalaro|Sa pagtatapos ng laro|Mga nakamit|Estadistika|Burahin ang progreso|I-reset ang mga nakamit|Sigurado ka ba?|I-type ang pariralang ito para kumpirmahin|Kanselahin|Hindi pa natutuklasan|Nakamit na|Lahat|Kabuuan|Bagong nakamit|Hindi mai-save o mai-load ang progreso.|Makakamit ang mga parangal sa lahat ng mode. Parehong kulay ang binibilang sa lokal na laro.|Buburahin ang lahat ng bituin. Mananatili ang estadistika at mga nakamit.|Buburahin ang lahat ng nakamit at bilang nito. Mananatili ang mga bituin at estadistika.",
+ ar:"آخر 30 مباراة|الحفظ اليدوي|حفظ تلقائي|أثناء المباراة|عند انتهاء المباراة|الإنجازات|الإحصائيات|مسح التقدم|إعادة ضبط الإنجازات|هل أنت متأكد؟|اكتب العبارة التالية للتأكيد|إلغاء|غير مكتشف|تم فتحه|الكل|المجموع|إنجاز جديد|تعذر حفظ التقدم أو تحميله.|افتح الإنجازات في جميع الأوضاع. يُحتسب كلا اللونين عند اللعب على جهاز واحد.|سيتم مسح كل النجوم مع الاحتفاظ بالإحصائيات والإنجازات.|سيتم مسح الإنجازات وعداداتها مع الاحتفاظ بالنجوم والإحصائيات.",
+ fa:"۳۰ بازی اخیر|ذخیره‌های دستی|ذخیرهٔ خودکار|در طول بازی|در پایان بازی|دستاوردها|آمار|پاک کردن پیشرفت|بازنشانی دستاوردها|مطمئن هستید؟|برای تأیید این عبارت را بنویسید|لغو|کشف نشده|کسب شده|همه|مجموع|دستاورد جدید|بارگذاری یا ذخیرهٔ پیشرفت ممکن نیست.|در همهٔ حالت‌ها دستاورد کسب کنید. در بازی دونفره روی یک دستگاه هر دو رنگ حساب می‌شوند.|همهٔ ستاره‌ها پاک می‌شوند. آمار و دستاوردها باقی می‌مانند.|همهٔ دستاوردها و شمارنده‌هایشان پاک می‌شوند. ستاره‌ها و آمار باقی می‌مانند.",
+ sw:"Michezo 30 ya mwisho|Iliyohifadhiwa kwa mkono|Imehifadhiwa kiotomatiki|Wakati wa mchezo|Mwisho wa mchezo|Mafanikio|Takwimu|Futa maendeleo|Weka upya mafanikio|Una uhakika?|Andika maneno haya ili kuthibitisha|Ghairi|Bado hayajagunduliwa|Yamepatikana|Zote|Jumla|Umefungua mafanikio|Imeshindikana kuhifadhi au kupakia maendeleo.|Pata mafanikio katika hali zote. Rangi zote mbili zinahesabiwa mnapocheza kwenye kifaa kimoja.|Nyota zote zitafutwa. Takwimu na mafanikio vitabaki.|Mafanikio na hesabu zake zitafutwa. Nyota na takwimu zitabaki."
 };
 const careerLabel=key=>careerLabels[lang].split('|')[careerKeys.indexOf(key)];
 
-// Achievement evidence is collected only by a live human vs bot match.
+// Only live matches collect evidence. Simulations and replay are inert.
 // Copy piece data before promotion, removal or persuasion can change it.
 function fact(g,kind,p,q,details={}){
  if(!g.facts)return;
@@ -11539,15 +11547,20 @@ function applyChange(base,change){
  const [rank,color]=key.split(':');
  const award=(n,ok)=>{if(ok)next.awards[medalId(n)]??={id,key,ply,time,event:'result'}};
  for(const [code,info] of Object.entries(change.found)){
-  if(Object.hasOwn(medals,code))next.awards[code]??={...info,key,id,time};
+  if(Object.hasOwn(medals,code))next.awards[code]??={key,...info,id,time};
  }
  if(!result)return next;
- const totals=next.stats[key]??=[0,0,0];
- totals['wld'.indexOf(result)]++;
- if(rank==='600')next.streak=result==='l'?Math.min(3,next.streak+1):0;
- award(122,next.streak===3);
+ const versusBot=rank!=='local'&&rank!=='lan';
+ if(versusBot){
+  const totals=next.stats[key]??=[0,0,0];
+  totals['wld'.indexOf(result)]++;
+  if(rank==='600'){
+   next.streak=result==='l'?Math.min(3,next.streak+1):0;
+   award(122,next.streak===3);
+  }
+ }
  if(result!=='w')return next;
- next.stars[key]=Math.min(3,(next.stars[key]||0)+1);
+ if(versusBot)next.stars[key]=Math.min(3,(next.stars[key]||0)+1);
  if(!next.wins.includes(key))next.wins.push(key);
  next.skills=[...new Set([...next.skills,...change.skills])];
  const wins=next.wins.map(k=>k.split(':'));
@@ -11575,7 +11588,6 @@ function profileError(failed){
  $('progressProblem').textContent=careerLabel('error');
 }
 async function loadStars(){
- if(LAN_GUEST)return;
  loading=true;
  try{
   if(lanLauncher()){
@@ -11622,6 +11634,7 @@ function submitProgress(change){
  changes.push(change);
  displayProfile();
  if(change.clear==='awards'){
+  game.inPlay=[];game.newMedals=null;
   for(const item of awardQueue.splice(0)){
    clearTimeout(item.timer);
    item.card?.remove();
@@ -11633,35 +11646,50 @@ function submitProgress(change){
  }
  flushChanges();
 }
-function startProgress(g,history,id){
- if(!bot||lan||LAN_GUEST||suspended)return;
- const initial=history[0],side=other(bot);
- const uid=id||Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
- const tracker=new MatchAwards(initial.board,side,rating,g.chess960,g.fortune,uid);
- // Restoring a saved bot game must never grant rewards just for opening it.
- for(const frame of history.slice(1)){
-  // Older saves lack evidence for negative conditions such as zero captures.
-  if(!frame.facts)tracker.incomplete=true;
-  tracker.step(frame);
- }
- tracker.sent=new Set(Object.keys(tracker.found));
- g.tracker=tracker;
+function newMatchId(){
+ return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+function startProgress(g,history,id=newMatchId()){
+ if(suspended)return;
+ g.matchId=id;
+ const mode=lan?'lan':bot?rating:'local';
+ const sides=lan?[g.localColor]:bot?[other(bot)]:['w','b'];
+ g.trackers=sides.map(side=>{
+  const tracker=new MatchAwards(history[0].board,side,mode,g.chess960,g.fortune,id);
+  for(let i=1;i<history.length;i++){
+   const frame=history[i];
+   if(!frame.facts)tracker.incomplete=true;
+   tracker.step(frame);
+  }
+  // Only a live LAN sync can contain new moves. A file resume is silent.
+  tracker.sent=new Set(lan?[]:Object.keys(tracker.found));
+  return tracker;
+ });
+ g.tracker=g.trackers[0];
  g.facts=[];
+ // Match history comes from this player's profile, never another seat or an import.
+ g.inPlay=Object.keys(profile.awards).filter(code=>profile.awards[code].id===id);
 }
 function recordProgress(g,finished=false){
- const t=g.tracker;
- if(!t||g!==game||suspended||lan||LAN_GUEST||!bot||t.finished)return;
- if(finished){t.finish(g);t.finished=true}
+ if(!g.tracker||g!==game||suspended||g.tracker.finished||lan?.outgoing)return;
  const found={};
- for(const [key,info] of Object.entries(t.found)){
-  if(!t.sent.has(key)){found[key]=info;t.sent.add(key)}
+ for(const tracker of g.trackers){
+  if(finished){tracker.finish(g);tracker.finished=true}
+  for(const [key,info] of Object.entries(tracker.found)){
+   if(!tracker.sent.has(key)){
+    found[key]??={...info,key:tracker.key};
+    tracker.sent.add(key);
+   }
+  }
  }
  if(!finished&&!Object.keys(found).length)return;
+ // A shared board credits moves by either color but has just one winning army.
+ const t=g.trackers.find(tracker=>tracker.me===g.winner)||g.tracker;
  const result=finished?(g.winner==='draw'?'d':g.winner===t.me?'w':'l'):null;
  submitProgress({id:t.id,key:t.key,skills:t.skills,ply:g.ply,time:Date.now(),found,result});
 }
 function resumeProgress(g,history){
- if(!bot||typeof g.savedMatchId!=='string'||!/^[0-9a-f]{32}$/.test(g.savedMatchId))return;
+ if(!/^[0-9a-f]{32}$/.test(g.savedMatchId))return;
  const initial=history[0];
  if(initial.ply||initial.turn!=='w'||initial.pending||initial.winner)return;
  const standard=new Engine(()=>0);
@@ -11682,7 +11710,7 @@ function resumeProgress(g,history){
    }
   }
   startProgress(g,history,g.savedMatchId);
- }catch{g.tracker=g.facts=null}
+ }catch{g.tracker=g.facts=null;g.trackers=[]}
 }
 
 const layoutName=k=>k==='standard'?setupText[lang][0]:'Chess960';
@@ -11690,7 +11718,8 @@ const rulesName=k=>k==='classic'?modeLabels[lang][5]:setupText[lang][2];
 const rankName=k=>botName(ratingOf(k));
 function combination(key){
  const [rank,color,layout,mode]=key.split(':');
- return [rankName(rank),teamName(color),layoutName(layout),rulesName(mode)].join(' · ');
+ const opponent=rank==='local'?L('pvp'):rank==='lan'?modeLabels[lang][4]:rankName(rank);
+ return [opponent,teamName(color),layoutName(layout),rulesName(mode)].join(' · ');
 }
 function elementWith(tag,value,cls){
  const el=document.createElement(tag);
@@ -11816,7 +11845,7 @@ function awardCard(id,notice){
   close.setAttribute('aria-label',L('close')+' · '+title);
   close.onclick=()=>dismissAward(notice);
   card.append(close);
- }else card.setAttribute('role','listitem');
+ }else card.setAttribute('role','article');
  return card;
 }
 function syncAwardNotices(){
@@ -11849,12 +11878,13 @@ function syncAwardNotices(){
  }
 }
 function announceAwards(ids){
- if(!document.documentElement)return;
  if(game.winner){
   // The persistent results summary stays available when the player reopens it.
   game.newMedals=[...new Set([...(game.newMedals||[]),...ids])];
   return;
  }
+ game.inPlay=[...new Set([...game.inPlay,...ids])];
+ if(!document.querySelector)return;
  for(const id of ids)awardQueue.push({id,remaining:7000});
  syncAwardNotices();
 }
@@ -11869,7 +11899,7 @@ function labelCareer(){
  }
  syncAwardNotices();
  for(const [id,key] of Object.entries({achievements:'collection',collectionTitle:'collection',earnedLabel:'unlocked',
-  botOnly:'scope',statsTab:'stats',resetAchievements:'reset',clearProgress:'clear',resetTitle:'question',
+  awardScope:'scope',statsTab:'stats',resetAchievements:'reset',clearProgress:'clear',resetTitle:'question',
   cancelReset:'cancel',typePhrase:'type',progressProblem:'error'}))$(id).textContent=careerLabel(key);
  $('playTab').textContent=modeLabels[lang][3];
  $('exitCollection').textContent=L('close');
@@ -11896,7 +11926,7 @@ function wireAwardNotices(){
  window.addEventListener('resize',syncAwardNotices);
 }
 function wireCareer(){
- $('achievements').onclick=()=>{
+ $('guestAchievements').onclick=$('achievements').onclick=()=>{
   drawCollection();$('collection').showModal();$('cards').scrollTop=0;
  };
  $('exitCollection').onclick=()=>$('collection').close();
@@ -12001,7 +12031,7 @@ function modeView(playing){
 function wireModes(){
  wireCareer();
  $('begin').onclick=()=>{atHome=false;render()};
- $('archive').onclick=browse;
+ $('archive').onclick=()=>browse();
  $('homeBack').onclick=()=>{if(!lanOpening){atHome=true;render()}};
  $('timed').onchange=()=>{$('seconds').disabled=!$('timed').checked};
  $('botGrid').onchange=updateStars;
@@ -12217,8 +12247,8 @@ function trackHistory(g,history){
    liveFrame=frame;
    if(g.tracker){
     frame.facts=g.facts.splice(0);
-    g.tracker.step(frame);
-    if(!g.winner)recordProgress(g);
+    for(const tracker of g.trackers)tracker.step(frame);
+    if(!lan&&!g.winner)recordProgress(g);
    }
   }
  };
@@ -12402,19 +12432,28 @@ function resultLabel(g){
  return [outcome(g.winner,g.localColor),endReason(g)].filter(Boolean).join(' · ');
 }
 function drawResultAwards(){
- const ids=[...new Set(game.newMedals||[])];
+ const during=new Set(game.inPlay);
+ const end=new Set((game.newMedals||[]).filter(id=>!during.has(id)));
  const section=$('resultAwards'),list=$('resultCards');
- section.hidden=!ids.length;
+ const count=during.size+end.size;
+ section.hidden=!count;
  // Keep the same nodes and scroll position when the same result is redrawn.
- const key=lang+' '+ids.join(' ');
+ const key=[lang,...during,'/',...end].join(' ');
  if(list.getAttribute('data-awards')===key)return;
  $('awardsLabel').textContent=L('awardsHeading');
- $('awardsCount').textContent=ids.length.toLocaleString(lang);
- list.replaceChildren(...ids.map((id,i)=>{
-  const card=awardCard(id);
-  card.setAttribute('style','--delay:'+Math.min(i*45,225)+'ms');
-  return card;
- }));
+ $('awardsCount').textContent=count.toLocaleString(lang);
+ const items=[];
+ let delay=0;
+ for(const [label,ids] of [['during',during],['end',end]]){
+  if(!ids.size)continue;
+  items.push(elementWith('h4',careerLabel(label)));
+  for(const id of ids){
+   const card=awardCard(id);
+   card.setAttribute('style','--delay:'+Math.min(delay,225)+'ms');
+   items.push(card);delay+=45;
+  }
+ }
+ list.replaceChildren(...items);
  list.scrollTop=0;
  list.setAttribute('data-awards',key);
 }
@@ -12526,17 +12565,16 @@ function presentFrame(frame){
 }
 function render(restoring=false){
  const playing=$('setup').hidden;
- const network=!!lan||LAN_GUEST;
  showLan();
  if(LAN_GUEST)document.documentElement.toggleAttribute('data-lan-wait',!playing&&(!lan?.setup||game.fortune));
- $('past').hidden=network;
- $('past').disabled=!!busy||!!queued||network||lanOpening;
+ $('past').hidden=!!lan;
+ $('past').disabled=!!busy||!!queued||!!lan||lanOpening;
  const locked=game.fortune||lanOpening||!!lan&&(!lan.setup||!!lan.setup.own||lan.sending||!lan.connected);
  $('confirm').disabled=$('randomizeSkills').disabled=locked;
  if(!playing)for(const select of $('choices').querySelectorAll?.('select')||[])select.disabled=locked;
  $('archiveBar').hidden=!suspended;
  modeView(playing);
- $('export').disabled=!playing||!!suspended;
+ $('export').disabled=!playing||!!suspended||!!lan?.outgoing;
  $('export').hidden=!!suspended;
  if(liveFrame&&liveFrame===frames.at(-1)){
   const frame=liveFrame;
@@ -12546,7 +12584,11 @@ function render(restoring=false){
  $('resign').hidden=!playing||!!suspended||cursor>=0||!!game.winner||(!bot&&!lan?.loaded);
  $('resign').disabled=!!queued||!!lan&&(!lan.connected||lan.sending||lan.waiting||!!lan.outgoing||!!lan.leaving);
  $('showResult').hidden=!!suspended||!game.winner;
- if(!restoring&&playing&&game.winner)finishScreen(game,!game.resigned&&frames.at(-1).fx.length>0);
+ if(!restoring&&playing&&!suspended&&!lan?.outgoing){
+  if(game.winner)finishScreen(game,!game.resigned&&frames.at(-1).fx.length>0);
+  else if(lan)recordProgress(game);
+  autosave();
+ }
  const review=cursor>=0;
  let view=review?{...frames[cursor],events:game.events.slice(0,frames[cursor].end)}:game;
  if(!playing&&!$('match').hidden){
@@ -12647,6 +12689,7 @@ function startMatch(){
  game.storySeed=Date.now()%65536;
  game.start(draft);
  beginHistory();
+ game.network=!!lan;
  startProgress(game,frames);
  refreshPanel();
 }
@@ -12766,8 +12809,10 @@ function showLan(){
  $('lanLeave').hidden=!lan;
  $('lanLeave').disabled=!!lan?.leaving||!!lan?.start;
  $('lanLeave').textContent=L('leaveLan');
- $('lanReturn').hidden=!LAN_GUEST||!!lan||!lanLoad('fortuneLanGuest');
+ $('lanReturn').hidden=!LAN_GUEST||!!lan||!!suspended||!lanLoad('fortuneLanGuest');
  $('lanReturn').textContent=L('returnGame');
+ $('guestAchievements').hidden=!LAN_GUEST;
+ $('guestAchievements').textContent=careerLabel('collection');
  $('lanRetry').hidden=!lan?.retryable;
  $('lanRetry').textContent=L('retry');
  const notice=lan?.notice==='bonk'?menu(11):lan?.notice?L('promoExpired'):'';
@@ -12875,7 +12920,9 @@ function loadLanState(state,session){
  next.agreed=r.agreed===true;
  next.resigned=r.resigned;
  next.storySeed=r.storySeed;
- next.editions={};
+ next.network=true;
+ const continuing=session.loaded&&game.matchId===r.matchId;
+ next.editions=continuing?game.editions:{};
  next.localColor=session.role==='host'?'w':'b';
  next.resultSeen=!!session.seenResult;
  next.restorePositions(r.frames);
@@ -12896,6 +12943,19 @@ function loadLanState(state,session){
   session.loaded=loaded;
   $('setup').hidden=hidden;
   throw e;
+ }
+ if(lan===session&&/^[0-9a-f]{32}$/.test(r.matchId)){
+  // Reuse the seated player's tracker on an ordinary delta. A reconnect
+  // rebuilds it from the confirmed journal, including any missed moves.
+  if(continuing&&previous.game.tracker&&frames.length>=previous.frames.length){
+   game.matchId=r.matchId;
+   game.tracker=previous.game.tracker;
+   game.trackers=[game.tracker];game.facts=[];
+   game.inPlay=previous.game.inPlay;game.newMedals=previous.game.newMedals;
+   for(const frame of frames.slice(previous.frames.length))game.tracker.step(frame);
+  }else startProgress(game,frames,r.matchId);
+  if(!game.winner)recordProgress(game);
+  autosave();
  }
  if(previous.queued)cancelStalePromotion();
  // Only present the newest live transition. Reconnection is silent.
@@ -13181,7 +13241,7 @@ function initLan(){
 
 const hosted=location.protocol!=='file:'&&!LAN_GUEST;
 function record(){
- return {version:4,...(game.tracker?{matchId:game.tracker.id}:{}),agreed:!!game.agreed,resigned:game.resigned,fortune:game.fortune,chess960:game.chess960,gameVersion:GAME_VERSION,savedAt:new Date().toISOString(),bot,rating,bookUntil:game.bookUntil??0,storySeed:game.storySeed??0,editions:game.editions??{},frames,
+ return {version:4,...(game.matchId?{matchId:game.matchId}:{}),network:game.network,agreed:!!game.agreed,resigned:game.resigned,fortune:game.fortune,chess960:game.chess960,gameVersion:GAME_VERSION,savedAt:new Date().toISOString(),bot,rating,bookUntil:game.bookUntil??0,storySeed:game.storySeed??0,editions:game.editions??{},frames,
   ...Object.fromEntries(['action','lastMove','loadouts','commands','events','board','turn','ply','pending','winner','ep'].map(k=>[k,game[k]]))};
 }
 function snapshot(g){
@@ -13333,12 +13393,97 @@ function downloadRecord(data){
  const url=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));
  const a=document.createElement('a');a.href=url;a.download='fortune-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
+// The desktop launcher changes ports, so it keeps the archive in the player
+// directory. Standalone HTML and LAN guests use their own browser storage.
+let archiveDB;
+function browserArchive(){
+ if(!archiveDB)archiveDB=new Promise((resolve,reject)=>{
+  const open=indexedDB.open('fortuneArchive',1);
+  open.onupgradeneeded=()=>{
+   for(const name of ['recent','manual'])open.result.createObjectStore(name,{keyPath:'id'});
+   open.result.createObjectStore('matches');
+  };
+  open.onsuccess=()=>resolve(open.result);
+  open.onerror=()=>{archiveDB=null;reject(open.error)};
+ });
+ return archiveDB;
+}
+async function browserSave(data,permanent){
+ const db=await browserArchive();
+ const {matchId:id,bot,rating,network,ply,winner}=data;
+ const info={id,bot,rating,network,ply,winner,time:Date.now(),name:'match-'+id+'.json'};
+ return new Promise((resolve,reject)=>{
+  // Both indexes refer to one record. Listing games never loads the journals.
+  const tx=db.transaction(['recent','manual','matches'],'readwrite');
+  const recent=tx.objectStore('recent'),manual=tx.objectStore('manual'),matches=tx.objectStore('matches');
+  tx.oncomplete=()=>resolve(info);
+  tx.onabort=()=>reject(tx.error);
+  const prior=manual.get(id);
+  prior.onsuccess=()=>{
+   if(prior.result?.winner)return;
+   const all=recent.getAll();
+   all.onsuccess=()=>{
+    const others=all.result.filter(item=>item.id!==id).sort((a,b)=>b.time-a.time);
+    info.time=Math.max(info.time,(others[0]?.time??0)+1);
+    matches.put(data,id);
+    if(permanent||prior.result)manual.put(info);
+    recent.put({...info,manual:permanent||prior.result?info.name:null});
+    for(const item of others.slice(29)){
+     recent.delete(item.id);
+     if(!item.manual)matches.delete(item.id);
+    }
+   };
+  };
+ });
+}
+async function browserRead(store,id){
+ const db=await browserArchive();
+ return new Promise((resolve,reject)=>{
+  const table=db.transaction(store).objectStore(store);
+  const request=id?table.get(id):table.getAll();
+  request.onsuccess=()=>resolve(id?request.result:request.result.sort((a,b)=>b.time-a.time));
+  request.onerror=()=>reject(request.error);
+ });
+}
+
+// Snapshot before queueing so a subsequent move, review or exit cannot change
+// the pending write. Serialize exports with autosaves to preserve their order.
+let archiveWrite=Promise.resolve();
+function savePosition(permanent,data=structuredClone(record())){
+ const write=archiveWrite.then(()=>hosted
+  ?gamesApi(permanent?'/manual':'/recent',data)
+  :browserSave(data,permanent));
+ archiveWrite=write.catch(()=>{});
+ return write;
+}
+function autosave(){
+ const frame=frames.at(-1),g=game;
+ if(!g.matchId||!frame||!document.documentElement)return;
+ if(g.lastSaved===frame&&g.savedWinner===g.winner)return;
+ g.lastSaved=frame;g.savedWinner=g.winner;
+ savePosition(false).catch(()=>{
+  if(g.lastSaved===frame)g.lastSaved=null;
+  $('notice').textContent=careerLabel('error');
+ });
+}
+async function flushGameSaves(){
+ let pending;
+ do{
+  pending=archiveWrite;
+  await pending;
+  if(writing)await new Promise(resolve=>setTimeout(resolve,20));
+ }while(writing||pending!==archiveWrite);
+}
 $('export').onclick=async()=>{
- const data=record();$('export').disabled=true;
+ const data=structuredClone(record());$('export').disabled=true;
  try{
-  if(hosted){
-   const result=await gamesApi('',data);
-   $('notice').textContent=L('saved')+' · saved_games/'+result.name;
+  if(data.matchId){
+   const saved=await savePosition(true,data);
+   if(hosted)$('notice').textContent=L('saved')+' · saved_games/'+saved.name;
+   else downloadRecord(data);
+  }else if(hosted){
+   const saved=await gamesApi('',data);
+   $('notice').textContent=L('saved')+' · saved_games/'+saved.name;
   }else downloadRecord(data);
  }catch(e){$('notice').textContent=L('bad')+' · '+L('download');downloadRecord(data)}
  finally{$('export').disabled=false}
@@ -13353,6 +13498,7 @@ function openSaved(r){
  game.bookUntil=Number.isInteger(r.bookUntil)&&r.bookUntil>=3&&r.bookUntil<=7?r.bookUntil:0;
  game.restorePositions(frames);trackHistory(game,frames);
  game.localColor=bot?other(bot):null;game.resultSeen=!!game.winner;
+ game.network=r.network===true;
  game.savedMatchId=r.matchId;
  // An older unfinished archive has no match ID or structured event evidence.
  // Its original save timestamp and story seed identify repeat loads of this save.
@@ -13363,7 +13509,7 @@ function openSaved(r){
  $('setup').hidden=true;$('burst').replaceChildren();$('library').close();
  $('loadouts').textContent=game.fortune?setupText[lang][4]:summary('w')+' / '+summary('b');
  $('notice').textContent=r.partial?L('partial'):r.version<4?L('rebuilt'):'';
- $('resume').hidden=!!r.winner||!!r.partial||(!hosted&&!!bot);
+ $('resume').hidden=game.network||LAN_GUEST||!!r.winner||!!r.partial||(!hosted&&!!bot);
  render();
 }
 $('returnGame').onclick=()=>{
@@ -13374,28 +13520,46 @@ $('returnGame').onclick=()=>{
  $('notice').textContent='';$('resume').hidden=true;selected=null;render();
 };
 $('resume').onclick=()=>{
- if(!suspended||game.winner||!confirm(L('replace')))return;
+ if(!suspended||game.winner||$('resume').hidden||!confirm(L('replace')))return;
  suspended=null;cursor=-1;showMarks=false;$('resume').hidden=true;
+ game.matchId=/^[0-9a-f]{32}$/.test(game.savedMatchId)?game.savedMatchId:newMatchId();
  resumeProgress(game,frames);
+ game.lastSaved=frames.at(-1);game.savedWinner=game.winner;
  $('notice').textContent='';$('inspect').textContent=L('resume');render();
 };
-async function browse(){
+let archiveView=0;
+async function browse(manual=false){
+ const view=++archiveView;
  const list=$('savedList');list.replaceChildren();$('archiveMsg').textContent='';
+ $('recentTab').setAttribute('aria-pressed',String(!manual));
+ $('manualTab').setAttribute('aria-pressed',String(manual));
  if(!$('library').open)$('library').showModal();
- if(!hosted){$('archiveMsg').textContent=L('help');return}
  try{
-  const entries=await gamesApi('');
+  await archiveWrite;
+  const entries=hosted?await gamesApi(manual?'':'/recent'):await browserRead(manual?'manual':'recent');
+  if(view!==archiveView)return;
   if(!entries.length)$('archiveMsg').textContent=L('empty');
   for(const item of entries){
    const b=document.createElement('button'),detail=document.createElement('small');
-   b.textContent=new Date(item.time).toLocaleString(lang)+' · '+(item.bot?botName(item.rating):L('pvp'))+' · '+(item.winner?outcome(item.winner,item.bot?other(item.bot):null):L('unfinished'))+' · '+item.ply;
-   detail.textContent=item.name;b.append(detail);
-   b.onclick=async()=>{try{const r=decode(await gamesApi('/'+encodeURIComponent(item.name)));if($('library').open)openSaved(r)}catch(e){$('archiveMsg').textContent=L('bad')}};
+   const opponent=item.network?modeLabels[lang][4]:item.bot?botName(item.rating):L('pvp');
+   b.textContent=new Date(item.time).toLocaleString(lang)+' · '+opponent+' · '+(item.winner?outcome(item.winner,item.bot?other(item.bot):null):L('unfinished'))+' · '+item.ply;
+   const pinned=manual||!!item.manual;
+   detail.textContent=pinned?careerLabel('manual')+' · '+item.name:careerLabel('auto');
+   b.append(detail);
+   b.onclick=async()=>{
+    try{
+     const data=hosted?await gamesApi(pinned?'/'+encodeURIComponent(item.name):'/recent/'+item.recent)
+      :await browserRead('matches',item.id);
+     if(view===archiveView&&$('library').open)openSaved(decode(data));
+    }catch(e){$('archiveMsg').textContent=L('bad')}
+   };
    list.append(b);
   }
  }catch(e){$('archiveMsg').textContent=L('bad')}
 }
-$('past').onclick=browse;$('refresh').onclick=browse;
+$('recentTab').onclick=$('past').onclick=()=>browse();
+$('manualTab').onclick=()=>browse(true);
+$('refresh').onclick=()=>browse($('manualTab').getAttribute('aria-pressed')==='true');
 $('closeLibrary').onclick=()=>$('library').close();
 $('importGame').onclick=()=>$('jsonFile').click();
 $('jsonFile').onchange=async e=>{
@@ -13487,12 +13651,14 @@ function applyLanguage(code){
  for(const key of ['past','rulesBtn','flip','restart','export','help','cancelPromo','importGame','refresh','returnGame','resume','inspectTitle','logTitle','language'])$(key).textContent=L(key);
  labelResult();
  $('pastTitle').textContent=L('past');
+ $('recentTab').textContent=careerLabel('recent');
+ $('manualTab').textContent=careerLabel('manual');
  const [settings,arrows,board,historyLabel]=settingsText[lang];
  $('settingsTitle').textContent=$('settingsLabel').textContent=settings;
  $('arrowsTitle').textContent=arrows;
  $('boardArrowsLabel').textContent=board;
  $('historyArrowsLabel').textContent=historyLabel;
- $('library').querySelector('small').textContent='saved_games · '+L('newest');
+ $('library').querySelector('small').textContent=(hosted?'saved_games · ':'')+L('newest');
  for(const id of ['closeLibrary','closeRules','closeSettings'])$(id).textContent=L('close');
  $('rules').querySelector('h2').textContent=L('rulesBtn');
  $('setup').querySelector('small').textContent=L('shuffle');

@@ -51,8 +51,8 @@ In **Play vs bot**, choose your color and your opponent separately. The ranks ru
 ## Achievements and statistics
 
 - Select **Achievements** on the home screen to browse 122 achievements in nine categories. Filter by category or show only unlocked items. Hidden achievements reveal their names and conditions when you earn them. Each unlocked card records the first unlock time, opponent, color, mode and move.
-- Play ordinary matches against bots to earn achievements. Opening an archive, watching a replay or playing local or LAN multiplayer gives no credit.
-- Each achievement notification stays visible for seven seconds. Select **×** to dismiss it early. Up to three appear together, and the rest wait their turn. Achievements earned on the last move appear in the results.
+- Earn achievements in every mode. On one device, either color can unlock achievements for the shared profile. LAN players earn them for their own seat. A guest’s progress stays in their browser for that host address and port. Challenges naming a bot still require that opponent. Reviewing a saved game gives no credit.
+- Each achievement notification stays visible for seven seconds. Select **×** to dismiss it early. Up to three appear together, and the rest wait their turn. Results list achievements earned during play first, then the ones earned at game end.
 - In **Play vs bot**, choose **Statistics** to see wins, losses and draws by opponent. Filter by layout, skill mode and color, or select a bot to compare its eight combinations. Results keep counting after the third star. Resigning counts as a loss. Leaving an unfinished game gives no result.
 - Existing stars carry over as one star per earned combination. Statistics start with games completed in v1.6.0. Earlier versions did not keep complete win, loss and draw counts.
 - **Clear progress** in the bot menu clears all bot stars. **Reset achievement** in the achievement menu clears unlocks and achievement counters. Both keep statistics and saved games. Each asks you to type `yes i'm sure` to confirm. Case and punctuation do not matter.
@@ -85,7 +85,8 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 
 ## Keep the story
 
-- **Save and replay.** Choose **Export game** before leaving. Open **See past games** to import, review or resume a match.
+- **Resume a match.** Open **Game Archive → Recent 30**, select an unfinished local or bot game, and choose **Resume save**. The game saves after each action, including the chronicle and pending Swift responses. LAN archives are for review. To rejoin an active room, use the original guest tab.
+- **Keep a game.** Choose **Export game** once. The permanent copy under **Manual saves** keeps updating through the end of play. **Recent 30** points to that copy while the game is among the last 30 across all modes. Older automatic saves roll off. Manual saves stay.
 - **Write your own dialogue.** Open **Workshop** from the main menu to revise lines and preview how pieces will deliver them.
 - **Play in 13 languages.** Use the globe menu to switch the interface and the chronicle. The board and the dice rolls stay as you played them.
 
@@ -94,7 +95,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 
 By default, the arrow keys navigate squares while the board has focus. To step through moves even when a square has focus, choose **Settings → Arrow keys on the board → Review moves with ← and →**. Press **Home** for the opening and **End** for the latest action.
 
-Desktop matches and dialogue edits live in `~/Library/Application Support/Fortune Chess/` on Mac, `%LOCALAPPDATA%\Fortune Chess\` on Windows, or `~/.local/share/Fortune Chess/` on Linux by default. Export your matches and dialogue as JSON to take them with you. The browser edition downloads matches and stores edited lines in the browser.
+Desktop matches and dialogue edits live in `~/Library/Application Support/Fortune Chess/` on Mac, `%LOCALAPPDATA%\Fortune Chess\` on Windows, or `~/.local/share/Fortune Chess/` on Linux by default. Export your matches and dialogue as JSON to take them with you. The browser edition stores matches and edited lines in that browser. Export also downloads a snapshot of the current position. Download again after finishing to take the final position with you. Clearing browser data removes browser saves.
 
 The editor has 21 scenes, each with a preview, an opening line, optional narration and a reply. Use `{first}`, `{second}`, `{from}` and `{to}` for the pieces and squares in the scene. Setting a line’s weight to zero mutes it. Edited lines take effect from the next action. [Original dialogue](dialogue-defaults.json)
 
