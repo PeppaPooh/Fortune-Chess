@@ -52,6 +52,7 @@ In **Play vs bot**, choose your color and your opponent separately. The ranks ru
 
 - Select **Achievements** on the home screen to browse 122 achievements in nine categories. Filter by category or show only unlocked items. Hidden achievements reveal their names and conditions when you earn them. Each unlocked card records the first unlock time, opponent, color, mode and move.
 - Play ordinary matches against bots to earn achievements. Opening an archive, watching a replay or playing local or LAN multiplayer gives no credit.
+- Each achievement notification stays visible for seven seconds. Select **×** to dismiss it early. Up to three appear together, and the rest wait their turn. Achievements earned on the last move appear in the results.
 - In **Play vs bot**, choose **Statistics** to see wins, losses and draws by opponent. Filter by layout, skill mode and color, or select a bot to compare its eight combinations. Results keep counting after the third star. Resigning counts as a loss. Leaving an unfinished game gives no result.
 - Existing stars carry over as one star per earned combination. Statistics start with games completed in v1.6.0. Earlier versions did not keep complete win, loss and draw counts.
 - **Clear progress** in the bot menu clears all bot stars. **Reset achievement** in the achievement menu clears unlocks and achievement counters. Both keep statistics and saved games. Each asks you to type `yes i'm sure` to confirm. Case and punctuation do not matter.

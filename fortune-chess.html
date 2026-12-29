@@ -328,9 +328,19 @@ html[data-lan-wait] main{display:none}
 .medalCard small,#resultAwards{display:block;color:var(--gold);margin-top:7px}
 .medallion{flex:none;display:grid;place-items:center;border-radius:50%;border:3px double #748479;width:44px;height:44px;color:#a4b4ab;font:26px Georgia,serif}
 .earned .medallion{background:radial-gradient(#fae1a4,#be853d);border-color:#663e16;color:#462b13;box-shadow:0 0 0 1px #eac78a}
-#earnedNotice,#progressError{position:fixed;z-index:40;inset-inline-end:14px;top:12px;max-width:min(90vw,390px);padding:12px 18px;border:1px solid #b48d54;border-radius:8px;background:#1b281ff5;color:#ffdc99;box-shadow:0 8px 22px #0005}
-#earnedNotice{pointer-events:none;white-space:pre-line}
-#progressError{top:auto;bottom:14px}
+#progressError{position:fixed;z-index:40;inset-inline-end:14px;bottom:14px;max-width:min(90vw,390px);padding:12px 18px;border:1px solid #b48d54;border-radius:8px;background:#1b281ff5;color:#ffdc99;box-shadow:0 8px 22px #0005}
+#earnedNotice{position:fixed;z-index:40;inset-inline-end:12px;top:12px;width:min(390px,100% - 24px);display:grid;gap:8px;pointer-events:none}
+.awardNotice{pointer-events:auto;display:flex;align-items:flex-start;gap:11px;padding:12px 10px 12px 14px;border:1px solid #b48d54;border-radius:16px;background:linear-gradient(120deg,#293b2ff7,#12251efc);box-shadow:0 6px 20px #0005;overflow-wrap:anywhere;line-height:1.35}
+.awardNotice .medallion{width:36px;height:36px;font-size:19px}
+.awardNotice small{display:block;color:var(--gold);font-size:12px;font-weight:600}
+.awardNotice b{display:block;font:normal 19px/1.25 Georgia,serif;color:#fff3d6;margin:2px 0}
+.awardNotice p{font-size:14px;color:#d1ded4;margin:0}
+.awardNotice button{flex:none;margin-inline-start:auto;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;color:#f9ebcd;font:22px/1 system-ui;background:#ffffff0d;border:1px solid #ffffff30}
+.awardNotice button:is(:hover,:focus-visible){background:#4c5b47;border-color:var(--gold)}
+@media(prefers-reduced-motion:no-preference){
+ .awardNotice{animation:noticeIn .18s ease-out}
+ @keyframes noticeIn{from{transform:translateY(-6px);opacity:0}}
+}
 #confirmReset{width:min(92vw,450px)}
 #confirmReset strong{display:block;margin:10px 0;text-align:center;font:1.25rem monospace;color:var(--gold)}
 #phrase{width:100%;background:#101914;color:#fff;border:1px solid #819483;border-radius:5px;padding:10px;font:1.1rem monospace}
@@ -368,7 +378,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
   <div class="ledgerFoot"><button id="cancelReset" type="button"></button><button class="danger" type="submit" disabled id="applyReset"></button></div>
  </form>
 </dialog>
-<div id="earnedNotice" role="status" hidden></div>
+<div id="earnedNotice" role="log" aria-live="polite" aria-relevant="additions"></div>
 <div id="progressError" role="alert" hidden><span id="progressProblem"></span> <button id="retryProgress"></button></div>
 <dialog id="editor" dir="ltr" aria-labelledby="edTitle">
  <div class="edBox">
@@ -11532,6 +11542,12 @@ function submitProgress(change){
  const prior=profile;
  changes.push(change);
  displayProfile();
+ if(change.clear==='awards'){
+  for(const item of awardQueue.splice(0)){
+   clearTimeout(item.timer);
+   item.card?.remove();
+  }
+ }
  if(!change.clear){
   const ids=Object.keys(profile.awards).filter(id=>!Object.hasOwn(prior.awards,id));
   if(ids.length)announceAwards(ids);
@@ -11692,21 +11708,79 @@ function drawCollection(){
  });
  if(!cards.children.length)cards.append(elementWith('p',careerLabel('unlocked')+' · 0'));
 }
-let toastTimer;
+// Only visible cards spend their seven seconds. Overflow waits in unlock order.
+const awardQueue=[];
+function dismissAward(item){
+ const index=awardQueue.indexOf(item);
+ if(index<0)return;
+ clearTimeout(item.timer);
+ item.card.remove();
+ awardQueue.splice(index,1);
+ syncAwardNotices();
+}
+function awardCard(item){
+ const [title,description]=medalText[lang][item.id];
+ const card=elementWith('div',null,'awardNotice earned');
+ const badge=elementWith('span','★','medallion');
+ badge.setAttribute('aria-hidden','true');
+ const copy=elementWith('div');
+ copy.append(elementWith('small',careerLabel('earned')),elementWith('b',title),elementWith('p',description));
+ const close=elementWith('button','×');
+ close.type='button';
+ close.setAttribute('aria-label',L('close')+' · '+title);
+ close.onclick=()=>dismissAward(item);
+ card.append(badge,copy,close);
+ return card;
+}
+function syncAwardNotices(){
+ if(!awardQueue.length)return;
+ const stack=$('earnedNotice');
+ const paused=document.hidden||!!document.querySelector('dialog[open]');
+ const now=performance.now();
+ let full=paused;
+ // A resize, language change or dialog can temporarily displace visible cards.
+ for(const [i,item] of awardQueue.slice(0,3).entries()){
+  if(!full){
+   if(!item.card){
+    item.card=awardCard(item);
+    stack.append(item.card);
+   }
+   item.card.hidden=false;
+   if(i&&item.card.getBoundingClientRect().bottom>innerHeight*.46)full=true;
+  }
+  if(full){
+   if(item.card)item.card.hidden=true;
+   if(item.timer!=null){
+    clearTimeout(item.timer);
+    item.timer=null;
+    item.remaining=Math.max(0,item.remaining-(now-item.started));
+   }
+  }else if(item.timer==null){
+   item.started=now;
+   item.timer=setTimeout(()=>dismissAward(item),item.remaining);
+  }
+ }
+}
 function announceAwards(ids){
  if(!document.documentElement)return;
- const names=ids.map(id=>medalText[lang][id].join(' — '));
  if(game.winner){
-  $('earnedNotice').hidden=true;
-  game.newMedals=ids;
+  // The persistent results summary stays available when the player reopens it.
+  game.newMedals=[...new Set([...(game.newMedals||[]),...ids])];
   return;
  }
- $('earnedNotice').textContent='★ '+careerLabel('earned')+'\n'+names.slice(0,2).join('\n')+(ids.length>2?' +'+(ids.length-2):'');
- $('earnedNotice').hidden=false;
- clearTimeout(toastTimer);
- toastTimer=setTimeout(()=>{$('earnedNotice').hidden=true},4700);
+ for(const id of ids)awardQueue.push({id,remaining:7000});
+ syncAwardNotices();
 }
 function labelCareer(){
+ $('earnedNotice').setAttribute('aria-label',careerLabel('collection'));
+ for(const item of awardQueue){
+  if(item.card){
+   const card=awardCard(item);
+   item.card.replaceWith(card);
+   item.card=card;
+  }
+ }
+ syncAwardNotices();
  for(const [id,key] of Object.entries({achievements:'collection',collectionTitle:'collection',earnedLabel:'unlocked',
   botOnly:'scope',statsTab:'stats',resetAchievements:'reset',clearProgress:'clear',resetTitle:'question',
   cancelReset:'cancel',typePhrase:'type',progressProblem:'error'}))$(id).textContent=careerLabel(key);
@@ -11727,6 +11801,12 @@ function labelCareer(){
 }
 function validReset(value){
  return value.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu,'')==='yesimsure';
+}
+function wireAwardNotices(){
+ const modals=new MutationObserver(syncAwardNotices);
+ for(const dialog of document.querySelectorAll('dialog'))modals.observe(dialog,{attributes:true,attributeFilter:['open']});
+ document.addEventListener('visibilitychange',syncAwardNotices);
+ window.addEventListener('resize',syncAwardNotices);
 }
 function wireCareer(){
  $('achievements').onclick=()=>{
@@ -13532,5 +13612,5 @@ function wireEditor(){
  ed('Close').onclick=close;dialog.oncancel=e=>{e.preventDefault();close()};
 }
 
-if(document.documentElement){loadBook();wireEditor();sounds.wire();wireModes();wireSettings();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
+if(document.documentElement){loadBook();wireEditor();sounds.wire();wireModes();wireSettings();wireAwardNotices();applyLanguage(readLanguage());if(LAN_GUEST||lanLauncher())initLan()}else{drawRules();setup();render()}
 </script></html>
