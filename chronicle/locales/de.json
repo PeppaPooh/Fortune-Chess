@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "de",
+  "grammar": {
+    "names": {
+      "wk": "Weißer König",
+      "wq": "Weiße Dame",
+      "wr": "Weißer Turm",
+      "wb": "Weißer Läufer",
+      "wn": "Weißer Springer",
+      "wp": "Weißer Bauer",
+      "bk": "Schwarzer König",
+      "bq": "Schwarze Dame",
+      "br": "Schwarzer Turm",
+      "bb": "Schwarzer Läufer",
+      "bn": "Schwarzer Springer",
+      "bp": "Schwarzer Bauer"
+    },
+    "guard": "Am Zug",
+    "peril": [
+      "in Gefahr",
+      "dem Tod geweiht"
+    ],
+    "turncoat": "{actor} · Übergelaufen",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "Dialoge bearbeiten",
+    "nounForm": "german",
+    "verbs": {
+      "p": "zieht",
+      "n": "zieht",
+      "b": "zieht",
+      "r": "zieht",
+      "q": "zieht",
+      "k": "zieht"
+    }
+  },
+  "titles": {
+    "royal": "Des Königs Blick",
+    "defiance": "Dem Tod entgegen",
+    "mercy": "Keine Gnade",
+    "fear": "Stockender Sturm",
+    "terror": "Hinter dem Visier",
+    "panic": "Über den Rand",
+    "unafraid": "Ohne Furcht",
+    "advance": "In die Bresche",
+    "lastStand": "Letztes Gefecht",
+    "execution": "Das Urteil",
+    "failedPitch": "Leere Worte",
+    "betrayal": "Eidbruch",
+    "again": "Noch ein Eid",
+    "reunion": "Alte Gefährten",
+    "desertion": "Fahnenflucht",
+    "kingChanges": "Die Krone kniet",
+    "alone": "Der letzte Rekrut",
+    "swift": "Gestohlene Zeit",
+    "prophet": "Das offene Grab",
+    "rally": "Trommelschlag",
+    "promotion": "Der Lohn",
+    "plea": "Keine Gefangenen",
+    "lastMercy": "Ein schneller Tod",
+    "flinch": "Der Henker zögert",
+    "brutal.cruelty": "Grausamkeit",
+    "brutal.reckoning": "Abrechnung",
+    "brutal.equals": "Duell der Grausamen",
+    "brutal.turncoat": "Grausamer Überläufer",
+    "story.turn": "Zugbeginn",
+    "story.response": "Schnelle Antwort",
+    "story.fallback": "Ersatzzug",
+    "story.skip": "Aussetzen",
+    "story.march": "Vormarsch",
+    "story.danger": "Gefahr",
+    "story.attack": "Angriff",
+    "story.check": "König in Gefahr",
+    "story.mate": "Letzter Schlag",
+    "story.crown": "Die Krone",
+    "story.castle": "Rochade",
+    "story.ep": "Schlagen en passant",
+    "story.halt": "Befehlsverweigerung",
+    "story.fled": "Flucht",
+    "story.terms": "Verhandlung",
+    "story.blocked": "Verhandlung verhindert",
+    "story.convert": "Seitenwechsel",
+    "story.swift": "Unterbrechung",
+    "story.resume": "Angriff fortgesetzt",
+    "story.cancel": "Angriff abgebrochen",
+    "story.promote": "Umwandlung",
+    "story.fall": "Schlagen",
+    "story.dread": "Nachwirkungen",
+    "story.reborn": "Wiederauferstehung",
+    "story.shut": "Rückkehr blockiert",
+    "story.win": "Sieg",
+    "story.draw": "Remis",
+    "story.break": "Durchbruch",
+    "story.brave": "Tapferkeit",
+    "story.inspire": "Ermutigung"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "de.royal.02731ca6ac12",
+        "first": "Noch einen Schritt, wenn du es wagst.",
+        "second": "…Behaltet die Krone. Im Morgengrauen komme ich wieder.",
+        "narration": "Der König entblößt die Kehle. Seine Hand ist ruhig. Auf {from} zittert eine Klinge.",
+        "weight": 1
+      },
+      {
+        "id": "de.royal.23b0fa35c74e",
+        "first": "Du willst meinen Kopf?",
+        "second": "Ich wollte nur den meinen neigen.",
+        "narration": "Die Krone sitzt schief. Niemand wagt es, sie zu richten.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "de.defiance.f5c5434493fa",
+        "first": "Wer ist der Nächste?",
+        "second": "Der Tod soll mich selber holen.",
+        "narration": "Ein Schritt nach vorn. Die Speere weichen auseinander.",
+        "weight": 1
+      },
+      {
+        "id": "de.defiance.29b21ec11134",
+        "first": "Dein Name für den Grabstein?",
+        "second": "Lass Platz für deinen.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "de.mercy.5b7b253397e0",
+        "first": "Bereit zu sterben?",
+        "second": "Heute nicht. Morgen auch nicht.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.mercy.e2c76cf10b95",
+        "first": "Letzte Worte?",
+        "second": "Frag mich in hundert Wintern.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "de.fear.1d2ea7989a69",
+        "first": "Wer rief zum Angriff?",
+        "second": "Ich. Ich hatte gehofft, du würdest loslaufen.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.fear.6c5386b671ad",
+        "first": "Warum zögerst du?",
+        "second": "Von hier sieht man den Abgrund.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "de.terror.6c1859c8d5e2",
+        "first": "Sieh mich an.",
+        "second": "Beim Himmel, schließ das Visier.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.terror.5758a89b6327",
+        "first": "Was klappert da?",
+        "second": "Meine Zähne. Der Rest ist erstarrt.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "de.panic.6ee2839592a6",
+        "first": "Wohin so eilig?",
+        "second": "Vom Brett herunter!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.panic.691b521cf6bc",
+        "first": "Dort endet die Welt!",
+        "second": "Danke für den Hinweis!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "de.unafraid.8907fe8c48a6",
+        "first": "Sieh mir in die Augen.",
+        "second": "Du hast zuerst geblinzelt.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.unafraid.6656edbaffd7",
+        "first": "Fürchtest du den Tod nicht?",
+        "second": "Er soll warten, bis er dran ist.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "de.advance.60c8a24442e4",
+        "first": "Noch ein Schritt und du stirbst!",
+        "second": "Dann merk dir diese Stelle.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.advance.1832cb59b156",
+        "first": "Ganz allein?",
+        "second": "Bin ich dir schon einer zu viel?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "de.lastStand.b696f937f755",
+        "first": "Der Rückweg ist abgeschnitten.",
+        "second": "Ich sah nur nach vorn.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.lastStand.74ca78341f8f",
+        "first": "Eine Stunde schenke ich dir.",
+        "second": "Behalt sie. Dein Tag geht zur Neige.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "de.execution.c19aea2da46e",
+        "first": "Auf die Knie.",
+        "second": "Wenn ich falle, kannst du behaupten, ich hätte gehorcht.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.execution.2ee7ad5002c5",
+        "first": "Ich lasse keine Zeugen übrig.",
+        "second": "Wer besingt dann deine Taten?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "de.failedPitch.ee137e3560d8",
+        "first": "Meine besten Worte sind verbraucht.",
+        "second": "Nun sind wir beide ärmer.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.failedPitch.34d622524657",
+        "first": "Keine Antwort?",
+        "second": "Ich wartete auf die Stille.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "de.betrayal.9834edcd54ca",
+        "first": "Wie willst du deinem König ins Gesicht sehen?",
+        "second": "Ich sehe wenigstens noch das Morgenrot.",
+        "narration": "Das alte Abzeichen wird von der Brust gerissen. Ein letzter Faden hält noch einen Augenblick.",
+        "weight": 1
+      },
+      {
+        "id": "de.betrayal.84cff5c1f231",
+        "first": "Gestern teilten wir ein Brot.",
+        "second": "Das größere Stück hab ich dir gelassen.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "de.again.1c70a672bb7b",
+        "first": "Das schworst du gestern schon!",
+        "second": "Gestern meinte ich es auch ernst.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.again.ff2c5ebf02cf",
+        "first": "Welche Fahne trägst du morgen?",
+        "second": "Woher weht der Wind?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "de.reunion.64468c037470",
+        "first": "Erkennst du mich noch?",
+        "second": "Vor dem Hieb hebst du die Schulter. Genau so.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.reunion.d7b39ddfbfec",
+        "first": "Den Hieb hab ich dir beigebracht.",
+        "second": "Ich habe gehofft, ihn nie gegen dich einsetzen zu müssen.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "de.desertion.f7d3b0446a26",
+        "first": "Hab ich dir nicht alles gegeben?",
+        "second": "Alles außer Zeit, es zu genießen.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.desertion.1a1671f8d1fe",
+        "first": "Und dein Eid?",
+        "second": "Ihr habt meiner Mutter versprochen, dass ich heimkehre.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "de.kingChanges.46441cb9653a",
+        "first": "Herr, wir sterben noch für Euch!",
+        "second": "Dann gebt meinen Namen als Letztes preis.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.kingChanges.c5d714253f7f",
+        "first": "Wem dienen wir nun?",
+        "second": "Genau das habe ich eben den Sieger gefragt.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "de.alone.24e6f2286851",
+        "first": "Was verlangst du?",
+        "second": "Ein Stück Erde zum Pflügen, ehe ich darin liege.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.alone.200ad2a41cf8",
+        "first": "Kämpfe unter unserem Banner.",
+        "second": "Ich halte euch den Platz seit Tagesanbruch frei.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "de.swift.98907bbfe892",
+        "first": "Endlich hab ich dich!",
+        "second": "Schließ die Faust. Was bleibt?",
+        "narration": "Ein welkes Blatt braucht eine Ewigkeit bis zum Boden.",
+        "weight": 1
+      },
+      {
+        "id": "de.swift.62c42a216b9e",
+        "first": "Warte auf dein Schicksal!",
+        "second": "Es soll laufen lernen.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "de.prophet.fe7e081dd583",
+        "first": "Ich sah dich sterben!",
+        "second": "Ich auch. Lange vor dir.",
+        "narration": "Aus dem Ärmel rieselt Graberde.",
+        "weight": 1
+      },
+      {
+        "id": "de.prophet.848244f5c5a9",
+        "first": "Wie viele Leben hast du?",
+        "second": "Eins. Der Schreiber verliert die Zeile.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "de.rally.f06d32673c83",
+        "first": "Geh. Ich decke dir den Rücken.",
+        "second": "Dann trage ich zwei Herzen.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.rally.164e033d556d",
+        "first": "Hörst du die Trommeln?",
+        "second": "Ich dachte, das wäre mein Herzschlag.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "de.promotion.4ea5712f0a85",
+        "first": "Welchen Lohn begehrst du?",
+        "second": "Einen Blick zurück auf den langen Weg.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.promotion.26a15401d2c3",
+        "first": "Du musst nie mehr knien.",
+        "second": "Darf ich dann kurz sitzen?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "de.plea.38c34dfc7d93",
+        "first": "Ich ergebe mich! Ich hab mich doch schon ergeben!",
+        "second": "Und wer hat dir gesagt, dass ich Gefangene mache?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.plea.40f2f68f95e8",
+        "first": "Ich hab das Schwert weggeworfen!",
+        "second": "Gut. Dann hast du beide Hände frei, um sie zum Gebet zu falten.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "de.plea.7885691906af",
+        "first": "Bitte. Mach es kurz.",
+        "second": "Wer hat dir erlaubt, so leicht davonzukommen?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "de.lastMercy.00d62eea431c",
+        "first": "Fleh um Gnade. Vielleicht mache ich es dann kurz.",
+        "second": "Eher wird deine Klinge stumpf, als dass du mich flehen hörst.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Gut. Ich mag es, wenn sich meine Beute wehrt."
+      },
+      {
+        "id": "de.lastMercy.05079f305995",
+        "first": "Auf die Knie. Ein Hieb, versprochen.",
+        "second": "Meine Knie sind härter als dein Stahl.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Mal sehen, was zuerst bricht."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "de.flinch.d1c0c234b855",
+        "first": "Du kennst also doch die Angst.",
+        "second": "Schweig! Ich warte nur auf den rechten Augenblick.",
+        "narration": "Fremde Leben waren nie einen Heller wert. Das eigene war plötzlich unbezahlbar.",
+        "weight": 1
+      },
+      {
+        "id": "de.flinch.38ca253849b7",
+        "first": "Worauf wartest du? Uns konntest du gar nicht schnell genug in den Tod schicken.",
+        "second": "Das nennt man Vorsicht!",
+        "narration": "Ganze Heere hatte der Henker in die Knie gezwungen. Nun trugen ihn die eigenen Beine keinen Schritt mehr.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "de.brutal.cruelty.4f45c5f08cee",
+        "narration": "Der Befehl wurde aufs Wort befolgt. Bei der Wahl der Mittel hatte man der Fantasie allerdings zu viel Spielraum gelassen.",
+        "weight": 1
+      },
+      {
+        "id": "de.brutal.cruelty.336f63ef7641",
+        "narration": "Selbst in den eigenen Reihen wandte man sich ab. Die Schreie waren längst verstummt, als die Ersten wieder aufblickten.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "de.brutal.reckoning.346dd6c39080",
+        "narration": "Sonst gab es immer ein Lachen für die Todesangst der anderen. Diesmal blieb es in der Kehle stecken.",
+        "weight": 1
+      },
+      {
+        "id": "de.brutal.reckoning.174f063ad2b2",
+        "narration": "Wie süß das Flehen um Gnade immer geklungen hatte. Wie fremd es klang, wenn es aus dem eigenen Mund kam.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "de.brutal.equals.e83047e9c558",
+        "narration": "Hieb für Hieb erfuhr der Henker am eigenen Leib, was er anderen angetan hatte.",
+        "weight": 1
+      },
+      {
+        "id": "de.brutal.equals.795492b4bfa3",
+        "narration": "Endlich zwei verwandte Seelen. In keiner von beiden regte sich auch nur ein Funken Erbarmen.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "de.brutal.turncoat.9375846aae6d",
+        "narration": "Die Farbe des Banners war einerlei. Hauptsache, der Krieg ging weiter.",
+        "weight": 1
+      },
+      {
+        "id": "de.brutal.turncoat.2e3294855632",
+        "narration": "Nie zuvor hatte der Henker Gnade walten lassen. Die des Feindes nahm er nur zu gern an.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "de.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "de.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "de.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "de.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "de.story.march.e860bea5f1b6",
+        "narration": "Das Horn ruft. {actorNoun} zieht von {from} nach {to}.",
+        "weight": 1
+      },
+      {
+        "id": "de.story.march.b787d7a224cb",
+        "narration": "{actorNoun} verlässt {from} und hält auf {to} Wache.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "de.story.danger.17b8a7bcb21b",
+        "narration": "{actorNoun} späht von {from} nach {to}. Stahl blitzt im Korn.",
+        "weight": 1
+      },
+      {
+        "id": "de.story.danger.fb8aff2871fa",
+        "narration": "{actorNoun} soll von {from} nach {to}. Dort lauert der Feind.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "de.story.attack.d53cc50b997c",
+        "narration": "{actorNoun} zieht auf {from} die Klinge. Auf {to} hört {targetNoun} das Scharren des Stahls.",
+        "weight": 1
+      },
+      {
+        "id": "de.story.attack.118bfd9e0cd5",
+        "narration": "Auf {to} gerät {targetNoun} ins Visier. {actorNoun} lauert auf {from}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "de.story.check.62cb6f6deae6",
+        "narration": "Zieht {actorNoun} von {from} nach {to}, steht der König auf {kingSquare} im Schach. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "de.story.mate.b157fd6d6840",
+        "narration": "{actorNoun} könnte mit einem Zug von {from} nach {to} die Herrschaft beenden. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "de.story.crown.040219018cb4",
+        "narration": "Von {from} greift {actorNoun} nach der Krone auf {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "de.story.castle.79b3b59aab06",
+        "narration": "Rochade. Unter dem Schutz des Turms zieht {actorNoun} von {from} nach {to}. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "de.story.ep.1ea594dea675",
+        "narration": "{actorNoun} will von {from} nach {to} ziehen und den Bauern auf {spot} im Vorbeigehen schlagen. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "de.story.halt.f52168592ae3",
+        "narration": "Der Befehl verhallt. {actorNoun} bleibt auf {from}.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "de.story.fled.cccfb55d2c7e",
+        "narration": "Auf {from} rollt ein leerer Helm. {actorNoun} ist vom Brett geflohen.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "de.story.terms.cd17d650f440",
+        "narration": "Die Klingen ruhen. Ein Leben für einen Treueeid. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "de.story.blocked.534cd549e95d",
+        "narration": "Zu Verhandlungen kommt es nicht. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "de.story.convert.34a6d095b252",
+        "narration": "{targetNoun} wechselt auf {spot} die Seiten und rührt sich dabei nicht vom Fleck. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "de.story.convert.046f8a146419",
+        "narration": "Auf {spot} bricht {targetNoun} den Eid und wechselt die Seite. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "de.story.swift.a1ff19b3eaed",
+        "narration": "{targetNoun} stiehlt dem Schicksal einen Atemzug. Jetzt ziehen oder auf den Zug verzichten?",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "de.story.resume.14d93307f584",
+        "narration": "Die Klinge fällt doch noch auf {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "de.story.cancel.db2ec6e1aa74",
+        "narration": "Der erste Hieb geht ins Leere.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "de.story.promote.60cab9056633",
+        "narration": "Auf {to} endet der Marsch des Bauern. Eine neue Figur tritt an seine Stelle. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "de.story.fall.22b7b78f0e1f",
+        "narration": "{targetNoun} fällt auf {spot}, ehe der Hieb verhallt.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "de.story.fall.5c98217acf9a",
+        "narration": "Auf {spot} verstummt eine Stimme. {targetNoun} ist gefallen.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "de.story.dread.75673061a174",
+        "narration": "Noch einen Zug lang herrscht auf diesem Feld die Furcht.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "de.story.reborn.ee5cc5a30acf",
+        "narration": "Die Tinte ist noch feucht. {targetNoun} steht wieder auf {home}.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "de.story.shut.989d2e6ff888",
+        "narration": "Das Ausgangsfeld {home} ist besetzt. Das Grab bleibt verschlossen.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "de.story.win.4443c3710f1f",
+        "narration": "Die letzte Trommel schweigt. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "de.story.draw.3e719e7b476f",
+        "narration": "Zwei Kronen im Staub. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "de.story.break.650153b40420",
+        "narration": "{actorNoun} hisst das Banner auf {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "de.story.brave.041c6bb5a642",
+        "narration": "{brave} · {actor} · Ein Schlachtruf übertönt die Furcht.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "de.story.inspire.1d013c0f30b6",
+        "narration": "{inspire} · {ally} · {allySquare} · Ein Schlachtruf übertönt die Furcht.",
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -21,7 +21,7 @@ test('promotion uses chosen type and its configured skill',()=>{let g=empty();g.
 test('king capture decides victory after defenses',()=>{let g=empty();g.board[12]=piece('r','w',12,'brutal');g.command(12,4);assert.equal(g.winner,'w');});
 test('inspiration suppresses fear',()=>{let g=empty(()=>0);g.board[56]=piece('r','w',56,'prophet');g.board[57]=piece('b','w',57,'inspire');g.board[0]=piece('r','b',0);g.command(56,48);assert.equal(g.board[48]?.color,'w');});
 test('brutal threat forces fear even when die misses',()=>{let g=empty(()=>.9);g.board[56]=piece('r','w',56,'brutal');g.board[48]=piece('p','b',48);g.board[9]=piece('r','b',9,'prophet');g.command(56,48);g.command(9,8);assert(g.board[9]);assert(!g.board[8]);});
-test('eloquent rolls twice per controller',()=>{let seq=[.9,0],g=empty(()=>seq.shift()??.9);g.board[56]=piece('r','w',56,'eloquent');g.board[48]=piece('p','b',48,'swift');g.command(56,48);assert.equal(g.board[48].color,'w');assert.equal(g.events.filter(s=>s.startsWith('劝降')).length,3);});
+test('eloquent rolls twice per controller',()=>{let seq=[.9,0],g=empty(()=>seq.shift()??.9);g.board[56]=piece('r','w',56,'eloquent');g.board[48]=piece('p','b',48,'swift');g.command(56,48);assert.equal(g.board[48].color,'w');assert.equal(g.events.filter(s=>s.type==='offer'||s.type==='roll'&&s.skill==='surrender').length,3);});
 test('all 960 arrays have mirrored armies and both castling sides work for both colors',()=>{
  const seen=new Set();
  const kit=skills();
@@ -120,7 +120,7 @@ test('fear checks each controller, inspire follows allegiance, terror can remove
  g.board[52]=piece('p','b',52,'terrifying');
  for(const i of [48,55])g.board[i]=piece('r','b',i);
  assert(g.command(60,52));assert.equal(g.winner,'b');assert(!g.board[60]);
- assert.equal(g.events.filter(e=>e.startsWith('怕死 ·')).length,2);
+ assert.equal(g.events.filter(e=>e.type==='roll'&&e.skill==='fear').length,2);
  const h=empty(()=>0);
  for(const i of [48,55])h.board[i]=piece('r','w',i,'inspire');
  assert(h.inspired(52,'w'));h.board[48].color='b';assert(h.inspired(52,'w'));
@@ -131,7 +131,7 @@ test('Eloquent rolls twice for each controller even after the first success',()=
  g.board[48]=piece('r','w',48,'eloquent');g.board[55]=piece('r','w',55);
  g.board[50]=piece('p','b',50,'prophet');
  assert(g.command(48,50));assert.equal(g.board[50].color,'w');
- assert.equal(g.events.filter(e=>e.startsWith('劝降 ·')).length,4);
+ assert.equal(g.events.filter(e=>e.type==='roll'&&e.skill==='surrender').length,4);
 });
 test('en passant uses the victim square for persuasion and Prophet resurrection',()=>{
  for(const skill of ['brave','brutal']){
@@ -162,7 +162,7 @@ test('Swift countercapture, conversion and promotion settle only once',()=>{
   assert(g.command(56,48));assert(g.pending);
   assert(g.command(48,56));assert(!g.pending);assert.equal(g.ply,1);assert.equal(g.turn,'b');
   assert.equal(g.board[56].color,'b');assert.equal(!!g.board[48],convert);
-  assert(!g.events.some(e=>e.includes('继续结算')));
+  assert(!g.events.some(e=>e.type==='resume'));
  }
  const h=empty(()=>0);h.board[40]=piece('r','w',40,'brutal');
  h.board[48]=piece('p','b',48,'swift');h.loadouts.b.n='brutal';

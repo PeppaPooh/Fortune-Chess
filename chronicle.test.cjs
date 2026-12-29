@@ -10,7 +10,7 @@ function put(i,color,type,skill='prophet'){return game.board[i]={id:color+type+i
 function act(a,b){if(!frames.length)beginHistory();assert(game.command(a,b));render()}
 function log(){return $('log').children.flatMap(el=>el.children.map(p=>p.textContent??p.children.map(x=>x.textContent??x).join(''))).join('\\n')}
 blank([0,0]);put(1,'b','q');put(42,'b','k');game.board[7]=null;beginHistory();render();
-game.events.push('Maia 1800 · b8b2');
+game.events.push({type:'bot',source:'bot',uci:'b8b2'});
 act(1,49);
 const first=log();
 console.log(first);
@@ -21,14 +21,14 @@ game.turn='b';act(1,49);
 assert(!log().slice(first.length).includes('怒目而视'));
 const second=log();
 // Replay the same two refusals with all localized royal exchanges.
-for(const code of Object.keys(EPIC)){
+for(const code of Object.keys(narrativeLibrary).filter(k=>!['en','zh'].includes(k))){
  lang=code;render();
  const entry=chronicle(game.events,frames,frames.length-1,game.storySeed).flat();
  const spoken=entry.filter(r=>r.kind==='speech');
  assert.equal(spoken.length,4,code);
  assert.notEqual(spoken[0].text,spoken[2].text,code);
- assert.equal(spoken[0].speaker,EPIC[code].names.wk);
- assert.equal(spoken[1].speaker,EPIC[code].names.bq);
+ assert.equal(spoken[0].speaker,narrativeLibrary[code].grammar.names.wk);
+ assert.equal(spoken[1].speaker,narrativeLibrary[code].grammar.names.bq);
  assert.equal(entry.filter(r=>r.kind==='hit'&&r.text.includes('a1')&&r.text.includes(L('roll')+' 1')).length,2,code);
  assert(log().includes('b8')&&log().includes('b2')&&!/Turncoat|undefined|NaN|[{}]/.test(log()),code);
  assert.equal($('log').dir,['fa','ar'].includes(lang)?'rtl':'ltr');
@@ -104,7 +104,7 @@ function allLanguages(motif,speeches){
   assert.equal(words.length,speeches,code+' '+motif);
   for(const l of lines)assert(l.text&&!/[{}]|undefined|NaN/.test(l.text),code+' '+l.text);
   if(motif){
-   const fragment=BRUTAL_STORIES[code][motif][0].split(/[{][mv][}]/).sort((a,b)=>b.length-a.length)[0];
+   const fragment=narrationDefaults[code]['brutal.'+motif][0].narration.split(/[{](?:actor|target)[}]/).sort((a,b)=>b.length-a.length)[0];
    assert(lines.some(l=>l.text.includes(fragment)),code+' '+motif);
   }
  }
@@ -124,7 +124,7 @@ frames=frames.slice(0,-1);loadLanState(state,guest);assert.equal(played.length,2
 loadLanState(state,guest);assert.equal(played.length,2);
 blank();put(1,'b','q','brutal');put(25,'w','n','brave');render();act(1,25);
 allLanguages('cruelty',3);
-const edited=structuredClone(DIALOGUE.zh.lastMercy[0]);
+const edited=structuredClone(narrationDefaults.zh.lastMercy[0]);
 edited.closing='{first}记住了{second}。';
 const editions=readEditions({1:{zh:{lastMercy:[edited]}}});
 assert(chronicle(game.events,frames,1,0,editions).flat().some(l=>l.speaker==='残暴·黑后'&&l.text==='黑后记住了白马。'));

@@ -125,7 +125,16 @@ async function openGame(url) {
     })()`);
     if (app.isPackaged && version !== 'v' + app.getVersion()) throw Error('Version mismatch: ' + version);
     console.log('Electron loaded Fortune Chess ' + version);
-    window.close();
+    if (process.argv.includes('--test-quit-home') || process.argv.includes('--test-quit-mode')) {
+      const mode = process.argv.includes('--test-quit-mode');
+      await page.executeJavaScript(`(() => {
+        document.getElementById('closeSettings').click();
+        if (${mode}) document.getElementById('begin').click();
+        const quit = document.getElementById('${mode ? 'quitMode' : 'quitHome'}');
+        if (!quit?.offsetWidth) throw Error('Quit action unavailable');
+        quit.click();
+      })()`);
+    } else window.close();
   } else {
     clearTimeout(starting);
     window.show();

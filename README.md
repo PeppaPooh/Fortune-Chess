@@ -29,7 +29,7 @@ For **two players on one device**, you can also save the browser edition and ope
 
 Open **Settings** to change the language or choose what the arrow keys do on the board. These preferences are saved on this device.
 
-Select **New Game** to play, **Game Archive** to revisit a saved match, or **Workshop** to write new dialogue for your pieces.
+Select **New Game** to play, **Game Archive** to revisit a saved match, or **Workshop** to edit the Chronicle. Choose **Quit** on the main menu or game mode screen to close the desktop app. If your browser blocks closing the tab, close it manually.
 
 In a **LAN game**, share the invite link with a friend on the same network. White hosts and Black joins in a browser. Each player picks their own skills in Classic. Either player can offer a draw. The host can enable a 15–600 second hourglass per action. It starts at 60 seconds by default and warns you with 15 seconds left. Run out and you get bonked, losing that action. If you were responding with Swift, the original capture goes ahead.
 
@@ -87,7 +87,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 
 - **Resume a match.** Open **Game Archive → Recent 30**, select an unfinished local or bot game, and choose **Resume save**. The game saves after each action, including the chronicle and pending Swift responses. LAN archives are for review. To rejoin an active room, use the original guest tab.
 - **Keep a game.** Choose **Export game** once. The permanent copy under **Manual saves** keeps updating through the end of play. **Recent 30** points to that copy while the game is among the last 30 across all modes. Older automatic saves roll off. Manual saves stay.
-- **Write your own dialogue.** Open **Workshop** from the main menu to revise lines and preview how pieces will deliver them.
+- **Write your own Chronicle.** Open **Workshop** from the main menu to revise lines and preview how pieces will deliver them.
 - **Play in 13 languages.** Use the globe menu to switch the interface and the chronicle. The board and the dice rolls stay as you played them.
 
 <details>
@@ -97,7 +97,7 @@ By default, the arrow keys navigate squares while the board has focus. To step t
 
 Desktop matches and dialogue edits live in `~/Library/Application Support/Fortune Chess/` on Mac, `%LOCALAPPDATA%\Fortune Chess\` on Windows, or `~/.local/share/Fortune Chess/` on Linux by default. Export your matches and dialogue as JSON to take them with you. The browser edition stores matches and edited lines in that browser. Export also downloads a snapshot of the current position. Download again after finishing to take the final position with you. Clearing browser data removes browser saves.
 
-The editor has 21 scenes, each with a preview, an opening line, optional narration and a reply. Use `{first}`, `{second}`, `{from}` and `{to}` for the pieces and squares in the scene. Setting a line’s weight to zero mutes it. Edited lines take effect from the next action. [Original dialogue](dialogue-defaults.json)
+In **Workshop**, choose a language and scene to preview or edit both conversations and standalone narration. Click a placeholder to insert a piece name or square. Set a version’s weight to zero to mute it. Saved changes take effect with the next action. You can import older dialogue collections and export a complete [narrative pack](dialogue-defaults.json).
 
 </details>
 

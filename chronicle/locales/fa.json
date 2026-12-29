@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "fa",
+  "grammar": {
+    "names": {
+      "wk": "شاه سفید",
+      "wq": "وزیر سفید",
+      "wr": "رخ سفید",
+      "wb": "فیل سفید",
+      "wn": "اسب سفید",
+      "wp": "پیاده سفید",
+      "bk": "شاه سیاه",
+      "bq": "وزیر سیاه",
+      "br": "رخ سیاه",
+      "bb": "فیل سیاه",
+      "bn": "اسب سیاه",
+      "bp": "پیاده سیاه"
+    },
+    "guard": "نوبت",
+    "peril": [
+      "در خطر",
+      "در آستانهٔ مرگ"
+    ],
+    "turncoat": "{actor} · خائن",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "ویرایش گفت‌وگو",
+    "nounForm": "plain",
+    "verbs": {
+      "p": "پیش می‌رود",
+      "n": "پیش می‌رود",
+      "b": "پیش می‌رود",
+      "r": "پیش می‌رود",
+      "q": "پیش می‌رود",
+      "k": "پیش می‌رود"
+    }
+  },
+  "titles": {
+    "royal": "هماوردی شاه",
+    "defiance": "دعوت مرگ",
+    "mercy": "بی‌رحمی",
+    "fear": "گام لرزان",
+    "terror": "هراس",
+    "panic": "آن سوی جهان",
+    "unafraid": "بی‌باک",
+    "advance": "یورش",
+    "lastStand": "آخرین سنگر",
+    "execution": "حکم",
+    "failedPitch": "سخن بیهوده",
+    "betrayal": "خیانت",
+    "again": "سوگندی دیگر",
+    "reunion": "یاران دیرین",
+    "desertion": "ترک سپاه",
+    "kingChanges": "تاج خمیده",
+    "alone": "آخرین سرباز",
+    "swift": "دمی دزدیده",
+    "prophet": "گور گشوده",
+    "rally": "بانگ طبل",
+    "promotion": "پاداش پیاده",
+    "plea": "تسلیم بی‌فایده است",
+    "lastMercy": "یک ضربه",
+    "flinch": "ترس جلاد",
+    "brutal.cruelty": "بی‌رحمی",
+    "brutal.reckoning": "تسویه حساب",
+    "brutal.equals": "نبرد سنگدلان",
+    "brutal.turncoat": "خائن سنگدل",
+    "story.turn": "آغاز نوبت",
+    "story.response": "پاسخ سریع",
+    "story.fallback": "حرکت جایگزین",
+    "story.skip": "صرف‌نظر از پاسخ",
+    "story.march": "پیشروی",
+    "story.danger": "خطر",
+    "story.attack": "حمله",
+    "story.check": "تهدید شاه",
+    "story.mate": "ضربهٔ نهایی",
+    "story.crown": "تاج",
+    "story.castle": "قلعه رفتن",
+    "story.ep": "آن‌پاسان",
+    "story.halt": "سرپیچی از دستور",
+    "story.fled": "فرار",
+    "story.terms": "مذاکره برای تسلیم",
+    "story.blocked": "جلوگیری از مذاکره",
+    "story.convert": "تغییر جبهه",
+    "story.swift": "وقفه در حمله",
+    "story.resume": "ادامهٔ حمله",
+    "story.cancel": "لغو حمله",
+    "story.promote": "ارتقا",
+    "story.fall": "گرفتن مهره",
+    "story.dread": "پیامد",
+    "story.reborn": "رستاخیز",
+    "story.shut": "جلوگیری از بازگشت",
+    "story.win": "پیروزی",
+    "story.draw": "تساوی",
+    "story.break": "شکستن محاصره",
+    "story.brave": "شجاعت",
+    "story.inspire": "الهام"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "fa.royal.01caa3110361",
+        "first": "اگر جرئت داری، یک گام دیگر بردار.",
+        "second": "…تاج را نگه دارید. سپیده‌دم بازمی‌گردم.",
+        "narration": "شاه بی‌هراس گردنش را پیش آورد. در {from} فقط تیغه لرزید.",
+        "weight": 1
+      },
+      {
+        "id": "fa.royal.0fd7ea5a1809",
+        "first": "پی سر من آمده‌ای؟",
+        "second": "حالا در فکر نجات سر خویشم.",
+        "narration": "تاج کج شد. کسی جرئت نکرد آن را راست کند.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "fa.defiance.ebdafb7b28ae",
+        "first": "نوبت کیست؟",
+        "second": "اگر مرگ مرا می‌خواهد خودش بیاید.",
+        "narration": "یک گام پیش. نیزه‌ها از هم باز شدند.",
+        "weight": 1
+      },
+      {
+        "id": "fa.defiance.283ce1385579",
+        "first": "روی سنگ گور چه بنویسم؟",
+        "second": "نام خودت را.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "fa.mercy.a6721dbb7b5a",
+        "first": "آمادهٔ مرگ هستی؟",
+        "second": "نه، هرگز هم نخواهم بود.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.mercy.742153ccea93",
+        "first": "حرف آخر؟",
+        "second": "وقت پیری دوباره بپرس.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "fa.fear.68c7e83dd4fd",
+        "first": "که فریاد حمله زد؟",
+        "second": "من. به پاهای تو امید بسته بودم.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.fear.2b39550a9858",
+        "first": "چرا ایستادی؟",
+        "second": "ته دره را دیدم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "fa.terror.8a8bdd538d86",
+        "first": "در چشمم نگاه کن.",
+        "second": "رحم کن و نقابت را پایین بیاور.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.terror.76c8bf6cb268",
+        "first": "این چه صدایی است؟",
+        "second": "دندان‌هایم به هم می‌خورند.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "fa.panic.c61017d04d02",
+        "first": "کجا می‌روی؟",
+        "second": "آن سوی صفحه!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.panic.752d4956e98a",
+        "first": "آنجا دنیا تمام می‌شود!",
+        "second": "تعقیب هم همین‌طور!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "fa.unafraid.d8b043362795",
+        "first": "در چشمم نگاه کن.",
+        "second": "کردم. اول تو پلک زدی.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.unafraid.badc1248b5f0",
+        "first": "از مرگ نمی‌ترسی؟",
+        "second": "بگذار منتظر نوبتش بماند.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "fa.advance.aacfaa7f789d",
+        "first": "یک گام دیگر و کارت تمام است.",
+        "second": "پس جای پایم را به یاد بسپار.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.advance.b83996f1e3c6",
+        "first": "تنها آمده‌ای؟",
+        "second": "مگر کم هستم؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "fa.lastStand.10b9d345d308",
+        "first": "راه بازگشتی نیست.",
+        "second": "خیال برگشتن نداشتم.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.lastStand.6247a4d2acc8",
+        "first": "یک ساعت دیگر مهلت داری.",
+        "second": "برای خودت نگه دار. روزت کوتاه است.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "fa.execution.44113b66c6b5",
+        "first": "زانو بزن.",
+        "second": "وقتی افتادم، خیال کن زانو زده‌ام.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.execution.b61fa832e12b",
+        "first": "شاهدی نمی‌گذارم.",
+        "second": "پس که دلاوری‌ات را خواهد سرود؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "fa.failedPitch.3a55b31c413f",
+        "first": "بهترین حرف‌هایم را خرج کردم.",
+        "second": "چه خزانهٔ تنگی.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.failedPitch.b9ae101f8f9d",
+        "first": "پاسخی نداری؟",
+        "second": "منتظر سکوتت بودم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "fa.betrayal.c95771907e5b",
+        "first": "با چه رویی به شاه نگاه می‌کنی؟",
+        "second": "دست‌کم آفتاب فردا را خواهم دید.",
+        "narration": "نشان کهنه را از سینه کند. یک رشته نخ هنوز ایستادگی می‌کرد.",
+        "weight": 1
+      },
+      {
+        "id": "fa.betrayal.97d969e05ae9",
+        "first": "دیشب یک قرص نان قسمت کردیم.",
+        "second": "تکهٔ بزرگ‌تر را به تو دادم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "fa.again.e2041f537800",
+        "first": "دیروز هم همین سوگند را خوردی!",
+        "second": "دیروز هم از ته دل بود.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.again.f42ae936c150",
+        "first": "طرف کی هستی؟",
+        "second": "باد از کدام سو می‌وزد؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "fa.reunion.effed4eb58c5",
+        "first": "هنوز مرا می‌شناسی؟",
+        "second": "پیش از ضربه شانه‌ات بالا می‌رود. مثل همین حالا.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.reunion.785d30ccebbc",
+        "first": "این ضربه را من یادت دادم.",
+        "second": "کاش هیچ‌وقت مجبور نمی‌شدم آن را علیه خودت به کار ببرم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "fa.desertion.1d07b96d9977",
+        "first": "از تو چه دریغ کردم؟",
+        "second": "فرصت بهره بردن از بخشش‌هایت.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.desertion.6c6cbea069b2",
+        "first": "پیمانت چه شد؟",
+        "second": "به مادرم هم قول داده بودم که به خانه برگردم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "fa.kingChanges.dd51d22f05fb",
+        "first": "هنوز در راهت جان می‌دهیم!",
+        "second": "بس است. زنده به خانه برگردید.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.kingChanges.e025bec9828e",
+        "first": "حالا فرمان از کیست؟",
+        "second": "همین را از فاتح پرسیدم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "fa.alone.16dd7408cef0",
+        "first": "از شاه تازه چه می‌خواهی؟",
+        "second": "تکه‌زمینی که پیش از خفتن در آن بتوانم شخمش بزنم.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.alone.aba6f7849559",
+        "first": "این هم پرچم ما.",
+        "second": "از صبح برایش جا گذاشته بودم.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "fa.swift.fc30030c29c7",
+        "first": "در مشتم هستی!",
+        "second": "مشتت را باز کن و ببین.",
+        "narration": "یک عمر گذشت تا برگی خشک به زمین رسید.",
+        "weight": 1
+      },
+      {
+        "id": "fa.swift.f93e3e1f5f05",
+        "first": "منتظر سرنوشتت بمان!",
+        "second": "بگذار دویدن بیاموزد.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "fa.prophet.47fb7bf46500",
+        "first": "خودم تو را دفن کردم!",
+        "second": "گودال را کم‌عمق کنده بودی.",
+        "narration": "خاک گور از آستین فرو ریخت.",
+        "weight": 1
+      },
+      {
+        "id": "fa.prophet.db01ea5fe67d",
+        "first": "چند جان داری؟",
+        "second": "یکی. کاتب در شمارش اشتباه کرده.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "fa.rally.6be8fbfc3dfa",
+        "first": "برو. پشت سرت را می‌پایم.",
+        "second": "پس دو دل در سینه دارم.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.rally.2c5e434a09ec",
+        "first": "طبل را می‌شنوی؟",
+        "second": "گمان کردم تپش دلم است.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "fa.promotion.794c9e792e7f",
+        "first": "چه پاداشی می‌خواهی؟",
+        "second": "برگردم و راهی را که آمده‌ام ببینم.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.promotion.f6992119af88",
+        "first": "دیگر زانو نخواهی زد.",
+        "second": "بگذار اول بنشینم. راه درازی بود.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "fa.plea.cba51197f637",
+        "first": "تسلیمم! گفتم که تسلیمم!",
+        "second": "مگر من کی گفتم اسیر می‌گیرم؟",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.plea.0751f67eaae0",
+        "first": "شمشیرم را هم انداختم!",
+        "second": "چه بهتر. حالا هر دو دستت برای التماس آزاد است.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "fa.plea.44d74a186dc6",
+        "first": "خواهش می‌کنم، زود خلاصم کن…",
+        "second": "کی به تو اجازه داد به این راحتی بمیری؟",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "fa.lastMercy.cf84aed835e6",
+        "first": "التماس کن. شاید با یک ضربه خلاصت کردم.",
+        "second": "لبهٔ شمشیرت کند می‌شود و باز هم از من صدای التماس نمی‌شنوی.",
+        "narration": "",
+        "weight": 1,
+        "closing": "چه بهتر. شکار اگر تقلا نکند که لذتی ندارد."
+      },
+      {
+        "id": "fa.lastMercy.8cd7a9f99325",
+        "first": "زانو بزن. قول می‌دهم یک ضربه بیشتر نباشد.",
+        "second": "زانوی من از فولاد تو هم سخت‌تر است.",
+        "narration": "",
+        "weight": 1,
+        "closing": "ببینیم اول کدام می‌شکند."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "fa.flinch.e811136f7ba2",
+        "first": "پس تو هم می‌ترسی؟",
+        "second": "ساکت شو! فقط هنوز وقتش نرسیده!",
+        "narration": "جان دیگران یک پشیز هم نمی‌ارزید. نوبت به جان خودش که رسید، ناگهان قیمت نداشت.",
+        "weight": 1
+      },
+      {
+        "id": "fa.flinch.933978e62803",
+        "first": "منتظر چه هستی؟ برای به کشتن دادن ما که خیلی عجله داشتی.",
+        "second": "اسم این کار احتیاط است!",
+        "narration": "جلاد چه بسیار دشمنانی را که به زانو درآورده بود. حالا زانوهای خودش چنان می‌لرزید که نمی‌توانست قدم از قدم بردارد.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "fa.brutal.cruelty.391397836293",
+        "narration": "فرمان مو به مو اجرا شد. فقط در شیوهٔ اجرا کمی بیش از حد میدان به خیال‌پردازی داده بودند.",
+        "weight": 1
+      },
+      {
+        "id": "fa.brutal.cruelty.af4cac176ecf",
+        "narration": "قساوت به حدی بود که حتی همرزمانش هم رو برگرداندند. مدت‌ها از خاموشی فریادها گذشت و کسی سر بلند نکرد.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "fa.brutal.reckoning.e1e2b6e7cc76",
+        "narration": "همیشه به ترس دشمن در دم مرگ می‌خندید. نوبت خودش که رسید، خنده روی لبش خشکید.",
+        "weight": 1
+      },
+      {
+        "id": "fa.brutal.reckoning.4058ab28a218",
+        "narration": "شنیدن التماس دیگران چه لذتی داشت. همان کلمات با صدای خودش چه غریب بود.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "fa.brutal.equals.213dcf12f266",
+        "narration": "جلاد با هر ضربه بیشتر فهمید که بر سر قربانیانش چه آورده بود.",
+        "weight": 1
+      },
+      {
+        "id": "fa.brutal.equals.c7bd90f1145e",
+        "narration": "سرانجام حریفی درست مثل خودش پیدا کرد. در دل هیچ‌کدام ذره‌ای رحم نبود.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "fa.brutal.turncoat.0453425f37af",
+        "narration": "رنگ پرچم چه اهمیتی داشت؟ همین که جنگ ادامه پیدا می‌کرد کافی بود.",
+        "weight": 1
+      },
+      {
+        "id": "fa.brutal.turncoat.bf6760a435f7",
+        "narration": "جلاد هرگز به دشمن رحم نکرده بود، اما با کمال میل بخشش دشمن را پذیرفت.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "fa.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "fa.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "fa.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "fa.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "fa.story.march.1db507717b33",
+        "narration": "شیپور نواختند. {actorNoun} از {from} به {to} رفت.",
+        "weight": 1
+      },
+      {
+        "id": "fa.story.march.95a0611086d9",
+        "narration": "{actorNoun} از {from} بیرون آمد و در {to} به نگهبانی ایستاد.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "fa.story.danger.79e7d5c52d66",
+        "narration": "راه {actorNoun} از {from} تا {to} پر از نیزه است.",
+        "weight": 1
+      },
+      {
+        "id": "fa.story.danger.03bdc35360f5",
+        "narration": "فرمان حرکت از {from} به {to} رسید. مرگ در کمین {actorNoun} است.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "fa.story.attack.cace2c40b11c",
+        "narration": "در {from}، {actorNoun} شمشیر کشید. در {to}، {targetNoun} صدای تیغه را شنید.",
+        "weight": 1
+      },
+      {
+        "id": "fa.story.attack.47f30a96ab67",
+        "narration": "{actorNoun} از {from} چشم به {targetNoun} در {to} دوخته است.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "fa.story.check.daf0ba8b30ff",
+        "narration": "اگر {actorNoun} از {from} به {to} برود، شاه در {kingSquare} کیش می‌شود. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "fa.story.mate.ec5c4157a4ba",
+        "narration": "{actorNoun} با یک حرکت از {from} به {to} می‌تواند به پادشاهی پایان دهد. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "fa.story.crown.c076ae27b60b",
+        "narration": "{actorNoun} از {from} تاج {to} را نشانه گرفت. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "fa.story.castle.cc497b3f3233",
+        "narration": "قلعه‌گیری. {actorNoun} در پناه رخ از {from} به {to} رفت. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "fa.story.ep.1a838f25d12d",
+        "narration": "{actorNoun} می‌خواهد از {from} به {to} برود و پیادهٔ {spot} را در گذر بگیرد. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "fa.story.halt.82791297bb05",
+        "narration": "فرمان در باد گم شد. {actorNoun} هنوز در {from} است.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "fa.story.fled.32982dc41534",
+        "narration": "کلاه‌خودی خالی در {from} ماند. {actorNoun} از صفحه گریخت.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "fa.story.terms.241a1d181ad5",
+        "narration": "تیغه‌ها از حرکت ایستادند. یک جان در برابر یک سوگند. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "fa.story.blocked.674c05414404",
+        "narration": "مذاکره‌ای در کار نیست. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "fa.story.convert.2467162ca793",
+        "narration": "پرچم {targetNoun} در {spot} عوض شد. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "fa.story.convert.b122e02c1ebe",
+        "narration": "{targetNoun} در همان خانهٔ {spot} به سپاه دیگر سوگند وفاداری خورد. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "fa.story.swift.3af1c3dfe7fd",
+        "narration": "{targetNoun} دمی از تقدیر ربود. می‌تواند پیش‌دستی کند یا از این فرصت بگذرد.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "fa.story.resume.e91632b639ff",
+        "narration": "تیغه بار دیگر بر {spot} فرود آمد. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "fa.story.cancel.466b2bbf9fe7",
+        "narration": "ضربه هوا را شکافت.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "fa.story.promote.8e5bb2d6d6c9",
+        "narration": "در {to} راه پیاده به پایان رسید و مهره‌ای تازه جایش را گرفت. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "fa.story.fall.55220a704590",
+        "narration": "{targetNoun} در {spot} افتاد. هنوز پژواک ضربه برجاست.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "fa.story.fall.a041bbcfaa23",
+        "narration": "در {spot} صدایی خاموش شد. {targetNoun} جان باخت.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "fa.story.dread.c98623ea0d96",
+        "narration": "وحشت یک نوبت دیگر اینجا نگهبانی می‌دهد.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "fa.story.reborn.a4582f01fdd8",
+        "narration": "مرکب سوگنامه هنوز خشک نشده. {targetNoun} به {home} بازگشت.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "fa.story.shut.04f129eb8091",
+        "narration": "خانهٔ {home} اشغال شده است. گور گشوده نشد.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "fa.story.win.1beb91761729",
+        "narration": "آخرین طبل خاموش شد. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "fa.story.draw.3eaad8ce1b73",
+        "narration": "دو تاج در خاک. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "fa.story.break.284e20e5c4c9",
+        "narration": "در {to} پرچم {actorNoun} برافراشته شد.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "fa.story.brave.2a9df28346b6",
+        "narration": "{brave} · {actor} · بانگ نبرد بر ترس چیره شد.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "fa.story.inspire.fcb996b24fb8",
+        "narration": "{inspire} · {ally} · {allySquare} · بانگ نبرد بر ترس چیره شد.",
+        "weight": 1
+      }
+    ]
+  }
+}

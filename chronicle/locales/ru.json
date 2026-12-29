@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "ru",
+  "grammar": {
+    "names": {
+      "wk": "Белый король",
+      "wq": "Белый ферзь",
+      "wr": "Белая ладья",
+      "wb": "Белый слон",
+      "wn": "Белый конь",
+      "wp": "Белая пешка",
+      "bk": "Чёрный король",
+      "bq": "Чёрный ферзь",
+      "br": "Чёрная ладья",
+      "bb": "Чёрный слон",
+      "bn": "Чёрный конь",
+      "bp": "Чёрная пешка"
+    },
+    "guard": "Ход",
+    "peril": [
+      "в опасности",
+      "на краю гибели"
+    ],
+    "turncoat": "{actor} · Перебежчик",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "Изменить реплики",
+    "nounForm": "lower",
+    "verbs": {
+      "p": "идёт",
+      "n": "идёт",
+      "b": "идёт",
+      "r": "идёт",
+      "q": "идёт",
+      "k": "идёт"
+    }
+  },
+  "titles": {
+    "royal": "Взгляд короля",
+    "defiance": "Вызов смерти",
+    "mercy": "Без пощады",
+    "fear": "Замершая атака",
+    "terror": "Под забралом",
+    "panic": "За краем мира",
+    "unafraid": "Без страха",
+    "advance": "В пролом",
+    "lastStand": "Последний рубеж",
+    "execution": "Приговор",
+    "failedPitch": "Напрасные речи",
+    "betrayal": "Клятвопреступление",
+    "again": "Новая клятва",
+    "reunion": "Былые товарищи",
+    "desertion": "Измена",
+    "kingChanges": "Корона на коленях",
+    "alone": "Последний новобранец",
+    "swift": "Украденный миг",
+    "prophet": "Открытая могила",
+    "rally": "Барабаны",
+    "promotion": "Награда",
+    "plea": "Пленных не берут",
+    "lastMercy": "Быстрая смерть",
+    "flinch": "Страх палача",
+    "brutal.cruelty": "Жестокость",
+    "brutal.reckoning": "Расплата",
+    "brutal.equals": "Поединок жестоких",
+    "brutal.turncoat": "Жестокий перебежчик",
+    "story.turn": "Начало хода",
+    "story.response": "Быстрый ответ",
+    "story.fallback": "Запасной ход",
+    "story.skip": "Пропуск хода",
+    "story.march": "Марш",
+    "story.danger": "Опасность",
+    "story.attack": "Атака",
+    "story.check": "Угроза королю",
+    "story.mate": "Последний удар",
+    "story.crown": "Корона",
+    "story.castle": "Рокировка",
+    "story.ep": "Взятие на проходе",
+    "story.halt": "Отказ от приказа",
+    "story.fled": "Бегство",
+    "story.terms": "Переговоры",
+    "story.blocked": "Срыв переговоров",
+    "story.convert": "Смена стороны",
+    "story.swift": "Перехват хода",
+    "story.resume": "Продолжение атаки",
+    "story.cancel": "Отмена атаки",
+    "story.promote": "Превращение",
+    "story.fall": "Взятие",
+    "story.dread": "Последствия",
+    "story.reborn": "Воскрешение",
+    "story.shut": "Возвращение невозможно",
+    "story.win": "Победа",
+    "story.draw": "Ничья",
+    "story.break": "Прорыв",
+    "story.brave": "Храбрость",
+    "story.inspire": "Воодушевление"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "ru.royal.275987e27c01",
+        "first": "Ещё шаг, если посмеешь.",
+        "second": "…Оставьте себе корону. Я вернусь на рассвете.",
+        "narration": "Король обнажает горло. Рука его тверда. На {from} дрожит клинок.",
+        "weight": 1
+      },
+      {
+        "id": "ru.royal.0a0fae7f9b8d",
+        "first": "За моей головой явились?",
+        "second": "Склонить свою, государь.",
+        "narration": "Корона съехала набок. Никто не смеет её поправить.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "ru.defiance.e96a6507f1c2",
+        "first": "Кто следующий?",
+        "second": "Пусть смерть придёт за мной сама.",
+        "narration": "Шаг вперёд. Копья расступаются.",
+        "weight": 1
+      },
+      {
+        "id": "ru.defiance.2d338f429cd8",
+        "first": "Имя для надгробия?",
+        "second": "Оставь место и для своего.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "ru.mercy.7ba00d96c931",
+        "first": "Смерть близко. Ты готов?",
+        "second": "Ни сегодня, ни через сто зим.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.mercy.fc0091879ece",
+        "first": "Последнее слово?",
+        "second": "Спроси, когда я буду умирать от старости.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "ru.fear.f0e2cce8834d",
+        "first": "Кто крикнул «В атаку!»?",
+        "second": "Я. Думал, побежишь ты.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.fear.173d76268c1d",
+        "first": "Что медлишь?",
+        "second": "Отсюда видно дно пропасти.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "ru.terror.0ed9c3c1aff1",
+        "first": "Вглядись в моё лицо.",
+        "second": "Ради всего святого, опусти забрало.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.terror.0adeff3c4134",
+        "first": "Что там стучит?",
+        "second": "Мои зубы. Всё остальное застыло.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "ru.panic.73c4e704d3f8",
+        "first": "Куда бежишь?",
+        "second": "За край доски!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.panic.75be02389dc5",
+        "first": "Там конец света!",
+        "second": "Спасибо за подсказку!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "ru.unafraid.0e2e38c4020d",
+        "first": "Смотри мне в глаза.",
+        "second": "Уже. А ты моргнул.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.unafraid.6a35671cbfb1",
+        "first": "Не боишься смерти?",
+        "second": "Пусть ждёт своей очереди.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "ru.advance.4f2edfa20de2",
+        "first": "Ещё шаг — и смерть!",
+        "second": "Запомни это место.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.advance.0bddcbee2716",
+        "first": "Без свиты?",
+        "second": "А меня одного мало?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "ru.lastStand.582fecb926f2",
+        "first": "Назад дороги нет.",
+        "second": "Я туда и не смотрю.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.lastStand.55878c214e3c",
+        "first": "Даю тебе ещё час.",
+        "second": "Оставь себе. Твой день на исходе.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "ru.execution.885ce178557b",
+        "first": "На колени.",
+        "second": "Когда упаду, можешь сказать, что я подчинился.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.execution.d961c533b042",
+        "first": "Я не оставляю свидетелей.",
+        "second": "Кто же поёт о твоих подвигах?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "ru.failedPitch.041aa0c75e64",
+        "first": "Я истратил лучшие слова.",
+        "second": "Теперь мы оба беднее.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.failedPitch.859a3dad7d2a",
+        "first": "Что молчишь?",
+        "second": "Жду тишины, чтобы ответить.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "ru.betrayal.d184bf23412f",
+        "first": "Как ты взглянешь в глаза королю?",
+        "second": "Зато увижу завтрашний рассвет.",
+        "narration": "С груди срывают старую нашивку. Последняя нитка держится ещё миг.",
+        "weight": 1
+      },
+      {
+        "id": "ru.betrayal.92fa744fba3c",
+        "first": "Вчера мы делили хлеб!",
+        "second": "Я оставил тебе кусок побольше. Теперь знаешь почему.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "ru.again.435c8ead4b90",
+        "first": "Вчера звучала та же клятва!",
+        "second": "И вчера она тоже была искренней.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.again.5f30c6c2d01a",
+        "first": "Под каким знаменем встретишь утро?",
+        "second": "А откуда подует ветер?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "ru.reunion.9f2cbf3aecb7",
+        "first": "Узнаёшь меня?",
+        "second": "Перед ударом ты поднимаешь плечо. Вот так.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.reunion.24e80c21e8ae",
+        "first": "Этому удару я тебя научил.",
+        "second": "Я надеялся, что не придётся применять его против тебя.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "ru.desertion.3580f5ce11a9",
+        "first": "Разве я не дал тебе всего?",
+        "second": "Всего, кроме лет, чтобы этим насладиться.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.desertion.ac2225e7a5a9",
+        "first": "А твоя клятва?",
+        "second": "Вы обещали моей матери, что я вернусь домой.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "ru.kingChanges.1101f4146468",
+        "first": "Государь, мы ещё умираем за вас!",
+        "second": "Тогда от моего имени отрекитесь в последнюю очередь.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.kingChanges.8e91761e3ef6",
+        "first": "Кому теперь служить?",
+        "second": "Я только что спросил об этом победителя.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "ru.alone.395e42db9390",
+        "first": "Чего ты просишь?",
+        "second": "Немного земли. Хочу вспахать её, прежде чем лечь в неё.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.alone.c47b4cfe7f89",
+        "first": "Вставай под наше знамя.",
+        "second": "С рассвета берегу для вас это место.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "ru.swift.e0c498278c75",
+        "first": "Попался!",
+        "second": "Сожми кулак. Что осталось?",
+        "narration": "Сухой лист целую вечность летит к земле.",
+        "weight": 1
+      },
+      {
+        "id": "ru.swift.e2b6df28a4f6",
+        "first": "Погоди, судьба идёт!",
+        "second": "Пусть учится бегать.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "ru.prophet.1fb87bc81c19",
+        "first": "Я видел твою смерть!",
+        "second": "Я тоже. Задолго до тебя.",
+        "narration": "Из рукава сыплется могильная земля.",
+        "weight": 1
+      },
+      {
+        "id": "ru.prophet.339e8d4757bd",
+        "first": "Сколько у тебя жизней?",
+        "second": "Одна. Летописец теряет строку.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "ru.rally.7f24af1a1295",
+        "first": "Иди. Я прикрою.",
+        "second": "Теперь у меня два сердца.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.rally.bee122df3230",
+        "first": "Слышишь барабан?",
+        "second": "Я думал, это сердце стучит.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "ru.promotion.a97071261a65",
+        "first": "Какой награды желаешь?",
+        "second": "Оглянуться на пройденный путь.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.promotion.9d7c76e04d2b",
+        "first": "Больше можешь не преклонять колен.",
+        "second": "Тогда позвольте присесть.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "ru.plea.bc79ac56df45",
+        "first": "Сдаюсь! Да сдаюсь же я!",
+        "second": "А кто тебе сказал, что я беру пленных?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.plea.3ef86fff837d",
+        "first": "Вот мой меч, на земле!",
+        "second": "Вот и славно. Теперь можешь сложить руки и молить о пощаде.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "ru.plea.f27a48413073",
+        "first": "Умоляю, пусть всё кончится поскорее…",
+        "second": "Кто тебе позволил так легко отделаться?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "ru.lastMercy.de1f36122340",
+        "first": "Взмолись о пощаде. Может, и прикончу тебя одним ударом.",
+        "second": "Скорее затупится твой клинок, чем ты услышишь мои мольбы.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Отлично. Люблю, когда добыча сопротивляется."
+      },
+      {
+        "id": "ru.lastMercy.035cb22d6e81",
+        "first": "На колени. Обещаю, хватит одного удара.",
+        "second": "Мои колени крепче твоей стали.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Посмотрим, что сломается первым."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "ru.flinch.cfca02bf3449",
+        "first": "Так и тебе знаком страх?",
+        "second": "Молчи! Я просто жду удобного случая.",
+        "narration": "Чужая жизнь не стоила и гроша. Своя вдруг оказалась бесценной.",
+        "weight": 1
+      },
+      {
+        "id": "ru.flinch.800a199dfa1d",
+        "first": "Что же ты медлишь? А нас на смерть так торопишься отправить.",
+        "second": "Это называется осмотрительностью!",
+        "narration": "Перед палачом целые полки падали на колени. Теперь у него самого ноги отнялись.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "ru.brutal.cruelty.cb1fd0f1ffab",
+        "narration": "Приказ исполнен в точности. Жаль, что в выборе средств оставили такой простор для фантазии.",
+        "weight": 1
+      },
+      {
+        "id": "ru.brutal.cruelty.082d0c73b416",
+        "narration": "Даже в своих рядах отвели глаза. Крики давно смолкли, а головы всё ещё были опущены.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "ru.brutal.reckoning.32484aed2464",
+        "narration": "Прежде чужой предсмертный ужас вызывал смех. Когда пришёл свой черёд, стало не до смеха.",
+        "weight": 1
+      },
+      {
+        "id": "ru.brutal.reckoning.8e9746079159",
+        "narration": "Как сладко было слушать мольбы о пощаде. Как страшно услышать их в собственном голосе.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "ru.brutal.equals.f388887990de",
+        "narration": "С каждым ударом палач всё лучше понимал, что чувствовали его жертвы.",
+        "weight": 1
+      },
+      {
+        "id": "ru.brutal.equals.59cf03da8877",
+        "narration": "Наконец-то встретились две родственные души. Ни в одной не нашлось и капли жалости.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "ru.brutal.turncoat.87c5cd220624",
+        "narration": "Какая разница, какого цвета знамя, лишь бы война продолжалась!",
+        "weight": 1
+      },
+      {
+        "id": "ru.brutal.turncoat.73bce648fe12",
+        "narration": "Палач никогда никого не щадил. А вот пощаду из рук врага принял с радостью.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "ru.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "ru.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "ru.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "ru.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "ru.story.march.c685f3883908",
+        "narration": "Трубит рог. {actorNoun} идёт с {from} на {to}.",
+        "weight": 1
+      },
+      {
+        "id": "ru.story.march.fe9850150426",
+        "narration": "{actorNoun} оставляет {from} и заступает на караул на {to}.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "ru.story.danger.1e9508b04121",
+        "narration": "{actorNoun} смотрит с {from} на {to}. В траве блестит сталь.",
+        "weight": 1
+      },
+      {
+        "id": "ru.story.danger.759526364018",
+        "narration": "Приказано идти с {from} на {to}. Впереди {actorNoun} ждёт засада.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "ru.story.attack.0b1335d42d0a",
+        "narration": "На {from} {actorNoun} обнажает клинок. На {to} {targetNoun} слышит звон стали.",
+        "weight": 1
+      },
+      {
+        "id": "ru.story.attack.78b26806517b",
+        "narration": "На {from} готовится к удару {actorNoun}. На {to} под угрозой {targetNoun}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "ru.story.check.742e85e3bd1e",
+        "narration": "После хода с {from} на {to} {actorNoun} объявит шах королю на {kingSquare}. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "ru.story.mate.5ffd8f6b441a",
+        "narration": "Один ход с {from} на {to}, и {actorNoun} положит конец царствованию. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "ru.story.crown.d8a383bbd838",
+        "narration": "С поля {from} {actorNoun} тянется за короной на {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "ru.story.castle.f73e0d25ea2f",
+        "narration": "Рокировка. Под прикрытием ладьи {actorNoun} идёт с {from} на {to}. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "ru.story.ep.49f260423016",
+        "narration": "{actorNoun} целится с {from} на {to}. Пешка на {spot} может попасть под взятие на проходе. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "ru.story.halt.4d205af1ca0c",
+        "narration": "Приказ уносит ветер. {actorNoun} остаётся на {from}.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "ru.story.fled.4a5306607205",
+        "narration": "На {from} катится пустой шлем. {actorNoun} бежит за край доски.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "ru.story.terms.adcaa532c652",
+        "narration": "Клинки замерли. Жизнь в обмен на клятву. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "ru.story.blocked.efa7308c8aa5",
+        "narration": "Переговоров не будет. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "ru.story.convert.8b849747cda5",
+        "narration": "На {spot} меняется знамя. {targetNoun} переходит на другую сторону. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "ru.story.convert.63971992a4f9",
+        "narration": "{targetNoun} приносит новую присягу, оставаясь на поле {spot}. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "ru.story.swift.b7bf204e8d1b",
+        "narration": "{targetNoun} крадёт у судьбы мгновение. Можно сделать ход вне очереди или уступить.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "ru.story.resume.940bbb863f4e",
+        "narration": "Клинок всё же обрушивается на {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "ru.story.cancel.25b6eb2ecec0",
+        "narration": "Первый удар уходит в пустоту.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "ru.story.promote.2672597f483f",
+        "narration": "На {to} окончен путь пешки. Её место занимает новая фигура. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "ru.story.fall.8f0447cd7d2e",
+        "narration": "{targetNoun} падает на {spot}, а эхо удара ещё не стихло.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "ru.story.fall.880c32729b20",
+        "narration": "На {spot} умолкает голос. {targetNoun} выбывает из боя.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "ru.story.dread.78401f2ed988",
+        "narration": "Ещё один ход здесь будет править страх.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "ru.story.reborn.e18a9276a22c",
+        "narration": "Чернила ещё не высохли. {targetNoun} вновь на {home}.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "ru.story.shut.f46de0f03cd3",
+        "narration": "Поле {home} занято. Могила не откроется.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "ru.story.win.18cdae29046e",
+        "narration": "Смолкает последний барабан. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "ru.story.draw.ff1bc4ebee31",
+        "narration": "Две короны в пыли. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "ru.story.break.e5ebb38bb54f",
+        "narration": "{actorNoun} поднимает знамя на {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "ru.story.brave.1e511833af62",
+        "narration": "{brave} · {actor} · Боевой клич заглушает страх.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "ru.story.inspire.f9b4d89d9dc0",
+        "narration": "{inspire} · {ally} · {allySquare} · Боевой клич заглушает страх.",
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -37,7 +37,7 @@ for(const a of [36,18,36]){
  const before=game.events.length;
  assert(game.command(a,27));render();
  assert.equal(game.board[27],victim);assert.equal(victim.color,game.board[a].color);
- assert.equal(game.events.slice(before).filter(x=>x.startsWith('劝降 ·')).length,2);
+ assert.equal(game.events.slice(before).filter(x=>x.type==='roll'&&x.skill==='surrender').length,2);
  assert.equal(hi(),[a,27].sort((a,b)=>a-b).join());
  assert($('board').children[27].className.includes('effectSquare'));
 }

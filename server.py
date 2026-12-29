@@ -293,7 +293,7 @@ def directory():
     return SAVES
 
 def validate(record):
-    if not isinstance(record,dict) or record.get('version') not in (1,2,3,4):
+    if not isinstance(record,dict) or record.get('version') not in (1,2,3,4,5):
         raise ValueError('Unsupported game record')
     if not isinstance(record.get('board'),list) or len(record['board'])!=64 or not isinstance(record.get('events'),list) or not isinstance(record.get('loadouts'),dict):
         raise ValueError('Invalid game record')
@@ -486,22 +486,54 @@ def stars(result=None):
 DIALOGUE_FILE=DATA/'dialogue.json'
 DIALOGUE_LIMIT=4_000_000
 
+@lru_cache(maxsize=1)
+def narrative_defaults():
+    return json.loads((root / 'dialogue-defaults.json').read_text(encoding='utf-8'))
+
+
 def save_dialogue(data):
-    if not isinstance(data,dict) or data.get('format')!='fortune-dialogue' or data.get('version')!=1 or not isinstance(data.get('scenes'),dict):
-        raise ValueError('Invalid dialogue')
+    if not isinstance(data, dict) or not isinstance(data.get('scenes'), dict):
+        raise ValueError('Invalid collection')
+    legacy = data.get('format') == 'fortune-dialogue' and data.get('version') == 1
+    if not legacy and (data.get('format') != 'fortune-narrative' or data.get('version') != 2):
+        raise ValueError('Unknown collection')
+    defaults = narrative_defaults()
+    ids = set()
     for code, scenes in data['scenes'].items():
-        if code not in ('zh', 'en', 'es', 'fr', 'de', 'ru', 'ja', 'ko', 'hi', 'tl', 'ar', 'fa', 'sw') or not isinstance(scenes,dict):
+        if code not in defaults['scenes'] or not isinstance(scenes, dict):
             raise ValueError('Invalid language')
         for key, lines in scenes.items():
-            if not key.isalpha() or not isinstance(lines,list) or not 1<=len(lines)<=100:
+            if key not in defaults['scenes'][code] or not isinstance(lines, list) or not 1 <= len(lines) <= 100:
                 raise ValueError('Invalid scene')
+            speech = 'first' in defaults['scenes'][code][key][0]
+            if legacy and not speech:
+                raise ValueError('Unknown legacy scene')
             for row in lines:
-                if not isinstance(row,dict) or set(row)-{'closing'}!={'first','second','narration','weight'} or type(row['weight'])!=int or not 0<=row['weight']<=100:
-                    raise ValueError('Invalid exchange')
-                if not isinstance(row.get('closing',''),str) or len(row.get('closing',''))>600:
-                    raise ValueError('Invalid closing line')
-                if any(not isinstance(row[k],str) or len(row[k])>600 or (k!='narration' and not row[k].strip()) for k in ('first','second','narration')):
-                    raise ValueError('Invalid lines')
+                if not isinstance(row, dict) or type(row.get('weight')) is not int or not 0 <= row['weight'] <= 100:
+                    raise ValueError('Invalid weight')
+                fields = {'narration'}
+                if speech:
+                    fields.update(('first', 'second'))
+                    if 'closing' in row:
+                        fields.add('closing')
+                if set(row) != fields | ({'weight'} if legacy else {'weight', 'id'}):
+                    raise ValueError('Invalid variant')
+                if not legacy:
+                    uid = row['id']
+                    if not isinstance(uid, str) or not re.fullmatch(r'[a-zA-Z0-9._-]{1,120}', uid) or uid in ids:
+                        raise ValueError('Invalid ID')
+                    ids.add(uid)
+                for k in fields:
+                    text = row[k]
+                    if (not isinstance(text, str) or len(text) > 600
+                            or (not speech or k in ('first', 'second')) and not text.strip()):
+                        raise ValueError('Invalid text')
+                    if not legacy:
+                        tokens = defaults['slots'][key].split()
+                        rest = re.sub(r'{{|}}|\{(\w+)\}', lambda m: ''
+                                      if not m[1] or m[1] in tokens else m[0], text)
+                        if '{' in rest or '}' in rest:
+                            raise ValueError('Invalid placeholder')
     raw=json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')).encode()
     if len(raw)>DIALOGUE_LIMIT:raise ValueError('Dialogue too large')
     temp=DIALOGUE_FILE.with_suffix('.'+uuid4().hex+'.tmp')

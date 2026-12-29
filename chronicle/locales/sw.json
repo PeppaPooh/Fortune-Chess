@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "sw",
+  "grammar": {
+    "names": {
+      "wk": "Mfalme mweupe",
+      "wq": "Malkia mweupe",
+      "wr": "Ngome nyeupe",
+      "wb": "Askofu mweupe",
+      "wn": "Farasi nyeupe",
+      "wp": "Pawni nyeupe",
+      "bk": "Mfalme mweusi",
+      "bq": "Malkia mweusi",
+      "br": "Ngome nyeusi",
+      "bb": "Askofu mweusi",
+      "bn": "Farasi nyeusi",
+      "bp": "Pawni nyeusi"
+    },
+    "guard": "Zamu",
+    "peril": [
+      "hatarini",
+      "ukingoni mwa kifo"
+    ],
+    "turncoat": "{actor} · Msaliti",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "Hariri mazungumzo",
+    "nounForm": "lower",
+    "verbs": {
+      "p": "anasonga",
+      "n": "anasonga",
+      "b": "anasonga",
+      "r": "anasonga",
+      "q": "anasonga",
+      "k": "anasonga"
+    }
+  },
+  "titles": {
+    "royal": "Changamoto ya mfalme",
+    "defiance": "Mwito wa mauti",
+    "mercy": "Bila huruma",
+    "fear": "Hatua ya shaka",
+    "terror": "Hofu",
+    "panic": "Mwisho wa dunia",
+    "unafraid": "Bila woga",
+    "advance": "Shambulio",
+    "lastStand": "Ngome ya mwisho",
+    "execution": "Hukumu",
+    "failedPitch": "Maneno matupu",
+    "betrayal": "Usaliti",
+    "again": "Kiapo kingine",
+    "reunion": "Marafiki wa zamani",
+    "desertion": "Kutoroka",
+    "kingChanges": "Taji lainama",
+    "alone": "Askari wa mwisho",
+    "swift": "Punde iliyoibwa",
+    "prophet": "Kaburi wazi",
+    "rally": "Ngoma",
+    "promotion": "Tuzo ya askari",
+    "plea": "Hakuna mateka",
+    "lastMercy": "Pigo moja",
+    "flinch": "Hofu ya mnyongaji",
+    "brutal.cruelty": "Ukatili",
+    "brutal.reckoning": "Malipo",
+    "brutal.equals": "Pambano la wakatili",
+    "brutal.turncoat": "Msaliti katili",
+    "story.turn": "Mwanzo wa zamu",
+    "story.response": "Jibu la haraka",
+    "story.fallback": "Hatua mbadala",
+    "story.skip": "Kuruka zamu",
+    "story.march": "Maandamano",
+    "story.danger": "Hatari",
+    "story.attack": "Shambulio",
+    "story.check": "Tishio kwa mfalme",
+    "story.mate": "Pigo la mwisho",
+    "story.crown": "Taji",
+    "story.castle": "Castling",
+    "story.ep": "En passant",
+    "story.halt": "Kukataa amri",
+    "story.fled": "Kutoroka",
+    "story.terms": "Mazungumzo ya kujisalimisha",
+    "story.blocked": "Mazungumzo yazuiwa",
+    "story.convert": "Kubadili upande",
+    "story.swift": "Kukatiza",
+    "story.resume": "Kuendelea na shambulio",
+    "story.cancel": "Kufuta shambulio",
+    "story.promote": "Kupandishwa cheo",
+    "story.fall": "Kuteka",
+    "story.dread": "Athari",
+    "story.reborn": "Ufufuo",
+    "story.shut": "Kurudi kumezuiwa",
+    "story.win": "Ushindi",
+    "story.draw": "Sare",
+    "story.break": "Kupenya",
+    "story.brave": "Ujasiri",
+    "story.inspire": "Hamasa"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "sw.royal.0d5c5a38eac7",
+        "first": "Piga hatua moja zaidi kama una ujasiri.",
+        "second": "…Baki na taji lako. Nitarudi alfajiri.",
+        "narration": "Mfalme akaweka shingo yake wazi bila kutetemeka. Huko {from}, upanga wa adui pekee ndio uliotetemeka.",
+        "weight": 1
+      },
+      {
+        "id": "sw.royal.b6db16396fdc",
+        "first": "Ulikuja kuchukua kichwa changu?",
+        "second": "Sasa naomba kurudi na changu.",
+        "narration": "Taji limeinama. Hakuna anayethubutu kulinyoosha.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "sw.defiance.b0237529bf6b",
+        "first": "Nani anafuata?",
+        "second": "Mauti yakinitaka yaje yenyewe.",
+        "narration": "Hatua moja mbele. Mikuki inapisha njia.",
+        "weight": 1
+      },
+      {
+        "id": "sw.defiance.66c4ce1f89e5",
+        "first": "Niandike jina gani kaburini?",
+        "second": "Lako.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "sw.mercy.69eb53e68508",
+        "first": "Uko tayari kufa?",
+        "second": "La. Wala sitakuwa tayari.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.mercy.797719d74631",
+        "first": "Neno la mwisho?",
+        "second": "Niulize tena nikizeeka.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "sw.fear.06e7b987c137",
+        "first": "Nani aliyepaza sauti, ‘Shambulieni!’?",
+        "second": "Mimi. Nilidhani wewe ndiye ungekimbia.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.fear.e00d10aa538e",
+        "first": "Mbona umesimama?",
+        "second": "Naona chini kabisa ya korongo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "sw.terror.1fd2d29ec69c",
+        "first": "Nitazame machoni.",
+        "second": "Tafadhali fumba macho.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.terror.a1487a7e0354",
+        "first": "Ni nini kinachogongana?",
+        "second": "Meno yangu, bwana.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "sw.panic.b3a6746018c6",
+        "first": "Unakimbilia wapi?",
+        "second": "Ng’ambo ya ubao!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.panic.3b61034c5595",
+        "first": "Hapo ndipo dunia inaishia!",
+        "second": "Na wanaonifuata pia!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "sw.unafraid.9817963f4b3e",
+        "first": "Nitazame machoni.",
+        "second": "Nimekutazama. Umepepesa kwanza.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.unafraid.c99334afdd29",
+        "first": "Huogopi mauti?",
+        "second": "Mauti yasubiri zamu yake.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "sw.advance.1f3092477e06",
+        "first": "Ukisonga hatua moja zaidi, utakufa.",
+        "second": "Basi kumbuka niliposimama.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.advance.0c88b32e64b1",
+        "first": "Umekuja peke yako?",
+        "second": "Mimi peke yangu sikutoshi?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "sw.lastStand.e70318217790",
+        "first": "Njia ya kurudi imefungwa.",
+        "second": "Sikuwa na nia ya kurudi.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.lastStand.1c97ef2876c3",
+        "first": "Nakupa saa moja zaidi.",
+        "second": "Ibaki kwako. Siku yako nayo inaelekea ukingoni.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "sw.execution.47c8183c984d",
+        "first": "Piga magoti.",
+        "second": "Nikianguka, sema kwamba nilipiga magoti.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.execution.0ba2b7f4c861",
+        "first": "Sitamwacha shahidi.",
+        "second": "Nani ataimba sifa zako?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "sw.failedPitch.c07a42eea075",
+        "first": "Nimetumia maneno yangu bora.",
+        "second": "Hazina yako ni ndogo mno.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.failedPitch.e02414d00cc9",
+        "first": "Hutanijibu?",
+        "second": "Nilikuwa nasubiri unyamaze.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "sw.betrayal.1fa19409b5a4",
+        "first": "Utamtazamaje mfalme wako usoni?",
+        "second": "Angalau nitaliona jua la kesho.",
+        "narration": "Beji ya zamani inang’olewa kifuani. Uzi wa mwisho unashikilia kwa muda mfupi.",
+        "weight": 1
+      },
+      {
+        "id": "sw.betrayal.b3fc2cd4e097",
+        "first": "Jana tuligawana mkate.",
+        "second": "Nilikupa kipande kikubwa.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "sw.again.8fcb8d044f8f",
+        "first": "Jana uliapa vivyo hivyo!",
+        "second": "Jana pia nilisema kwa dhati.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.again.d0862cdc0639",
+        "first": "Uko upande gani?",
+        "second": "Upepo unavuma kutoka wapi?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "sw.reunion.932ac03a95b7",
+        "first": "Bado unanitambua?",
+        "second": "Unainua bega kabla ya kupiga. Kama sasa.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.reunion.af825d04be36",
+        "first": "Mimi ndiye niliyekufundisha pigo hilo.",
+        "second": "Nilitumaini sitawahi kulazimika kulitumia dhidi yako.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "sw.desertion.c2a7e77b87a8",
+        "first": "Nimekunyima nini?",
+        "second": "Muda wa kufurahia zawadi zako.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.desertion.8c377830c17c",
+        "first": "Na ahadi yako je?",
+        "second": "Nilimwahidi pia mama yangu kwamba nitarudi nyumbani.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "sw.kingChanges.205c2e4dd818",
+        "first": "Bado tunakufa kwa ajili yako!",
+        "second": "Inatosha. Rudini nyumbani hai.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.kingChanges.389899ff2022",
+        "first": "Sasa tumtii nani?",
+        "second": "Nimemuuliza mshindi swali hilo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "sw.alone.2e92dcbcbb67",
+        "first": "Unamwomba nini mfalme wako mpya?",
+        "second": "Ardhi ya kulima kabla sijazikwa ndani yake.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.alone.390ff8e7e797",
+        "first": "Chukua bendera yetu.",
+        "second": "Nimeiachia nafasi tangu asubuhi.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "sw.swift.eed890a8a19c",
+        "first": "Uko mkononi mwangu!",
+        "second": "Fungua kiganja uone.",
+        "narration": "Jani kavu linachukua karne nzima kufika ardhini.",
+        "weight": 1
+      },
+      {
+        "id": "sw.swift.5670c8c2bffa",
+        "first": "Ngoja hatima yako!",
+        "second": "Na ijifunze kukimbia.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "sw.prophet.07c7a4318d9c",
+        "first": "Nilikuzika mwenyewe!",
+        "second": "Hukulichimba kaburi kwa kina.",
+        "narration": "Udongo wa kaburini unadondoka kutoka kwenye mkono wa vazi.",
+        "weight": 1
+      },
+      {
+        "id": "sw.prophet.21cd24d4dfde",
+        "first": "Una roho ngapi?",
+        "second": "Moja. Mwandishi amekosea hesabu.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "sw.rally.2476a082937e",
+        "first": "Songa mbele. Nitakulinda kwa nyuma.",
+        "second": "Basi nina mioyo miwili.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.rally.275b1d3a2ae8",
+        "first": "Unasikia ngoma?",
+        "second": "Nilidhani ni mapigo ya moyo wangu.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "sw.promotion.903f787e0d32",
+        "first": "Unataka tuzo gani?",
+        "second": "Nigeuke nione njia niliyopita.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.promotion.0b06594a6d99",
+        "first": "Hutapiga magoti tena.",
+        "second": "Acha niketi kwanza. Safari ilikuwa ndefu.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "sw.plea.81ec5c843bcc",
+        "first": "Najisalimisha! Nimeshajisalimisha!",
+        "second": "Kwani nilisema lini kwamba nachukua mateka?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.plea.f834ca48f8b9",
+        "first": "Nimeutupa upanga wangu!",
+        "second": "Vizuri. Sasa unaweza kukunja mikono yako yote miwili na kuniomba rehema.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "sw.plea.6952725d2ec8",
+        "first": "Tafadhali, nimalize kwa pigo moja…",
+        "second": "Nani aliyekuruhusu ufe kirahisi hivyo?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "sw.lastMercy.7a3639f3d9c8",
+        "first": "Omba rehema. Labda nitakumaliza kwa pigo moja.",
+        "second": "Upanga wako utakosa makali kabla hujanisikia nikiomba rehema.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Vizuri. Nawinda kwa raha zaidi nikiona mawindo yangu yakipambana."
+      },
+      {
+        "id": "sw.lastMercy.63bdfebd5b8c",
+        "first": "Piga magoti. Nakuahidi pigo moja tu.",
+        "second": "Magoti yangu ni magumu kuliko chuma chako.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Tuone kitakachovunjika kwanza."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "sw.flinch.95075671a47e",
+        "first": "Kumbe hata wewe unaogopa?",
+        "second": "Nyamaza! Bado wakati haujafika!",
+        "narration": "Uhai wa wengine haukuwa na thamani yoyote kwake. Kumbe uhai wake mwenyewe ulikuwa wa thamani kuliko dhahabu.",
+        "weight": 1
+      },
+      {
+        "id": "sw.flinch.6d2ebddea7aa",
+        "first": "Unangoja nini? Ulipotupeleka kufa ulikuwa na haraka sana.",
+        "second": "Hiyo ndiyo tahadhari!",
+        "narration": "Wengi walipiga magoti mbele ya mnyongaji. Sasa magoti yake mwenyewe yalitetemeka hata akashindwa kupiga hatua.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "sw.brutal.cruelty.ecaaa8faf0ea",
+        "narration": "Amri ilitekelezwa kama ilivyotolewa. Ila katika kuchagua jinsi ya kuitekeleza, ubunifu ulizidi kiasi.",
+        "weight": 1
+      },
+      {
+        "id": "sw.brutal.cruelty.07894e38724d",
+        "narration": "Ukatili ule uliwafanya hata wenzake wageuze nyuso zao. Vilio vilikuwa vimekoma kitambo, lakini hakuna aliyethubutu kuinua kichwa.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "sw.brutal.reckoning.2720d415c273",
+        "narration": "Zamani alicheka sana alipoona adui akiogopa kifo. Zamu yake ilipofika, kicheko kikamkwama kooni.",
+        "weight": 1
+      },
+      {
+        "id": "sw.brutal.reckoning.62489d8be936",
+        "narration": "Alipenda sana kusikia wengine wakiomba rehema. Leo alishtuka kuisikia sauti yake mwenyewe ikiomba rehema.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "sw.brutal.equals.6637c55f454f",
+        "narration": "Pigo baada ya pigo, mnyongaji alionja uchungu aliowapa wengine.",
+        "weight": 1
+      },
+      {
+        "id": "sw.brutal.equals.15c8f7df7939",
+        "narration": "Hatimaye wakakutana wawili waliofanana kwa kila hali. Hata ukichanganya mioyo yao, hungepata chembe ya huruma.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "sw.brutal.turncoat.fa7f474dfd2d",
+        "narration": "Rangi ya bendera haikuwa na maana kwake, mradi tu vita viendelee.",
+        "weight": 1
+      },
+      {
+        "id": "sw.brutal.turncoat.d2f0a97fbfe4",
+        "narration": "Mnyongaji hakuwahi kumhurumia adui hata mara moja. Lakini adui alipomhurumia, alikubali kwa furaha.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "sw.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "sw.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "sw.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "sw.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "sw.story.march.a18179494db3",
+        "narration": "Tarumbeta ya vita imelia. {actorNoun} amesonga kutoka {from} hadi {to}.",
+        "weight": 1
+      },
+      {
+        "id": "sw.story.march.b884900968ef",
+        "narration": "{actorNoun} ameondoka {from} na sasa analinda {to}.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "sw.story.danger.e3db38063785",
+        "narration": "Njia ya {actorNoun} kutoka {from} hadi {to} imejaa mikuki.",
+        "weight": 1
+      },
+      {
+        "id": "sw.story.danger.48362e88898f",
+        "narration": "Amri ni kutoka {from} hadi {to}. Mauti yanamvizia {actorNoun}.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "sw.story.attack.4f2b9ebf0fb6",
+        "narration": "Huko {from}, {actorNoun} amechomoa upanga. Shabaha yake ni {targetNoun} aliye {to}.",
+        "weight": 1
+      },
+      {
+        "id": "sw.story.attack.cb7ab6d30fb4",
+        "narration": "Kutoka {from}, macho ya {actorNoun} yanamfuata {targetNoun} huko {to}.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "sw.story.check.36f1b4e4dc3b",
+        "narration": "{actorNoun} akitoka {from} kwenda {to}, mfalme aliye {kingSquare} atakuwa shakani. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "sw.story.mate.8c35c721538a",
+        "narration": "Hatua moja ya {actorNoun} kutoka {from} hadi {to} ingemaliza utawala. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "sw.story.crown.e7971d29b047",
+        "narration": "Kutoka {from}, {actorNoun} analenga taji lililo {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "sw.story.castle.3734b9a09039",
+        "narration": "Chini ya ulinzi wa ngome, {actorNoun} ametoka {from} hadi {to}. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "sw.story.ep.543ce2fd360f",
+        "narration": "{actorNoun} anataka kutoka {from} hadi {to} ili kukamata pawni wa {spot} kwa en passant. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "sw.story.halt.25d20a564d42",
+        "narration": "Amri imepotelea upeponi. {actorNoun} angali {from}.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "sw.story.fled.76042d84a3c5",
+        "narration": "{actorNoun} ametoroka kutoka kwenye ubao. Kofia ya chuma tu imebaki {from}.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "sw.story.terms.e430029d1418",
+        "narration": "Panga zimetulia. Kiapo cha uaminifu kitaokoa uhai. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "sw.story.blocked.3696248cc9f2",
+        "narration": "Hakutakuwa na mazungumzo. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "sw.story.convert.40c8c2337c26",
+        "narration": "{targetNoun} amebadili bendera huko {spot}. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "sw.story.convert.76ca535a1cfe",
+        "narration": "{targetNoun} ameapa kuitumikia kambi nyingine bila kuondoka {spot}. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "sw.story.swift.6b98b77be758",
+        "narration": "{targetNoun} ameiba muda mfupi kutoka kwa hatima. Anaweza kusonga kwanza au kuacha nafasi hiyo ipite.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "sw.story.resume.0c480400df1f",
+        "narration": "Upanga umeshuka tena huko {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "sw.story.cancel.04cc7e240a15",
+        "narration": "Pigo limekata hewa.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "sw.story.promote.d5d3278bcde7",
+        "narration": "Safari ya pawni imeishia {to}. Sasa inapandishwa cheo. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "sw.story.fall.504877f5f1db",
+        "narration": "{targetNoun} ameanguka huko {spot}. Mwangwi wa pigo bado unasikika.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "sw.story.fall.23b3502c4278",
+        "narration": "Sauti moja imenyamaza huko {spot}. {targetNoun} ameanguka vitani.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "sw.story.dread.7634c5d12d9f",
+        "narration": "Hofu italinda eneo hilo kwa zamu moja zaidi.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "sw.story.reborn.a1972266d414",
+        "narration": "Wino wa tangazo la kifo haujakauka. {targetNoun} amerudi {home}.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "sw.story.shut.b2264fd1cad9",
+        "narration": "Tayari kuna kete kwenye kisanduku cha {home}. Kaburi halikufunguka.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "sw.story.win.72322ca42c85",
+        "narration": "Ngoma ya mwisho imenyamaza. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "sw.story.draw.ab5033454cc1",
+        "narration": "Mataji mawili mavumbini. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "sw.story.break.db9ab1982672",
+        "narration": "{actorNoun} ameinua bendera yake huko {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "sw.story.brave.7ad4eee09750",
+        "narration": "{brave} · {actor} · Kelele ya vita imeshinda hofu.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "sw.story.inspire.ef5ca1f6e82d",
+        "narration": "{inspire} · {ally} · {allySquare} · Kelele ya vita imeshinda hofu.",
+        "weight": 1
+      }
+    ]
+  }
+}

@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "hi",
+  "grammar": {
+    "names": {
+      "wk": "सफ़ेद राजा",
+      "wq": "सफ़ेद वज़ीर",
+      "wr": "सफ़ेद हाथी",
+      "wb": "सफ़ेद ऊँट",
+      "wn": "सफ़ेद घोड़ा",
+      "wp": "सफ़ेद प्यादा",
+      "bk": "काला राजा",
+      "bq": "काला वज़ीर",
+      "br": "काला हाथी",
+      "bb": "काला ऊँट",
+      "bn": "काला घोड़ा",
+      "bp": "काला प्यादा"
+    },
+    "guard": "चाल",
+    "peril": [
+      "संकट में",
+      "मौत के कगार पर"
+    ],
+    "turncoat": "{actor} · गद्दार",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "संवाद संपादित करें",
+    "nounForm": "plain",
+    "verbs": {
+      "p": "आगे बढ़ता है",
+      "n": "आगे बढ़ता है",
+      "b": "आगे बढ़ता है",
+      "r": "आगे बढ़ता है",
+      "q": "आगे बढ़ता है",
+      "k": "आगे बढ़ता है"
+    }
+  },
+  "titles": {
+    "royal": "राजा की ललकार",
+    "defiance": "मौत को न्योता",
+    "mercy": "बेरहमी",
+    "fear": "काँपते कदम",
+    "terror": "दहशत",
+    "panic": "सरहद पार",
+    "unafraid": "निडर",
+    "advance": "धावा",
+    "lastStand": "अंतिम मोर्चा",
+    "execution": "सज़ा",
+    "failedPitch": "अनसुनी पुकार",
+    "betrayal": "गद्दारी",
+    "again": "फिर नई कसम",
+    "reunion": "पुराने साथी",
+    "desertion": "पलायन",
+    "kingChanges": "झुकता ताज",
+    "alone": "आखिरी सिपाही",
+    "swift": "चुराया हुआ पल",
+    "prophet": "खुली कब्र",
+    "rally": "नगाड़ा",
+    "promotion": "प्यादे की मंज़िल",
+    "plea": "समर्पण नामंज़ूर",
+    "lastMercy": "एक ही वार",
+    "flinch": "जल्लाद का डर",
+    "brutal.cruelty": "क्रूरता",
+    "brutal.reckoning": "हिसाब चुकता",
+    "brutal.equals": "क्रूर योद्धाओं का द्वंद्व",
+    "brutal.turncoat": "क्रूर दलबदलू",
+    "story.turn": "चाल की शुरुआत",
+    "story.response": "तेज़ जवाब",
+    "story.fallback": "वैकल्पिक चाल",
+    "story.skip": "जवाब छोड़ना",
+    "story.march": "कूच",
+    "story.danger": "खतरा",
+    "story.attack": "हमला",
+    "story.check": "राजा पर खतरा",
+    "story.mate": "अंतिम वार",
+    "story.crown": "मुकुट",
+    "story.castle": "कैसलिंग",
+    "story.ep": "एन पासां",
+    "story.halt": "आदेश से इनकार",
+    "story.fled": "पलायन",
+    "story.terms": "समर्पण की बातचीत",
+    "story.blocked": "बातचीत में बाधा",
+    "story.convert": "दल बदलना",
+    "story.swift": "बीच में चाल",
+    "story.resume": "हमला फिर शुरू",
+    "story.cancel": "हमला रद्द",
+    "story.promote": "पदोन्नति",
+    "story.fall": "मोहरा लेना",
+    "story.dread": "असर",
+    "story.reborn": "पुनर्जीवन",
+    "story.shut": "वापसी में बाधा",
+    "story.win": "जीत",
+    "story.draw": "बराबरी",
+    "story.break": "घेरा तोड़ना",
+    "story.brave": "बहादुरी",
+    "story.inspire": "प्रेरणा"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "hi.royal.2b110f306816",
+        "first": "एक कदम और बढ़ाकर तो देखो।",
+        "second": "…ताज अपने पास रखिए। भोर में फिर आऊँगा।",
+        "narration": "राजा ने गर्दन आगे कर दी। {from} पर सिर्फ़ तलवार काँपी।",
+        "weight": 1
+      },
+      {
+        "id": "hi.royal.2ff92f7fb592",
+        "first": "मेरा सिर चाहिए था न?",
+        "second": "अब अपना बचाने की सोच रहा हूँ।",
+        "narration": "ताज टेढ़ा हो गया। किसी का हाथ उसे सीधा करने नहीं उठा।",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "hi.defiance.ee5cf758d2b4",
+        "first": "अगली बारी किसकी है?",
+        "second": "मौत को मुझसे काम है तो खुद आए।",
+        "narration": "एक कदम आगे बढ़ा। भालों के बीच राह बन गई।",
+        "weight": 1
+      },
+      {
+        "id": "hi.defiance.e5960079ebe7",
+        "first": "कब्र पर क्या लिखूँ?",
+        "second": "अपना नाम।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "hi.mercy.b10e15ea0e92",
+        "first": "मरने को तैयार हो?",
+        "second": "न आज, न सौ बरस बाद।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.mercy.06d8878581fe",
+        "first": "आखिरी इच्छा?",
+        "second": "जब बुढ़ापे में मरने लगूँ, तब पूछना।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "hi.fear.98ea581ca088",
+        "first": "धावा बोलने को किसने कहा?",
+        "second": "मैंने। सोचा था दौड़ोगे तुम।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.fear.3c60da245a39",
+        "first": "पाँव क्यों थम गए?",
+        "second": "नीचे खाई है जनाब।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "hi.terror.a603de8ea833",
+        "first": "मेरी आँखों में देखो।",
+        "second": "इनमें तो मेरी चिता जल रही है।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.terror.69b128882866",
+        "first": "ये कैसी खटखट है?",
+        "second": "मेरे दाँत हैं, हुज़ूर।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "hi.panic.867bd4dbb3be",
+        "first": "कहाँ भागे जाते हो?",
+        "second": "बिसात के पार!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.panic.deb049c1891a",
+        "first": "आगे दुनिया खत्म है!",
+        "second": "तो पीछा भी खत्म होगा!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "hi.unafraid.1855a1075b9f",
+        "first": "डर नहीं लगता?",
+        "second": "था। पहली जंग में खर्च हो गया।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.unafraid.37cd54df14c0",
+        "first": "मेरी आँखों में देखो।",
+        "second": "देख लिया। पलक तुम्हारी झपकी।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "hi.advance.8223d0d4fcb1",
+        "first": "एक कदम और तो जान जाएगी।",
+        "second": "गिनना शुरू करो।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.advance.9de9737f3351",
+        "first": "अकेले आए हो?",
+        "second": "क्यों, कम पड़ूँगा?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "hi.lastStand.a5cba69794b4",
+        "first": "पीछे कोई राह नहीं।",
+        "second": "मुझे चाहिए भी नहीं।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.lastStand.0219c052c22b",
+        "first": "एक घड़ी और जी लो।",
+        "second": "तुम रख लो। तुम्हें ज़रूरत पड़ेगी।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "hi.execution.e36978508c40",
+        "first": "घुटने टेको।",
+        "second": "जब गिरूँ, तब मान लेना कि घुटने टेक दिए।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.execution.8753fca4b78d",
+        "first": "गवाह कोई नहीं बचेगा।",
+        "second": "तो तुम्हारे गीत कौन गाएगा?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "hi.failedPitch.46f8a0a00358",
+        "first": "मेरे पास और शब्द नहीं।",
+        "second": "चलो कुछ तो अच्छा हुआ।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.failedPitch.99a05a6acfc2",
+        "first": "जवाब नहीं दोगे?",
+        "second": "तलवार सुनाई नहीं दी?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "hi.betrayal.7ab034416294",
+        "first": "अब राजा को क्या मुँह दिखाओगे?",
+        "second": "कम से कम कल का सूरज तो देखूँगा।",
+        "narration": "सीने से पुराना तमगा उखड़ा। बस एक धागा पल भर और टिका रहा।",
+        "weight": 1
+      },
+      {
+        "id": "hi.betrayal.87a6d6a068ed",
+        "first": "कल एक ही रोटी बाँटी थी।",
+        "second": "बड़ा टुकड़ा तुम्हें दिया था।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "hi.again.789ef5081a6f",
+        "first": "कल भी यही कसम खाई थी!",
+        "second": "कल भी दिल से खाई थी।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.again.79b3fc04fb60",
+        "first": "किधर हो अब?",
+        "second": "हवा किधर है?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "hi.reunion.ae7357642ec8",
+        "first": "पहचाना?",
+        "second": "वार से पहले आज भी कंधा उठता है।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.reunion.f1fcc8659820",
+        "first": "यह दाँव मैंने सिखाया था।",
+        "second": "दुआ की थी कि कभी तुम्हीं पर इसे आज़माना न पड़े।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "hi.desertion.86067d07b7c2",
+        "first": "मैंने तुम्हें क्या नहीं दिया?",
+        "second": "जीने की मोहलत।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.desertion.6b06650f59c3",
+        "first": "और वचन का क्या हुआ?",
+        "second": "माँ से भी वादा किया था कि घर लौटूँगा।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "hi.kingChanges.761287c41c24",
+        "first": "हम तो अब भी आपके लिए लड़ रहे हैं!",
+        "second": "अब मेरे नाम पर और जानें मत दो।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.kingChanges.20d4b7d70dd7",
+        "first": "अब किसका हुक्म चलेगा?",
+        "second": "विजेता से यही पूछ रहा था।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "hi.alone.a4e94a70d157",
+        "first": "क्या इनाम चाहिए?",
+        "second": "थोड़ी मिट्टी। जीते जी जोतने को।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.alone.5ae09ad0235e",
+        "first": "अब इस झंडे के नीचे लड़ो।",
+        "second": "सुबह से इसी के लिए जगह बचा रखी थी।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "hi.swift.20cf93459610",
+        "first": "आ गए मुट्ठी में!",
+        "second": "खोलकर तो देखो।",
+        "narration": "एक सूखे पत्ते को ज़मीन छूने में सदियाँ लगीं।",
+        "weight": 1
+      },
+      {
+        "id": "hi.swift.254d35c2c30a",
+        "first": "तकदीर से भागोगे?",
+        "second": "उसे भी दौड़ना सीखने दो।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "hi.prophet.a25007f0eb8c",
+        "first": "तुम्हारी चिता मैंने जलाई थी!",
+        "second": "लकड़ी गीली थी।",
+        "narration": "आस्तीन से मुट्ठी भर मिट्टी झर गई।",
+        "weight": 1
+      },
+      {
+        "id": "hi.prophet.d91a82cc4130",
+        "first": "कितनी जानें हैं तुम्हारी?",
+        "second": "एक। मुंशी ने गिनती में गड़बड़ की है।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "hi.rally.586c5615045a",
+        "first": "चलो, पीछे मैं हूँ।",
+        "second": "तो आज दो दिल धड़केंगे।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.rally.0c100021868f",
+        "first": "नगाड़ा सुन रहे हो?",
+        "second": "मुझे लगा मेरी धड़कन है।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "hi.promotion.d4bd397f84b2",
+        "first": "क्या इनाम लोगे?",
+        "second": "एक बार मुड़कर रास्ता देख लूँ।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.promotion.3321ebccbe25",
+        "first": "अब कभी झुकना नहीं पड़ेगा।",
+        "second": "पहले ज़रा बैठ तो लूँ।",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "hi.plea.7b044d189813",
+        "first": "हार मान ली! मैंने हार मान ली है!",
+        "second": "मैंने कब कहा था कि यहाँ बंदियों की जान बख़्शी जाती है?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.plea.a9bb17aa84c1",
+        "first": "मैंने तलवार भी फेंक दी!",
+        "second": "अच्छा है। अब दोनों हाथ जोड़कर रहम की भीख माँगो।",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "hi.plea.d5523c55f6b1",
+        "first": "बस एक ही वार में ख़त्म कर दो, दया करो…",
+        "second": "इतनी आसान मौत की इजाज़त किसने दी तुम्हें?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "hi.lastMercy.4c0b02e34b53",
+        "first": "रहम की भीख माँगो। शायद एक ही वार में काम तमाम कर दूँ।",
+        "second": "मेरे मुँह से ऐसी बात सुनने से पहले तुम्हारी तलवार की धार घिस जाएगी।",
+        "narration": "",
+        "weight": 1,
+        "closing": "खूब! शिकार में थोड़ा दम हो तभी तो मज़ा आता है।"
+      },
+      {
+        "id": "hi.lastMercy.3f7cea4ca3c2",
+        "first": "घुटने टेको। बस एक वार लगेगा।",
+        "second": "मेरे घुटने तुम्हारे फ़ौलाद से भी सख़्त हैं।",
+        "narration": "",
+        "weight": 1,
+        "closing": "देखते हैं, पहले क्या टूटता है।"
+      }
+    ],
+    "flinch": [
+      {
+        "id": "hi.flinch.406ebb6dfcbe",
+        "first": "तो तुम्हें भी डर लगता है?",
+        "second": "चुप! अभी सही वक़्त नहीं आया है, बस।",
+        "narration": "दूसरों की जान की क़ीमत एक कौड़ी भी नहीं थी। अपनी जान अचानक अनमोल हो गई।",
+        "weight": 1
+      },
+      {
+        "id": "hi.flinch.839efa2e2664",
+        "first": "अब किस बात की देर है? हमें मौत के मुँह में भेजने की तो बड़ी जल्दी थी।",
+        "second": "इसे समझदारी कहते हैं!",
+        "narration": "जिस जल्लाद के आगे न जाने कितनों ने घुटने टेके थे, आज उसी के पाँव डर के मारे जम गए।",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "hi.brutal.cruelty.137459a16019",
+        "narration": "हुक्म की तामील में कोई कसर नहीं छोड़ी गई। बस तरीक़ा चुनने में कल्पना को कुछ ज़्यादा ही छूट मिल गई।",
+        "weight": 1
+      },
+      {
+        "id": "hi.brutal.cruelty.ec9552314bb1",
+        "narration": "बेरहमी का आलम ये था कि अपने सिपाहियों ने भी मुँह फेर लिया। चीखें थमने के बहुत देर बाद तक किसी ने सिर नहीं उठाया।",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "hi.brutal.reckoning.c24d5cca0854",
+        "narration": "मरते हुए दुश्मनों का डर देखकर बड़ी हँसी आती थी। अपनी बारी आई तो सारी हँसी ग़ायब हो गई।",
+        "weight": 1
+      },
+      {
+        "id": "hi.brutal.reckoning.230b0e9a5c56",
+        "narration": "रहम की भीख सुनने में कितना मज़ा आता था। आज वही अल्फ़ाज़ अपनी आवाज़ में कितने अजनबी लगे।",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "hi.brutal.equals.a950c34eb9b1",
+        "narration": "हर वार के साथ जल्लाद को अपने शिकार का दर्द समझ में आने लगा।",
+        "weight": 1
+      },
+      {
+        "id": "hi.brutal.equals.8c7eac2c7417",
+        "narration": "आख़िर दो हममिज़ाज मिल ही गए। दोनों के दिल टटोल लो, रहम की एक बूँद नहीं मिलेगी।",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "hi.brutal.turncoat.e4cc122c7c3c",
+        "narration": "झंडे का रंग चाहे जो हो, जंग जारी रहनी चाहिए।",
+        "weight": 1
+      },
+      {
+        "id": "hi.brutal.turncoat.32232a9cb6e3",
+        "narration": "जिस जल्लाद ने कभी किसी पर रहम नहीं किया, उसने दुश्मन का रहम ख़ुशी से क़बूल कर लिया।",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "hi.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "hi.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "hi.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "hi.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "hi.story.march.f583218fe9a1",
+        "narration": "रणभेरी बजी। {actorNoun} ने {from} से {to} की ओर कूच किया।",
+        "weight": 1
+      },
+      {
+        "id": "hi.story.march.091017192d26",
+        "narration": "{from} सूना हुआ। {to} पर अब {actorNoun} का पहरा है।",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "hi.story.danger.bf1c701c657d",
+        "narration": "{actorNoun} के लिए {from} से {to} की राह पर भाले बिछे हैं।",
+        "weight": 1
+      },
+      {
+        "id": "hi.story.danger.d119e75a649c",
+        "narration": "{from} से {to} जाने का हुक्म मिला। मौत {actorNoun} की राह देख रही है।",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "hi.story.attack.b35bfc171322",
+        "narration": "{from} पर {actorNoun} की तलवार खिंची। {to} पर निशाना है {targetNoun}।",
+        "weight": 1
+      },
+      {
+        "id": "hi.story.attack.f02a170633a1",
+        "narration": "{actorNoun} की नज़र {from} से {to} पर पड़ी। ख़तरे में है {targetNoun}।",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "hi.story.check.8cbd8181f4a1",
+        "narration": "{actorNoun} ने {from} से {to} की चाल चली तो {kingSquare} पर शह लगेगी। ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "hi.story.mate.48c3c4202a90",
+        "narration": "अगर {actorNoun} ने {from} से {to} की चाल चली, तो एक ही वार में राज खत्म। ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "hi.story.crown.f4c6499fd033",
+        "narration": "{from} से {actorNoun} की नज़र {to} के ताज पर है। ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "hi.story.castle.0e636b736b01",
+        "narration": "किलेबंदी। हाथी की ओट में {actorNoun} ने {from} से {to} की चाल चली। {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "hi.story.ep.413621614d23",
+        "narration": "{actorNoun} का इरादा {from} से {to} जाकर {spot} के प्यादे को एन पासां में मारने का है। ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "hi.story.halt.5e4789f054fd",
+        "narration": "हुक्म हवा में खो गया। {actorNoun} अब भी {from} पर है।",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "hi.story.fled.8e9fefad9d05",
+        "narration": "{from} पर खाली कवच है। {actorNoun} बिसात छोड़कर भाग निकला।",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "hi.story.terms.0bd575648c50",
+        "narration": "तलवारें थमीं। जान के बदले वफ़ा माँगी गई। · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "hi.story.blocked.dc684d8a6223",
+        "narration": "बातचीत की नौबत ही नहीं आई। {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "hi.story.convert.cf2e2010c37a",
+        "narration": "{spot} पर {targetNoun} ने झंडा बदल लिया। ({team})",
+        "weight": 1
+      },
+      {
+        "id": "hi.story.convert.738fa15e16ed",
+        "narration": "{targetNoun} ने {spot} पर नए पक्ष की वफ़ादारी की कसम खाई। ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "hi.story.swift.a605809a8159",
+        "narration": "{targetNoun} ने तक़दीर से एक पल चुरा लिया। अब पहले चाल चलने या यह मौका छोड़ने का विकल्प है।",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "hi.story.resume.196ff5ce3e77",
+        "narration": "{spot} पर फिर वार हुआ। ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "hi.story.cancel.92bade960acc",
+        "narration": "वार हवा चीर गया।",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "hi.story.promote.b0f660335b64",
+        "narration": "{to} पर प्यादे का सफ़र पूरा हुआ। {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "hi.story.fall.ff647a9bc968",
+        "narration": "{spot} पर {targetNoun} की साँस थम गई।{landing}",
+        "weight": 1
+      },
+      {
+        "id": "hi.story.fall.ee2edce9806d",
+        "narration": "{spot} पर एक आवाज़ बुझ गई। {targetNoun} का अंत हुआ।{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "hi.story.dread.5720344d2ad8",
+        "narration": "अगली बारी तक यहाँ दहशत का पहरा है।",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "hi.story.reborn.1df76d8d2aa1",
+        "narration": "मौत की स्याही अभी गीली है। {home} पर फिर {targetNoun} है।",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "hi.story.shut.208f9110eec3",
+        "narration": "{home} पर पहले से एक मोहरा है। कब्र बंद रही।",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "hi.story.win.ddaf8a816307",
+        "narration": "आखिरी नगाड़ा चुप हुआ। {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "hi.story.draw.fcac9a497db4",
+        "narration": "दोनों ताज धूल में। {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "hi.story.break.d81c1433d61a",
+        "narration": "{to} पर {actorNoun} का झंडा लहराया।",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "hi.story.brave.0e919e1e9056",
+        "narration": "{brave} · {actor} · रणघोष में डर डूब गया।",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "hi.story.inspire.d32078cbc915",
+        "narration": "{inspire} · {ally} · {allySquare} · रणघोष में डर डूब गया।",
+        "weight": 1
+      }
+    ]
+  }
+}

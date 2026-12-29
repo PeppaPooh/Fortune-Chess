@@ -1,0 +1,798 @@
+{
+  "version": 2,
+  "locale": "es",
+  "grammar": {
+    "names": {
+      "wk": "Rey blanco",
+      "wq": "Dama blanca",
+      "wr": "Torre blanca",
+      "wb": "Alfil blanco",
+      "wn": "Caballo blanco",
+      "wp": "Peón blanco",
+      "bk": "Rey negro",
+      "bq": "Dama negra",
+      "br": "Torre negra",
+      "bb": "Alfil negro",
+      "bn": "Caballo negro",
+      "bp": "Peón negro"
+    },
+    "guard": "Turno",
+    "peril": [
+      "en peligro",
+      "al borde de la muerte"
+    ],
+    "turncoat": "{actor} · Traición",
+    "separator": ": ",
+    "roleJoin": " · ",
+    "die": "{skill}",
+    "forced": "{brutal} · {yes}",
+    "royalHalt": true,
+    "finishKind": "result",
+    "edit": "Editar diálogos",
+    "nounForm": "spanish",
+    "verbs": {
+      "p": "avanza",
+      "n": "avanza",
+      "b": "avanza",
+      "r": "avanza",
+      "q": "avanza",
+      "k": "avanza"
+    }
+  },
+  "titles": {
+    "royal": "El último desafío",
+    "defiance": "Reto a la muerte",
+    "mercy": "Sin piedad",
+    "fear": "La carga vacila",
+    "terror": "Bajo la visera",
+    "panic": "Fuera del mundo",
+    "unafraid": "Sin miedo",
+    "advance": "La brecha",
+    "lastStand": "Última defensa",
+    "execution": "Sentencia",
+    "failedPitch": "Palabras vanas",
+    "betrayal": "Juramento roto",
+    "again": "Otro juramento",
+    "reunion": "Viejos camaradas",
+    "desertion": "Deserción",
+    "kingChanges": "La corona se inclina",
+    "alone": "El último recluta",
+    "swift": "Un instante robado",
+    "prophet": "La tumba se abre",
+    "rally": "El tambor",
+    "promotion": "El premio del peón",
+    "plea": "Rendición denegada",
+    "lastMercy": "Una muerte rápida",
+    "flinch": "El miedo del verdugo",
+    "brutal.cruelty": "Crueldad",
+    "brutal.reckoning": "Ajuste de cuentas",
+    "brutal.equals": "Duelo de crueles",
+    "brutal.turncoat": "Desertor cruel",
+    "story.turn": "Inicio del turno",
+    "story.response": "Respuesta veloz",
+    "story.fallback": "Jugada alternativa",
+    "story.skip": "Ceder el paso",
+    "story.march": "Marcha",
+    "story.danger": "Peligro",
+    "story.attack": "Ataque",
+    "story.check": "Amenaza al rey",
+    "story.mate": "Golpe final",
+    "story.crown": "La corona",
+    "story.castle": "Enroque",
+    "story.ep": "Captura al paso",
+    "story.halt": "Orden rechazada",
+    "story.fled": "Huida",
+    "story.terms": "Negociación",
+    "story.blocked": "Negociación impedida",
+    "story.convert": "Cambio de bando",
+    "story.swift": "Interrupción veloz",
+    "story.resume": "Se reanuda el ataque",
+    "story.cancel": "Ataque cancelado",
+    "story.promote": "Promoción",
+    "story.fall": "Captura",
+    "story.dread": "Secuelas",
+    "story.reborn": "Resurrección",
+    "story.shut": "Regreso impedido",
+    "story.win": "Victoria",
+    "story.draw": "Tablas",
+    "story.break": "Ruptura",
+    "story.brave": "Valentía",
+    "story.inspire": "Inspiración"
+  },
+  "aliases": {
+    "story.attackCheck": "story.check",
+    "story.epCheck": "story.check",
+    "story.crownCheck": "story.check",
+    "story.mateCapture": "story.mate",
+    "story.eloquent": "story.terms",
+    "story.eloquentMany": "story.terms",
+    "story.parley": "story.terms",
+    "story.chorus": "story.terms",
+    "story.epTerms": "story.terms",
+    "story.epTwice": "story.terms",
+    "story.brutal": "story.blocked",
+    "story.blockedBrave": "story.blocked",
+    "story.blockedInspire": "story.blocked",
+    "story.blockedNone": "story.blocked",
+    "story.breakCheck": "story.break"
+  },
+  "motifs": {},
+  "scenes": {
+    "royal": [
+      {
+        "id": "es.royal.091f1279dee3",
+        "first": "Da otro paso, si te atreves.",
+        "second": "…Conservad la corona. Volveré al alba.",
+        "narration": "El rey ofrece el cuello sin temblar. En {from}, tiembla el acero.",
+        "weight": 1
+      },
+      {
+        "id": "es.royal.b4f4342415b8",
+        "first": "¿Venías por mi cabeza?",
+        "second": "Venía a inclinar la mía, majestad.",
+        "narration": "La corona se ladea. Nadie se atreve a enderezarla.",
+        "weight": 1
+      }
+    ],
+    "defiance": [
+      {
+        "id": "es.defiance.2ebfdc9c36a0",
+        "first": "¿Quién sigue?",
+        "second": "Si la muerte me quiere, que venga en persona.",
+        "narration": "Al dar un paso al frente, se apartan las lanzas.",
+        "weight": 1
+      },
+      {
+        "id": "es.defiance.d5a06718b1eb",
+        "first": "Dime tu nombre para la lápida.",
+        "second": "Deja sitio para el tuyo también.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "mercy": [
+      {
+        "id": "es.mercy.bce83a8037a3",
+        "first": "¿Te has preparado para morir?",
+        "second": "Ni hoy ni en cien inviernos.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.mercy.608229d3cf0d",
+        "first": "¿Últimas palabras?",
+        "second": "Vuelve a preguntarme cuando esté para morir de viejo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "fear": [
+      {
+        "id": "es.fear.6d8bd7ebaba3",
+        "first": "¿Quién gritó «¡A la carga!»?",
+        "second": "Yo. Contaba con que corrieras tú.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.fear.53b652f1f1b8",
+        "first": "¿Por qué te detienes?",
+        "second": "Desde aquí se ve el fondo.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "terror": [
+      {
+        "id": "es.terror.0138cbb71a34",
+        "first": "Mírame bien.",
+        "second": "Baja la visera, por piedad.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.terror.70eb9bd75ee7",
+        "first": "¿Qué castañetea?",
+        "second": "Mis dientes. El resto se ha helado.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "panic": [
+      {
+        "id": "es.panic.cc3f428db566",
+        "first": "¿Adónde vas?",
+        "second": "¡Fuera del tablero!",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.panic.4762366abcd4",
+        "first": "¡Ahí se acaba el mundo!",
+        "second": "¡Gracias por el aviso!",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "unafraid": [
+      {
+        "id": "es.unafraid.c2903f7769c9",
+        "first": "Mírame a los ojos.",
+        "second": "Ya lo hice. Parpadeaste.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.unafraid.298ba2e9acd9",
+        "first": "¿No temes a la muerte?",
+        "second": "Que espere su turno.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "advance": [
+      {
+        "id": "es.advance.7aee528af037",
+        "first": "¡Un paso más y mueres!",
+        "second": "Pues recuerda dónde estaba.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.advance.c060e603aebb",
+        "first": "¿Sin escolta?",
+        "second": "¿Con uno ya tienes de sobra?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastStand": [
+      {
+        "id": "es.lastStand.0cf18db2f06b",
+        "first": "Ya no hay retirada.",
+        "second": "No pensaba volver.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.lastStand.444b2ed5764a",
+        "first": "Te doy una hora más.",
+        "second": "Guárdatela. También a ti se te acaba el día.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "execution": [
+      {
+        "id": "es.execution.03d4fa27b818",
+        "first": "De rodillas.",
+        "second": "Cuando caiga, podrás decir que obedecí.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.execution.af5183bfa883",
+        "first": "No dejo testigos.",
+        "second": "¿Quién canta entonces tus hazañas?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "failedPitch": [
+      {
+        "id": "es.failedPitch.68f1ddc99f70",
+        "first": "He gastado mis mejores palabras.",
+        "second": "Pues nos hemos quedado los dos más pobres.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.failedPitch.3749f24d93e1",
+        "first": "¿No vas a contestar?",
+        "second": "Esperaba a que te callaras.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "betrayal": [
+      {
+        "id": "es.betrayal.1e68c669aca0",
+        "first": "¡Traición! ¿Cómo mirarás al rey a la cara?",
+        "second": "Al menos veré el sol de mañana.",
+        "narration": "Arranca la vieja insignia del peto. Un último hilo resiste un instante.",
+        "weight": 1
+      },
+      {
+        "id": "es.betrayal.69859bc0550f",
+        "first": "Anoche partimos el mismo pan.",
+        "second": "Te dejé el trozo más grande.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "again": [
+      {
+        "id": "es.again.f72d880a824d",
+        "first": "¡Ayer juraste lo mismo!",
+        "second": "Ayer también lo decía de corazón.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.again.c496b1cd77a3",
+        "first": "¿De qué lado estás?",
+        "second": "¿De dónde sopla el viento?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "reunion": [
+      {
+        "id": "es.reunion.45827e1f012e",
+        "first": "¿Aún me reconoces?",
+        "second": "Alzas el hombro antes de atacar. Como ahora.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.reunion.7e04a094088a",
+        "first": "Yo te enseñé ese golpe.",
+        "second": "Recé para no tener que usarlo contra ti.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "desertion": [
+      {
+        "id": "es.desertion.27b6c120f6d7",
+        "first": "¿No te di cuanto pedías?",
+        "second": "Todo salvo tiempo para gozarlo.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.desertion.e097aad0c947",
+        "first": "¿Y tu juramento?",
+        "second": "Prometisteis a mi madre que volvería a casa.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "kingChanges": [
+      {
+        "id": "es.kingChanges.d90dcec6f140",
+        "first": "¡Aún morimos por vos!",
+        "second": "Que mi nombre sea lo último que entreguéis.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.kingChanges.b177d5941163",
+        "first": "¿A quién servimos ahora?",
+        "second": "Acabo de preguntárselo al vencedor.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "alone": [
+      {
+        "id": "es.alone.f80822d20333",
+        "first": "¿Qué pides a tu nuevo rey?",
+        "second": "Tierra que arar antes de yacer bajo ella.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.alone.3f8ca425e3f0",
+        "first": "Ponte bajo nuestra bandera.",
+        "second": "Llevo todo el día guardándoos este sitio.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "swift": [
+      {
+        "id": "es.swift.41a2cf9e5f65",
+        "first": "¡Te tengo!",
+        "second": "Cierra el puño. ¿Qué queda?",
+        "narration": "Una hoja seca tarda una eternidad en tocar el suelo.",
+        "weight": 1
+      },
+      {
+        "id": "es.swift.a44c4ece7287",
+        "first": "¡Quieto! Afronta tu destino.",
+        "second": "Que aprenda a correr.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "prophet": [
+      {
+        "id": "es.prophet.ebd69cbca3b5",
+        "first": "¡Te vi morir!",
+        "second": "Yo también. Mucho antes que tú.",
+        "narration": "De la manga cae un puñado de tierra.",
+        "weight": 1
+      },
+      {
+        "id": "es.prophet.9c2d99649f8f",
+        "first": "¿Cuántas vidas tienes?",
+        "second": "Una. El cronista siempre se pierde al contar.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "rally": [
+      {
+        "id": "es.rally.4ac8b349c13a",
+        "first": "Ve. Te cubro las espaldas.",
+        "second": "Entonces llevo dos corazones.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.rally.5bdf5a0fdfc0",
+        "first": "¿Oyes los tambores?",
+        "second": "Creí que eran los latidos de mi corazón.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "promotion": [
+      {
+        "id": "es.promotion.e63091c03e83",
+        "first": "¿Qué recompensa deseas?",
+        "second": "Volver la vista y ver el camino.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.promotion.6797fbe36cce",
+        "first": "Ya no tendrás que arrodillarte.",
+        "second": "Dejadme descansar. Larga fue la marcha.",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "plea": [
+      {
+        "id": "es.plea.3036c97b6a20",
+        "first": "¡Me rindo! ¡Ya me he rendido!",
+        "second": "¿Y quién te ha dicho que hago prisioneros?",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.plea.6048ebe75bce",
+        "first": "¡He soltado la espada!",
+        "second": "Bien. Ya tienes las dos manos libres para juntarlas y suplicar.",
+        "narration": "",
+        "weight": 1
+      },
+      {
+        "id": "es.plea.145128126171",
+        "first": "Por piedad, que sea rápido…",
+        "second": "¿Quién te ha dado permiso para morir tan fácilmente?",
+        "narration": "",
+        "weight": 1
+      }
+    ],
+    "lastMercy": [
+      {
+        "id": "es.lastMercy.f28e0c46c444",
+        "first": "Pide clemencia y quizá acabe pronto con esto.",
+        "second": "Se gastará tu filo antes de que me oigas suplicar.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Mejor. Me gusta que mi presa dé pelea."
+      },
+      {
+        "id": "es.lastMercy.747881b4e1e2",
+        "first": "De rodillas. Te prometo que bastará un golpe.",
+        "second": "Mis rodillas son más duras que tu acero.",
+        "narration": "",
+        "weight": 1,
+        "closing": "Veamos qué se quiebra primero."
+      }
+    ],
+    "flinch": [
+      {
+        "id": "es.flinch.8a552ecb2681",
+        "first": "Así que tú también conoces el miedo.",
+        "second": "¡Calla! Solo espero el momento oportuno.",
+        "narration": "Tantas vidas ajenas a precio de saldo. Y de pronto, la propia no tenía precio.",
+        "weight": 1
+      },
+      {
+        "id": "es.flinch.38bbc7dc2a76",
+        "first": "¿A qué esperas? Para mandarnos a la muerte sí que tenías prisa.",
+        "second": "¡Eso se llama prudencia!",
+        "narration": "El verdugo había puesto de rodillas a ejércitos enteros. Ahora le temblaban tanto las piernas que no podía dar un paso.",
+        "weight": 1
+      }
+    ],
+    "brutal.cruelty": [
+      {
+        "id": "es.brutal.cruelty.588c8b2a874b",
+        "narration": "La orden se cumplió al pie de la letra. En cuanto al método, se dejó demasiado margen a la imaginación.",
+        "weight": 1
+      },
+      {
+        "id": "es.brutal.cruelty.8baa376a8ef4",
+        "narration": "Hasta las tropas del bando vencedor apartaron la vista. Hacía rato que habían cesado los gritos y nadie levantaba la cabeza.",
+        "weight": 1
+      }
+    ],
+    "brutal.reckoning": [
+      {
+        "id": "es.brutal.reckoning.e6249ce923c5",
+        "narration": "Antes le hacía gracia el terror de los moribundos. Cuando le llegó la hora, se le borró la sonrisa.",
+        "weight": 1
+      },
+      {
+        "id": "es.brutal.reckoning.f9e08d0292c9",
+        "narration": "Cuánto le gustaba oír súplicas de clemencia. Qué distinto era oírlas en su propia voz.",
+        "weight": 1
+      }
+    ],
+    "brutal.equals": [
+      {
+        "id": "es.brutal.equals.8cb426fa3534",
+        "narration": "El verdugo descubrió, golpe a golpe, lo que había hecho sufrir a sus víctimas.",
+        "weight": 1
+      },
+      {
+        "id": "es.brutal.equals.ce1ca7720b47",
+        "narration": "Por fin se encontraron dos almas gemelas. Entre las dos no sumaban ni una pizca de piedad.",
+        "weight": 1
+      }
+    ],
+    "brutal.turncoat": [
+      {
+        "id": "es.brutal.turncoat.260be1101ebe",
+        "narration": "¡Qué más da el color de la bandera mientras siga la guerra!",
+        "weight": 1
+      },
+      {
+        "id": "es.brutal.turncoat.c2bb4c4da1db",
+        "narration": "Jamás concedió clemencia a nadie. Aceptó la del enemigo sin pensárselo dos veces.",
+        "weight": 1
+      }
+    ],
+    "story.turn": [
+      {
+        "id": "es.story.turn.b1717b464827",
+        "narration": "{team} · {turn}",
+        "weight": 1
+      }
+    ],
+    "story.response": [
+      {
+        "id": "es.story.response.200eae999b37",
+        "narration": "{team} · {swift}",
+        "weight": 1
+      }
+    ],
+    "story.fallback": [
+      {
+        "id": "es.story.fallback.499cd50511a6",
+        "narration": "{fallback}",
+        "weight": 1
+      }
+    ],
+    "story.skip": [
+      {
+        "id": "es.story.skip.dd3e84f80fcf",
+        "narration": "{target} · {spot} · {skip}",
+        "weight": 1
+      }
+    ],
+    "story.march": [
+      {
+        "id": "es.story.march.91070801ab71",
+        "narration": "Suena el cuerno. {actorNoun} avanza de {from} a {to}.",
+        "weight": 1
+      },
+      {
+        "id": "es.story.march.81f28a7c17d9",
+        "narration": "{actorNoun} deja {from} y monta guardia en {to}.",
+        "weight": 1
+      }
+    ],
+    "story.danger": [
+      {
+        "id": "es.story.danger.96d636390957",
+        "narration": "Desde {from}, {actorNoun} vigila la casilla {to}. El acero brilla entre las espigas.",
+        "weight": 1
+      },
+      {
+        "id": "es.story.danger.6b10cf882cb5",
+        "narration": "{actorNoun} tiene orden de avanzar de {from} a {to}. Allí le espera una emboscada.",
+        "weight": 1
+      }
+    ],
+    "story.attack": [
+      {
+        "id": "es.story.attack.ce543812f332",
+        "narration": "En {from}, {actorNoun} desenvaina. En {to}, {targetNoun} oye el roce del acero.",
+        "weight": 1
+      },
+      {
+        "id": "es.story.attack.4dcf808675c9",
+        "narration": "Desde {from}, {actorNoun} prepara el golpe. En {to}, {targetNoun} está en su punto de mira.",
+        "weight": 1
+      }
+    ],
+    "story.check": [
+      {
+        "id": "es.story.check.f5b4b9a48588",
+        "narration": "Si {actorNoun} va de {from} a {to}, el rey en {kingSquare} quedará en jaque. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.mate": [
+      {
+        "id": "es.story.mate.196583a86218",
+        "narration": "{actorNoun} pondría fin al reinado de un solo golpe si fuera de {from} a {to}. ({details})",
+        "weight": 1
+      }
+    ],
+    "story.crown": [
+      {
+        "id": "es.story.crown.57dcaf9ea48e",
+        "narration": "Desde {from}, {actorNoun} va por la corona que se alza en {to}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.castle": [
+      {
+        "id": "es.story.castle.b1a0e9adcf8a",
+        "narration": "{actorNoun} se enroca de {from} a {to} al amparo de la torre. {rook} · {rookFrom} · {rookTo}",
+        "weight": 1
+      }
+    ],
+    "story.ep": [
+      {
+        "id": "es.story.ep.2e6d0e593d7b",
+        "narration": "Desde {from}, {actorNoun} apunta a {to} para capturar al paso al peón de {spot}. ({target})",
+        "weight": 1
+      }
+    ],
+    "story.halt": [
+      {
+        "id": "es.story.halt.181ddca21225",
+        "narration": "{actorNoun} sigue en {from}. La orden se pierde con el viento.",
+        "weight": 1
+      }
+    ],
+    "story.fled": [
+      {
+        "id": "es.story.fled.188c929c53c7",
+        "narration": "{actorNoun} huye del tablero. En {from} no queda más que un yelmo vacío.",
+        "weight": 1
+      }
+    ],
+    "story.terms": [
+      {
+        "id": "es.story.terms.7b7942a3158e",
+        "narration": "Las espadas se detienen. Una vida a cambio de un juramento. · {terms}",
+        "weight": 1
+      }
+    ],
+    "story.blocked": [
+      {
+        "id": "es.story.blocked.1586b00fa76d",
+        "narration": "No habrá parlamento. {reason}",
+        "weight": 1
+      }
+    ],
+    "story.convert": [
+      {
+        "id": "es.story.convert.ef045dda1c8b",
+        "narration": "En {spot}, {targetNoun} cambia de bandera sin dar un paso. ({team})",
+        "weight": 1
+      },
+      {
+        "id": "es.story.convert.314eb073e3c2",
+        "narration": "En {spot}, {targetNoun} jura lealtad al otro bando. ({team})",
+        "weight": 1
+      }
+    ],
+    "story.swift": [
+      {
+        "id": "es.story.swift.0ec4f64886b2",
+        "narration": "{targetNoun} le roba un latido al destino. Puede mover ahora o renunciar a la jugada.",
+        "weight": 1
+      }
+    ],
+    "story.resume": [
+      {
+        "id": "es.story.resume.206d53d7e076",
+        "narration": "El filo vuelve a caer sobre {spot}. ({actor} · {target})",
+        "weight": 1
+      }
+    ],
+    "story.cancel": [
+      {
+        "id": "es.story.cancel.4863d44c84ba",
+        "narration": "El golpe se pierde en el aire.",
+        "weight": 1
+      }
+    ],
+    "story.promote": [
+      {
+        "id": "es.story.promote.184d7c4483d3",
+        "narration": "En {to} termina la marcha del peón. Otra pieza ocupa su lugar. {piece} · {gift}",
+        "weight": 1
+      }
+    ],
+    "story.fall": [
+      {
+        "id": "es.story.fall.937032ebd5a6",
+        "narration": "{targetNoun} cae en {spot}. El golpe aún resuena.{landing}",
+        "weight": 1
+      },
+      {
+        "id": "es.story.fall.14df3a29dd7f",
+        "narration": "En {spot}, {targetNoun} cae y una voz se apaga.{landing}",
+        "weight": 1
+      }
+    ],
+    "story.dread": [
+      {
+        "id": "es.story.dread.608ced9ce9c6",
+        "narration": "El terror guardará ese terreno un turno más.",
+        "weight": 1
+      }
+    ],
+    "story.reborn": [
+      {
+        "id": "es.story.reborn.f5c8ca430e85",
+        "narration": "La tinta del obituario sigue fresca. {targetNoun} vuelve a {home}.",
+        "weight": 1
+      }
+    ],
+    "story.shut": [
+      {
+        "id": "es.story.shut.495dc21f9e66",
+        "narration": "La casilla {home} ya está ocupada. La tumba no se abre.",
+        "weight": 1
+      }
+    ],
+    "story.win": [
+      {
+        "id": "es.story.win.fcb82cffec37",
+        "narration": "Calla el último tambor. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.draw": [
+      {
+        "id": "es.story.draw.362d8a01161d",
+        "narration": "Dos coronas en el polvo. {verdict}",
+        "weight": 1
+      }
+    ],
+    "story.break": [
+      {
+        "id": "es.story.break.875f9f8edc7a",
+        "narration": "{actorNoun} alza su bandera en {to}.",
+        "weight": 1
+      }
+    ],
+    "story.brave": [
+      {
+        "id": "es.story.brave.50d9cdd660cd",
+        "narration": "{brave} · {actor} · Un grito de guerra ahoga el miedo.",
+        "weight": 1
+      }
+    ],
+    "story.inspire": [
+      {
+        "id": "es.story.inspire.de70c51a0463",
+        "narration": "{inspire} · {ally} · {allySquare} · Un grito de guerra ahoga el miedo.",
+        "weight": 1
+      }
+    ]
+  }
+}

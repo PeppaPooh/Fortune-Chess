@@ -160,7 +160,7 @@ async function client(origin, guest) {
   for(const seat of [white,black]){
     assert.equal(seat('game.ply'),3);
     assert.equal(seat('game.turn'),'b');
-    assert.equal(seat('game.events.at(-1)'),'BONK:w');
+    assert(seat("game.events.some(e=>e.type==='timeout'&&e.color==='w')"));
   }
   // Each seat earns its own captures. The host receives no credit for
   // Black's moves, and the guest never writes to the host's profile.
