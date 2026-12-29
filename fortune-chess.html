@@ -30,7 +30,7 @@
 .marks .wood:only-child{width:72%}
 @media(max-width:500px){#rules{padding:14px}.wood{width:54px}}
 
-#result{width:min(92vw,450px);padding:32px 18px 26px;text-align:center;background:radial-gradient(ellipse at top,#38271c,#100e0c 72%);color:#f2d699;border:1px solid #b78b50;outline:1px solid #60432b;outline-offset:-7px;box-shadow:0 24px 90px #000b}
+#result{width:min(94vw,450px);max-width:none;max-height:calc(100dvh - 24px);padding:32px 18px 26px;text-align:center;background:radial-gradient(ellipse at top,#38271c,#100e0c 72%);color:#f2d699;border:1px solid #b78b50;outline:1px solid #60432b;outline-offset:-7px;box-shadow:0 24px 90px #000b}
 #result::backdrop{background:#080807db;backdrop-filter:blur(5px)}
 #result .wood{width:min(36vw,150px,29vh);margin:18px auto;border-radius:50%;box-shadow:0 0 25px #b77b3526;background-position:66.667% 62%}
 #result.loss .wood{background-position:33.333% 94%}
@@ -43,7 +43,39 @@
 #resultReason{color:#dfc892;margin-top:10px;font-size:17px}
 #result .toolbar{justify-content:center;margin:24px 0 0}
 #result button{font-size:15px}
-#result[open]{animation:arrive .32s ease-out}
+#result[open]{display:flex;flex-direction:column;animation:arrive .25s ease-out}
+#result .resultSummary,#result .toolbar{flex:none}
+#result:has(#resultAwards:not([hidden])){width:min(94vw,510px);padding:clamp(16px,3vw,26px);gap:clamp(12px,2.6vh,22px)}
+#result:has(#resultCards>:nth-child(2)){width:min(94vw,780px)}
+#result:has(#resultAwards:not([hidden])) .toolbar{margin:0}
+#result:has(#resultAwards:not([hidden])) .resultSummary{display:grid;grid-template-columns:auto minmax(0,auto);align-items:center;justify-content:center;column-gap:20px;line-height:1.35;text-align:start}
+#result:has(#resultAwards:not([hidden])) .wood{grid-column:1;grid-row:1/5;width:clamp(64px,14dvh,110px);margin:0}
+#result:has(#resultAwards:not([hidden])) h2{font-size:clamp(26px,5vw,42px);margin:4px 0}
+#resultReason:empty{display:none}
+#resultAwards{min-height:0;display:flex;flex-direction:column;gap:12px}
+#awardsHeading{display:flex;flex:none;align-items:center;justify-content:center;gap:9px;font:600 16px/1.3 system-ui;color:#f5d798;margin:0}
+#awardsHeading svg{flex:none;color:#edb753}
+#awardsHeading::before,#awardsHeading::after{content:"";height:1px;flex:1;background:#826538}
+#awardsCount{background:#432e18;border:1px solid #89663b;border-radius:16px;min-width:26px;padding:2px 7px;font-size:14px;font-variant-numeric:tabular-nums}
+#resultCards{display:grid;padding-bottom:5px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:9px;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#987348 transparent;scrollbar-width:thin}
+#resultCards:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#result .toolbar button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+@media(max-height:540px){
+ #result:has(#resultAwards:not([hidden])){padding:14px 16px;gap:10px}
+ #resultAwards{gap:7px}
+ #result .wood{width:60px;margin:8px auto}
+ #result h2,#result:has(#resultAwards:not([hidden])) h2{font-size:24px;margin:2px 0}
+ #result #score{font-size:18px}
+ #resultReason{font-size:14px;margin-top:2px}
+ #result .toolbar{margin-top:10px;gap:6px}
+ #result .toolbar button{padding:7px 9px;font-size:14px}
+}
+@media(max-height:390px){
+ #result #over,#result .wood{display:none}
+ #result:has(#resultAwards:not([hidden])) .resultSummary{display:block;text-align:center}
+ #result h2,#result #score{display:inline;vertical-align:middle}
+ #result h2{margin-inline-end:12px}
+}
 @keyframes arrive{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){#result[open]{animation:none}}
 
@@ -325,21 +357,29 @@ html[data-lan-wait] main{display:none}
 .medalCard.earned{background:linear-gradient(110deg,#413823,#232d22);border-color:#8e7549}
 .medalCard b{font:normal 1.15rem Georgia,serif}
 .medalCard p{font-size:14px;line-height:1.45;color:#c2cfc5;margin:5px 0 0}
-.medalCard small,#resultAwards{display:block;color:var(--gold);margin-top:7px}
+.medalCard small{display:block;color:var(--gold);margin-top:7px}
 .medallion{flex:none;display:grid;place-items:center;border-radius:50%;border:3px double #748479;width:44px;height:44px;color:#a4b4ab;font:26px Georgia,serif}
 .earned .medallion{background:radial-gradient(#fae1a4,#be853d);border-color:#663e16;color:#462b13;box-shadow:0 0 0 1px #eac78a}
 #progressError{position:fixed;z-index:40;inset-inline-end:14px;bottom:14px;max-width:min(90vw,390px);padding:12px 18px;border:1px solid #b48d54;border-radius:8px;background:#1b281ff5;color:#ffdc99;box-shadow:0 8px 22px #0005}
 #earnedNotice{position:fixed;z-index:40;inset-inline-end:12px;top:12px;width:min(390px,100% - 24px);display:grid;gap:8px;pointer-events:none}
-.awardNotice{pointer-events:auto;display:flex;align-items:flex-start;gap:11px;padding:12px 10px 12px 14px;border:1px solid #b48d54;border-radius:16px;background:linear-gradient(120deg,#293b2ff7,#12251efc);box-shadow:0 6px 20px #0005;overflow-wrap:anywhere;line-height:1.35}
-.awardNotice .medallion{width:36px;height:36px;font-size:19px}
-.awardNotice small{display:block;color:var(--gold);font-size:12px;font-weight:600}
-.awardNotice b{display:block;font:normal 19px/1.25 Georgia,serif;color:#fff3d6;margin:2px 0}
-.awardNotice p{font-size:14px;color:#d1ded4;margin:0}
-.awardNotice button{flex:none;margin-inline-start:auto;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;color:#f9ebcd;font:22px/1 system-ui;background:#ffffff0d;border:1px solid #ffffff30}
+.awardCard{display:flex;align-items:flex-start;gap:11px;min-width:0;padding:12px 13px;text-align:start;overflow-wrap:anywhere;line-height:1.4;color:#e0d6c7;border-radius:10px;border:1px solid #664c2c;background:linear-gradient(112deg,#402e1c77,#231f1bd9);box-shadow:inset 0 1px #ffdc9c0d}
+.awardCopy{flex:1;min-width:0}
+.awardCard b{display:block;font:700 16px/1.32 system-ui,sans-serif;color:#f3cd83}
+.awardCard p{margin:3px 0 0;font-size:14px;line-height:1.42}
+.awardIcon{flex:none;width:36px;margin-top:1px;filter:drop-shadow(0 2px 2px #0006)}
+.awardIcon svg{display:block;width:100%}
+.awardNotice{pointer-events:auto;gap:12px;padding:13px 10px 13px 14px;background:linear-gradient(115deg,#303829,#13271ffb 75%);color:#d8e1d7;border-color:#b38d4e;border-radius:15px;box-shadow:0 7px 22px #0006,inset 0 1px #ffe6b624}
+.awardNotice .awardIcon{width:42px}
+.awardNotice small{display:block;font-size:12px;font-weight:600;color:#c4d1bf;margin-bottom:2px}
+.awardNotice button{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;color:#f9ebcd;font:22px/1 system-ui;background:#ffffff0d;border:1px solid #ffffff30}
 .awardNotice button:is(:hover,:focus-visible){background:#4c5b47;border-color:var(--gold)}
 @media(prefers-reduced-motion:no-preference){
- .awardNotice{animation:noticeIn .18s ease-out}
+ #resultCards .awardCard{animation:awardRise .22s ease-out backwards;animation-delay:var(--delay)}
+ .awardNotice{animation:noticeIn .2s ease-out}
+ .awardNotice .awardIcon{animation:medalIn .35s ease-out}
+ @keyframes awardRise{from{transform:translateY(5px);opacity:0}}
  @keyframes noticeIn{from{transform:translateY(-6px);opacity:0}}
+ @keyframes medalIn{from{transform:rotate(-12deg) scale(.8)}65%{transform:rotate(4deg) scale(1.07)}}
 }
 #confirmReset{width:min(92vw,450px)}
 #confirmReset strong{display:block;margin:10px 0;text-align:center;font:1.25rem monospace;color:var(--gold)}
@@ -360,7 +400,6 @@ button.danger{color:#ffbdac;border-color:#995e49}
 #statsFilter label{display:grid;gap:4px;flex:1 1 140px;min-width:0}
 #statsFilter select{width:100%}
 #difficulties .star{white-space:nowrap;font-size:.85em}
-#resultAwards{max-height:24vh;overflow:auto;white-space:pre-line;text-align:start;line-height:1.55;font-size:14px}
 </style>
 <dialog id="collection" class="ledger" aria-labelledby="collectionTitle">
  <div class="ledgerHead"><h2 id="collectionTitle"></h2><button id="exitCollection"></button></div>
@@ -378,6 +417,21 @@ button.danger{color:#ffbdac;border-color:#995e49}
   <div class="ledgerFoot"><button id="cancelReset" type="button"></button><button class="danger" type="submit" disabled id="applyReset"></button></div>
  </form>
 </dialog>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="awardGold" x2=".35" y2="1">
+   <stop stop-color="#fff1ad"/><stop offset=".48" stop-color="#efb74d"/><stop offset="1" stop-color="#ad631d"/>
+  </linearGradient>
+  <g id="awardMedal">
+   <path fill="#a54631" stroke="#e49945" stroke-width="1.3" d="m13 27-6 24 10-5 5 7 4-22m9-4 6 24-10-5-5 7-4-22"/>
+   <circle cx="24" cy="21" r="19" fill="url(#awardGold)" stroke="#fbd98e" stroke-width="1.5"/>
+   <circle cx="24" cy="21" r="15.4" fill="none" stroke="#874810" stroke-width="1.4"/>
+   <path d="M11 21a13 13 0 0 1 26 0" fill="none" stroke="#fff3b4" stroke-width="1.2"/>
+  </g>
+  <path id="awardStar" fill="#703b13" d="m24 10 3.3 7 7.7 1-5.6 5.5 1.3 7.5-6.7-3.6-6.7 3.6 1.3-7.5L13 18l7.7-1Z"/>
+  <path id="awardCrown" fill="#703b13" d="m13 15 6 5 5-8 5 8 6-5-3 11H16Zm4 13h14v2H17Z"/>
+ </defs>
+</svg>
 <div id="earnedNotice" role="log" aria-live="polite" aria-relevant="additions"></div>
 <div id="progressError" role="alert" hidden><span id="progressProblem"></span> <button id="retryProgress"></button></div>
 <dialog id="editor" dir="ltr" aria-labelledby="edTitle">
@@ -432,9 +486,21 @@ button.danger{color:#ffbdac;border-color:#995e49}
 <div class="toolbar"><button id="importGame">导入 JSON</button><input hidden id="jsonFile" type="file" accept=".json,application/json"><button id="refresh">刷新</button><button id="closeLibrary">关闭</button></div>
 <p id="archiveMsg" role="status"></p><div id="savedList"></div></dialog>
 <dialog id="result" aria-labelledby="resultTitle" aria-describedby="score resultReason">
-<small id="over"></small><i class="wood" aria-hidden="true"></i>
-<h2 id="resultTitle"></h2><div id="score" dir="ltr"></div><div id="resultReason" hidden></div><div id="resultAwards" hidden></div>
-<div class="toolbar"><button id="reviewGame"></button><button id="newGame" class="primary"></button></div>
+<div class="resultSummary">
+ <small id="over"></small><i class="wood" aria-hidden="true"></i>
+ <h2 id="resultTitle"></h2><div id="score" dir="ltr"></div><div id="resultReason" hidden></div>
+</div>
+<section id="resultAwards" aria-labelledby="awardsHeading" hidden>
+ <h3 id="awardsHeading">
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M6 5H2c0 5 2 7 6 7m10-7h4c0 5-2 7-6 7M12 15v4m-4 2h8"/>
+   <path fill="currentColor" d="M6 3h12c0 8-2 12-6 12S6 11 6 3Z"/>
+  </svg>
+  <span id="awardsLabel"></span><bdi id="awardsCount"></bdi>
+ </h3>
+ <div id="resultCards" tabindex="0" role="list" aria-labelledby="awardsHeading"></div>
+</section>
+<div class="toolbar"><button id="reviewGame" autofocus></button><button id="newGame" class="primary"></button></div>
 </dialog><div id="burst" aria-live="polite"></div><header><div><small>FORTUNE CHESS · <span id="gameVersion"></span></small><h1>时运棋局 <span style="color:#eac78a">♞</span></h1></div><div class="toolbar"><div class="soundControl">
 <button id="mute" type="button" aria-label="音效">
 <span id="soundWaves"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg></span>
@@ -533,11 +599,11 @@ button.danger{color:#ffbdac;border-color:#995e49}
 <button id="next" title="下一步" aria-label="下一步">→</button>
 <button id="live" title="返回最新局面">最新 ⇥</button>
 </nav><dialog id="promotion" aria-labelledby="promoTitle"><h2 id="promoTitle">选择升变棋子</h2>
-<div id="promoChoices"></div><button id="cancelPromo">取消走子</button></dialog><div class="toolbar"><button id="showResult" hidden></button><button id="flip">翻转棋盘</button><button id="restart">重新开局</button><button id="resign" hidden></button><button id="export">导出棋谱</button></div><div id="notice" role="status"></div><footer>子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。后9、车5、象马3、兵1，王不计分。← → 回看，End 返回最新局面。技能随棋子保留；点击棋子可查看技能。所有随机判定均公开记录。</footer></section><aside><section id="setup" class="panel"><p id="help" hidden>人机对局请运行 server.py 并打开本地网址。</p><h2 id="setupTitle">白方选择技能</h2><div id="choices"></div><div class="toolbar"><button id="randomizeSkills" type="button">🎲 随机技能</button><button class="primary" id="confirm">确认白方配置</button></div><small>为当前阵营每种棋子随机选择一项技能，可重复随机或手动调整。</small></section><section class="panel"><h2 id="inspectTitle">局势</h2><div id="inspect">白方先配置，黑方后配置。完成后白方先行。</div><div id="loadouts"></div></section><section class="panel"><h2 class="logHead"><span id="logTitle">棋局记录</span> <small id="ply"></small></h2><div id="log" aria-live="polite"></div></section></aside></main><dialog id="rules"><h2>规则与判定</h2><div id="ruletext"></div><button id="closeRules">返回棋局</button></dialog>
+<div id="promoChoices"></div><button id="cancelPromo">取消走子</button></dialog><div class="toolbar"><button id="showResult" hidden></button><button id="flip">翻转棋盘</button><button id="restart">退出对局</button><button id="resign" hidden></button><button id="export">导出棋谱</button></div><div id="notice" role="status"></div><footer>子力按当前棋盘计算，图标表示同类棋子比对方多出的数量。后9、车5、象马3、兵1，王不计分。← → 回看，End 返回最新局面。技能随棋子保留；点击棋子可查看技能。所有随机判定均公开记录。</footer></section><aside><section id="setup" class="panel"><p id="help" hidden>人机对局请运行 server.py 并打开本地网址。</p><h2 id="setupTitle">白方选择技能</h2><div id="choices"></div><div class="toolbar"><button id="randomizeSkills" type="button">🎲 随机技能</button><button class="primary" id="confirm">确认白方配置</button></div><small>为当前阵营每种棋子随机选择一项技能，可重复随机或手动调整。</small></section><section class="panel"><h2 id="inspectTitle">局势</h2><div id="inspect">白方先配置，黑方后配置。完成后白方先行。</div><div id="loadouts"></div></section><section class="panel"><h2 class="logHead"><span id="logTitle">棋局记录</span> <small id="ply"></small></h2><div id="log" aria-live="polite"></div></section></aside></main><dialog id="rules"><h2>规则与判定</h2><div id="ruletext"></div><button id="closeRules">返回棋局</button></dialog>
 <script>
 'use strict';
 // Single release version for the offline game, desktop apps and GitHub Actions.
-const GAME_VERSION = '1.7.0';
+const GAME_VERSION = '1.7.1';
 const locales={
  "zh": {
   "lanShare": "仅在可信网络中分享此链接。",
@@ -602,7 +668,7 @@ const locales={
   "inspectTitle": "局势",
   "logTitle": "棋局记录",
   "flip": "翻转棋盘",
-  "restart": "重新开局",
+  "restart": "退出对局",
   "export": "导出棋谱",
   "close": "关闭",
   "cancelPromo": "取消走子",
@@ -618,7 +684,7 @@ const locales={
   "review": "回看",
   "noFx": "这一步没有触发技能或特殊效果。",
   "even": "持平",
-  "reset": "重新配置并开始新棋局？",
+  "reset": "退出当前对局并返回模式选择？",
   "importGame": "导入 JSON",
   "refresh": "刷新",
   "returnGame": "返回原对局",
@@ -634,6 +700,7 @@ const locales={
   "rebuilt": "已重建棋局",
   "download": "使用浏览器下载",
   "help": "请打开桌面版，即可与 Maia 对弈并使用存档目录。",
+  "awardsHeading": "解锁成就",
   "over": "对局结束",
   "victory": "胜利",
   "loss": "败北",
@@ -644,7 +711,7 @@ const locales={
   "winW": "白方获胜",
   "winB": "黑方获胜",
   "reviewGame": "复盘",
-  "newGame": "新对局",
+  "newGame": "退出对局",
   "showResult": "查看结果",
   "leaveLan": "离开局域网对局",
   "attempt": "尝试",
@@ -732,7 +799,7 @@ const locales={
   "inspectTitle": "Position",
   "logTitle": "Battle chronicle",
   "flip": "Flip board",
-  "restart": "New game",
+  "restart": "Exit Game",
   "export": "Export game",
   "close": "Close",
   "cancelPromo": "Cancel move",
@@ -748,7 +815,7 @@ const locales={
   "review": "Review",
   "noFx": "No effects this turn.",
   "even": "Equal",
-  "reset": "Start a new game and choose skills again?",
+  "reset": "Exit this game and return to mode selection?",
   "importGame": "Import JSON",
   "refresh": "Refresh",
   "returnGame": "Return to game",
@@ -764,6 +831,7 @@ const locales={
   "rebuilt": "Replay reconstructed",
   "download": "Browser download",
   "help": "Open the desktop app to play Maia and use the saves folder.",
+  "awardsHeading": "Achievements Unlocked",
   "over": "GAME OVER",
   "victory": "Victory",
   "loss": "Loss",
@@ -774,7 +842,7 @@ const locales={
   "winW": "White Wins",
   "winB": "Black Wins",
   "reviewGame": "Review Game",
-  "newGame": "New Game",
+  "newGame": "Exit Game",
   "showResult": "View Result",
   "leaveLan": "Leave LAN game",
   "attempt": "Order",
@@ -874,7 +942,7 @@ const locales={
   "inspectTitle": "Posición",
   "logTitle": "Crónica de batalla",
   "flip": "Girar tablero",
-  "restart": "Nueva partida",
+  "restart": "Salir de la partida",
   "export": "Exportar",
   "close": "Cerrar",
   "cancelPromo": "Cancelar jugada",
@@ -890,7 +958,7 @@ const locales={
   "review": "Revisar",
   "noFx": "Sin efectos en este turno.",
   "even": "Igualado",
-  "reset": "¿Empezar otra partida y volver a elegir?",
+  "reset": "¿Salir de esta partida y volver a la selección de modo?",
   "importGame": "Importar JSON",
   "refresh": "Actualizar",
   "returnGame": "Volver a la partida",
@@ -906,6 +974,7 @@ const locales={
   "rebuilt": "Partida reconstruida",
   "download": "Descarga del navegador",
   "help": "Abre la aplicación de escritorio para jugar contra Maia y usar la carpeta de partidas.",
+  "awardsHeading": "Logros desbloqueados",
   "over": "FIN DE LA PARTIDA",
   "victory": "Victoria",
   "loss": "Derrota",
@@ -916,7 +985,7 @@ const locales={
   "winW": "Ganan las blancas",
   "winB": "Ganan las negras",
   "reviewGame": "Revisar partida",
-  "newGame": "Nueva partida",
+  "newGame": "Salir de la partida",
   "showResult": "Ver resultado",
   "leaveLan": "Salir de la partida en red",
   "attempt": "Orden",
@@ -1016,7 +1085,7 @@ const locales={
   "inspectTitle": "Position",
   "logTitle": "Chronique de bataille",
   "flip": "Retourner",
-  "restart": "Nouvelle partie",
+  "restart": "Quitter la partie",
   "export": "Exporter",
   "close": "Fermer",
   "cancelPromo": "Annuler le coup",
@@ -1032,7 +1101,7 @@ const locales={
   "review": "Revoir",
   "noFx": "Aucun effet ce tour-ci.",
   "even": "Égalité",
-  "reset": "Recommencer et choisir de nouveaux talents ?",
+  "reset": "Quitter cette partie et revenir au choix du mode ?",
   "importGame": "Importer JSON",
   "refresh": "Actualiser",
   "returnGame": "Revenir à la partie",
@@ -1048,6 +1117,7 @@ const locales={
   "rebuilt": "Partie reconstruite",
   "download": "Téléchargement via le navigateur",
   "help": "Ouvrez l’application de bureau pour affronter Maia et accéder aux sauvegardes.",
+  "awardsHeading": "Succès débloqués",
   "over": "FIN DE PARTIE",
   "victory": "Victoire",
   "loss": "Défaite",
@@ -1058,7 +1128,7 @@ const locales={
   "winW": "Les blancs gagnent",
   "winB": "Les noirs gagnent",
   "reviewGame": "Revoir la partie",
-  "newGame": "Nouvelle partie",
+  "newGame": "Quitter la partie",
   "showResult": "Voir le résultat",
   "leaveLan": "Quitter la partie en réseau",
   "attempt": "Ordre",
@@ -1158,7 +1228,7 @@ const locales={
   "inspectTitle": "Stellung",
   "logTitle": "Schlachtchronik",
   "flip": "Brett drehen",
-  "restart": "Neue Partie",
+  "restart": "Partie verlassen",
   "export": "Exportieren",
   "close": "Schließen",
   "cancelPromo": "Zug abbrechen",
@@ -1174,7 +1244,7 @@ const locales={
   "review": "Rückblick",
   "noFx": "Keine Effekte in diesem Zug.",
   "even": "Gleichstand",
-  "reset": "Neue Partie mit neuer Auswahl starten?",
+  "reset": "Diese Partie verlassen und zur Modusauswahl zurückkehren?",
   "importGame": "JSON importieren",
   "refresh": "Aktualisieren",
   "returnGame": "Zur Partie",
@@ -1190,6 +1260,7 @@ const locales={
   "rebuilt": "Partie rekonstruiert",
   "download": "Browser-Download",
   "help": "Öffne die Desktop-App für Partien gegen Maia und Zugriff auf den Speicherordner.",
+  "awardsHeading": "Freigeschaltete Erfolge",
   "over": "SPIELENDE",
   "victory": "Sieg",
   "loss": "Niederlage",
@@ -1200,7 +1271,7 @@ const locales={
   "winW": "Weiß gewinnt",
   "winB": "Schwarz gewinnt",
   "reviewGame": "Partie ansehen",
-  "newGame": "Neue Partie",
+  "newGame": "Partie verlassen",
   "showResult": "Ergebnis",
   "leaveLan": "LAN-Partie verlassen",
   "attempt": "Befehl",
@@ -1300,7 +1371,7 @@ const locales={
   "inspectTitle": "Позиция",
   "logTitle": "Летопись битвы",
   "flip": "Развернуть",
-  "restart": "Новая партия",
+  "restart": "Выйти из партии",
   "export": "Экспорт",
   "close": "Закрыть",
   "cancelPromo": "Отменить ход",
@@ -1316,7 +1387,7 @@ const locales={
   "review": "Просмотр",
   "noFx": "На этом ходу нет эффектов.",
   "even": "Поровну",
-  "reset": "Начать новую партию и выбрать навыки заново?",
+  "reset": "Выйти из партии и вернуться к выбору режима?",
   "importGame": "Импорт JSON",
   "refresh": "Обновить",
   "returnGame": "Вернуться к игре",
@@ -1332,6 +1403,7 @@ const locales={
   "rebuilt": "Партия восстановлена",
   "download": "Загрузка через браузер",
   "help": "Для игры с Maia и доступа к папке сохранений откройте настольное приложение.",
+  "awardsHeading": "Полученные достижения",
   "over": "КОНЕЦ ИГРЫ",
   "victory": "Победа",
   "loss": "Поражение",
@@ -1342,7 +1414,7 @@ const locales={
   "winW": "Белые победили",
   "winB": "Чёрные победили",
   "reviewGame": "Просмотр партии",
-  "newGame": "Новая партия",
+  "newGame": "Выйти из партии",
   "showResult": "Результат",
   "leaveLan": "Покинуть сетевую партию",
   "attempt": "Приказ",
@@ -1442,7 +1514,7 @@ const locales={
   "inspectTitle": "局面",
   "logTitle": "戦記",
   "flip": "盤を反転",
-  "restart": "新しい対局",
+  "restart": "対局を終了",
   "export": "棋譜を保存",
   "close": "閉じる",
   "cancelPromo": "手を取り消す",
@@ -1458,7 +1530,7 @@ const locales={
   "review": "振り返り",
   "noFx": "この手では効果なし。",
   "even": "互角",
-  "reset": "スキルを選び直して新しい対局を始めますか？",
+  "reset": "この対局を終了してモード選択に戻りますか？",
   "importGame": "JSON を読み込む",
   "refresh": "更新",
   "returnGame": "元の対局へ",
@@ -1474,6 +1546,7 @@ const locales={
   "rebuilt": "棋譜を復元しました",
   "download": "ブラウザでダウンロード",
   "help": "Maia との対局や保存フォルダの利用にはデスクトップ版を開いてください。",
+  "awardsHeading": "解除した実績",
   "over": "対局終了",
   "victory": "勝利",
   "loss": "敗北",
@@ -1484,7 +1557,7 @@ const locales={
   "winW": "白の勝ち",
   "winB": "黒の勝ち",
   "reviewGame": "対局を振り返る",
-  "newGame": "新しい対局",
+  "newGame": "対局を終了",
   "showResult": "結果を見る",
   "leaveLan": "LAN対局を退出",
   "attempt": "号令",
@@ -1584,7 +1657,7 @@ const locales={
   "inspectTitle": "국면",
   "logTitle": "전투 일지",
   "flip": "판 뒤집기",
-  "restart": "새 대국",
+  "restart": "대국 나가기",
   "export": "기보 내보내기",
   "close": "닫기",
   "cancelPromo": "이동 취소",
@@ -1600,7 +1673,7 @@ const locales={
   "review": "복기",
   "noFx": "이 수에는 효과가 없습니다.",
   "even": "동점",
-  "reset": "기술을 다시 고르고 새 대국을 시작할까요?",
+  "reset": "이 대국을 나가고 모드 선택으로 돌아갈까요?",
   "importGame": "JSON 가져오기",
   "refresh": "새로고침",
   "returnGame": "대국으로 돌아가기",
@@ -1616,6 +1689,7 @@ const locales={
   "rebuilt": "기보 복원 완료",
   "download": "브라우저 다운로드",
   "help": "Maia와 대국하고 저장 폴더를 사용하려면 데스크톱 앱을 여세요.",
+  "awardsHeading": "잠금 해제한 도전 과제",
   "over": "대국 종료",
   "victory": "승리",
   "loss": "패배",
@@ -1626,7 +1700,7 @@ const locales={
   "winW": "백 승리",
   "winB": "흑 승리",
   "reviewGame": "복기",
-  "newGame": "새 대국",
+  "newGame": "대국 나가기",
   "showResult": "결과 보기",
   "leaveLan": "LAN 대국 나가기",
   "attempt": "명령",
@@ -1726,7 +1800,7 @@ const locales={
   "inspectTitle": "स्थिति",
   "logTitle": "रणगाथा",
   "flip": "बिसात पलटें",
-  "restart": "नया खेल",
+  "restart": "बाज़ी छोड़ें",
   "export": "खेल सहेजें",
   "close": "बंद करें",
   "cancelPromo": "चाल रद्द करें",
@@ -1742,7 +1816,7 @@ const locales={
   "review": "समीक्षा",
   "noFx": "इस चाल में कोई असर नहीं हुआ।",
   "even": "बराबर",
-  "reset": "फिर से कौशल चुनकर नया खेल शुरू करें?",
+  "reset": "यह बाज़ी छोड़कर मोड चयन पर वापस जाएँ?",
   "importGame": "JSON आयात करें",
   "refresh": "ताज़ा करें",
   "returnGame": "खेल में लौटें",
@@ -1758,6 +1832,7 @@ const locales={
   "rebuilt": "खेल फिर से बनाया गया",
   "download": "ब्राउज़र से डाउनलोड",
   "help": "Maia से खेलने और सहेजे गए खेलों का फ़ोल्डर खोलने के लिए डेस्कटॉप ऐप चलाएँ।",
+  "awardsHeading": "अनलॉक की गई उपलब्धियाँ",
   "over": "खेल समाप्त",
   "victory": "जीत",
   "loss": "हार",
@@ -1768,7 +1843,7 @@ const locales={
   "winW": "सफ़ेद जीता",
   "winB": "काला जीता",
   "reviewGame": "खेल देखें",
-  "newGame": "नया खेल",
+  "newGame": "बाज़ी छोड़ें",
   "showResult": "नतीजा देखें",
   "leaveLan": "LAN खेल छोड़ें",
   "attempt": "आदेश",
@@ -1868,7 +1943,7 @@ const locales={
   "inspectTitle": "Posisyon",
   "logTitle": "Salaysay ng Laban",
   "flip": "Baligtarin",
-  "restart": "Bagong laro",
+  "restart": "Umalis sa laro",
   "export": "I-export",
   "close": "Isara",
   "cancelPromo": "Kanselahin",
@@ -1884,7 +1959,7 @@ const locales={
   "review": "Balikan",
   "noFx": "Walang epekto sa tirang ito.",
   "even": "Patas",
-  "reset": "Magsimula ulit at pumili ng mga kakayahan?",
+  "reset": "Umalis sa larong ito at bumalik sa pagpili ng mode?",
   "importGame": "Mag-import ng JSON",
   "refresh": "I-refresh",
   "returnGame": "Bumalik sa laro",
@@ -1900,6 +1975,7 @@ const locales={
   "rebuilt": "Naibalik ang laro",
   "download": "I-download sa browser",
   "help": "Buksan ang desktop app para makalaban si Maia at magamit ang folder ng mga laro.",
+  "awardsHeading": "Mga na-unlock na tagumpay",
   "over": "TAPOS NA ANG LARO",
   "victory": "Panalo",
   "loss": "Talo",
@@ -1910,7 +1986,7 @@ const locales={
   "winW": "Panalo ang Puti",
   "winB": "Panalo ang Itim",
   "reviewGame": "Balikan ang laro",
-  "newGame": "Bagong laro",
+  "newGame": "Umalis sa laro",
   "showResult": "Tingnan ang resulta",
   "leaveLan": "Umalis sa laro sa LAN",
   "attempt": "Utos",
@@ -2010,7 +2086,7 @@ const locales={
   "inspectTitle": "الوضع",
   "logTitle": "سجلّ المعركة",
   "flip": "اقلب الرقعة",
-  "restart": "مباراة جديدة",
+  "restart": "مغادرة المباراة",
   "export": "تصدير المباراة",
   "close": "إغلاق",
   "cancelPromo": "إلغاء النقلة",
@@ -2026,7 +2102,7 @@ const locales={
   "review": "مراجعة",
   "noFx": "لم يحدث أي تأثير في هذه النقلة.",
   "even": "تساوٍ",
-  "reset": "هل تبدأ مباراة جديدة وتختار المهارات من جديد؟",
+  "reset": "هل تريد مغادرة هذه المباراة والعودة إلى اختيار الوضع؟",
   "importGame": "استيراد JSON",
   "refresh": "تحديث",
   "returnGame": "العودة للمباراة",
@@ -2042,6 +2118,7 @@ const locales={
   "rebuilt": "أُعيد بناء المباراة",
   "download": "تنزيل بالمتصفح",
   "help": "افتح تطبيق سطح المكتب للعب ضد Maia والوصول إلى مجلد الحفظ.",
+  "awardsHeading": "الإنجازات المفتوحة",
   "over": "انتهت المباراة",
   "victory": "فوز",
   "loss": "خسارة",
@@ -2052,7 +2129,7 @@ const locales={
   "winW": "فاز الأبيض",
   "winB": "فاز الأسود",
   "reviewGame": "مراجعة المباراة",
-  "newGame": "مباراة جديدة",
+  "newGame": "مغادرة المباراة",
   "showResult": "عرض النتيجة",
   "leaveLan": "مغادرة مباراة الشبكة المحلية",
   "attempt": "أمر",
@@ -2152,7 +2229,7 @@ const locales={
   "inspectTitle": "وضعیت",
   "logTitle": "رزم‌نامه",
   "flip": "چرخاندن صفحه",
-  "restart": "بازی جدید",
+  "restart": "خروج از بازی",
   "export": "ذخیره بازی",
   "close": "بستن",
   "cancelPromo": "لغو حرکت",
@@ -2168,7 +2245,7 @@ const locales={
   "review": "بازبینی",
   "noFx": "این حرکت اثری نداشت.",
   "even": "برابر",
-  "reset": "بازی جدیدی با انتخاب دوبارهٔ مهارت‌ها شروع شود؟",
+  "reset": "از این بازی خارج می‌شوید و به انتخاب حالت بازی برمی‌گردید؟",
   "importGame": "ورود JSON",
   "refresh": "تازه‌سازی",
   "returnGame": "بازگشت به بازی",
@@ -2184,6 +2261,7 @@ const locales={
   "rebuilt": "بازی بازسازی شد",
   "download": "دریافت با مرورگر",
   "help": "برای بازی با Maia و دسترسی به پوشهٔ بازی‌های ذخیره‌شده، برنامهٔ دسکتاپ را باز کنید.",
+  "awardsHeading": "دستاوردهای بازشده",
   "over": "پایان بازی",
   "victory": "پیروزی",
   "loss": "شکست",
@@ -2194,7 +2272,7 @@ const locales={
   "winW": "سفید برد",
   "winB": "سیاه برد",
   "reviewGame": "مرور بازی",
-  "newGame": "بازی جدید",
+  "newGame": "خروج از بازی",
   "showResult": "نمایش نتیجه",
   "leaveLan": "ترک بازی شبکهٔ محلی",
   "attempt": "فرمان",
@@ -2294,7 +2372,7 @@ const locales={
   "inspectTitle": "Hali ya mchezo",
   "logTitle": "Tarihi ya Vita",
   "flip": "Geuza ubao",
-  "restart": "Mchezo mpya",
+  "restart": "Ondoka kwenye mchezo",
   "export": "Hifadhi mchezo",
   "close": "Funga",
   "cancelPromo": "Ghairi hatua",
@@ -2310,7 +2388,7 @@ const locales={
   "review": "Pitia",
   "noFx": "Hakuna athari katika hatua hii.",
   "even": "Sawa",
-  "reset": "Uanze mchezo mpya na uchague ujuzi tena?",
+  "reset": "Uondoke kwenye mchezo huu na urudi kwenye menyu ya kuchagua hali ya mchezo?",
   "importGame": "Ingiza JSON",
   "refresh": "Onyesha upya",
   "returnGame": "Rudi mchezoni",
@@ -2326,6 +2404,7 @@ const locales={
   "rebuilt": "Mchezo umerejeshwa",
   "download": "Pakua kwa kivinjari",
   "help": "Fungua programu ya kompyuta ili kucheza dhidi ya Maia na kufikia folda ya michezo iliyohifadhiwa.",
+  "awardsHeading": "Mafanikio yaliyofunguliwa",
   "over": "MWISHO WA MCHEZO",
   "victory": "Ushindi",
   "loss": "Kushindwa",
@@ -2336,7 +2415,7 @@ const locales={
   "winW": "Nyeupe imeshinda",
   "winB": "Nyeusi imeshinda",
   "reviewGame": "Pitia mchezo",
-  "newGame": "Mchezo mpya",
+  "newGame": "Ondoka kwenye mchezo",
   "showResult": "Ona matokeo",
   "leaveLan": "Ondoka kwenye mchezo wa LAN",
   "attempt": "Amri",
@@ -11718,18 +11797,26 @@ function dismissAward(item){
  awardQueue.splice(index,1);
  syncAwardNotices();
 }
-function awardCard(item){
- const [title,description]=medalText[lang][item.id];
- const card=elementWith('div',null,'awardNotice earned');
- const badge=elementWith('span','★','medallion');
+// Optional, local SVG emblems keyed by the existing achievement IDs.
+const awardIcons={'FC-A002':'awardCrown'};
+function awardCard(id,notice){
+ const [title,description]=medalText[lang][id];
+ const card=elementWith('div',null,notice?'awardCard awardNotice':'awardCard');
+ const badge=elementWith('span',null,'awardIcon');
  badge.setAttribute('aria-hidden','true');
- const copy=elementWith('div');
- copy.append(elementWith('small',careerLabel('earned')),elementWith('b',title),elementWith('p',description));
- const close=elementWith('button','×');
- close.type='button';
- close.setAttribute('aria-label',L('close')+' · '+title);
- close.onclick=()=>dismissAward(item);
- card.append(badge,copy,close);
+ const icon=awardIcons[id]&&$(awardIcons[id])?awardIcons[id]:'awardStar';
+ badge.innerHTML='<svg viewBox="0 0 48 55"><use href="#awardMedal"/><use href="#'+icon+'"/></svg>';
+ const copy=elementWith('div',null,'awardCopy');
+ if(notice)copy.append(elementWith('small',careerLabel('earned')));
+ copy.append(elementWith('b',title),elementWith('p',description));
+ card.append(badge,copy);
+ if(notice){
+  const close=elementWith('button','×');
+  close.type='button';
+  close.setAttribute('aria-label',L('close')+' · '+title);
+  close.onclick=()=>dismissAward(notice);
+  card.append(close);
+ }else card.setAttribute('role','listitem');
  return card;
 }
 function syncAwardNotices(){
@@ -11742,7 +11829,7 @@ function syncAwardNotices(){
  for(const [i,item] of awardQueue.slice(0,3).entries()){
   if(!full){
    if(!item.card){
-    item.card=awardCard(item);
+    item.card=awardCard(item.id,item);
     stack.append(item.card);
    }
    item.card.hidden=false;
@@ -11775,7 +11862,7 @@ function labelCareer(){
  $('earnedNotice').setAttribute('aria-label',careerLabel('collection'));
  for(const item of awardQueue){
   if(item.card){
-   const card=awardCard(item);
+   const card=awardCard(item.id,item);
    item.card.replaceWith(card);
    item.card=card;
   }
@@ -12314,14 +12401,30 @@ function endReason(g){
 function resultLabel(g){
  return [outcome(g.winner,g.localColor),endReason(g)].filter(Boolean).join(' · ');
 }
+function drawResultAwards(){
+ const ids=[...new Set(game.newMedals||[])];
+ const section=$('resultAwards'),list=$('resultCards');
+ section.hidden=!ids.length;
+ // Keep the same nodes and scroll position when the same result is redrawn.
+ const key=lang+' '+ids.join(' ');
+ if(list.getAttribute('data-awards')===key)return;
+ $('awardsLabel').textContent=L('awardsHeading');
+ $('awardsCount').textContent=ids.length.toLocaleString(lang);
+ list.replaceChildren(...ids.map((id,i)=>{
+  const card=awardCard(id);
+  card.setAttribute('style','--delay:'+Math.min(i*45,225)+'ms');
+  return card;
+ }));
+ list.scrollTop=0;
+ list.setAttribute('data-awards',key);
+}
 function updateResult(){
  $('result').className=resultKey(game.winner,game.localColor);
  $('resultTitle').textContent=outcome(game.winner,game.localColor);
  const reason=endReason(game);
  $('resultReason').textContent=reason;
  $('resultReason').hidden=!reason;
- $('resultAwards').hidden=!game.newMedals?.length;
- $('resultAwards').textContent=game.newMedals?.length?'★ '+careerLabel('earned')+' · '+game.newMedals.map(id=>medalText[lang][id].join(' — ')).join('\n'):'';
+ drawResultAwards();
  $('score').textContent={w:'1 – 0',b:'0 – 1',draw:'½ – ½'}[game.winner];
 }
 function openResult(){
