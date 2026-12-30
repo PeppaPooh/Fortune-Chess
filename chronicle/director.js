@@ -24,7 +24,9 @@ function directAction(c,selector,allegiance,book){
  function tell(scene,extra={},kind='story'){
   const key=scene.startsWith('brutal.')?scene:'story.'+scene;
   const row=selector.select(book,key);
-  if(row)add(formatNarrative(row.narration,narrativeSlots(c,extra)),kind);
+  if(!row)return false;
+  add(formatNarrative(row.narration,narrativeSlots(c,extra)),kind);
+  return true;
  }
  tell(pending?'response':'turn',{team:teamName(pending?before.turn:p.color)},'action');
  if(rows.some(e=>e.type==='fallback'))tell('fallback',{},'note');

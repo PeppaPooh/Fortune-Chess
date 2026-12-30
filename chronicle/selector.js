@@ -23,7 +23,8 @@ function narrativeSelector(seed){
  function select(book,key,filter=()=>true){
   const locale=narrativeLibrary[lang];
   const scene=locale.aliases[key]||key;
-  const rows=book[lang]?.[scene]??locale.scenes[scene]??narrativeLibrary.en.scenes[key];
+  const rows=book[lang]?.[scene]??locale.scenes[scene]??
+   (narrativeDefinitions[key]?.optional?undefined:narrativeLibrary.en.scenes[key]);
   const options=rows?.filter(row=>row.weight&&filter(row));
   if(!options?.length)return null;
   const motif=scene.startsWith('story.')?scene.slice(6):scene.startsWith('brutal.')?scene.replace('.','-'):'voices-'+scene;

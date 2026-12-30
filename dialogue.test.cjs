@@ -2,6 +2,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict');
 const {runGame}=require('./game-test.cjs');
 require('node:child_process').execFileSync(process.execPath,[require.resolve('./chronicle/build.cjs'),'--check']);
 require('./chronicle/baseline.cjs');
+require('./chronicle/editorial.test.cjs');
 const t=runGame('({narrationDefaults,narrativeDefinitions,locales,validateBook,parseCollection,fillLines,readEditions,formatNarrative})');
 const file=fs.readFileSync(__dirname+'/dialogue-defaults.json','utf8');
 assert.equal(JSON.stringify(t.parseCollection(file)),JSON.stringify(t.narrationDefaults));

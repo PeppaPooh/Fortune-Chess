@@ -91,3 +91,29 @@ Games store the action journal, frames, story seed and sparse custom editions in
 The existing local storage key and hosted dialogue file still accept `fortune-dialogue` v1. Migration generates stable IDs from the old fields, disambiguates duplicates and escapes literal braces. Saving from Workshop writes v2. Version 4 string logs retain technical messages in the archive. There is no separate historical literary renderer. Older command-only games retain the existing best-effort replay and review fallback.
 
 An invalid import leaves the draft intact. An unreadable installed pack uses defaults and requires confirmation before replacement. A malformed saved book is retained for export and falls back for its interval. A missing passage tries the locale alias, local defaults and English, then skips the scene. If reconstruction fails the view falls back to technical events. The engine can continue without narration.
+
+## Spreadsheet editorial workflow
+
+Use the Updates tab of the editorial workbook. One pending row per language and variant; leave language tabs alone until changes merge. Download Updates as CSV (UTF-8). Do not commit editorial exports or credentials.
+
+| Action | Required fields |
+| --- | --- |
+| ADD | Language, Scene key, complete dialogue or narration; title if first localized scene. ID optional; default weight 1. |
+| REPLACE | Language, Scene key, Variant ID; only fields to change. Blank means unchanged, `[CLEAR]` removes optional stage narration or closing speech. |
+| DELETE | Language, Scene key, Variant ID. Last variant cannot be deleted; set weight 0 instead. Deleted IDs are retired. |
+| NEW_SCENE | Language, proposed Scene key, Trigger condition, localized title and complete dialogue/narration. Agent implements the definition and trigger first. Further variants use ADD. |
+
+```sh
+node chronicle/editorial.cjs diff updates.csv
+node chronicle/editorial.cjs import updates.csv --apply
+node chronicle/editorial.cjs validate
+node chronicle/editorial.cjs preview en defiance
+node chronicle/editorial.test.cjs
+node dialogue.test.cjs
+node chronicle.test.cjs
+node chronicle/editorial.cjs export /tmp/narrative-catalogue
+```
+
+The importer validates the entire pending batch before writing; it updates only affected locale sources, rebuilds both generated outputs, and reports before/after rows plus generated IDs. Dry run is the default. Keep the working tree clean before applying. Review the diff, update only intentionally affected content/replay fingerprints, and run full checks before merging. The importer never rewrites golden hashes automatically. After merge, refresh affected catalogue tabs by stable ID, preserve existing human trigger descriptions unless explicitly revised, record generated IDs in Updates, and mark Applied with released version. Never mark pending rows applied merely because a dry run succeeded.
+
+For a new trigger add a definition with `optional: true`, a human-readable `description`, valid slots and (for dialogue) preview cast/roles/squares. Implement trigger and precedence in director/conversations. Only add content in requested locales. Missing optional content never falls back to English. A failed optional exchange returns false without consuming the conversation slot; use `if (voice.exchange(...)) return;` or equivalent, and continue the existing localized branch when false. Standalone `tell` returns whether it emitted a row, so use existing localized scene on false. Existing required scenes, aliases and muted-scene behavior remain unchanged. Test positive, negative, competing and missing-locale cases for every new trigger. The importer cannot infer executable conditions from prose.

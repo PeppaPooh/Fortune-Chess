@@ -6,9 +6,13 @@ function voices({entry,selector,board,frame,allegiance,book,start,dest,mate}){
   entry.push({kind:'speech',speaker:speakerName(person,role),color:person.color,text});
  }
  function exchange(key,first,second){
-  if(spoken||!first[0]||!second[0])return;
+  if(spoken||!first[0]||!second[0])return false;
   const chosen=selector.select(book,key);
-  if(!chosen){spoken=true;return}
+  if(!chosen){
+   // Optional scenes can fall through without consuming the exchange.
+   if(!narrativeDefinitions[key]?.optional)spoken=true;
+   return false;
+  }
   const [a,b,description,closing]=fillLines(chosen,characterName(first[0]),characterName(second[0]),start,dest,lang,mate);
   const stage=()=>{if(description)entry.push({text:description,kind:'story'})};
   if(key==='flinch')stage();
@@ -17,6 +21,7 @@ function voices({entry,selector,board,frame,allegiance,book,start,dest,mate}){
   talk(...second,b);
   if(closing)talk(...first,closing);
   spoken=true;
+  return true;
  }
  function defiance(brute,hero){
   exchange('defiance',[brute,'brutal'],[hero,'brave']);

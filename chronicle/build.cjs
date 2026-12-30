@@ -13,6 +13,7 @@ for(const [code,locale] of Object.entries(library)){
  for(const [key,def] of Object.entries(defs)){
   check(def.group&&def.trigger&&typeof def.slots==='string',key);
   if(['story.terms','story.blocked'].includes(key))continue; // shared translations
+  if(def.optional===true&&!Object.hasOwn(scenes,aliases[key]||key))continue;
   check(scenes[aliases[key]||key]?.length,code+'/'+key);
  }
  for(const key of ['story.epCheck','story.crownCheck',...Object.keys(aliases)])
