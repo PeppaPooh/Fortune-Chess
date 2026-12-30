@@ -103,6 +103,8 @@ async function client(origin, guest) {
     await white('flushGameSaves()');
     const saved=await white("gamesApi('/recent/'+game.matchId)");
     assert(saved.network&&saved.winner==='w'&&saved.resigned==='b');
+    assert.equal(saved.awardNotes[white('medalId(2)')],saved.frames.length-1);
+    assert(black('!Object.hasOwn(game.awardNotes,medalId(2))'));
     assert(white("profile.wins.includes('lan:w:standard:classic')&&!Object.keys(profile.stats).length"));
     assert(black("!profile.wins.length&&!Object.keys(profile.stats).length"));
     assert(white("$('resultTitle').textContent===L('victory')"));
@@ -169,8 +171,14 @@ async function client(origin, guest) {
   await move(white,36,27);
   assert.equal(white('profile.awards[medalId(1)].key'),'lan:w:standard:classic');
   assert(black('!profile.awards[medalId(1)]'));
+  assert(white('game.awardNotes[medalId(1)]===frames.length-1'));
+  assert(black('!Object.hasOwn(game.awardNotes,medalId(1))'));
   await move(black,3,27);
   assert.equal(black('profile.awards[medalId(1)].key'),'lan:b:standard:classic');
+  const capturedAt=black('frames.length-1');
+  await returnGuest();
+  assert.equal(black('game.awardNotes[medalId(1)]'),capturedAt);
+  assert.equal(white('game.awardNotes[medalId(1)]'),capturedAt-1);
   for(const seat of [white,black])assert(seat('!stars.size&&!Object.keys(profile.stats).length'));
   await black("submitLan('draw',{decision:'offer'})");
   await poll(white);

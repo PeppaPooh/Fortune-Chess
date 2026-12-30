@@ -24,17 +24,17 @@ script = """
  check(dismiss.getAttribute('aria-label').includes(L('close')),'accessible close');
  dismiss.click();
  check(titles()===expected(1,3,4),'dismiss only one, advance queue');
- await wait(5900);
+ await wait(8900);
  check(titles()===expected(1,3,4),'early timeout');
  await wait(200);
  check(titles()===expected(3,4,5),'independent expiry and promotion');
  await wait(1000);
  check(titles()===expected(5),'queued card gets its own timer');
  $('settings').click();
- await wait(7100);
+ await wait(10100);
  check(!visible().length,'pause while modal covers notifications');
  applyLanguage('zh');$('closeSettings').click();
- await wait(5800);
+ await wait(8800);
  check(titles()===expected(5),'resume and translate pending notification');
  await wait(300);
  check(!$('earnedNotice').children.length,'all notices expired');
@@ -127,7 +127,14 @@ script = """
  check(!stars.size&&!$('rank2000').querySelector('.star'),'draw earned a star');
  openResult();
  await Promise.resolve();
- check(!visible().length,'results pause earlier notices');
+ check(titles()===expected(1)&&$('result').contains(visible()[0]),'results show queue in order');
+ visible()[0].querySelector('button').click();
+ check(titles()===expected(2),'end-of-game notification');
+ check(visible()[0].offsetHeight>0,'popup visible in modal');
+ await wait(9900);
+ check(titles()===expected(2),'ten visible seconds for end-of-game unlock');
+ await wait(200);
+ check(titles()===expected(3),'expiry while results stay open');
  check([1,2,3].every(n=>$('resultAwards').textContent.includes(medalText.en[medalId(n)][0])),'results retain both batches');
  for(const code of Object.keys(locales)){
   applyLanguage(code);
@@ -141,7 +148,7 @@ script = """
  }
  $('newGame').click();
  await Promise.resolve();
- check(titles()===expected(1),'earlier notification survives results');
+ check(titles()===expected(3),'remaining notification survives results');
  visible()[0].querySelector('button').click();
  applyLanguage('en');
  $('botChoice').disabled=false;
@@ -151,6 +158,14 @@ script = """
  game.winner='w';
  render();
  check(stars.size===1&&stars.has('2000:w:chess960:fortune'),'win by player color and modes');
+ await Promise.resolve();
+ check(game.newMedals.length && $('result').contains(visible()[0]),'actual win triggers results popup');
+ const unlocks=game.newMedals.slice();
+ check(awardQueue.map(item=>item.id).join()===unlocks.join(),'all win awards queued once');
+ const notes=()=>$('log').querySelectorAll('.awardNote');
+ check(notes().length===unlocks.length&&notes()[0].querySelector('svg'),'end notes with medals');
+ $('reviewGame').click();$('showResult').click();render();
+ check(notes().length===unlocks.length&&awardQueue.length===unlocks.length,'reopen does not replay unlocks');
  $('newGame').click();
  const pick=(group,value)=>document.querySelector('input[name="'+group+'"][value="'+value+'"]').click();
  for(const variant of ['standard','chess960'])for(const skills of ['classic','fortune']){
@@ -370,7 +385,11 @@ try{
  openResult();
  check($('resultAwards').hidden&&!cards().length,'empty results');
  fits();
- game.newMedals=[medalId(1)];updateResult();
+ announceAwards([medalId(1)]);updateResult();
+ const popup=dialog.querySelector('.awardNotice');
+ check(popup && popup.offsetHeight>0,'result notification present');
+ fits();
+ popup.querySelector('button').click();
  check(cards().length===1 && !$('resultAwards').hidden,'one achievement');
  check(list.querySelector('use:last-child').getAttribute('href')==='#awardStar','default medal');
  if(innerHeight>600)check(list.scrollHeight===list.clientHeight,'unnecessary scrollbar');
@@ -435,6 +454,13 @@ archive = """
  // IndexedDB runs on a real I/O thread. Give it event-loop turns before
  // headless Chrome advances its virtual clock to the dump deadline.
  const pending=setInterval(()=>{},5);
+ const notes=()=>$('log').querySelectorAll('.awardNote');
+ check(notes().length && notes()[0].textContent.includes(medalText.en[medalId(1)][0]),'capture note');
+ seek(2);check(!notes().length,'no notes before unlock');
+ seek(3);applyLanguage('zh');
+ check(notes()[0].textContent.includes(medalText.zh[medalId(1)][0]),'translated note');
+ applyLanguage('en');
+ while(awardQueue.length)dismissAward(awardQueue[0]);
  const log=$('log').textContent,board=JSON.stringify(game.board),id=game.matchId;
  await flushGameSaves();
  resetMatch();
@@ -445,6 +471,7 @@ archive = """
  window.confirm=()=>true;
  $('resume').click();
  check(!suspended && game.matchId===id && cursor===-1,'live match');
+ check(!awardQueue.length&&$('log').textContent===log,'silent resume preserves achievement history');
  await savePosition(true);
  click(6);click(21);
  await flushGameSaves();
@@ -467,7 +494,7 @@ def run_chrome(tmp, html, checks, width, height, reduced=False):
     test = Path(tmp) / 'menu.html'
     script_text = checks.replace('REDUCED_MOTION', 'true' if reduced else 'false')
     test.write_text(html.replace('</html>', script_text + '</html>'), encoding='utf-8')
-    budget = 480000 if checks is archive else 30000
+    budget = 480000 if checks is archive else 45000
     flags = ['--force-prefers-reduced-motion'] if reduced else []
     result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run', *flags,
                              f'--user-data-dir={tmp}/profile-{width}-{height}', f'--window-size={width},{height}',
