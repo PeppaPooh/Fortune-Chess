@@ -448,17 +448,28 @@ archive = """
 (async()=>{
  const check=(ok,msg)=>{if(!ok)throw Error(msg)};
  applyLanguage('en');
- $('begin').click();$('fortuneChoice').click();await $('modeNext').onclick();
+ $('begin').click();$('fortuneChoice').click();
+ // Fix the deal as well as the rolls so both pawns have the same skill.
  game.rng=()=>.99;
+ await $('modeNext').onclick();
  for(const i of [52,36,11,27,36,27])click(i);
  // IndexedDB runs on a real I/O thread. Give it event-loop turns before
  // headless Chrome advances its virtual clock to the dump deadline.
  const pending=setInterval(()=>{},5);
  const notes=()=>$('log').querySelectorAll('.awardNote');
- check(notes().length && notes()[0].textContent.includes(medalText.en[medalId(1)][0]),'capture note');
+ // First Blood and The Better Me unlock on the same capture.
+ function checkCaptureNotes(code){
+  const texts=Array.from(notes(),note=>note.textContent);
+  for(const number of [1,83]){
+   const id=medalId(number);
+   const title=medalText[code][id][0];
+   check(texts.filter(text=>text.endsWith(' · '+title)).length===1,code+' capture note '+id);
+  }
+ }
+ checkCaptureNotes('en');
  seek(2);check(!notes().length,'no notes before unlock');
  seek(3);applyLanguage('zh');
- check(notes()[0].textContent.includes(medalText.zh[medalId(1)][0]),'translated note');
+ checkCaptureNotes('zh');
  applyLanguage('en');
  while(awardQueue.length)dismissAward(awardQueue[0]);
  const log=$('log').textContent,board=JSON.stringify(game.board),id=game.matchId;
