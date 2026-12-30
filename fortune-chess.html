@@ -132,6 +132,8 @@ footer{white-space:pre-line}#log p{unicode-bidi:plaintext}
 #log{height:320px;padding-inline-end:6px;overflow-wrap:anywhere;scrollbar-color:#526859 transparent}
 #log .dispatch{padding:10px 0;border-bottom:1px solid #34483d}
 #log .dispatch:last-child{border:0}
+#log .dispatch .awardNote{display:flex;align-items:center;gap:7px;margin-top:5px;color:#f3cd83;font-size:13px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}
+#log .awardNote .awardIcon{width:21px;margin:0}
 #log .dispatch p{padding:2px 0;border:0;margin:0;line-height:1.65}
 #log .story,#log .finish{font-size:14px}
 #log .hit,#log .finish{color:var(--gold);font-weight:600}
@@ -375,6 +377,18 @@ html[data-lan-wait] main{display:none}
 .awardIcon svg{display:block;width:100%}
 .awardNotice{pointer-events:auto;gap:12px;padding:13px 10px 13px 14px;background:linear-gradient(115deg,#303829,#13271ffb 75%);color:#d8e1d7;border-color:#b38d4e;border-radius:15px;box-shadow:0 7px 22px #0006,inset 0 1px #ffe6b624}
 .awardNotice .awardIcon{width:42px}
+#result #earnedNotice{position:static;flex:none;width:100%;text-align:start}
+#result #earnedNotice:empty{display:none}
+#result .awardNotice{padding:7px 10px;align-items:center;gap:9px}
+#result .awardNotice small{letter-spacing:normal}
+#result .awardNotice button{font-size:22px}
+#result .awardNotice .awardIcon{width:30px}
+#result .awardNotice .awardCopy{max-height:16dvh;overflow:auto}
+@media(max-height:600px){
+ #result .awardNotice p,#result .awardNotice small{display:none}
+ #result .awardNotice b{font-size:14px}
+ #result .awardNotice{padding:3px 8px}
+}
 .awardNotice small{display:block;font-size:12px;font-weight:600;color:#c4d1bf;margin-bottom:2px}
 .awardNotice button{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;color:#f9ebcd;font:22px/1 system-ui;background:#ffffff0d;border:1px solid #ffffff30}
 .awardNotice button:is(:hover,:focus-visible){background:#4c5b47;border-color:var(--gold)}
@@ -611,7 +625,7 @@ button.danger{color:#ffbdac;border-color:#995e49}
 <script>
 'use strict';
 // Single release version for the offline game, desktop apps and GitHub Actions.
-const GAME_VERSION = '1.7.3';
+const GAME_VERSION = '1.7.4';
 const locales={
  "zh": {
   "lanShare": "仅在可信网络中分享此链接。",
@@ -2724,7 +2738,7 @@ class Engine{
   this.loadouts={w:{},b:{}};
   this.agreed=this.resultSeen=false;this.resultPending=null;this.resigned=undefined;
   this.editions={};this.onFrame=null;this.tracker=this.facts=this.newMedals=null;
-  this.trackers=[];this.inPlay=[];this.matchId=this.lastSaved=null;this.network=false;
+  this.trackers=[];this.inPlay=[];this.awardNotes={};this.matchId=this.lastSaved=null;this.network=false;
  }
  start(loadouts,index=this.chess960){
   const rankOrder=backRank(index);
@@ -14962,17 +14976,23 @@ function directAction(c,selector,allegiance,book){
 
 // chronicle/index.js
 // Reconstruct one immutable prefix. The renderer never chooses text.
-function chronicle(events,history,last,seed=0,editions={}){
+function chronicle(events,history,last,seed=0,editions={},awardNotes={}){
  const selector=narrativeSelector(seed),allegiance=new Map(),entries=[];
  const plain=rows=>rows.map(technicalEvent).filter(Boolean).map(text=>({text,kind:'plain'}));
+ const notes=new Map();
+ for(const [id,index] of Object.entries(awardNotes)){
+  if(!notes.has(index))notes.set(index,[]);
+  notes.get(index).push({kind:'awardNote',text:careerLabel('earned')+' · '+medalText[lang][id][0]});
+ }
  let end=0,book={};
  for(let i=0;i<=last;i++){
   if(Object.hasOwn(editions,i))book=rejectedBooks.has(editions[i])?{}:editions[i];
   const frame=history[i],rows=events.slice(end,frame.end);
   end=frame.end;
-  if(!rows.length)continue;
+  if(!rows.length&&!notes.has(i))continue;
   const context=actionContext(frame,history[i-1],rows);
   const lines=context?directAction(context,selector,allegiance,book):plain(rows);
+  if(notes.has(i))lines.push(...notes.get(i));
   if(lines.length)entries.push(lines);
  }
  if(end<events.length)entries.push(plain(events.slice(end)));
@@ -14984,11 +15004,11 @@ let lastLog;
 function drawLog(events,index){
  const log=$('log');
  const edition=game.editions,seed=game.storySeed;
- if(lastLog?.history===frames&&lastLog.index===index&&lastLog.lang===lang&&lastLog.length===events.length&&
+ if(lastLog?.history===frames&&lastLog.notes===game.awardNotes&&lastLog.index===index&&lastLog.lang===lang&&lastLog.length===events.length&&
     lastLog.book===edition?.[index]&&lastLog.edition===edition&&lastLog.seed===seed&&lastLog.frame===frames[index]&&lastLog.tail===events.at(-1))return;
- lastLog={history:frames,index,lang,length:events.length,edition,book:edition?.[index],seed,frame:frames[index],tail:events.at(-1)};
+ lastLog={history:frames,notes:game.awardNotes,index,lang,length:events.length,edition,book:edition?.[index],seed,frame:frames[index],tail:events.at(-1)};
  let entries;
- try{entries=chronicle(events,frames,index,seed,edition)}
+ try{entries=chronicle(events,frames,index,seed,edition,game.awardNotes)}
  catch(error){
   console.warn('Chronicle unavailable',error);
   entries=[events.map(technicalEvent).filter(Boolean).map(text=>({kind:'plain',text}))];
@@ -15002,7 +15022,8 @@ function renderChronicle(log,entries){
   const group=document.createElement('div');group.className='dispatch';
   for(const {kind,text,speaker,color} of lines){
    const el=document.createElement('p');el.className=kind;
-   if(speaker){
+   if(kind==='awardNote')el.append(awardBadge(),text);
+   else if(speaker){
     const who=document.createElement('strong');
     who.className=color==='w'?'whiteVoice':'blackVoice';
     who.textContent=speaker+narrativeLibrary[lang].grammar.separator;
@@ -16861,6 +16882,7 @@ class MatchAwards{
   this.original=new Map(board.filter(Boolean).map(p=>[p.id,{...p}]));
   this.skills=[...new Set(board.filter(p=>p?.color===side).map(p=>p.skill))];
   this.found={};
+  this.frameIndex=0;
   this.changes=new Map();
   this.returned=new Map();
   this.betrayed=new Set();
@@ -16884,7 +16906,7 @@ class MatchAwards{
   this.clean=true;
  }
  earn(n,ok){
-  if(arguments.length===1||ok)this.found[medalId(n)]??={ply:this.ply,event:this.event};
+  if(arguments.length===1||ok)this.found[medalId(n)]??={ply:this.ply,event:this.event,frame:this.frameIndex};
  }
  setback(type,id,dread=false){
   this.negatives++;
@@ -17057,6 +17079,7 @@ class MatchAwards{
   }
  }
  step(frame){
+  this.frameIndex++;
   // Fleet's interrupted action and response belong to one parent ply.
   this.ply=frame.ply+(frame.pending?1:0);
   if(frame.fx.length)this.clean=false;
@@ -17134,7 +17157,8 @@ function applyChange(base,change){
  const [rank,color]=key.split(':');
  const award=(n,ok)=>{if(ok)next.awards[medalId(n)]??={id,key,ply,time,event:'result'}};
  for(const [code,info] of Object.entries(change.found)){
-  if(Object.hasOwn(medals,code))next.awards[code]??={key,...info,id,time};
+  // Frame numbers belong to match history. Keep the career record portable.
+  if(Object.hasOwn(medals,code))next.awards[code]??={key:info.key??key,ply:info.ply,event:info.event,id,time};
  }
  if(!result)return next;
  const versusBot=rank!=='local'&&rank!=='lan';
@@ -17229,7 +17253,7 @@ function submitProgress(change){
  }
  if(!change.clear){
   const ids=Object.keys(profile.awards).filter(id=>!Object.hasOwn(prior.awards,id));
-  if(ids.length)announceAwards(ids);
+  if(ids.length)announceAwards(ids,change.found);
  }
  flushChanges();
 }
@@ -17256,6 +17280,17 @@ function startProgress(g,history,id=newMatchId()){
  g.facts=[];
  // Match history comes from this player's profile, never another seat or an import.
  g.inPlay=Object.keys(profile.awards).filter(code=>profile.awards[code].id===id);
+ // A fresh LAN connection receives only the shared game journal. Restore
+ // this seat's own notes from its tracker without announcing them again.
+ if(lan){
+  const notes={};
+  for(const code of g.inPlay){
+   const frame=g.tracker.found[code]?.frame;
+   if(frame!=null)notes[code]=frame;
+   else if(g.winner&&profile.awards[code].event==='result')notes[code]=history.length-1;
+  }
+  g.awardNotes=notes;
+ }
 }
 function recordProgress(g,finished=false){
  if(!g.tracker||g!==game||suspended||g.tracker.finished||lan?.outgoing)return;
@@ -17403,7 +17438,7 @@ function drawCollection(){
  });
  if(!cards.children.length)cards.append(elementWith('p',careerLabel('unlocked')+' · 0'));
 }
-// Only visible cards spend their seven seconds. Overflow waits in unlock order.
+// Only visible cards spend their ten seconds. Overflow waits in unlock order.
 const awardQueue=[];
 function dismissAward(item){
  const index=awardQueue.indexOf(item);
@@ -17415,17 +17450,20 @@ function dismissAward(item){
 }
 // Optional, local SVG emblems keyed by the existing achievement IDs.
 const awardIcons={'FC-A002':'awardCrown'};
-function awardCard(id,notice){
- const [title,description]=medalText[lang][id];
- const card=elementWith('div',null,notice?'awardCard awardNotice':'awardCard');
+function awardBadge(id){
  const badge=elementWith('span',null,'awardIcon');
  badge.setAttribute('aria-hidden','true');
  const icon=awardIcons[id]&&$(awardIcons[id])?awardIcons[id]:'awardStar';
  badge.innerHTML='<svg viewBox="0 0 48 55"><use href="#awardMedal"/><use href="#'+icon+'"/></svg>';
+ return badge;
+}
+function awardCard(id,notice){
+ const [title,description]=medalText[lang][id];
+ const card=elementWith('div',null,notice?'awardCard awardNotice':'awardCard');
  const copy=elementWith('div',null,'awardCopy');
  if(notice)copy.append(elementWith('small',careerLabel('earned')));
  copy.append(elementWith('b',title),elementWith('p',description));
- card.append(badge,copy);
+ card.append(awardBadge(id),copy);
  if(notice){
   const close=elementWith('button','×');
   close.type='button';
@@ -17438,11 +17476,17 @@ function awardCard(id,notice){
 function syncAwardNotices(){
  if(!awardQueue.length)return;
  const stack=$('earnedNotice');
- const paused=document.hidden||!!document.querySelector('dialog[open]');
+ // A modal makes everything outside it inert. Keep the same active timers
+ // and move the stack into the results until the player closes them.
+ const result=$('result');
+ if(result.open && stack.parentElement!==result)result.insertBefore(stack,$('resultAwards'));
+ if(!result.open && stack.parentElement===result)$('progressError').before(stack);
+ const paused=document.hidden||!!document.querySelector('dialog[open]:not(#result)');
  const now=performance.now();
  let full=paused;
  // A resize, language change or dialog can temporarily displace visible cards.
  for(const [i,item] of awardQueue.slice(0,3).entries()){
+  if(result.open && i>0)full=true;
   if(!full){
    if(!item.card){
     item.card=awardCard(item.id,item);
@@ -17464,15 +17508,16 @@ function syncAwardNotices(){
   }
  }
 }
-function announceAwards(ids){
- if(game.winner){
-  // The persistent results summary stays available when the player reopens it.
-  game.newMedals=[...new Set([...(game.newMedals||[]),...ids])];
-  return;
+function announceAwards(ids,found={}){
+ if(game.winner)game.newMedals=[...new Set([...(game.newMedals||[]),...ids])];
+ else game.inPlay=[...new Set([...game.inPlay,...ids])];
+ if(frames.length){
+  const notes={...game.awardNotes};
+  for(const id of ids)notes[id]=found[id]?.frame??frames.length-1;
+  game.awardNotes=notes;
  }
- game.inPlay=[...new Set([...game.inPlay,...ids])];
  if(!document.querySelector)return;
- for(const id of ids)awardQueue.push({id,remaining:7000});
+ for(const id of ids)awardQueue.push({id,remaining:10000});
  syncAwardNotices();
 }
 function labelCareer(){
@@ -18492,8 +18537,8 @@ async function hostLan(saved){
 }
 
 function lanRecord(){
- // Keep the host's personal dialogue collection on their own machine.
- return {...record(),editions:{}};
+ // Dialogue edits and achievement notes belong to each seat locally.
+ return {...record(false),editions:{}};
 }
 const historyKeys=['frames','events','commands'];
 function lanLengths(){
@@ -18521,6 +18566,7 @@ function loadLanState(state,session){
  next.network=true;
  const continuing=session.loaded&&game.matchId===r.matchId;
  next.editions=continuing?game.editions:{};
+ next.awardNotes=continuing?game.awardNotes:{};
  next.localColor=session.role==='host'?'w':'b';
  next.resultSeen=!!session.seenResult;
  next.restorePositions(r.frames);
@@ -18553,12 +18599,16 @@ function loadLanState(state,session){
    for(const frame of frames.slice(previous.frames.length))game.tracker.step(frame);
   }else startProgress(game,frames,r.matchId);
   if(!game.winner)recordProgress(game);
-  autosave();
  }
  if(previous.queued)cancelStalePromotion();
  // Only present the newest live transition. Reconnection is silent.
  if(present)presentFrame(frames.at(-1));
  if(game.winner)finishScreen(game,present&&!game.resigned&&frames.at(-1).fx.length>0);
+ // LAN renders the confirmed position before processing this seat's unlocks.
+ if(game.tracker){
+  if(cursor<0)drawLog(game.events,frames.length-1);
+  autosave();
+ }
  session.seenResult=game.resultSeen;
 }
 
@@ -18838,8 +18888,8 @@ function initLan(){
 }
 
 const hosted=location.protocol!=='file:'&&!LAN_GUEST;
-function record(){
- return {version:5,...(game.matchId?{matchId:game.matchId}:{}),network:game.network,agreed:!!game.agreed,resigned:game.resigned,fortune:game.fortune,chess960:game.chess960,gameVersion:GAME_VERSION,savedAt:new Date().toISOString(),bot,rating,bookUntil:game.bookUntil??0,storySeed:game.storySeed??0,editions:game.editions??{},frames,
+function record(local=true){
+ return {version:5,...(local?{awardNotes:game.awardNotes}:{}),...(game.matchId?{matchId:game.matchId}:{}),network:game.network,agreed:!!game.agreed,resigned:game.resigned,fortune:game.fortune,chess960:game.chess960,gameVersion:GAME_VERSION,savedAt:new Date().toISOString(),bot,rating,bookUntil:game.bookUntil??0,storySeed:game.storySeed??0,editions:game.editions??{},frames,
   ...Object.fromEntries(['action','lastMove','loadouts','commands','events','board','turn','ply','pending','winner','ep'].map(k=>[k,game[k]]))};
 }
 function snapshot(g){
@@ -19098,6 +19148,13 @@ function openSaved(r){
  game.localColor=bot?other(bot):null;game.resultSeen=!!game.winner;
  game.network=r.network===true;
  game.savedMatchId=r.matchId;
+ // Imported annotations are display-only and can never grant an achievement.
+ if(objectMap(r.awardNotes)){
+  for(const [id,index] of Object.entries(r.awardNotes)){
+   if(Object.hasOwn(medals,id)&&Number.isInteger(index)&&index>=0&&index<frames.length)
+    game.awardNotes[id]=index;
+  }
+ }
  // An older unfinished archive has no match ID or structured event evidence.
  // Its original save timestamp and story seed identify repeat loads of this save.
  if(!game.savedMatchId&&typeof r.savedAt==='string'&&Number.isFinite(Date.parse(r.savedAt))){
