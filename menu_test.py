@@ -3,11 +3,46 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
+# Let the load event wait for actual images outside the virtual-clock tests.
+graphics = """
+<script>
+try {
+ const assertImage=(ok,message)=>{if(!ok)throw Error(message)};
+ assertImage(location.protocol==='file:'&&!$('bonkArt').hasAttribute('src'),'offline and deferred BONK');
+ showBonk({role:'guest'},{id:1,color:'b'});
+ assertImage(!$('bonk').hidden && $('bonkArt').src===GRAPHICS['artwork.bonk'],'BONK');
+ const artwork=Object.entries(GRAPHICS).map(([key,src])=>{
+  assertImage(src.startsWith('data:image/'),key+' external image');
+  const image=new Image();image.src=src;return [key,image];
+ });
+ window.addEventListener('load',()=>{
+  try {
+   const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+   for(const [key,image] of [...artwork,['cover',$('cover')],['bonk',$('bonkArt')]]){
+    assertImage(image.complete && image.naturalWidth && image.naturalHeight,key+' unavailable');
+    ctx.drawImage(image,0,0,1,1);
+   }
+   document.title='PASS';
+  }catch(e){document.title='FAIL '+e.message}
+ });
+}catch(e){document.title='FAIL '+e.message}
+</script>
+"""
+
 script = """
 <script>
 (async()=>{
  const check=(condition,message)=>{if(!condition)throw Error(message)};
  applyLanguage('en');
+ $('rulesBtn').click();
+ const icons=[...$('ruletext').querySelectorAll('.wood')];
+ check(icons.length===Object.keys(RULES).length,'rule icons');
+ for(const image of icons){
+  const rect=image.getBoundingClientRect();
+  check(rect.width>0&&Math.abs(rect.width-rect.height)<1,'square rule icon');
+  check(getComputedStyle(image).backgroundImage.includes('data:image/'),'embedded rule icon');
+ }
+ $('closeRules').click();
  // Exercise overlapping batches with Chrome's virtual clock and real buttons.
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  const visible=()=>[...$('earnedNotice').querySelectorAll('.awardNotice:not([hidden])')];
@@ -49,6 +84,7 @@ script = """
  check($('settingsDialog').open&&$('boardArrows').checked,'default square navigation');
  for(const code of Object.keys(locales)){
   [...$('languageGrid').children].find(button=>button.lang===code).click();
+  check($('export').textContent===locales[code].export,code+' save game label');
   check(lang===code&&readLanguage()===code&&$('settingsDialog').open,code+' language in settings');
   check($('settingsLabel').textContent===settingsText[code][0]&&$('historyArrowsLabel').textContent,code+' settings labels');
   check($('settingsDialog').scrollWidth<=$('settingsDialog').clientWidth,code+' settings overflow');
@@ -507,9 +543,11 @@ def run_chrome(tmp, html, checks, width, height, reduced=False):
     test.write_text(html.replace('</html>', script_text + '</html>'), encoding='utf-8')
     budget = 480000 if checks is archive else 45000
     flags = ['--force-prefers-reduced-motion'] if reduced else []
+    if checks is not graphics:
+        flags.append(f'--virtual-time-budget={budget}')
     result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run', *flags,
                              f'--user-data-dir={tmp}/profile-{width}-{height}', f'--window-size={width},{height}',
-                             f'--virtual-time-budget={budget}', '--dump-dom', test.as_uri()],
+                             '--dump-dom', test.as_uri()],
                             capture_output=True, text=True, timeout=35, check=True)
     title = result.stdout.split('<title>')[-1].split('</title>')[0]
     assert title == 'PASS', (width, height, title[:150])
@@ -517,6 +555,8 @@ def run_chrome(tmp, html, checks, width, height, reduced=False):
 
 with TemporaryDirectory() as tmp:
     html = Path('fortune-chess.html').read_text(encoding='utf-8')
+    run_chrome(tmp, html, graphics, 1024, 800)
+    print('Offline graphics, cover and BONK passed')
     for width in (390, 820, 1280):
         run_chrome(tmp, html, script, width, 940)
         print('Menus and gameplay passed at', width)

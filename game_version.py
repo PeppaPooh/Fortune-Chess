@@ -1,9 +1,9 @@
-"""Read the version embedded in the standalone game without executing JavaScript."""
+"""Read the version embedded in the game source without executing JavaScript."""
 import argparse
 from pathlib import Path
 import re
 
-GAME = Path(__file__).resolve().with_name('fortune-chess.html')
+GAME = Path(__file__).resolve().with_name('game.html')
 NUMBER = r'(?:0|[1-9][0-9]{0,4})'
 VERSION = rf'{NUMBER}\.{NUMBER}\.{NUMBER}'
 

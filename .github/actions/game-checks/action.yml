@@ -21,6 +21,12 @@ runs:
       with:
         node-version: '22'
         package-manager-cache: false
+    - name: Validate graphics and the offline download
+      shell: bash
+      run: |
+        python -m pip install "Pillow>=11"
+        python build_assets.py --check
+        python assets_test.py
     - name: Install CPU inference and verify Maia-3
       shell: bash
       run: |

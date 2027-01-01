@@ -86,7 +86,7 @@ For example, play **Nf3 Nf6 Ng1 Ng8** twice from the starting position. The open
 ## Keep the story
 
 - **Resume a match.** Open **Game Archive → Recent 30**, select an unfinished local or bot game, and choose **Resume save**. The game saves after each action, including the chronicle and pending Swift responses. LAN archives are for review. To rejoin an active room, use the original guest tab.
-- **Keep a game.** Choose **Export game** once. The permanent copy under **Manual saves** keeps updating through the end of play. **Recent 30** points to that copy while the game is among the last 30 across all modes. Older automatic saves roll off. Manual saves stay.
+- **Keep a game.** Choose **Save game** once. The permanent copy under **Manual saves** keeps updating through the end of play. **Recent 30** points to that copy while the game is among the last 30 across all modes. Older automatic saves roll off. Manual saves stay.
 - **Write your own Chronicle.** Open **Workshop** from the main menu to revise lines and preview how pieces will deliver them.
 - **Play in 13 languages.** Use the globe menu to switch the interface and the chronicle. The board and the dice rolls stay as you played them.
 

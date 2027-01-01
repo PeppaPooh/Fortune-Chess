@@ -1,4 +1,4 @@
-// No runtime loader. The standalone page is also the desktop and LAN page.
+// Update the shared source first, then regenerate the offline download.
 const fs=require('node:fs'),path=require('node:path');
 const root=path.dirname(__dirname);
 const read=name=>fs.readFileSync(path.join(__dirname,name),'utf8').replaceAll('\r\n','\n');
@@ -42,14 +42,17 @@ function output(name,text){
  if(process.argv.includes('--check'))check(read('../'+name)===text,name+' is stale. Run node chronicle/build.cjs');
  else fs.writeFileSync(dest,text);
 }
-let html=read('../fortune-chess.html');
+let html=read('../game.html');
 for(const [name,body] of Object.entries(bundles)){
  const start='// @chronicle:'+name+'\n',end='// @end:'+name;
  const a=html.indexOf(start),b=html.indexOf(end,a);
  check(a>=0&&b>a&&!/<\/script/i.test(body),name);
  html=html.slice(0,a+start.length)+body+'\n'+html.slice(b);
 }
-output('fortune-chess.html',html);
+output('game.html',html);
 const scenes=Object.fromEntries(codes.map(code=>[code,library[code].scenes]));
 const slots=Object.fromEntries(Object.entries(defs).map(([k,v])=>[k,v.slots]));
 output('dialogue-defaults.json',JSON.stringify({format:'fortune-narrative',version:2,scenes,slots},null,1)+'\n');
+const python=process.env.PYTHON||(process.platform==='win32'?'python':'python3');
+require('node:child_process').execFileSync(python,[path.join(root,'build_assets.py'),
+ ...(process.argv.includes('--check')?['--check']:[])],{stdio:'inherit'});
