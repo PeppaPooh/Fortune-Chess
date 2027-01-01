@@ -8,6 +8,25 @@ script = """
 (async()=>{
  const check=(condition,message)=>{if(!condition)throw Error(message)};
  applyLanguage('en');
+ check(location.protocol==='file:' && Object.values(GRAPHICS).every(src=>src.startsWith('data:image/')),'offline artwork');
+ check(!$('bonkArt').hasAttribute('src'),'defer BONK');
+ showBonk({role:'guest'},{id:1,color:'b'});
+ check(!$('bonk').hidden && $('bonkArt').src===GRAPHICS['artwork.bonk'],'BONK');
+ const decoding=setInterval(()=>{},10);
+ await Promise.all([$('cover').decode(),$('bonkArt').decode(),...Object.values(GRAPHICS).map(src=>{
+  const image=new Image();image.src=src;return image.decode();
+ })]);
+ clearInterval(decoding);
+ $('bonk').hidden=true;
+ $('rulesBtn').click();
+ const icons=[...$('ruletext').querySelectorAll('.wood')];
+ check(icons.length===Object.keys(RULES).length,'rule icons');
+ for(const image of icons){
+  const rect=image.getBoundingClientRect();
+  check(rect.width>0&&Math.abs(rect.width-rect.height)<1,'square rule icon');
+  check(getComputedStyle(image).backgroundImage.includes('data:image/'),'embedded rule icon');
+ }
+ $('closeRules').click();
  // Exercise overlapping batches with Chrome's virtual clock and real buttons.
  const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
  const visible=()=>[...$('earnedNotice').querySelectorAll('.awardNotice:not([hidden])')];
@@ -49,6 +68,7 @@ script = """
  check($('settingsDialog').open&&$('boardArrows').checked,'default square navigation');
  for(const code of Object.keys(locales)){
   [...$('languageGrid').children].find(button=>button.lang===code).click();
+  check($('export').textContent===locales[code].export,code+' save game label');
   check(lang===code&&readLanguage()===code&&$('settingsDialog').open,code+' language in settings');
   check($('settingsLabel').textContent===settingsText[code][0]&&$('historyArrowsLabel').textContent,code+' settings labels');
   check($('settingsDialog').scrollWidth<=$('settingsDialog').clientWidth,code+' settings overflow');
@@ -505,7 +525,7 @@ def run_chrome(tmp, html, checks, width, height, reduced=False):
     test = Path(tmp) / 'menu.html'
     script_text = checks.replace('REDUCED_MOTION', 'true' if reduced else 'false')
     test.write_text(html.replace('</html>', script_text + '</html>'), encoding='utf-8')
-    budget = 480000 if checks is archive else 45000
+    budget = 480000 if checks is archive else 90000
     flags = ['--force-prefers-reduced-motion'] if reduced else []
     result = subprocess.run(['google-chrome', '--headless', '--disable-gpu', '--no-first-run', *flags,
                              f'--user-data-dir={tmp}/profile-{width}-{height}', f'--window-size={width},{height}',

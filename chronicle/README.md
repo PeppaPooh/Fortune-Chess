@@ -7,7 +7,7 @@ Each language has one source under [locales](locales). The standalone game, desk
 1. Edit a single locale JSON file. Its `scenes` map holds conversations, `brutal.*` passages and `story.*` narration. The former DIALOGUE, BRUTAL_STORIES, EPIC and inline passages all use this map. The language's `grammar`, editor `titles`, shared scene `aliases` and selection `motifs` live beside it.
 2. For a new variant, copy a row in the same scene, assign an unused permanent ID such as `en.story.march.second-watch` and edit its text and weight. Preserve IDs across translation edits and reordering. The migrated suffixes were assigned once. Never recalculate them or reuse deleted IDs. Row order still affects seeded draws.
 3. For a new scene, add its key, category, trigger and allowed slots to [definitions.json](definitions.json). For speech add a two-piece preview cast, roles, sample squares and relevant skill tags. Add titles and rows in each locale or explicitly alias a compatible scene. Add the condition and placement in [director.js](director.js) or [conversations.js](conversations.js). The metadata describes the trigger. The ordered functions enforce eligibility and precedence. Add an example and a competing case to the tests.
-4. From the repository root run the following commands with Node 22 or later.
+4. From the repository root run the following commands with Node 22+, Python 3.10+ and Pillow (`python -m pip install "Pillow>=11"`). Set `PYTHON` to select a specific interpreter.
 
 ```sh
 node chronicle/build.cjs
@@ -19,7 +19,7 @@ python archive_test.py
 python lan_test.py
 ```
 
-Commit source changes alongside `fortune-chess.html` and `dialogue-defaults.json`. Only the marked Chronicle sections in the HTML are generated. The defaults JSON is a generated v2 pack with an additional slot manifest for the server. The builder checks translations, aliases, IDs, placeholders and row shape. CI also rejects stale bundles. See [DEVELOPMENT.md](../DEVELOPMENT.md) for desktop dependencies and the complete suite.
+Commit source changes alongside `game.html`, `fortune-chess.html` and `dialogue-defaults.json`. The builder updates marked Chronicle sections in `game.html` and then runs `build_assets.py` to generate the entire offline `fortune-chess.html`. The defaults JSON is a generated v2 pack with an additional slot manifest for the server. The builder checks translations, aliases, IDs, placeholders and row shape. CI also rejects stale bundles. See [DEVELOPMENT.md](../DEVELOPMENT.md) for desktop dependencies and the complete suite.
 
 [baseline.cjs](baseline.cjs) replays eight games against [v1.7.2 fingerprints](baseline.json) covering game state, RNG state and the exact ordered Chronicle entries in 13 languages. [content-baseline.json](content-baseline.json) additionally pins all migrated rows and weights, including rare scenes. For intentional editorial changes, review the text diff and rerun the fixtures. Update only affected fingerprints after verifying the differences. Each content digest is SHA-256 of UTF-8 `JSON.stringify(locale.scenes)`. Gameplay fingerprints should stay unchanged for text edits.
 

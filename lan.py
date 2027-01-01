@@ -11,6 +11,7 @@ import threading
 from time import monotonic
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
+from graphics import serve_graphic
 from sound_files import serve_sound, with_sound_files
 
 VERSION = 2
@@ -448,6 +449,8 @@ class GuestHandler(BaseHTTPRequestHandler):
     def do_GET(self):
         try:
             self._host()
+            if self.path.startswith('/assets/'):
+                return serve_graphic(self)
             sounds = self.server.html_path.parent / 'sounds'
             if self.path.startswith('/sounds/'):
                 return serve_sound(self, sounds)

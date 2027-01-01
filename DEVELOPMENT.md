@@ -30,6 +30,16 @@ Warlord skips the opening book. Stockfish 19 uses one thread, a 64 MiB hash tabl
 
 Each Standard game against Maia saves a random last book move from 3 through 7, inclusive for both colours. Missing entries, unavailable books, Swift follow-ups and Chess960 go straight to Maia. All bot games add a random 0.65–2.35 second pause before move selection.
 
+### Artwork and the browser download
+
+Edit [game.html](game.html). The server and LAN guest both use this source. The public download [fortune-chess.html](fortune-chess.html) is generated. Keep its name and commit it with every source or asset change. Install Pillow for validation and builds with `python -m pip install "Pillow>=11"`. Playing requires no image library.
+
+- Store cover and BONK in `assets/artwork/`, the PNG favicon in `assets/icons/`, and individual illustrations under `assets/icons/{events,skills,ui}/`. Add `icons/achievements`, `pieces/board`, `pieces/portraits` or `animations` when used. Prefer lossless WebP for paintings and PNG for pixel-sensitive art. Keep simple SVG symbols in the page’s shared `<defs>`. Platform icons, screenshots and sounds stay in their existing folders.
+- Add a lower-case, hyphenated filename. Map a stable ID to its exact relative path in the `GRAPHICS` JSON object in `game.html`. For example, `skill.brutal` maps to `assets/icons/skills/brutal.webp`. Use `icon(k)` for a mechanic, `var(--ui-crown)` for a CSS background or `GRAPHICS['artwork.cover']` for an image. Keep labels in the locales. No sprite offsets are needed.
+- Replace a file in place to keep its ID. Check proportions, alpha and framing on small and large screens. To remove one, remove its references and registry entry before deleting the file. The unused sword, torch and dice from the old sheet are intentionally unregistered. Review unused-file warnings before deleting any artwork.
+- Run `python build_assets.py`, then `python build_assets.py --check`, `python assets_test.py`, `python lan_test.py` and `python menu_test.py`. The Chronicle builder also refreshes the download. Check a copy of the HTML by itself offline. For hosted changes restart the server after changing registry paths.
+- PyInstaller includes the source and registered files at their relative paths. Electron copies the server tree. The package smoke test verifies the files and the renderer decodes the cover. Both HTTP listeners restrict image requests to the registered paths.
+
 ### Bot turns and results
 
 Only the live board may request or apply a move. Review and the Rules, Library, Workshop and Settings dialogs pause play. A reply belongs to one game and its latest history frame. Returning to live play consumes a held reply once. Restart and resignation invalidate it. A finished game records its victory once and can wait for effects or a dialog to clear before showing the result. Viewing a saved game never earns a star.
@@ -41,6 +51,8 @@ Warlord starts Stockfish on demand and closes it after 60 idle seconds or on exi
 Run commands from the repository root. The workflows use Python 3.12 and Node.js 22. Game tests use Node’s built-in modules. The HTTP archive test also needs Node on PATH.
 
 ```bash
+python3 build_assets.py --check
+python3 assets_test.py
 python3 server.py --smoke-test
 python3 engine_test.py
 python3 lan_test.py
@@ -80,7 +92,7 @@ The server announces an ephemeral loopback port over stdout and watches stdin fo
 
 ### GitHub Actions
 
-Change only `GAME_VERSION` at the beginning of the script in [fortune-chess.html](fortune-chess.html) to set the release version. Use three numbers separated by dots. The HTML works offline on its own. Run `python3 game_version.py` to print the value used by desktop packaging and CI. The save format and LAN protocol have independent version numbers.
+Change only `GAME_VERSION` at the beginning of the script in [game.html](game.html) to set the release version. Use three numbers separated by dots. Run `python build_assets.py` to refresh the offline edition. Run `python3 game_version.py` to print the value used by desktop packaging and CI. The save format and LAN protocol have independent version numbers.
 
 - [Test](.github/workflows/test.yml) runs on Linux for development pushes and pull requests. The suite includes Chrome, LAN, archive and bot tests.
 - [Build and release](.github/workflows/release.yml) runs manually. Branch pushes, merges and version tags do not start desktop builds. Open **Actions → Build and release → Run workflow** and select a branch, usually `main`. Each platform runs the [game checks](.github/actions/game-checks/action.yml) and packages the app on the same runner. If Apple silicon is queued or fails, Intel Mac, Windows x64 and Linux x64 can still upload their archives. Both Mac builds and Windows use ZIP. Linux uses tar.gz to preserve executable permissions and symlinks.
@@ -89,7 +101,7 @@ Change only `GAME_VERSION` at the beginning of the script in [fortune-chess.html
 
 ## Chronicle and Workshop
 
-The [Chronicle development guide](chronicle/README.md) covers the event journal, scene precedence, grammar, packs, editions and replay fixtures. Edit the source files under `chronicle/` and run `node chronicle/build.cjs`. Commit the resulting standalone page and hosted defaults with the source. The dialogue suite checks that both outputs are current.
+The [Chronicle development guide](chronicle/README.md) covers the event journal, scene precedence, grammar, packs, editions and replay fixtures. Edit the source files under `chronicle/` and run `node chronicle/build.cjs`. Commit the updated `game.html`, standalone page and hosted defaults with the source. The dialogue suite checks all three outputs.
 
 The two Quit buttons follow the same close path as the desktop window. Use `python desktop_test.py` on Linux with Electron installed to exercise both buttons, closing the window and renderer failure, including engine cleanup.
 
@@ -105,7 +117,7 @@ The launcher saves `fortune-career.json` in the player directory. `/career` is l
 
 On first use, each key in `fortune-mode-wins.json` supplies one star and a mastery combination. The older `fortune-wins.json` and `fortune-stars.json` migration still needs an archived win to infer its layout and rules. No historical match totals or unlock dates are inferred. The earlier files remain untouched by resets. Each result key combines rank, human color, layout and rules, e.g. `2000:w:chess960:fortune`. W/L/D counters, up to three stars and achievement mastery use separate fields.
 
-The standalone script keeps the catalogue in `medals` and the 13 translations in `medalText`, indexed by stable FC-A IDs. Live bot and LAN matches track the seated player. Shared local matches attach one `MatchAwards` tracker per color. The two trackers share the event journal and submit one result. Local and LAN keys count for achievement mastery only. Bot statistics, stars and rank challenges still use bot keys. Structured facts capture identity, allegiance and skill at the time of the event. Saves from version 4 onwards may include a match ID and frame facts. Resuming rebuilds the tracker silently. Older saves cannot establish conditions such as zero prior captures. A first unlock stores the match ID, combination, time, ply and event type. Resets leave completed-match IDs and statistics intact.
+The script in `game.html` keeps the catalogue in `medals` and the 13 translations in `medalText`, indexed by stable FC-A IDs. Live bot and LAN matches track the seated player. Shared local matches attach one `MatchAwards` tracker per color. The two trackers share the event journal and submit one result. Local and LAN keys count for achievement mastery only. Bot statistics, stars and rank challenges still use bot keys. Structured facts capture identity, allegiance and skill at the time of the event. Saves from version 4 onwards may include a match ID and frame facts. Resuming rebuilds the tracker silently. Older saves cannot establish conditions such as zero prior captures. A first unlock stores the match ID, combination, time, ply and event type. Resets leave completed-match IDs and statistics intact.
 
 - One player-turn window includes the intervening enemy action. FC-A060 requires a Fleet capture followed by a second capture on the player's immediately following regular turn. A pending Fleet response delays material and terminal checks.
 - FC-A049 requires a completed attack where Gallant bypassed a fear check. FC-A058 requires an actual refused capture targeting the king. FC-A057 requires a Panic refusal against an unguarded Fearsome target.
@@ -160,6 +172,15 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 
 霸主从第一步就使用 Stockfish 19，跳过开局库。引擎使用单线程、64 MiB 置换表，每次用 1 秒同时分析最多三条主线。从前三个候选着法中，等概率抽取与最佳着法相差不超过 30 厘兵的走法。若有强制将杀，优先最快取胜或尽量延缓落败，仅在步数相同时随机选择。若倒戈造成的子力分布超出引擎支持范围，游戏会按子力和安全性选招。所有电脑对手选招前会随机停顿 0.65 至 2.35 秒。
 
+### 图像资源与单文件网页版
+
+编辑 [game.html](game.html)。桌面端和局域网共用这份源码。[fortune-chess.html](fortune-chess.html) 由脚本生成，每次修改源码或资源后都要重新生成并一起提交。构建和校验前执行 `python -m pip install "Pillow>=11"`，运行游戏无需安装 Pillow。
+
+- 封面和 BONK 放在 `assets/artwork/`，网站图标放在 `assets/icons/`，事件、技能和界面插图分别放在其下的 `events/`、`skills/`、`ui/`。插画优先采用无损 WebP，像素敏感的图像采用 PNG。简单 SVG 图标复用页面的 `<defs>`。
+- 每张插图单独命名，使用小写英文和连字符。在 `game.html` 的 `GRAPHICS` 中登记固定标识与相对路径，例如 `skill.brutal` 对应 `assets/icons/skills/brutal.webp`。机制图标调用 `icon(k)`，界面背景使用 `var(--ui-crown)` 等变量，文字仍由本地化系统提供。
+- 替换时保留标识，检查尺寸、透明度和不同屏幕上的效果。删除时先移除引用和登记项。旧图集中的剑、火把和骰子暂未使用，保留源文件，校验时会提示。
+- 运行 `python build_assets.py` 生成网页版，再运行 `python build_assets.py --check`、`python assets_test.py`、`python lan_test.py` 和 `python menu_test.py`。修改登记路径后重启服务器。PyInstaller 按相对路径打包已登记的图像，主机和访客都只能访问登记过的图像。
+
 ### 电脑回合与结算
 
 复盘或打开规则、棋谱库、工坊、设置窗口时，暂停请求和执行电脑走法。返回实时对局后，只执行一次仍属于当前对局和最新棋局快照的回复。重新开始或认输后，旧回复失效。胜利星只记一次，结算窗口会等特效结束、弹窗关闭并返回实时对局后再显示。查看存档不会获得星星。
@@ -173,6 +194,8 @@ Fortune Chess ships with the [GNU GPL v3 licence](LICENSE.txt). The [vendored py
 自动测试使用 Python 3.12 和 Node.js 22。下列命令适用于 Bash。棋谱测试也需要 Node.js。
 
 ```bash
+python3 build_assets.py --check
+python3 assets_test.py
 python3 server.py --smoke-test
 python3 engine_test.py
 python3 lan_test.py
@@ -214,7 +237,7 @@ macOS 分发 `dist/Fortune Chess.app`，Windows 和 Linux 分发完整的 `dist/
 
 ### GitHub Actions
 
-升级版本时，只需修改 [fortune-chess.html](fortune-chess.html) 脚本开头的 `GAME_VERSION`，使用三段以点分隔的数字。网页版仍可单文件离线运行。执行 `python3 game_version.py` 可查看桌面打包和自动化工作流读取的版本号。存档格式和局域网协议单独编号。
+升级版本时，只需修改 [game.html](game.html) 脚本开头的 `GAME_VERSION`，使用三段以点分隔的数字。运行 `python build_assets.py` 重新生成可离线运行的单文件网页版。执行 `python3 game_version.py` 可查看桌面打包和自动化工作流读取的版本号。存档格式和局域网协议单独编号。
 
 - [测试工作流](.github/workflows/test.yml) 在开发分支推送和拉取请求时仅使用 Linux，涵盖浏览器、局域网、存档和电脑对手测试。
 - [构建与发布](.github/workflows/release.yml) 仅手动运行。推送分支、合并代码或推送版本标签都不会自动打包。打开 **Actions → Build and release → Run workflow**，选择要构建的分支（通常是 `main`）。各平台独立运行，在同一台机器上完成[游戏测试](.github/actions/game-checks/action.yml)和打包。即使 Apple 芯片 Mac 的任务仍在排队或已失败，Intel Mac、Windows x64 和 Linux x64 仍可上传各自的安装包。两种 Mac 和 Windows 使用 ZIP 格式，Linux 使用 tar.gz 格式以保留执行权限和符号链接。

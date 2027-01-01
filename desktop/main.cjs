@@ -110,6 +110,7 @@ async function openGame(url) {
   if (smoke) {
     const version = await page.executeJavaScript(`(async () => {
       if (typeof require !== 'undefined' || typeof process !== 'undefined') throw Error('Renderer isolation failed');
+      await document.getElementById('cover').decode();
       document.getElementById('settings').click();
       if (!document.getElementById('settingsDialog').open) throw Error('Game failed to initialize');
       // Close while the idle engine is still warm, well before its 60 s timer.

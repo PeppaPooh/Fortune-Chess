@@ -7,13 +7,13 @@ assets = Path(SPECPATH).resolve()
 project = assets.parent
 sys.path.insert(0, str(project))
 from sound_files import available_files
-from game_version import game_version
+from game_version import GAME, game_version
+from graphics import registered_files
 from bot_models import MODEL_DIR, ASSETS
 from opening_books import BOOK_DIR, BOOKS, verified
 windows = sys.platform == "win32"
 name = "fortune-server"
-game = project / "fortune-chess.html"
-version = game_version(game)
+version = game_version()
 windows_version = None
 if windows:
     from PyInstaller.utils.win32 import versioninfo as vi
@@ -49,7 +49,8 @@ resources = [
     (str(project / "DEVELOPMENT.md"), "."),
     (str(project / "README.zh-CN.md"), "."),
     *[(str(f), "licenses/stockfish") for f in staging.iterdir() if f.is_file() and f != engine],
-    (str(game), "."),
+    (str(GAME), "."),
+    *[(str(path), str(path.parent.relative_to(project))) for path in registered_files(GAME).values()],
     *[(str(path), "sounds") for path in available_files(project / "sounds")],
     (str(project / "dialogue-defaults.json"), "."),
     (str(project / "LICENSE.txt"), "."),

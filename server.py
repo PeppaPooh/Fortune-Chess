@@ -17,7 +17,8 @@ import shutil
 import subprocess
 from lan import COMMAND_LIMIT, SNAPSHOT_LIMIT, LanError, LanService, lan_json
 from sound_files import serve_sound, with_sound_files
-from game_version import game_version
+from game_version import GAME, game_version
+from graphics import serve_graphic, registered_files
 
 FROZEN = getattr(sys, 'frozen', False)
 
@@ -545,7 +546,7 @@ def save_dialogue(data):
     return {'saved':True}
 
 def game_html():
-    html=with_sound_files((root/'fortune-chess.html').read_bytes(), root / 'sounds')
+    html=with_sound_files((root/GAME.name).read_bytes(), root / 'sounds')
     if not DIALOGUE_FILE.exists():return html
     try:
         if DIALOGUE_FILE.is_symlink() or not DIALOGUE_FILE.is_file() or DIALOGUE_FILE.stat().st_size>DIALOGUE_LIMIT:
@@ -645,7 +646,7 @@ def career(update=None):
 
 class Handler(BaseHTTPRequestHandler):
     timeout = 10
-    lan = LanService(root / "fortune-chess.html")
+    lan = LanService(GAME)
 
     def log_request(self, code='-', size='-'):
         if self.path != '/lan/host/sync':
@@ -659,6 +660,8 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
     def do_GET(self):
+        if self.path.startswith('/assets/'):
+            return serve_graphic(self)
         if self.path.startswith('/sounds/'):
             return serve_sound(self, root / 'sounds')
         if self.path.startswith('/games') or self.path in ('/progress', '/career'):
@@ -738,6 +741,7 @@ class Handler(BaseHTTPRequestHandler):
 def smoke_test():
     # Runs inside the built executable on each runner, without opening a GUI.
     game_version()
+    registered_files(GAME)
     if not json.loads((root / 'dialogue-defaults.json').read_text(encoding='utf-8'))['scenes']:
         raise RuntimeError('Empty dialogue collection')
     if set(BOOKS) != set(MAIA3):

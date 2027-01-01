@@ -10,6 +10,7 @@ from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 import lan
+from graphics import MIME, routes
 import server
 from lan import host_addresses as discover
 
@@ -40,7 +41,7 @@ class LanTests(unittest.TestCase):
             replacement = patch.object(server, key, Path(tmp.name) / path)
             replacement.start()
             self.addCleanup(replacement.stop)
-        self.service = lan.LanService(server.root / 'fortune-chess.html')
+        self.service = lan.LanService(server.GAME)
         self.addCleanup(self.service.close)
         httpd = server.ThreadingHTTPServer(('127.0.0.1', 0), server.Handler)
         thread = threading.Thread(target=httpd.serve_forever, daemon=True)
@@ -365,9 +366,25 @@ class LanTests(unittest.TestCase):
         self.assertIsNone(self.host('sync', revision=3)['pending'])
         self.assertEqual(self.host('close'), {'closed': True})
 
+    def test_graphics(self):
+        for url in (self.local, self.remote):
+            with urlopen(url, timeout=5) as response:
+                page = response.read()
+                self.assertNotIn(b'data:image/', page)
+            for route, path in routes().items():
+                self.assertIn(route[1:].encode(), page)
+                with urlopen(url + route, timeout=5) as response:
+                    self.assertEqual(response.headers.get_content_type(), MIME[path.suffix])
+                    self.assertEqual(response.read(), path.read_bytes())
+            for name in ('../game.html', '%2e%2e/server.py', 'icons/Favicon.png',
+                         'icons/ui/dice.webp', 'artwork/cover.webp/..'):
+                with self.assertRaises(HTTPError) as error:
+                    urlopen(url + '/assets/' + name, timeout=5)
+                self.assertEqual(error.exception.code, 404)
+
     def test_sound_files(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(server, 'root', Path(tmp)):
-            page = Path(tmp) / 'fortune-chess.html'
+            page = Path(tmp) / server.GAME.name
             page.write_bytes(b'const SOUND_FILES=null;')
             folder = Path(tmp) / 'sounds'
             with patch.object(self.service.server, 'html_path', page):
